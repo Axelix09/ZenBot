@@ -3,6 +3,8 @@ import { downloadMediaBuffer, stickerFromBuffer } from '../../lib/media/sticker.
 import { audioOpusDesdeMedia, sendStickerWithAudio, soportaStickerConAudio } from '../../lib/media/audioSticker.js';
 
 const MEDIA_KEYS = ['videoMessage', 'stickerMessage', 'audioMessage', 'imageMessage'];
+const VISUALES = new Set(['stickerMessage', 'imageMessage']);
+const DURACION_MAXIMA_VIDEO = 11;
 
 const unwrap = (message) => {
   let current = message;
@@ -25,6 +27,9 @@ const findQuoted = (message) => {
   return null;
 };
 
+const tipoDe = (fuente) => MEDIA_KEYS.find((clave) => fuente?.[clave]) || null;
+const tipoMedia = (tipo) => tipo.replace('Message', '').toLowerCase();
+
 export default new ZenCommand('sa')
   .addAlias('saudio', 'figusonido', 'stickeraudio')
   .setCooldown(5)
@@ -34,52 +39,68 @@ export default new ZenCommand('sa')
     if (!soportaStickerConAudio()) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *SOPORTE FALTANTE*\n\n` +
-        `> Tu Baileys no tiene el campo de audio en los stickers 😕\n` +
+        `『 ⚠️ 』 *SOPORTE FALTANTE*\\n\\n` +
+        `> Tu Baileys no tiene el campo de audio en los stickers 😕\\n` +
         `> Corré *npm install* para que se aplique el parche.`
       );
     }
 
     const propio = unwrap(ctx.rawMsg.message);
     const citado = unwrap(findQuoted(ctx.rawMsg.message) || {});
+    const fuentes = [
+      { tipo: tipoDe(propio), media: propio },
+      { tipo: tipoDe(citado), media: citado }
+    ].filter((fuente) => fuente.tipo);
 
-    const clavePropia = MEDIA_KEYS.find((key) => propio[key]);
-    const claveCitada = MEDIA_KEYS.find((key) => citado[key]);
-
-    const fuente = clavePropia ? propio : claveCitada ? citado : null;
-    const clave = clavePropia || claveCitada;
-
-    if (!fuente) {
+    if (!fuentes.length) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *MEDIA REQUERIDA*\n\n` +
-        `> Respondé a un video con sonido, o a un sticker y mandá el audio 🎧\n` +
+        `『 ⚠️ 』 *MEDIA REQUERIDA*\\n\\n` +
+        `> Mandá un video con sonido, o un sticker o imagen con un audio citado 🎧\\n` +
         `> *Ejemplo:* video + *${ctx.commandName}*`
       );
     }
 
-    const esVideo = clave === 'videoMessage';
-    const esSticker = clave === 'stickerMessage';
-    const esAudio = clave === 'audioMessage';
+    const visual = fuentes.find((fuente) => VISUALES.has(fuente.tipo));
+    const video = fuentes.find((fuente) => fuente.tipo === 'videoMessage');
+    const sonido = fuentes.find((fuente) => fuente.tipo === 'audioMessage');
+    const embebido = visual?.tipo === 'stickerMessage' && visual.media.stickerMessage?.audioMessage
+      ? { tipo: 'audioMessage', media: { audioMessage: visual.media.stickerMessage.audioMessage } }
+      : null;
 
-    const otroClave = clavePropia ? claveCitada : clavePropia;
-    const otroFuente = clavePropia ? citado : propio;
-    const combina = (esSticker && otroClave === 'audioMessage') || (esAudio && otroClave === 'stickerMessage');
+    const fuenteVisual = visual || video;
+    const fuenteSonido = sonido || embebido || video;
 
-    if (!esVideo && !combina) {
+    if (!fuenteVisual) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *NO PUEDO ARMARLO*\n\n` +
-        `> Necesito un video con audio, o un sticker más un audio en el mensaje citado 🎬\n` +
-        `> Si querés el sticker sin sonido, usá *!s*.`
+        `『 ⚠️ 』 *FALTA EL STICKER*\\n\\n` +
+        `> Respondé a un sticker o imagen con un audio 😅`
+      );
+    }
+
+    if (!fuenteSonido) {
+      await ctx.react('⚠️');
+      return ctx.reply(
+        `『 ⚠️ 』 *FALTA EL AUDIO*\\n\\n` +
+        `> Respondé a un audio para darle sonido al sticker 🎧\\n` +
+        `> Si querés el sticker solo, usá *!s*.`
+      );
+    }
+
+    if (fuenteVisual.tipo === 'videoMessage' && (fuenteVisual.media.videoMessage?.seconds || 0) > DURACION_MAXIMA_VIDEO) {
+      await ctx.react('⚠️');
+      return ctx.reply(
+        `『 ⚠️ 』 *VIDEO MUY LARGO*\\n\\n` +
+        `> El video tiene que durar menos de ${DURACION_MAXIMA_VIDEO} segundos 😄`
       );
     }
 
     await ctx.react('⏳');
 
-    const descargar = async (media, tipo) => {
+    const descargar = async ({ tipo, media }) => {
       try {
-        return Buffer.from(await ctx.sock.downloadMedia(media, tipo));
+        return Buffer.from(await ctx.sock.downloadMedia(media, tipoMedia(tipo)));
       } catch (error) {
         const buffer = await downloadMediaBuffer(ctx.sock, { key: ctx.rawMsg.key, message: media });
         if (!buffer) throw error;
@@ -88,32 +109,14 @@ export default new ZenCommand('sa')
     };
 
     try {
-      let sticker;
-      let audio;
+      const origen = await descargar(fuenteVisual);
+      const bufferAudio = fuenteSonido === fuenteVisual ? origen : await descargar(fuenteSonido);
 
-      if (esVideo) {
-        const video = fuente.videoMessage;
-        const segundos = video?.seconds || 0;
+      const sticker = fuenteVisual.tipo === 'stickerMessage'
+        ? origen
+        : await stickerFromBuffer(origen, { isVideo: fuenteVisual.tipo === 'videoMessage', userName: ctx.rawMsg.pushName || 'Usuario' });
 
-        if (segundos > 11) {
-          await ctx.react('⚠️');
-          return ctx.reply(
-            `『 ⚠️ 』 *VIDEO MUY LARGO*\n\n` +
-            `> El video tiene que durar menos de 11 segundos 😄`
-          );
-        }
-
-        const buffer = await descargar(fuente, 'video');
-        sticker = await stickerFromBuffer(buffer, { isVideo: true, userName: ctx.rawMsg.pushName || 'Usuario' });
-        audio = await audioOpusDesdeMedia(buffer, { ext: '.mp4' });
-      } else {
-        const stickerFuente = esSticker ? fuente : otroFuente;
-        const audioFuente = esAudio ? fuente : otroFuente;
-
-        sticker = await descargar(stickerFuente, 'sticker');
-        const audioBuffer = await descargar(audioFuente, 'audio');
-        audio = await audioOpusDesdeMedia(audioBuffer, { ext: '.ogg' });
-      }
+      const audio = await audioOpusDesdeMedia(bufferAudio, { ext: fuenteSonido.tipo === 'audioMessage' ? '.ogg' : '.mp4' });
 
       await sendStickerWithAudio(ctx.sock, ctx.chat, {
         sticker,
@@ -126,12 +129,19 @@ export default new ZenCommand('sa')
     } catch (error) {
       console.error(`[sa] Error: ${error?.message || error}`);
 
-      const sinFFmpeg = /ffmpeg/i.test(error?.message || '');
+      const mensaje = String(error?.message || '');
+      const sinFFmpeg = /ffmpeg/i.test(mensaje);
+      const sinAudio = /vacío|empty|does not contain any stream/i.test(mensaje);
+
       await ctx.react('❌');
       return ctx.reply(
-        `『 ❌ 』 *${sinFFmpeg ? 'FFMPEG FALTANTE' : 'ERROR AL CREAR'}*\n\n` +
-        `> ${sinFFmpeg ? 'Necesito ffmpeg instalado para sacar el audio del video 😭' : 'No pude armar el sticker con sonido 😭'}\n` +
-        `> Probá con otro archivo o usá *!s* para el sticker normal.`
+        `『 ❌ 』 *${sinFFmpeg ? 'FFMPEG FALTANTE' : sinAudio ? 'SIN AUDIO' : 'ERROR AL CREAR'}*\\n\\n` +
+        `> ${sinFFmpeg
+          ? 'Necesito ffmpeg instalado para sacar el audio 😭'
+          : sinAudio
+            ? 'Ese archivo no tiene pista de audio 😕 Probá con un video con sonido o usá *!s*.'
+            : 'No pude armar el sticker con sonido 😭'}\\n` +
+        (sinFFmpeg || sinAudio ? '' : `> Probá con otro archivo o usá *!s* para el sticker normal.`)
       );
     }
   });
