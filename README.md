@@ -44,7 +44,7 @@ ZenBot junta en un solo bot comandos para grupos, juegos, economía, multimedia 
 
 Necesitás una **terminal** (o cualquier entorno que te deje correr comandos) con:
 
-- **Node.js 20 o superior** y **npm**.
+- **Node.js 20 o superior** y **npm**. Con Node 22.5 o superior la base de datos funciona sin compilar nada; en Node 20 hace falta `better-sqlite3`.
 - **FFmpeg**: lo usan las conversiones, stickers animados, audios y varias descargas.
 - Una cuenta de WhatsApp para vincular el bot.
 - Opcional: Chromium, solo para las tarjetas con render HTML (si no está, ZenBot usa una tarjeta SVG automáticamente).
@@ -75,20 +75,30 @@ Para desarrollo, `npm run dev` reinicia el proceso cuando detecta cambios.
 
 ## 📱 Instalación en Termux (limitaciones)
 
-Se puede correr ZenBot desde Android con Termux, pero tiene limitaciones:
+Instalá Termux desde **F-Droid** o **GitHub**; la versión de Play Store está desactualizada. Después:
 
-- Instalá Termux desde **F-Droid** o **GitHub**; la versión de Play Store está desactualizada.
-- Instalá las herramientas antes de `npm install`:
+```bash
+pkg update && pkg upgrade
+pkg install git nodejs ffmpeg
+git clone https://github.com/Axelix09/ZenBot.git && cd ZenBot
+PUPPETEER_SKIP_DOWNLOAD=1 npm install
+npm start
+```
 
-  ```bash
-  pkg update && pkg upgrade
-  pkg install git nodejs ffmpeg python make clang
-  ```
+`PUPPETEER_SKIP_DOWNLOAD=1` evita que `fg-senna` baje un Chromium de ~300 MB que en Android no arranca. Con eso el comando de Facebook queda sin funcionar y el resto sigue igual.
 
-- **Dependencias nativas**: `better-sqlite3` y `sharp` pueden tardar mucho en instalarse o fallar en Android, porque se compilan en el dispositivo.
+### 🔧 Qué se adapta solo
+
+- **Base de datos**: `better-sqlite3` es opcional. Si no compila, ZenBot usa `node:sqlite`, el módulo SQLite que ya trae Node 22.5 o superior, y guarda en el mismo archivo de siempre.
+- **Imágenes**: `sharp` también es opcional. Si no hay binario para Android, prueba el build WebAssembly: `npm install @img/sharp-wasm32`. Es más lento, pero genera tarjetas y stickers.
+- **Alternativa nativa**: `pkg install libvips` y después `PKG_CONFIG_PATH=$PREFIX/lib/pkgconfig npm install --build-from-source sharp`. Rinde mejor que WebAssembly.
+- **Chromium**: no se usa. Las tarjetas HTML caen a la versión SVG, que se rasteriza con `sharp`.
+- **FFmpeg**: sale de `pkg install ffmpeg` y lo necesitan conversiones, stickers animados y descargas.
+
+### ⚠️ Limitaciones de Android
+
 - **Segundo plano**: Android puede cerrar Termux para ahorrar batería y el bot se desconecta. Desactivá la optimización de batería para Termux y usá `termux-wake-lock`.
 - **Sesión abierta**: si cerrás Termux, el bot se detiene. Podés usar `tmux` para dejarlo corriendo.
-- **Sin Chromium**: las tarjetas HTML no funcionan en Termux y se reemplazan por la versión SVG.
 - **Recursos limitados**: con poca RAM, las conversiones con FFmpeg pueden ser lentas o fallar, y conviene usar pocos subbots (o ninguno).
 - Guardá el proyecto dentro del home de Termux, no en `/sdcard`: el almacenamiento compartido da problemas de permisos con `node_modules`.
 - Dependés de la conexión del celular: si cambia de red o se queda sin datos, el bot se cae.

@@ -5,7 +5,7 @@ import { PICKAXES } from '../../lib/game/pickaxes.js';
 import { resolveTargetJid, findRegisteredUser } from '../../lib/core/targetResolver.js';
 import { ZenConfig } from '../../zen.config.js';
 import { getTitleById } from '../../lib/game/titles.js';
-import sharp from 'sharp';
+import { sharp } from '../../lib/media/imaging.js';
 import axios from 'axios';
 import { renderHtmlCard, cardAsset } from '../../lib/cards/htmlCard.js';
 

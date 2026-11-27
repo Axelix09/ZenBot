@@ -1,5 +1,5 @@
 import { ZenCommand } from '../../lib/core/factory.js';
-import sharp from 'sharp';
+import { sharp } from '../../lib/media/imaging.js';
 
 export default new ZenCommand('fotog')
   .addAlias('setfoto', 'groupfoto')

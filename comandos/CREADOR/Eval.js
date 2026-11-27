@@ -5,7 +5,7 @@ import { UserModel, GroupModel } from '../../lib/database/adapter.js';
 import { Soul } from '../../soul.js';
 import axios from 'axios';
 import fs from 'fs';
-import sharp from 'sharp';
+import { sharp } from '../../lib/media/imaging.js';
 
 const get = async (url, opts = {}) => {
   const res = await axios.get(url, { timeout: 25000, ...opts });
