@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { renderHtmlCard, cardAsset } from '../../lib/cards/htmlCard.js';
+import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
 import { SHOP_ITEM_IMAGES } from '../../lib/game/assetUrls.js';
 
 const ITEMS = [

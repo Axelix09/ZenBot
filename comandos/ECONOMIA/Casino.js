@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { renderHtmlCard, cardAsset } from '../../lib/cards/htmlCard.js';
+import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
 
 const COOLDOWN_MS = 120000;
 const MIN_BET = 100;

@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { SPECIALIZATIONS, MAX_LEVEL, SWITCH_COST, getSpec, levelUpCost, bonusPercent, ensureMarket } from '../../lib/economy/pulgas.js';
+import { SPECIALIZATIONS, MAX_LEVEL, SWITCH_COST, getSpec, levelUpCost, bonusPercent, ensureMarket } from '../../lib/game/pulgas.js';
 
 const coin = ZenConfig.currencies.zencoins.emoji;
 const perLevelText = (spec) => `${spec.text(bonusPercent(spec.perLevel))} por nivel`;

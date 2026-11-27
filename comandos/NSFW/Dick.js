@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { downloadBuffer } from '../../lib/media/buffer.js';
-import { randomMedia } from '../../lib/nsfw/media.js';
+import { randomMedia } from '../../lib/scraping/nsfw.js';
 
 const VIDEO = /\.(mp4|webm|mov|m4v)(\?|$)/i;
 const LIMIT = 40 * 1024 * 1024;

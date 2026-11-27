@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ZenConfig } from '../../zen.config.js';
 import { downloadBuffer } from '../../lib/media/buffer.js';
-import { randomMedia } from '../../lib/nsfw/media.js';
+import { randomMedia } from '../../lib/scraping/nsfw.js';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'lib', 'database', 'json', 'nsfw');
 const BLOCKED = /(^|[^a-z0-9])(loli|lolis|lolicon|lolikaku|shota|shotacon|underage|toddler|child|children|preteen|minor)([^a-z0-9]|$)/;

@@ -2,7 +2,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { UserModel } from '../../lib/database/adapter.js';
 import { ZenConfig } from '../../zen.config.js';
 import { sharp } from '../../lib/media/imaging.js';
-import { renderHtmlCard, cardAsset } from '../../lib/cards/htmlCard.js';
+import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
 
 const GENEROS = { H: 'Hombre', M: 'Mujer', O: 'Otro' };
 const GENDER_LABEL = { H: '♂ Hombre', M: '♀ Mujer', O: '⚧ Otro' };

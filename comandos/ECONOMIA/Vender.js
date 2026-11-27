@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { getSpec, bonusPercent, ensureMarket, resolveItem, sortedCollection, getDemand, demandEmoji } from '../../lib/economy/pulgas.js';
+import { getSpec, bonusPercent, ensureMarket, resolveItem, sortedCollection, getDemand, demandEmoji } from '../../lib/game/pulgas.js';
 
 const coin = ZenConfig.currencies.zencoins.emoji;
 

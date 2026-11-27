@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { resolveTargetJid, findRegisteredUser } from '../../lib/core/targetResolver.js';
 import { ZenConfig } from '../../zen.config.js';
-import { renderHtmlCard, cardAsset } from '../../lib/cards/htmlCard.js';
+import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
 
 const checkBank = (u) => {
   if (u.bankBalance > 0 && u.bankProtectionUntil && Date.now() > u.bankProtectionUntil) {

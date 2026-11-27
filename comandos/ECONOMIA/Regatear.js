@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { ITEMS, MAX_ITEMS, FAKE_CHANCE, FAKE_FACTOR, getReputationLevel, getSpec, bonusPercent, ensureMarket, positionOf, totalPaid } from '../../lib/economy/pulgas.js';
+import { ITEMS, MAX_ITEMS, FAKE_CHANCE, FAKE_FACTOR, getReputationLevel, getSpec, bonusPercent, ensureMarket, positionOf, totalPaid } from '../../lib/game/pulgas.js';
 
 const COOLDOWN_MS = 180000;
 const MIN_BID = 50;

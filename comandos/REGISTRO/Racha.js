@@ -3,7 +3,7 @@ import { ZenConfig } from '../../zen.config.js';
 import { STREAK_ACTIVATION_DAYS } from '../../lib/database/userCore.js';
 import { getTitleById } from '../../lib/game/titles.js';
 import { getStreakPetImage, getStreakPetStage } from '../../lib/game/assetUrls.js';
-import { renderHtmlCard } from '../../lib/cards/htmlCard.js';
+import { renderHtmlCard } from '../../lib/media/htmlCard.js';
 
 const STREAK_MILESTONES = [
   { days: 3,   title: 'Visitante' },

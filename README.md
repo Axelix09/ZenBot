@@ -152,10 +152,13 @@ zen.js              arranque del bot
 soul.js             carga y despacho de comandos
 zen.config.js       configuración de la instalación
 lib/baileys.js      capa sobre Baileys: socket, botones, grupos, launcher
-lib/services/lux.js descargas y búsquedas contra LuxInfinity
-lib/scraping/       scrapers locales y respaldos
-lib/nsfw/media.js   categorías +18 y su endpoint
-lib/runtime/        mensajes, llamadas, sockets y subbots
+lib/core/           renderer, contexto, permisos y resolución de objetivos
+lib/services/       LuxInfinity, IA, sesiones y subbots
+lib/scraping/       scrapers locales, respaldos y endpoints +18
+lib/media/          stickers, buffers y tarjetas HTML
+lib/messaging/      interacciones, diálogos, catálogo y estilos de texto
+lib/game/           pesca, títulos, armas, bolsa y mercado de pulgas
+lib/runtime/        avisos, llamadas, sockets y tareas de fondo
 lib/database/       adaptador SQLite y MongoDB
 comandos/           los comandos, agrupados por categoría
 assets/             imágenes del README y de las tarjetas

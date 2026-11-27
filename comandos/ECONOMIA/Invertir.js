@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { COMPANIES, getMarket, findCompany, rollMultiplier, trendEmoji, trendLabel, timeLeft, ensureInvestments } from '../../lib/economy/bolsa.js';
+import { COMPANIES, getMarket, findCompany, rollMultiplier, trendEmoji, trendLabel, timeLeft, ensureInvestments } from '../../lib/game/bolsa.js';
 
 const COOLDOWN_MS = 300000;
 const MIN_INVEST = 500;

@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { UserModel } from '../../lib/database/adapter.js';
 import { ZenConfig } from '../../zen.config.js';
-import { renderHtmlCard, cardAsset } from '../../lib/cards/htmlCard.js';
+import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
 
 export default new ZenCommand('ranking')
   .addAlias('ricos', 'leaderboard', 'millonarios')

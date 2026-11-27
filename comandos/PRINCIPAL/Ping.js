@@ -4,7 +4,7 @@ import { ZenConfig } from '../../zen.config.js';
 import { UserModel, getEngineName } from '../../lib/database/adapter.js';
 import { Soul } from '../../soul.js';
 import os from 'os';
-import { renderHtmlCard } from '../../lib/cards/htmlCard.js';
+import { renderHtmlCard } from '../../lib/media/htmlCard.js';
 
 const formatUptime = (uptimeSeconds) => {
   const days = Math.floor(uptimeSeconds / 86400);

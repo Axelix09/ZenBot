@@ -7,7 +7,7 @@ import { ZenConfig } from '../../zen.config.js';
 import { getTitleById } from '../../lib/game/titles.js';
 import { sharp } from '../../lib/media/imaging.js';
 import axios from 'axios';
-import { renderHtmlCard, cardAsset } from '../../lib/cards/htmlCard.js';
+import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
 
 const GENEROS = { H: 'Hombre', M: 'Mujer', O: 'Otro' };
 const DEFAULT_AVATAR = 'https://i.ibb.co/5QDyqvj/file-000000004c14720e98c391afa72db307.png';

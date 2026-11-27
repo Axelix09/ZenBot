@@ -3,7 +3,7 @@ import { V } from '../../lib/messaging/dialogues.js';
 import { readMinerals } from '../../lib/database/minerals.js';
 import { PICKAXES } from '../../lib/game/pickaxes.js';
 import { ZenConfig } from '../../zen.config.js';
-import { renderHtmlCard, cardAsset } from '../../lib/cards/htmlCard.js';
+import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
 
 const getRarityByMinerLevel = (level, maxAllowedRarity) => {
   const rarities = ['basico', 'comun', 'poco_comun', 'raro', 'mistico', 'legendario'];

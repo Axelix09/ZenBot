@@ -2,7 +2,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import { downloadBuffer } from '../../lib/media/buffer.js';
-import { randomMedia } from '../../lib/nsfw/media.js';
+import { randomMedia } from '../../lib/scraping/nsfw.js';
 import { lux } from '../../lib/services/lux.js';
 
 const COST = 2;

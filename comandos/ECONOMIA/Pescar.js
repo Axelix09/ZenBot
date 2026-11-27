@@ -9,7 +9,7 @@ import {
 } from '../../lib/game/fishing.js';
 import { ZenConfig } from '../../zen.config.js';
 import { getGameSession, saveGameSession, deleteGameSession } from '../../lib/services/sessionManager.js';
-import { renderHtmlCard, cardAsset } from '../../lib/cards/htmlCard.js';
+import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
 
 export default new ZenCommand('pescar')
   .addAlias('recolectar')

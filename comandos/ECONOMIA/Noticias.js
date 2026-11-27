@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { getMarket, describeImpacts, timeLeft, trendEmoji } from '../../lib/economy/bolsa.js';
+import { getMarket, describeImpacts, timeLeft, trendEmoji } from '../../lib/game/bolsa.js';
 
 export default new ZenCommand('noticias')
   .addAlias('news', 'marketnews')

@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { COMPANIES, SPECULATION_HISTORY, getMarket, findCompany, speculationChance, speculationProfitRatio, trendEmoji, trendLabel, timeLeft, ensureInvestments } from '../../lib/economy/bolsa.js';
+import { COMPANIES, SPECULATION_HISTORY, getMarket, findCompany, speculationChance, speculationProfitRatio, trendEmoji, trendLabel, timeLeft, ensureInvestments } from '../../lib/game/bolsa.js';
 
 const COOLDOWN_MS = 120000;
 const MIN_BET = 100;

@@ -2,7 +2,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { STREAK_ACTIVATION_DAYS } from '../../lib/database/userCore.js';
 import { getStreakPetImage, getStreakPetStage } from '../../lib/game/assetUrls.js';
-import { renderHtmlCard } from '../../lib/cards/htmlCard.js';
+import { renderHtmlCard } from '../../lib/media/htmlCard.js';
 
 const HATCH_DAYS = 7;
 const PET_NAME = 'Lobo de Racha';
