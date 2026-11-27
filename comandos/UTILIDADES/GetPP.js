@@ -1,6 +1,6 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import { jidNormalizedUser } from 'zyrix';
+import { jidNormalizedUser } from 'baileys';
 
 export default new ZenCommand('getpp')
   .addAlias('pfp', 'pp', 'foto')

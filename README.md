@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  Bot de WhatsApp, construido sobre <a href="https://github.com/Axelix09/zyrix">Zyrix</a>.
+  Bot de WhatsApp, construido sobre <a href="https://github.com/WhiskeySockets/Baileys">Baileys</a>.
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@ ZenBot junta en un solo bot comandos para grupos, juegos, economía, multimedia 
 Para que ZenBot se ejecute necesitás una **terminal** (o cualquier entorno que te deje correr comandos) con soporte para lo siguiente:
 
 - **Node.js 20 o superior** y **npm**.
-- **Git**: una dependencia (`zyrix`) se descarga directamente desde GitHub o NPM.
+- **NPM**: la conexión con WhatsApp usa `baileys` (última versión).
 - **FFmpeg**: lo usan las conversiones, stickers animados, audios y varias descargas.
 - Una cuenta de WhatsApp para vincular el bot.
 - Opcional: Chromium, solo para las tarjetas con render HTML (si no está, ZenBot usa una tarjeta SVG automáticamente).

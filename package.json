@@ -1,7 +1,7 @@
 {
   "name": "zenbot",
   "version": "11.1.0",
-  "description": "Bot de WhatsApp multi-dispositivo con juegos, economia, descargas y comandos de grupo, construido sobre zyrix",
+  "description": "Bot de WhatsApp multi-dispositivo con juegos, economia, descargas y comandos de grupo, construido sobre Baileys",
   "type": "module",
   "main": "zen.js",
   "author": {
@@ -45,6 +45,7 @@
     "@axel-dev09/zen-dl": "^0.0.16",
     "acrcloud": "^1.4.0",
     "axios": "^1.6.8",
+    "baileys": "^7.0.0-rc14",
     "better-sqlite3": "^13.0.3",
     "cheerio": "^1.2.0",
     "dotenv": "^18.0.5",
@@ -59,10 +60,10 @@
     "node-webpmux": "^3.1.0",
     "pdfkit": "^0.20.2",
     "pino": "^10.4.0",
+    "qrcode-terminal": "^0.12.0",
     "sharp": "^0.35.5",
     "uuid": "^14.0.2",
-    "yt-search": "^2.13.1",
-    "zyrix": "github:Axelix09/zyrix"
+    "yt-search": "^2.13.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.4"
