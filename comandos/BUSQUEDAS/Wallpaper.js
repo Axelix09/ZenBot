@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { sendAlbum } from '../../lib/messaging/album.js';
-import { giphySearch } from '../../lib/services/lux.js';
+import { wallpaperSearch } from '../../lib/services/lux.js';
 
 export default new ZenCommand('wallpaper')
   .addAlias('fondo', 'wallpapers', 'wp')
@@ -25,7 +25,7 @@ export default new ZenCommand('wallpaper')
     await ctx.reply(`『 ⏳ 』 *Buscando...*\n\n> Buscando wallpapers 😄`);
 
     try {
-      const res = await giphySearch(text);
+      const res = await wallpaperSearch(text);
       const lista = (Array.isArray(res) ? res : []).filter((x) => x?.image);
 
       if (!lista.length) {

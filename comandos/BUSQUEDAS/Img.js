@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { sendAlbum } from '../../lib/messaging/album.js';
-import { giphySearch } from '../../lib/services/lux.js';
+import { imageSearch } from '../../lib/services/lux.js';
 
 export default new ZenCommand('imagen')
   .addAlias('img', 'image', 'gimage')
@@ -25,7 +25,7 @@ export default new ZenCommand('imagen')
     await ctx.reply(`『 ⏳ 』 *Buscando...*\n\n> Buscando tus imágenes 🧐`);
 
     try {
-      const res = await giphySearch(text);
+      const res = await imageSearch(text);
       const lista = (Array.isArray(res) ? res : [])
         .map((x) => (typeof x === 'string' ? x : x?.url || x?.image))
         .filter(Boolean);
