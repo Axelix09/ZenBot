@@ -3,17 +3,33 @@
 </p>
 
 <p align="center">
-  Bot de WhatsApp, construido sobre <a href="https://github.com/WhiskeySockets/Baileys">Baileys</a>.
-</p>
-
-<p align="center">
   <a href="https://whatsapp.com/channel/0029Vb6OR9O2v1IvoXO5oT2c"><img src="assets/readme/buttons/canal.svg" width="256" height="55" alt="Canal de WhatsApp"></a>
   <a href="https://chat.whatsapp.com/EvpkXAuDcCvJuU8HJT1n6V"><img src="assets/readme/buttons/comunidad.svg" width="256" height="55" alt="Comunidad de WhatsApp"></a>
   <a href="https://luxinfinity.vercel.app/"><img src="assets/readme/buttons/api.svg" width="256" height="55" alt="API gratuita"></a>
 </p>
 
+<p align="center">
+  <img alt="Node 20 o superior" src="https://img.shields.io/badge/node-%E2%89%A520-1b2d5f?style=flat-square">
+  <img alt="Baileys 7" src="https://img.shields.io/badge/baileys-7.0.0--rc14-1b2d5f?style=flat-square">
+  <img alt="Licencia GPL-3.0-only" src="https://img.shields.io/badge/licencia-GPL--3.0--only-1b2d5f?style=flat-square">
+</p>
 
 ZenBot junta en un solo bot comandos para grupos, juegos, economía, multimedia y otras utilidades. El menú que aparece en cada chat depende de la configuración de esa instalación: escribí **`.menu`** para verlo.
+
+## Índice
+
+- [Qué trae](#-qué-trae)
+- [Requisitos](#-requisitos)
+- [Instalación](#-instalación)
+- [Termux](#-instalación-en-termux-limitaciones)
+- [Hosting 24/7](#️-hosting-247)
+- [Configuración](#️-configuración)
+- [Variables de entorno](#-variables-de-entorno-env)
+- [Vincular WhatsApp](#-vincular-whatsapp)
+- [Base de datos](#️-base-de-datos)
+- [Estructura del proyecto](#-estructura-del-proyecto)
+- [Canal, comunidad y API](#-canal-comunidad-y-api)
+- [Seguridad](#️-antes-de-dejarlo-corriendo)
 
 ## ✨ Qué trae
 
@@ -24,18 +40,11 @@ ZenBot junta en un solo bot comandos para grupos, juegos, economía, multimedia 
 - Registro, funciones sociales y subbots.
 - Herramientas de administración para el propietario.
 
-## 🌐 Canal, comunidad y API
-
-- **Canal de WhatsApp:** novedades y avisos de ZenBot en [el canal oficial](https://whatsapp.com/channel/0029Vb6OR9O2v1IvoXO5oT2c).
-- **Comunidad de WhatsApp:** entrá a la [comunidad](https://chat.whatsapp.com/EvpkXAuDcCvJuU8HJT1n6V) para ayuda, ideas y charla con otros usuarios.
-- **API gratuita:** [LuxInfinity API](https://luxinfinity.vercel.app/) ofrece scrapers, utilidades y consultas técnicas sin costo, pensadas para integrar en tus proyectos. La documentación está en su [panel](https://luxinfinity.vercel.app/dashboard).
-
 ## 📋 Requisitos
 
-Para que ZenBot se ejecute necesitás una **terminal** (o cualquier entorno que te deje correr comandos) con soporte para lo siguiente:
+Necesitás una **terminal** (o cualquier entorno que te deje correr comandos) con:
 
 - **Node.js 20 o superior** y **npm**.
-- **NPM**: la conexión con WhatsApp usa `baileys` (última versión).
 - **FFmpeg**: lo usan las conversiones, stickers animados, audios y varias descargas.
 - Una cuenta de WhatsApp para vincular el bot.
 - Opcional: Chromium, solo para las tarjetas con render HTML (si no está, ZenBot usa una tarjeta SVG automáticamente).
@@ -84,16 +93,17 @@ Se puede correr ZenBot desde Android con Termux, pero tiene limitaciones:
 - Guardá el proyecto dentro del home de Termux, no en `/sdcard`: el almacenamiento compartido da problemas de permisos con `node_modules`.
 - Dependés de la conexión del celular: si cambia de red o se queda sin datos, el bot se cae.
 
-Si necesitás que funcione 24/7, un hosting como Akirax Host es mejor opción que Termux.
+## ☁️ Hosting 24/7
+
+Si necesitás que el bot quede siempre arriba, un hosting como Akirax Host es mejor opción que Termux:
 
 1. Entrá a [home.akirax.net](https://home.akirax.net) y creá una cuenta con **Create Account**.
-2. Creá tu servidor desde el panel y revisá que el plan cubra los requisitos de RAM y almacenamiento de arriba.
-3. Subí o cloná ZenBot siguiendo la instalación de abajo y ejecutá `npm start`.
-
+2. Creá tu servidor desde el panel y revisá que el plan cubra los requisitos de RAM y almacenamiento de [Requisitos](#-requisitos).
+3. Subí o cloná ZenBot siguiendo los pasos de [Instalación](#-instalación) y ejecutá `npm start`.
 
 ## ⚙️ Configuración
 
-Los datos de cada instalación se editan en `zen.config.js`
+Los datos de cada instalación se editan en `zen.config.js`:
 
 ```js
 ownerNumbers: [],
@@ -115,13 +125,34 @@ Copiá `.env-example` como `.env` y completá lo que necesites:
 
 Al iniciar por primera vez, seguí el código que muestra la terminal. En WhatsApp, abrí **Dispositivos vinculados → Vincular un dispositivo → Vincular con número de teléfono** e ingresá ese código. Es temporal: no lo compartas.
 
-La sesión se guarda en `ZenSessions/`. Si el proceso se reinicia, ZenBot puede volver a conectarse usando esos datos.
+La sesión se guarda en `ZenSessions/`. Si el proceso se reinicia, ZenBot puede volver a conectarse usando esos datos. Cada subbot tiene su propia carpeta ahí y, cuando WhatsApp invalida una sesión, esa carpeta se borra y hay que vincular el subbot de nuevo.
 
 ## 🗃️ Base de datos
 
 Por defecto se usa SQLite y el archivo se crea en `lib/database/sqlite/zenbot.sqlite`. Si preferís MongoDB, copiá `.env-example` como `.env` y completá `MONGODB_URI`.
 
-Si MongoDB no conecta, el adaptador puede continuar con SQLite. Revisá qué motor está activo antes de dar por hecho dónde quedaron guardados los datos. Guardá una copia de seguridad de la base y no arranques dos instancias usando el mismo directorio de sesión.
+Si MongoDB no conecta, el adaptador puede continuar con SQLite. Revisá qué motor está activo antes de dar por hecho dónde quedaron los datos. Guardá una copia de seguridad de la base y no arranques dos instancias usando el mismo directorio de sesión.
+
+## 🧩 Estructura del proyecto
+
+```text
+zen.js              arranque del bot
+soul.js             carga y despacho de comandos
+zen.config.js       configuración de la instalación
+lib/baileys.js      capa sobre Baileys: socket, botones, grupos, launcher
+lib/runtime/        mensajes, llamadas, sockets y subbots
+lib/database/       adaptador SQLite y MongoDB
+comandos/           los comandos, agrupados por categoría
+assets/             imágenes del README y de las tarjetas
+```
+
+`lib/baileys.js` concentra todo lo que el bot necesita del protocolo: parseo de mensajes, identidades LID/PN, grupos y perfil, botones nativos, álbumes, descargas y la reconexión. Si algo cambia en Baileys, se toca únicamente ese archivo.
+
+## 🌐 Canal, comunidad y API
+
+- **Canal de WhatsApp:** novedades y avisos de ZenBot en [el canal oficial](https://whatsapp.com/channel/0029Vb6OR9O2v1IvoXO5oT2c).
+- **Comunidad de WhatsApp:** entrá a la [comunidad](https://chat.whatsapp.com/EvpkXAuDcCvJuU8HJT1n6V) para ayuda, ideas y charla con otros usuarios.
+- **API gratuita:** [LuxInfinity API](https://luxinfinity.vercel.app/) ofrece scrapers, utilidades y consultas técnicas sin costo, pensadas para integrar en tus proyectos. La documentación está en su [panel](https://luxinfinity.vercel.app/dashboard).
 
 ## 🛡️ Antes de dejarlo corriendo
 
