@@ -143,6 +143,8 @@ La sesión se guarda en `ZenSessions/`. Si el proceso se reinicia, ZenBot puede 
 
 Por defecto se usa SQLite y el archivo se crea en `lib/database/sqlite/zenbot.sqlite`. Si preferís MongoDB, copiá `.env-example` como `.env` y completá `MONGODB_URI`.
 
+Para SQLite, ZenBot usa `node:sqlite` (incluido en Node 22.5 o superior) y recién si no está disponible prueba con `better-sqlite3`. En Termux conviene Node 22.5+: así no hace falta compilar nada nativo. Si MongoDB está configurado pero no conecta, el bot avisa por consola y sigue con SQLite local.
+
 Si MongoDB no conecta, el adaptador puede continuar con SQLite. Revisá qué motor está activo antes de dar por hecho dónde quedaron los datos. Guardá una copia de seguridad de la base y no arranques dos instancias usando el mismo directorio de sesión.
 
 ## 🧩 Estructura del proyecto
@@ -167,6 +169,8 @@ assets/             imágenes del README y de las tarjetas
 `lib/baileys.js` concentra todo lo que el bot necesita del protocolo: parseo de mensajes, identidades LID/PN, grupos y perfil, botones nativos, álbumes, descargas y la reconexión. Si algo cambia en Baileys, se toca únicamente ese archivo.
 
 Los stickers con sonido (`!sa` / `!saudio`) usan el campo `audioMessage` del `StickerMessage`, que Baileys todavía no trae en su protobuf. `npm install` ejecuta `tools/parche-sticker-audio.mjs` y agrega el campo (26) al código generado; si instalás con `--ignore-scripts`, corré ese script a mano una vez. Si una versión nueva de Baileys cambia el código generado, el script avisa por consola y termina igual: la instalación no se rompe y los stickers con sonido quedan desactivados hasta revisarlo.
+
+Los packs de stickers (`!pack` / `!paquete`) usan `StickerPackMessage` (campo 86 de `Message`), que Baileys `7.0.0-rc14` ya trae completo: no hace falta extender `tools/parche-sticker-audio.mjs`. ZenBot arma un ZIP con los WebP y la portada, lo cifra con las claves `WhatsApp Sticker Pack Keys`, lo sube a `/mms/sticker-pack` y manda la tarjeta del pack con nombre y autor. Se usa respondiendo a un sticker, una imagen, un video o un álbum completo, con `pack Mi pack | Mi nombre`; los elementos de un álbum se agrupan por `messageContextInfo.messageAssociation`. El máximo es de 30 stickers, cada uno de hasta 1 MiB, y los videos necesitan `ffmpeg` para convertirse. Si la subida del pack o de su portada falla, el bot avisa cuál falló y manda los stickers sueltos en su lugar.
 
 Todos los mensajes que salen a WhatsApp pasan por `sock.sendMessage`, así que la tipografía se aplica en un solo lugar: `lib/messaging/text.js` convierte los títulos `『 … 』` y el nombre del comando en letras grandes, y el resto del texto en letras pequeñas. Respeta enlaces, menciones y comandos (`%play`, `/menu`) para que sigan funcionando. Los textos que ya vienen con esas letras no se tocan, así que se puede seguir escribiendo normal en los comandos.
 
