@@ -166,6 +166,8 @@ assets/             imágenes del README y de las tarjetas
 
 `lib/baileys.js` concentra todo lo que el bot necesita del protocolo: parseo de mensajes, identidades LID/PN, grupos y perfil, botones nativos, álbumes, descargas y la reconexión. Si algo cambia en Baileys, se toca únicamente ese archivo.
 
+Los stickers con sonido (`!sa` / `!saudio`) usan el campo `audioMessage` del `StickerMessage`, que Baileys todavía no trae en su protobuf. `npm install` ejecuta `tools/parche-sticker-audio.mjs` y agrega el campo (26) al código generado; si instalás con `--ignore-scripts`, corré ese script a mano una vez.
+
 Todos los mensajes que salen a WhatsApp pasan por `sock.sendMessage`, así que la tipografía se aplica en un solo lugar: `lib/messaging/text.js` convierte los títulos `『 … 』` y el nombre del comando en letras grandes, y el resto del texto en letras pequeñas. Respeta enlaces, menciones y comandos (`%play`, `/menu`) para que sigan funcionando. Los textos que ya vienen con esas letras no se tocan, así que se puede seguir escribiendo normal en los comandos.
 
 ## 🌐 Canal, comunidad y API

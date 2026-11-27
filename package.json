@@ -39,7 +39,8 @@
     "start": "node --expose-gc zen.js",
     "build:font": "node tools/build-font-atlas.mjs",
     "dev": "node --watch --expose-gc zen.js",
-    "test": "node --test"
+    "test": "node --test",
+    "postinstall": "node tools/parche-sticker-audio.mjs"
   },
   "dependencies": {
     "@axel-dev09/zen-dl": "^0.0.16",
