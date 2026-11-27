@@ -128,8 +128,10 @@ En el mismo archivo podés cambiar el prefijo, el nombre del bot, el límite de 
 
 Copiá `.env-example` como `.env` y completá lo que necesites:
 
-- `APIKEY`: clave de **Hikari API**, la fuente principal de `YTmp3`, `YTmp4` y `Play`. Para conseguirla tenés que **registrarte en el sitio** de [Hikari API](https://hikariapi.skyultraweb.com). Si la dejás vacía, esos comandos usan los respaldos, que pueden ser menos estables.
 - `MONGODB_URI`: solo si preferís MongoDB en lugar de SQLite.
+- `LUX_API_URL`: opcional, cambia la base de LuxInfinity. Por defecto usa `https://luxinfinity.vercel.app`.
+
+Las descargas y búsquedas salen todas de [LuxInfinity](https://luxinfinity.vercel.app), que es gratuita y no pide clave.
 
 ## 📲 Vincular WhatsApp
 
@@ -150,6 +152,8 @@ zen.js              arranque del bot
 soul.js             carga y despacho de comandos
 zen.config.js       configuración de la instalación
 lib/baileys.js      capa sobre Baileys: socket, botones, grupos, launcher
+lib/services/lux.js descargas y búsquedas contra LuxInfinity
+lib/nsfw/media.js   categorías +18 y su endpoint
 lib/runtime/        mensajes, llamadas, sockets y subbots
 lib/database/       adaptador SQLite y MongoDB
 comandos/           los comandos, agrupados por categoría
@@ -162,7 +166,7 @@ assets/             imágenes del README y de las tarjetas
 
 - **Canal de WhatsApp:** novedades y avisos de ZenBot en [el canal oficial](https://whatsapp.com/channel/0029Vb6OR9O2v1IvoXO5oT2c).
 - **Comunidad de WhatsApp:** entrá a la [comunidad](https://chat.whatsapp.com/EvpkXAuDcCvJuU8HJT1n6V) para ayuda, ideas y charla con otros usuarios.
-- **API gratuita:** [LuxInfinity API](https://luxinfinity.vercel.app/) ofrece scrapers, utilidades y consultas técnicas sin costo, pensadas para integrar en tus proyectos. La documentación está en su [panel](https://luxinfinity.vercel.app/dashboard).
+- **API de descargas:** [LuxInfinity](https://luxinfinity.vercel.app/) es la única fuente que usa ZenBot para bajar y buscar contenido: YouTube, TikTok, Instagram, X, Facebook, Threads, Pinterest, Drive, MediaFire, Deezer, APKs, letras y el catálogo +18. Es gratuita, pública y no necesita clave. Los endpoints están documentados en su [panel](https://luxinfinity.vercel.app/dashboard).
 
 ## 🛡️ Antes de dejarlo corriendo
 

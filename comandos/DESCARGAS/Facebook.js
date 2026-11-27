@@ -2,8 +2,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import { downloadToRuntimeFile, removeRuntimeFile } from '../../lib/runtime/download-file.js';
-import { fgetDownload } from '../../lib/scraping/facebook.js';
-import fg from 'fg-senna';
+import { facebookDownload } from '../../lib/services/lux.js';
 
 const COST = 1;
 const UA = 'Mozilla/5.0 (Linux; Android 11; Redmi Note 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
@@ -20,25 +19,8 @@ function withTimeout(promise, ms) {
 }
 
 async function resolveFacebook(url) {
-  let firstError;
-  try {
-    const data = await fgetDownload(url);
-    if (data?.downloads?.length) return { ...data, referer: 'https://fget.io/' };
-  } catch (e) {
-    firstError = e;
-  }
-  try {
-    const res = await withTimeout(fg.fbdl(url), 30000);
-    const link = res?.HD || res?.SD;
-    if (link) {
-      return {
-        title: res.title || 'Facebook Video',
-        downloads: [{ type: 'video', url: link, quality: res.HD ? 'HD' : 'SD' }],
-        referer: null
-      };
-    }
-  } catch {}
-  throw firstError || new Error('No se pudo obtener el video.');
+  const data = await facebookDownload(url);
+  return { ...data, referer: null };
 }
 
 export default new ZenCommand('fbdl')

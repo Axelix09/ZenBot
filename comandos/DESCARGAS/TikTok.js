@@ -4,62 +4,7 @@ import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
 import { sendAlbum } from '../../lib/messaging/album.js';
 import { createRuntimeFiles } from '../../lib/runtime/download-file.js';
-import fg from 'fg-senna';
-
-const SAMU_API = 'https://api.samu330.com';
-
-async function samuTikTok(url) {
-  const { data: response } = await axios.get(`${SAMU_API}/tiktok/download`, {
-    params: { url },
-    timeout: 40000,
-    headers: { Accept: 'application/json' }
-  });
-  if (!response || response.success === false || response.status === false) {
-    throw new Error(response?.error || response?.message || 'samu_error');
-  }
-  const data = response.data && !Array.isArray(response.data) ? response.data : response;
-  const downloads = Array.isArray(data.downloads) ? data.downloads.filter((item) => item?.url) : [];
-  const isAudio = (item) => /audio|music|mp3/i.test(`${item.type || ''} ${item.text || ''}`);
-  const videos = downloads.filter((item) => !isAudio(item) && !/image/i.test(item.type || ''));
-  const best = videos.find((item) => /hd|sin marca|no.?water|nowm/i.test(`${item.type || ''} ${item.text || ''}`)) || videos[0];
-  const music = downloads.find(isAudio);
-  const images = Array.isArray(data.images) ? data.images.filter((image) => typeof image === 'string' && image) : [];
-  if (!best && !images.length) throw new Error('samu_sin_media');
-  return {
-    title: data.description || 'TikTok Media',
-    images,
-    music: music?.url || null,
-    videoUrl: best?.url || null
-  };
-}
-
-function withTimeout(promise, ms) {
-  let timer;
-  return Promise.race([
-    promise,
-    new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error('timeout')), ms);
-    })
-  ]).finally(() => clearTimeout(timer));
-}
-
-async function fetchSenna(url) {
-  const res = await withTimeout(fg.tiktok(url), 30000);
-  const r = res?.result;
-  if (!r) throw new Error('senna_sin_datos');
-  const title = r.title || 'TikTok Media';
-  const images = Array.isArray(r.images) ? r.images : [];
-  if (images.length) return { title, images, music: r.play || null, videoUrl: null };
-  if (!r.play) throw new Error('senna_sin_video');
-  return { title, images: [], music: null, videoUrl: r.play };
-}
-
-async function fetchTikTok(url) {
-  try {
-    return await fetchSenna(url);
-  } catch {}
-  return samuTikTok(url);
-}
+import { tiktokDownload } from '../../lib/services/lux.js';
 
 export default new ZenCommand('ttkdl')
   .addAlias('tiktok', 'tiktokdl', 'ttk')
@@ -96,7 +41,7 @@ export default new ZenCommand('ttkdl')
     await ctx.react('⏳');
 
     try {
-      const data = await fetchTikTok(url).catch(() => null);
+      const data = await tiktokDownload(url).catch(() => null);
 
       if (!data) return ctx.reply(`『 ⚠️ 』 *ERROR DE SERVIDOR*\n\n> No pude obtener respuesta del servidor 😭`);
 

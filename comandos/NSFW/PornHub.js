@@ -6,7 +6,7 @@ import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import { downloadToRuntimeFile, removeRuntimeFile } from '../../lib/runtime/download-file.js';
 import { runtimePath } from '../../lib/runtime/tmpdir.js';
-import { phDownload } from '../../lib/database/json/nsfw/phdl.js';
+import { siteVideo } from '../../lib/services/lux.js';
 
 const COST = 3;
 const UA = 'Mozilla/5.0 (Linux; Android 11; Redmi Note 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
@@ -83,7 +83,7 @@ function cleanTitle(str) {
 }
 
 async function obtainVideo(link) {
-  const data = await phDownload(link);
+  const data = await siteVideo('pornhub', link);
   
   if (!data.download || Object.keys(data.download).length === 0) {
     throw new Error('No se encontraron fuentes de video en el enlace.');

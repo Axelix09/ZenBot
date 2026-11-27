@@ -2,7 +2,7 @@ import axios from 'axios';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { phSearch } from '../../lib/database/json/nsfw/phsearch.js';
+import { nsfwSearch } from '../../lib/services/lux.js';
 
 const SEP = '─'.repeat(28);
 
@@ -59,7 +59,7 @@ export default new ZenCommand('phsearch')
     await ctx.reply(`『 ⏳ 』 *Buscando en Pornhub...*\n\n> Ya busco, aguantame 🙂`);
     
     try {
-      const results = await phSearch(queryText, 12);
+      const results = await nsfwSearch('pornhub', queryText);
       if (!results.length) {
         await ctx.react('❌');
         return ctx.reply(`『 ❌ 』 *SIN RESULTADOS*\n\n> No encontré nada para _${queryText}_ 😶 Probá con otra búsqueda.`);

@@ -6,139 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { rm } from 'fs/promises';
 import { pipeline } from 'stream/promises';
-import fg from 'fg-senna';
-import ytSearch from 'yt-search';
-
-const HIKARI_API = 'https://hikariapi.skyultraweb.com';
-const SAMU_API = 'https://api.samu330.com';
-const DL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
-
-function extractVideoId(input) {
-  if (!input) return null;
-  const match = input.match(/(?:youtu.be\/|youtube.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([a-zA-Z0-9_-]{11})/i);
-  if (match) return match[1];
-  if (/^[a-zA-Z0-9_-]{11}$/.test(input.trim())) return input.trim();
-  return null;
-}
-
-function sanitizeFilename(name) {
-  return (name || 'video').replace(/[\/:*?"<>|]/g, '').slice(0, 60).trim();
-}
-
-function withTimeout(promise, ms) {
-  let timer;
-  return Promise.race([
-    promise,
-    new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error('timeout')), ms);
-    })
-  ]).finally(() => clearTimeout(timer));
-}
-
-async function searchViaYtSearch(query) {
-  const vidId = extractVideoId(query);
-  const result = vidId ? await ytSearch({ videoId: vidId }) : await ytSearch(query);
-  const item = vidId ? result : result?.videos?.[0];
-  const id = item?.videoId || vidId;
-  if (!item || !id) throw new Error('sin_resultados');
-
-  return {
-    id,
-    title: item.title || 'YouTube Video',
-    duration: item.duration?.timestamp || item.timestamp || '-',
-    thumbnail: item.thumbnail || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-    channel: typeof item.author === 'string' ? item.author : (item.author?.name || 'YouTube')
-  };
-}
-
-async function searchViaSamu(query) {
-  const vidId = extractVideoId(query);
-  const targetUrl = vidId ? `https://youtu.be/${vidId}` : null;
-
-  if (targetUrl) {
-    try {
-      const { data } = await axios.get(`${SAMU_API}/yt/info`, {
-        params: { url: targetUrl },
-        timeout: 15000
-      });
-      if (data?.success && data?.metadata) {
-        return {
-          id: vidId,
-          title: data.metadata.title || 'YouTube Video',
-          duration: data.metadata.duration || (data.metadata.duration_seconds ? `${Math.floor(data.metadata.duration_seconds / 60)}:${String(data.metadata.duration_seconds % 60).padStart(2, '0')}` : '-'),
-          thumbnail: data.metadata.thumbnail || `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`,
-          channel: data.metadata.channel || 'YouTube'
-        };
-      }
-    } catch {}
-  }
-
-  const { data } = await axios.get(`${SAMU_API}/yt/search`, {
-    params: { q: query },
-    timeout: 15000
-  });
-
-  const first = data?.results?.[0];
-  if (!first) throw new Error('sin_resultados');
-
-  return {
-    id: first.id,
-    title: first.title,
-    duration: first.duration || '-',
-    thumbnail: first.thumbnail || `https://i.ytimg.com/vi/${first.id}/hqdefault.jpg`,
-    channel: first.uploader || 'YouTube'
-  };
-}
-
-async function searchVideo(query) {
-  try {
-    return await searchViaYtSearch(query);
-  } catch {
-    return searchViaSamu(query);
-  }
-}
-
-async function getSennaLink(videoId, type) {
-  const res = await withTimeout(
-    fg.ytv(`https://youtu.be/${videoId}`, type === 'audio' ? '240p' : '360p'),
-    45000
-  );
-  if (!res?.dl_url) throw new Error('senna_sin_enlace');
-  return { url: res.dl_url, title: res.title || 'YouTube Video', source: 'senna' };
-}
-
-async function getSamuLink(videoId, type) {
-  const { data } = await axios.get(`${SAMU_API}/yt/download`, {
-    params: { url: `https://youtu.be/${videoId}`, type: type === 'audio' ? 'mp3' : 'mp4' },
-    timeout: 60000
-  });
-  if (!data || !data.url) throw new Error('No se pudo obtener el enlace de descarga');
-  return { url: data.url, title: data.title || 'YouTube Video', source: 'samu' };
-}
-
-async function getHikariLink(videoId, type) {
-  const apikey = process.env.APIKEY;
-  if (!apikey) throw new Error('hikari_sin_apikey');
-  const isAudio = type === 'audio';
-  const { data } = await axios.get(`${HIKARI_API}/api/scrapers/youtube/${isAudio ? 'audio' : 'video'}`, {
-    params: {
-      url: `https://www.youtube.com/watch?v=${videoId}`,
-      quality: isAudio ? '128k' : '360p',
-      apikey
-    },
-    timeout: 60000
-  });
-  const body = data?.response ?? data;
-  const info = body?.data;
-  const url = info?.downloadUrl || info?.url;
-  if (!body?.success || !url) throw new Error('hikari_sin_enlace');
-  if (info.status && info.status !== 'ready') throw new Error(`hikari_${info.status}`);
-  const title = String(info.filename || '')
-    .replace(/\.(mp3|mp4)$/i, '')
-    .replace(/\s*\(\d{3,4}p[^)]*\)\s*$/i, '')
-    .trim();
-  return { url, title: title || 'YouTube Video', source: 'hikari' };
-}
+import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
 
 async function streamToFile(url, outputPath) {
   const response = await axios({
@@ -151,20 +19,13 @@ async function streamToFile(url, outputPath) {
   await pipeline(response.data, fs.createWriteStream(outputPath));
 }
 
+const searchMedia = youtubeSearch;
+const searchAudio = youtubeSearch;
+
 async function downloadYoutube(videoId, type, outputPath) {
-  let lastError;
-  for (const getLink of [getHikariLink, getSennaLink, getSamuLink]) {
-    try {
-      const link = await getLink(videoId, type);
-      await streamToFile(link.url, outputPath);
-      return { title: link.title, source: link.source };
-    } catch (err) {
-      lastError = err;
-      console.warn(`[youtube] ${getLink.name}: ${err.message}`);
-      await rm(outputPath, { force: true }).catch(() => {});
-    }
-  }
-  throw lastError;
+  const media = await youtubeMedia(`https://youtu.be/${videoId}`, { type });
+  await streamToFile(media.url, outputPath);
+  return { title: media.title, source: 'lux' };
 }
 
 export default new ZenCommand('ytmp4')

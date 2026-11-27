@@ -1,6 +1,6 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import fg from 'fg-senna';
+import { lyricsSearch } from '../../lib/services/lux.js';
 
 export default new ZenCommand('genius')
   .addAlias('geniuslyrics', 'letragenius', 'lyrics', 'letracancion', 'songlyrics', 'letra', 'letras')
@@ -26,7 +26,7 @@ export default new ZenCommand('genius')
     try {
       let res = null;
       try {
-        res = await fg.lyrics(text);
+        res = await lyricsSearch(text);
       } catch {}
 
       if (!res?.lyrics) {

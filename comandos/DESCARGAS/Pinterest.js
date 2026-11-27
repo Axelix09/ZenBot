@@ -6,7 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { rm } from 'fs/promises';
 import { pipeline } from 'stream/promises';
-import { pinvid } from '../../lib/scraping/pinterest.js';
+import { pinvid } from '../../lib/services/lux.js';
 
 export default new ZenCommand('pinvid')
   .addAlias('pin2')

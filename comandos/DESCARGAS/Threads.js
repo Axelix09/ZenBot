@@ -2,7 +2,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
-import { threadsDownload } from '../../lib/scraping/threads.js';
+import { threadsDownload } from '../../lib/services/lux.js';
 import { sendAlbum } from '../../lib/messaging/album.js';
 import { createRuntimeFiles } from '../../lib/runtime/download-file.js';
 

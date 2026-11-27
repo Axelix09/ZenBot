@@ -6,7 +6,7 @@ import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import { downloadToRuntimeFile, removeRuntimeFile } from '../../lib/runtime/download-file.js';
 import { runtimePath } from '../../lib/runtime/tmpdir.js';
-import { xnxxDownload } from '../../lib/database/json/nsfw/xnxxdl.js';
+import { siteVideo } from '../../lib/services/lux.js';
 
 const COST = 3;
 const UA = 'Mozilla/5.0 (Linux; Android 11; Redmi Note 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
@@ -53,7 +53,7 @@ async function getThumbnailBuffer(url) {
 }
 
 async function obtainVideo(link) {
-  const data = await xnxxDownload(link);
+  const data = await siteVideo('xnxx', link);
   if (!data.download || (!data.download.high && !data.download.low && !data.download.hls)) {
     throw new Error('No se encontraron fuentes de video en el enlace.');
   }

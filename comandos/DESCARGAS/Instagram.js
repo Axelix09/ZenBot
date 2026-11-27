@@ -2,53 +2,9 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
-import { igDownload } from '../../lib/scraping/instagram.js';
 import { sendAlbum } from '../../lib/messaging/album.js';
 import { createRuntimeFiles } from '../../lib/runtime/download-file.js';
-import fg from 'fg-senna';
-const SAMU_API = 'https://api.samu330.com';
-
-function withTimeout(promise, ms) {
-  let timer;
-  return Promise.race([
-    promise,
-    new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error('timeout')), ms);
-    })
-  ]).finally(() => clearTimeout(timer));
-}
-
-async function igSenna(url) {
-  const res = await withTimeout(fg.igdl(url), 30000);
-  const raw = Array.isArray(res) ? res.map((r) => r?.dl_url) : [].concat(res?.dl_url || []);
-  const items = raw
-    .filter((u) => typeof u === 'string' && u)
-    .map((u) => ({ type: /\.(jpe?g|png|webp)(\?|$)/i.test(u) ? 'image' : 'video', url: u, quality: 'HD' }));
-  if (!items.length) throw new Error('senna_sin_media');
-  return { type: /\/reel\//i.test(url) ? 'reel' : 'post', items };
-}
-
-async function samuInstagram(url) {
-  const { data: response } = await axios.get(`${SAMU_API}/fb-ig/dl`, {
-    params: { url },
-    timeout: 40000,
-    headers: { Accept: 'application/json' }
-  });
-  if (!response || response.success === false || response.status === false) {
-    throw new Error(response?.error || response?.message || 'samu_error');
-  }
-  const data = response.data && !Array.isArray(response.data) ? response.data : response;
-  let items = Array.isArray(data.data) ? data.data.filter((item) => item?.url) : [];
-  if (!items.length) items = Array.isArray(data.formats) ? data.formats.filter((item) => item?.url) : [];
-  items = items.map((item) => ({
-    type: /video/i.test(item.type || '') || /\.mp4(\?|$)/i.test(item.url) ? 'video' : 'image',
-    url: item.url,
-    quality: 'HD'
-  }));
-  if (!items.length) throw new Error('samu_sin_media');
-  return { type: 'post', items };
-}
-
+import { instagramDownload } from '../../lib/services/lux.js';
 export default new ZenCommand('igdl')
   .addAlias('ig', 'instagram', 'instagramdl', 'reel', 'reeldl')
   .setCooldown(10)
@@ -84,9 +40,7 @@ export default new ZenCommand('igdl')
     await ctx.react('⏳');
 
     try {
-      let result = await igDownload(url).catch(() => null);
-      if (!result?.items?.length) result = await igSenna(url).catch(() => null);
-      if (!result?.items?.length) result = await samuInstagram(url).catch(() => null);
+      const result = await instagramDownload(url).catch(() => null);
 
       if (!result || !result.items || result.items.length === 0) {
         return ctx.reply(`『 ⚠️ 』 *SIN CONTENIDO*\n\n> No encontré media en ese enlace o es un perfil privado 🤔`);

@@ -1,10 +1,9 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { gdriveInfo, gdriveDownload } from '../../lib/scraping/gdrive.js';
+import { gdriveInfo, gdriveDownload } from '../../lib/services/lux.js';
 import { downloadToRuntimeFile, removeRuntimeFile } from '../../lib/runtime/download-file.js';
 import { statSync } from 'fs';
-import fg from 'fg-senna';
 
 const MAX_MB = 500;
 
@@ -28,38 +27,7 @@ function formatSize(bytes) {
   return mb >= 1 ? `${mb.toFixed(1)} MB` : `${(bytes / 1024).toFixed(0)} KB`;
 }
 
-function withTimeout(promise, ms) {
-  let timer;
-  return Promise.race([
-    promise,
-    new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error('timeout')), ms);
-    })
-  ]).finally(() => clearTimeout(timer));
-}
 
-async function gdriveViaSenna(url) {
-  const res = await withTimeout(fg.gdrive(url), 30000);
-  if (!res?.downloadUrl) throw new Error('senna_sin_enlace');
-  const sizeB = Number(res.fileSizeB) || 0;
-  const name = res.fileName || null;
-  if (sizeB > MAX_MB * 1024 * 1024) return { name, file: { tooLarge: true, size: sizeB } };
-  const rawExt = name?.includes('.') ? name.split('.').pop().toLowerCase() : '';
-  const filePath = await downloadToRuntimeFile(res.downloadUrl, {
-    prefix: 'gdrive',
-    extension: /^[a-z0-9]{1,8}$/.test(rawExt) ? rawExt : 'bin',
-    timeout: 300000,
-    minBytes: 100
-  });
-  return {
-    name,
-    file: {
-      path: filePath,
-      size: statSync(filePath).size,
-      contentType: res.mimetype || 'application/octet-stream'
-    }
-  };
-}
 
 export default new ZenCommand('gdrive')
   .addAlias('googledrive', 'gdl')
@@ -106,14 +74,6 @@ export default new ZenCommand('gdrive')
           file = await gdriveDownload(url, { maxBytes: MAX_MB * 1024 * 1024 });
         } catch (err) {
           localError = err;
-        }
-      }
-
-      if (!file) {
-        const fallback = await gdriveViaSenna(url).catch(() => null);
-        if (fallback) {
-          info = info || { name: fallback.name };
-          file = fallback.file;
         }
       }
 

@@ -1,6 +1,6 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import fg from 'fg-senna';
+import { tiktokStalk } from '../../lib/services/lux.js';
 
 export default new ZenCommand('tiktokstalk')
   .addAlias('ttstalk', 'tkstal')
@@ -24,7 +24,7 @@ export default new ZenCommand('tiktokstalk')
     await ctx.react('⏳');
 
     try {
-      const res = await fg.ttstalk(username);
+      const res = await tiktokStalk(username);
       if (!res?.username) throw new Error();
 
       const caption = `『 🎵 』 *TIKTOK*\n\n` +

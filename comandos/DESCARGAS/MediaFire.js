@@ -7,8 +7,7 @@ import { rm } from 'fs/promises';
 import { pipeline } from 'stream/promises';
 import { join } from 'path';
 import { randomUUID } from 'crypto';
-import { mediafireInfo } from '../../lib/scraping/mediafire.js';
-import fg from 'fg-senna';
+import { mediafireInfo } from '../../lib/services/lux.js';
 
 const MAX_MB = 1536;
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
@@ -138,19 +137,9 @@ function withTimeout(promise, ms) {
 }
 
 async function resolveMediafire(url) {
-  let firstError;
-  try {
-    const data = await mediafireInfo(url);
-    if (data?.download) return data;
-  } catch (e) {
-    firstError = e;
-  }
-  try {
-    const res = await withTimeout(fg.mediafire(url), 30000);
-    if (res?.url) return { download: res.url, name: res.filename, uploaded: res.aploud };
-  } catch {}
-  if (firstError) throw firstError;
-  return null;
+  const data = await mediafireInfo(url);
+  if (!data?.download) throw new Error('LuxInfinity no devolvió el enlace de MediaFire');
+  return data;
 }
 
 export default new ZenCommand('mediafire')

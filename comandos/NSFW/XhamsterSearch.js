@@ -2,7 +2,7 @@ import axios from 'axios';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { xhamsterSearch } from '../../lib/database/json/nsfw/xhamstersearch.js';
+import { nsfwSearch } from '../../lib/services/lux.js';
 
 const SEP = '─'.repeat(28);
 
@@ -43,7 +43,7 @@ export default new ZenCommand('xhamstersearch')
     await ctx.reply(`『 ⏳ 』 *Buscando en xHamster...*\n\n> Buscando, no te vayas 👀`);
     
     try {
-      const results = await xhamsterSearch(queryText, 12);
+      const results = await nsfwSearch('xhamster', queryText);
       if (!results.length) {
         await ctx.react('❌');
         return ctx.reply(`『 ❌ 』 *SIN RESULTADOS*\n\n> No encontré nada para _${queryText}_ 😶 Probá con otra búsqueda.`);

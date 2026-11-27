@@ -2,66 +2,10 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
-import { twtDownload } from '../../lib/scraping/twitter.js';
-import fg from 'fg-senna';
+import { twitterDownload } from '../../lib/services/lux.js';
 
-const hasMedia = (r) => Boolean(r && (r.hd || r.sd || r.images?.length));
 import { sendAlbum } from '../../lib/messaging/album.js';
 import { createRuntimeFiles } from '../../lib/runtime/download-file.js';
-const SAMU_API = 'https://api.samu330.com';
-
-function withTimeout(promise, ms) {
-  let timer;
-  return Promise.race([
-    promise,
-    new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error('timeout')), ms);
-    })
-  ]).finally(() => clearTimeout(timer));
-}
-
-async function twtSenna(url) {
-  const res = await withTimeout(fg.twitter(url), 30000);
-  const hd = res?.HD || null;
-  const sd = res?.SD || null;
-  if (!hd && !sd) throw new Error('senna_sin_media');
-  const id = url.match(/status(?:es)?\/(\d+)/i)?.[1];
-  return { type: 'video', hd: hd || sd, sd, images: [], videoId: id };
-}
-
-async function samuTwitter(url) {
-  const { data: response } = await axios.get(`${SAMU_API}/twitter`, {
-    params: { url },
-    timeout: 40000,
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36',
-      Accept: 'application/json'
-    }
-  });
-  if (!response || response.success === false || response.status === false) {
-    throw new Error(response?.error || response?.message || 'samu_error');
-  }
-  const data = response.data && !Array.isArray(response.data) ? response.data : response;
-  const videos = Array.isArray(data.videos) ? data.videos.filter((video) => video?.url) : [];
-  const height = (label) => {
-    const match = String(label || '').match(/(\d{3,4})\s*p/i);
-    return match ? Number(match[1]) : 0;
-  };
-  videos.sort((a, b) => height(b.quality || b.resolution) - height(a.quality || a.resolution));
-  const images = (Array.isArray(data.images) ? data.images : [])
-    .map((item) => typeof item === 'string' ? item : item?.url)
-    .filter(Boolean);
-  if (!videos.length && !images.length) throw new Error('samu_sin_media');
-  return {
-    type: videos.length ? 'video' : 'image',
-    hd: videos[0]?.url || null,
-    sd: videos[videos.length - 1]?.url || null,
-    images,
-    videoId: data.tweetId || null,
-    audio: null
-  };
-}
-
 export default new ZenCommand('twitter')
   .addAlias('tw', 'tweet', 'x')
   .setCooldown(10)
@@ -97,9 +41,7 @@ export default new ZenCommand('twitter')
     await ctx.react('⏳');
 
     try {
-      let res = await twtDownload(url).catch(() => null);
-      if (!hasMedia(res)) res = await twtSenna(url).catch(() => null);
-      if (!hasMedia(res)) res = await samuTwitter(url).catch(() => null);
+      const res = await twitterDownload(url).catch(() => null);
 
       if (!res) {
         return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada para bajar 🤔 Revisá que el tuit tenga multimedia.`);
@@ -192,7 +134,7 @@ export const twitterAudioHandler = new ZenCommand('twitteraudio')
     await ctx.react('⏳');
 
     try {
-      const res = await twtDownload(`https://x.com/i/status/${tweetId}`).catch(() => null);
+      const res = await twitterDownload(`https://x.com/i/status/${tweetId}`).catch(() => null);
 
       if (!res || !res.audio) {
         await ctx.react('⚠️');
