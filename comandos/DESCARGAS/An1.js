@@ -2,7 +2,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
-import { an1Search, an1Download } from '../../lib/scraping/an1.js';
+import { an1Search, an1Download } from '../../lib/services/lux.js';
 import { createWriteStream, statSync, mkdirSync } from 'fs';
 import { rm } from 'fs/promises';
 import { pipeline } from 'stream/promises';

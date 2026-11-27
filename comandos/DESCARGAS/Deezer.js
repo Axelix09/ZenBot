@@ -2,7 +2,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
-import { deezerSearch, deezerDownload } from '../../lib/scraping/deezer.js';
+import { deezerSearch, deezerDownload } from '../../lib/services/lux.js';
 
 function formatDuration(secs) {
   if (typeof secs === 'string' && secs.includes(':')) return secs;

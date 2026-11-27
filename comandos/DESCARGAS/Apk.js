@@ -7,7 +7,7 @@ import { rm } from 'fs/promises';
 import { pipeline } from 'stream/promises';
 import { join } from 'path';
 import { randomUUID } from 'crypto';
-import { apkSearch, apkInfo } from '../../lib/scraping/apk.js';
+import { apkSearch, apkInfo } from '../../lib/services/lux.js';
 
 const TMP_DIR = join(process.cwd(), 'tmp', 'apks');
 const UA = 'Mozilla/5.0 (Linux; Android 11; Redmi Note 8) AppleWebKit/537.36';

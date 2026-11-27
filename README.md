@@ -153,6 +153,7 @@ soul.js             carga y despacho de comandos
 zen.config.js       configuración de la instalación
 lib/baileys.js      capa sobre Baileys: socket, botones, grupos, launcher
 lib/services/lux.js descargas y búsquedas contra LuxInfinity
+lib/scraping/       scrapers locales y respaldos
 lib/nsfw/media.js   categorías +18 y su endpoint
 lib/runtime/        mensajes, llamadas, sockets y subbots
 lib/database/       adaptador SQLite y MongoDB
@@ -166,7 +167,7 @@ assets/             imágenes del README y de las tarjetas
 
 - **Canal de WhatsApp:** novedades y avisos de ZenBot en [el canal oficial](https://whatsapp.com/channel/0029Vb6OR9O2v1IvoXO5oT2c).
 - **Comunidad de WhatsApp:** entrá a la [comunidad](https://chat.whatsapp.com/EvpkXAuDcCvJuU8HJT1n6V) para ayuda, ideas y charla con otros usuarios.
-- **API de descargas:** [LuxInfinity](https://luxinfinity.vercel.app/) es la única fuente que usa ZenBot para bajar y buscar contenido: YouTube, TikTok, Instagram, X, Facebook, Threads, Pinterest, Drive, MediaFire, Deezer, APKs, letras y el catálogo +18. Es gratuita, pública y no necesita clave. Los endpoints están documentados en su [panel](https://luxinfinity.vercel.app/dashboard).
+- **API de descargas:** [LuxInfinity](https://luxinfinity.vercel.app/) es la fuente principal de ZenBot para bajar y buscar contenido: YouTube, TikTok, Instagram, X, Facebook, Threads, Pinterest, Drive, MediaFire, Deezer, APKs, letras y el catálogo +18. Es gratuita, pública y no necesita clave, y sus endpoints están en el [panel](https://luxinfinity.vercel.app/dashboard). Cuando un servicio no responde, varios comandos caen a los scrapers locales de `lib/scraping/`.
 
 ## 🛡️ Antes de dejarlo corriendo
 
