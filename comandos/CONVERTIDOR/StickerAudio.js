@@ -1,10 +1,9 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { downloadMediaBuffer, stickerFromBuffer } from '../../lib/media/sticker.js';
-import { audioOpusDesdeMedia, sendStickerWithAudio, soportaStickerConAudio } from '../../lib/media/audioSticker.js';
+import { audioOpusDesdeMedia, DURACION_MAXIMA, sendStickerWithAudio, soportaStickerConAudio } from '../../lib/media/audioSticker.js';
 
 const MEDIA_KEYS = ['videoMessage', 'stickerMessage', 'audioMessage', 'imageMessage'];
 const VISUALES = new Set(['stickerMessage', 'imageMessage']);
-const DURACION_MAXIMA_VIDEO = 11;
 const OPERACION_TIMEOUT_MS = 45000;
 
 const conTiempoLimite = (promesa, nombre) => Promise.race([
@@ -97,11 +96,11 @@ export default new ZenCommand('sa')
       );
     }
 
-    if (fuenteVisual.tipo === 'videoMessage' && (fuenteVisual.media.videoMessage?.seconds || 0) > DURACION_MAXIMA_VIDEO) {
+    if (fuenteVisual.tipo === 'videoMessage' && (fuenteVisual.media.videoMessage?.seconds || 0) > DURACION_MAXIMA) {
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *VIDEO MUY LARGO*\n\n` +
-        `> El video tiene que durar menos de ${DURACION_MAXIMA_VIDEO} segundos 😄`
+        `> El video no puede superar los ${DURACION_MAXIMA} segundos 😄`
       );
     }
 

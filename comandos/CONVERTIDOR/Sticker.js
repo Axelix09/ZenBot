@@ -1,5 +1,5 @@
 import { ZenCommand } from '../../lib/core/factory.js';
-import { downloadMediaBuffer, sendImageAsSticker, sendVideoAsSticker } from '../../lib/media/sticker.js';
+import { downloadMediaBuffer, MAX_STICKER_DURATION_SECONDS, sendImageAsSticker, sendVideoAsSticker } from '../../lib/media/sticker.js';
 
 const MEDIA_KEYS = ['imageMessage', 'videoMessage', 'stickerMessage'];
 
@@ -86,11 +86,11 @@ export default new ZenCommand('sticker')
 
       if (esVid) {
         const seconds = mediaMsg?.seconds || 0;
-        if (seconds > 11) {
+        if (seconds > MAX_STICKER_DURATION_SECONDS) {
           await ctx.react('⚠️');
           return ctx.reply(
             `『 ⚠️ 』 *VIDEO MUY LARGO*\n\n` +
-            `> El video debe durar menos de 11 segundos 😄`
+            `> El video no puede superar los ${MAX_STICKER_DURATION_SECONDS} segundos 😄`
           );
         }
         await sendVideoAsSticker(ctx.sock, ctx.chat, buffer, ctx.rawMsg, { userName, contextInfo });
