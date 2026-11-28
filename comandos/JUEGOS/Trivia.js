@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { CATEGORIAS, getPorCategoria } from '../../lib/database/games/trivia-preguntas.js';
@@ -56,7 +57,7 @@ export default new ZenCommand('trivia')
     if (!arg) {
       const catLines = CATS_LIST.map((cat, i) => `> ${CATEGORIAS[cat].emoji} *${i + 1}.* ${CATEGORIAS[cat].nombre.es} 🤨`).join('\n');
       return ctx.sock.sendMessage(ctx.chat, {
-        image: { url: TRIVIA_IMG },
+        image: await prepareOutboundMedia(TRIVIA_IMG),
         caption: `『 🧠 』 *TRIVIA — ELEGÍ UNA CATEGORÍA*\n\n${catLines}\n\n> Respondé con *${prefix}trivia <número>* 😌\n> _Ejemplo: ${prefix}trivia 1_`
       }, { quoted: ctx.rawMsg });
     }

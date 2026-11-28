@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -61,7 +62,7 @@ export default new ZenCommand('ttsearch')
             `⌬ ⏱️ *Duración:* ${v.duration}s  ·  👁️ *Vistas:* ${Number(v.plays).toLocaleString('es-AR')}\n╚═━═━═━═━═━═━═━═᳀`;
 
           await ctx.sock.sendMessage(chatId, {
-            video: { url: file },
+            video: await prepareOutboundMedia(file),
             caption
           }, { quoted: ctx.rawMsg });
 
@@ -81,7 +82,7 @@ export default new ZenCommand('ttsearch')
               const caption = `🎵 ${(v.title || '').slice(0, 60)}\n👤 ${v.author} · 👁️ ${Number(v.plays).toLocaleString('es-AR')}`;
 
               return {
-                [isSlide ? 'image' : 'video']: { url: file },
+                [isSlide ? 'image' : 'video']: await prepareOutboundMedia(file),
                 caption: i === 0 ? `╔━᳀『 🎵 *TIKTOK SEARCH: ${query.toUpperCase()}* 』═᳀\n${caption.split('\n').map(l => '⌬ ' + l).join('\n')}\n╚═━═━═━═━═━═━═━═᳀` : caption
               };
             } catch (e) {

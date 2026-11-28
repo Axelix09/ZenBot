@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
@@ -41,7 +42,7 @@ export default new ZenCommand('github')
 
       await ctx.react('✅');
       return ctx.sock.sendMessage(ctx.chat, {
-        image: { url: d.avatar },
+        image: await prepareOutboundMedia(d.avatar),
         caption
       }, { quoted: ctx.rawMsg });
     } catch {

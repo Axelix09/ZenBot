@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { UserModel } from '../../lib/database/adapter.js';
 
@@ -66,7 +67,7 @@ export default new ZenCommand('infogrupo')
     const pfp = await ctx.sock.profile.pictureUrl(ctx.chat, 'image').catch(() => null);
 
     if (pfp) {
-      return ctx.sock.sendMessage(ctx.chat, { image: { url: pfp }, caption: cleanInfo.join('\n') }, { quoted: ctx.rawMsg });
+      return ctx.sock.sendMessage(ctx.chat, { image: await prepareOutboundMedia(pfp), caption: cleanInfo.join('\n') }, { quoted: ctx.rawMsg });
     }
     return ctx.reply(cleanInfo.join('\n'));
   });

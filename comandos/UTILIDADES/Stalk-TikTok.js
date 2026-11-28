@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { tiktokStalk } from '../../lib/services/lux.js';
@@ -42,7 +43,7 @@ export default new ZenCommand('tiktokstalk')
 
       if (res.avatar) {
         return ctx.sock.sendMessage(ctx.chat, {
-          image: { url: res.avatar },
+          image: await prepareOutboundMedia(res.avatar),
           caption
         }, { quoted: ctx.rawMsg });
       }

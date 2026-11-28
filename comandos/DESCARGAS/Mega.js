@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -67,7 +68,7 @@ export default new ZenCommand('mega')
       await pipeline(file.download(), createWriteStream(tmpPath));
 
       await ctx.sock.sendMessage(chatId, {
-        document: { url: tmpPath },
+        document: await prepareOutboundMedia(tmpPath),
         fileName: file.name,
         mimetype: mimeType,
         caption: `╔━᳀『 📂 *${file.name}* 』═᳀\n⌬ *Tamaño:* ${formatBytes(file.size)}\n╚═━═━═━═━═━═━═━═᳀`

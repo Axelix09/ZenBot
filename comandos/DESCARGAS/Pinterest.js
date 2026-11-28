@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -58,7 +59,7 @@ export default new ZenCommand('pinvid')
       }
 
       await ctx.sock.sendMessage(chatId, {
-        video: { url: localFilePath },
+        video: await prepareOutboundMedia(localFilePath),
         mimetype: 'video/mp4',
         caption: '📌 *PINTEREST VIDEO*'
       }, { quoted: ctx.rawMsg });

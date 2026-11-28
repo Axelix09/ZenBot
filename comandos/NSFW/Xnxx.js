@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 import axios from 'axios';
@@ -124,7 +125,7 @@ export default new ZenCommand('xnxx')
       const thumbBuffer = await getThumbnailBuffer(info.thumb);
       
       await ctx.sock.sendMessage(ctx.chat, {
-        document: { url: filePath },
+        document: await prepareOutboundMedia(filePath),
         mimetype: 'video/mp4',
         fileName: `${cleanName.replace(/[\/\\:*?"<>|]/g, '_').slice(0, 100)}.mp4`,
         jpegThumbnail: thumbBuffer,

@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -200,7 +201,7 @@ export default new ZenCommand('mediafire')
       }
 
       await ctx.sock.sendMessage(chatId, {
-        document: { url: destPath },
+        document: await prepareOutboundMedia(destPath),
         mimetype: mime,
         fileName,
         caption: `╔━᳀『 📁 *${fileName}* 』═᳀\n⌬ *Tamaño:* ${sizeMB} MB\n` +

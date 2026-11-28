@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -66,7 +67,7 @@ export default new ZenCommand('igdl')
             `⌬ *Tipo:* ${item.type === 'video' ? 'Video' : 'Imagen'}\n` +
             `⌬ *Calidad:* ${item.quality || 'HD'}\n╚═━═━═━═━═━═━═━═᳀`;
           await ctx.sock.sendMessage(chatId, {
-            [item.type]: { url: file },
+            [item.type]: await prepareOutboundMedia(file),
             caption: captionMsg
           }, { quoted: ctx.rawMsg });
         } else {
@@ -77,7 +78,7 @@ export default new ZenCommand('igdl')
             try {
               const file = await files.download(item.url, { prefix: 'instagram', extension: item.type === 'video' ? 'mp4' : 'jpg', timeout: 120000, minBytes: 100 });
               return {
-                [item.type]: { url: file },
+                [item.type]: await prepareOutboundMedia(file),
                 caption: i === 0 ? carouselCaption : ''
               };
             } catch (err) {}

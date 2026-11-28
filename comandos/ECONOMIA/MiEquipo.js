@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { WEAPONS } from '../../lib/game/weapons.js';
@@ -190,7 +191,7 @@ export default new ZenCommand('miequipo')
     const text = lines.join('\n');
     try {
       return await ctx.sock.sendMessage(ctx.chat, {
-        image: { url: EQUIPMENT_BAG_IMAGE },
+        image: await prepareOutboundMedia(EQUIPMENT_BAG_IMAGE),
         caption: text,
         mentions: [targetJid]
       }, { quoted: ctx.rawMsg });

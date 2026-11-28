@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { 
@@ -265,7 +266,7 @@ export default new ZenCommand('pescar')
       await ctx.react('🏆');
       if (wikiImg) {
         return ctx.sock.sendMessage(ctx.chat, {
-          image: { url: wikiImg },
+          image: await prepareOutboundMedia(wikiImg),
           caption: victoryText,
           mentions: [ctx.sender]
         }, { quoted: ctx.rawMsg });

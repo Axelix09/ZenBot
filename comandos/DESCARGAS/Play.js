@@ -2,32 +2,77 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
-import fs from 'fs';
-import path from 'path';
-import { rm } from 'fs/promises';
-import { spawn } from 'child_process';
-import { pipeline } from 'stream/promises';
+import fs from 'node:fs';
+import path from 'node:path';
+import { rm } from 'node:fs/promises';
+import { pipeline } from 'node:stream/promises';
 import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
+import { createLocalDocument, sanitizeFilename } from '../../lib/media/local-document.js';
+import { compressAudio } from '../../lib/media/audio-transcode.js';
+
+const DL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const MIN_MEDIA_BYTES = 1000;
+const AUDIO_EXTENSIONS = new Set(['aac', 'flac', 'm4a', 'mp3', 'oga', 'ogg', 'opus', 'wav', 'webm']);
+const AUDIO_MIME_TYPES = {
+  aac: 'audio/aac',
+  flac: 'audio/flac',
+  m4a: 'audio/mp4',
+  mp3: 'audio/mpeg',
+  oga: 'audio/ogg',
+  ogg: 'audio/ogg',
+  opus: 'audio/ogg',
+  wav: 'audio/wav',
+  webm: 'audio/webm'
+};
+const VIDEO_EXTENSIONS = new Set(['3gp', 'mkv', 'mov', 'mp4', 'webm']);
+const VIDEO_MIME_TYPES = {
+  '3gp': 'video/3gpp',
+  mkv: 'video/x-matroska',
+  mov: 'video/quicktime',
+  mp4: 'video/mp4',
+  webm: 'video/webm'
+};
+
+function normalizeExtension(value, fallback) {
+  const extension = String(value || '').toLowerCase().replace(/^\./, '').replace(/[^a-z0-9]/g, '');
+  return AUDIO_EXTENSIONS.has(extension) ? extension : fallback;
+}
+
+function normalizeVideoExtension(value) {
+  const extension = String(value || '').toLowerCase().replace(/^\./, '').replace(/[^a-z0-9]/g, '');
+  return VIDEO_EXTENSIONS.has(extension) ? extension : 'mp4';
+}
 
 async function streamToFile(url, outputPath) {
-  const response = await axios({
-    url,
-    method: 'GET',
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(url);
+  } catch {
+    throw new Error('LuxInfinity devolvió una URL de descarga inválida');
+  }
+  if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+    throw new Error('El enlace de descarga no usa HTTP/HTTPS');
+  }
+
+  const response = await axios.get(parsedUrl.href, {
     responseType: 'stream',
     timeout: 120000,
+    maxRedirects: 8,
     headers: { 'User-Agent': DL_UA }
   });
+  const contentType = String(response.headers?.['content-type'] || '').toLowerCase();
+  if (contentType.includes('text/html')) {
+    response.data.destroy();
+    throw new Error('El servidor devolvió una página HTML en vez del archivo multimedia');
+  }
+
   await pipeline(response.data, fs.createWriteStream(outputPath));
+  const { size } = await fs.promises.stat(outputPath);
+  if (size < MIN_MEDIA_BYTES) throw new Error(`La descarga quedó incompleta (${size} bytes)`);
+  return { size, contentType };
 }
 
 const searchMedia = youtubeSearch;
-const searchAudio = youtubeSearch;
-
-async function downloadYoutube(videoId, type, outputPath) {
-  const media = await youtubeMedia(`https://youtu.be/${videoId}`, { type });
-  await streamToFile(media.url, outputPath);
-  return { title: media.title, source: 'lux' };
-}
 
 export default new ZenCommand('play')
   .addAlias('playvid', 'play2')
@@ -59,7 +104,8 @@ export default new ZenCommand('play')
     let videoInfo;
     try {
       videoInfo = await searchMedia(query);
-    } catch {
+    } catch (error) {
+      console.error('[play] Falló la búsqueda de YouTube:', error?.message || error);
       await ctx.react('❌');
       return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada en YouTube 😢 Probá con otro título.`);
     }
@@ -85,12 +131,12 @@ export const playDlHandler = new ZenCommand('playdl')
   .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
-    const type = ctx.args[0];
+    const type = String(ctx.args[0] || '').toLowerCase();
     const videoId = ctx.args[1];
 
-    if (!type || !videoId) {
+    if (!videoId || !['audio', 'video', 'mp3', 'mp4'].includes(type)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *FORMATO INVÁLIDO*\n\n> Uy, algo no cuadra 🤨\n> Usá: ${ZenConfig.prefix}playdl audio <id>`);
+      return ctx.reply(`『 ⚠️ 』 *FORMATO INVÁLIDO*\n\n> Usá: ${ZenConfig.prefix}playdl audio <id> o ${ZenConfig.prefix}playdl video <id>`);
     }
 
     if ((user.kogen || 0) < 1) {
@@ -98,59 +144,80 @@ export const playDlHandler = new ZenCommand('playdl')
       return ctx.reply(V.kogen.insufficient('descargar', 1));
     }
 
-    await ctx.react('⏳');
-    const isAudio = type === 'audio' || type.includes('mp3');
-    const ext = isAudio ? 'mp3' : 'mp4';
-    const mime = isAudio ? 'audio/mpeg' : 'video/mp4';
+    const isAudio = type === 'audio' || type === 'mp3';
+    const requestedType = isAudio ? 'audio' : 'video';
     const tmpDir = path.resolve('./tmp');
+    await fs.promises.mkdir(tmpDir, { recursive: true });
 
-    if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
-
-    const rawFilePath = path.join(tmpDir, `raw_${Date.now()}_${Math.random().toString(36).substring(7)}.${isAudio ? 'tmp' : 'mp4'}`);
-    const optFilePath = path.join(tmpDir, `play_${Date.now()}_${Math.random().toString(36).substring(7)}.mp3`);
+    const token = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    let rawFilePath = null;
+    let optFilePath = null;
+    let stage = 'descarga';
+    let sent = false;
 
     try {
-      const dl = await downloadYoutube(videoId, isAudio ? 'audio' : 'video', rawFilePath);
+      await ctx.react('⏳');
+      const dl = await youtubeMedia(`https://youtu.be/${videoId}`, { type: requestedType });
+      if (!dl?.url) throw new Error('El servicio no entregó el enlace multimedia');
 
-      if (!fs.existsSync(rawFilePath) || fs.statSync(rawFilePath).size < 1000) {
-        throw new Error('Archivo corrupto');
-      }
+      const rawExtension = isAudio ? normalizeExtension(dl.extension, 'm4a') : normalizeVideoExtension(dl.extension);
+      rawFilePath = path.join(tmpDir, `play_raw_${token}.${rawExtension}`);
+      const downloaded = await streamToFile(dl.url, rawFilePath);
 
       let finalPath = rawFilePath;
-      if (isAudio && dl.source !== 'hikari') {
-        const compressed = await compressAudio(rawFilePath, optFilePath);
-        if (compressed && fs.existsSync(optFilePath) && fs.statSync(optFilePath).size > 1000) {
+      let extension = rawExtension;
+      if (isAudio) {
+        optFilePath = path.join(tmpDir, `play_${token}.mp3`);
+        if (await compressAudio(rawFilePath, optFilePath)) {
           finalPath = optFilePath;
-        } else if (dl.source === 'senna') {
-          throw new Error('Conversión fallida');
+          extension = 'mp3';
+        } else {
+          console.warn('[playdl] Envío el audio original de tmp porque no se pudo convertir a MP3.');
         }
       }
 
-      let dlTitle = dl.title || 'YouTube Media';
+      let title = dl.title || 'YouTube Media';
       if (!dl.title) {
         try {
-          const info = await searchMedia(videoId);
-          dlTitle = info.title;
+          title = (await searchMedia(videoId)).title || title;
         } catch {}
       }
-
-      const safeName = `${sanitizeFilename(dlTitle)}.${ext}`;
-      await ctx.sock.sendMessage(ctx.chat, {
-        document: { url: finalPath },
+      const mime = isAudio
+        ? (AUDIO_MIME_TYPES[extension] || downloaded.contentType || 'application/octet-stream')
+        : (VIDEO_MIME_TYPES[extension] || downloaded.contentType || 'video/mp4');
+      const fileName = `${sanitizeFilename(title)}.${extension}`;
+      const content = createLocalDocument(finalPath, {
+        fileName,
         mimetype: mime,
-        fileName: safeName,
-        caption: isAudio ? `🎧 *${dlTitle}*` : `🎬 *${dlTitle}*`
-      }, { quoted: ctx.rawMsg });
+        caption: isAudio ? `🎧 *${title}*` : `🎬 *${title}*`
+      });
+      const fileStream = content.document.stream;
 
+      stage = 'envío a WhatsApp';
+      try {
+        await ctx.sock.sendMessage(ctx.chat, content, { quoted: ctx.rawMsg });
+        sent = true;
+      } finally {
+        if (!fileStream.destroyed) fileStream.destroy();
+      }
+
+      stage = 'actualización del saldo';
       user.kogen = Math.max(0, (user.kogen || 0) - 1);
       await user.save();
       await ctx.react('✅');
-      await ctx.reply(V.kogen.used());
-    } catch {
-      await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> El servidor no me dejó descargarlo 😤 Probá de nuevo.`);
+      return ctx.reply(V.kogen.used());
+    } catch (error) {
+      console.error(`[playdl] Falló la etapa ${stage}:`, error?.stack || error);
+      await ctx.react(sent ? '⚠️' : '❌');
+      if (sent) {
+        return ctx.reply(`『 ⚠️ 』 *ARCHIVO ENVIADO*\n\n> El archivo llegó, pero no pude actualizar el saldo. Avisale al dueño para revisar el costo.`);
+      }
+      if (stage === 'envío a WhatsApp') {
+        return ctx.reply(`『 ❌ 』 *ERROR AL ENVIAR*\n\n> Descargué el archivo, pero WhatsApp no pudo recibirlo. Revisá la conexión y probá otra vez.`);
+      }
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude preparar el archivo para enviarlo. Probá de nuevo en un rato.`);
     } finally {
-      await rm(rawFilePath, { force: true }).catch(() => {});
-      await rm(optFilePath, { force: true }).catch(() => {});
+      if (rawFilePath) await rm(rawFilePath, { force: true }).catch(() => {});
+      if (optFilePath) await rm(optFilePath, { force: true }).catch(() => {});
     }
   });

@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -7,6 +8,9 @@ import path from 'path';
 import { rm } from 'fs/promises';
 import { pipeline } from 'stream/promises';
 import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
+import { sanitizeFilename } from '../../lib/media/local-document.js';
+
+const DL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 async function streamToFile(url, outputPath) {
   const response = await axios({
@@ -21,6 +25,7 @@ async function streamToFile(url, outputPath) {
 
 const searchMedia = youtubeSearch;
 const searchAudio = youtubeSearch;
+const searchVideo = youtubeSearch;
 
 async function downloadYoutube(videoId, type, outputPath) {
   const media = await youtubeMedia(`https://youtu.be/${videoId}`, { type });
@@ -85,14 +90,14 @@ export default new ZenCommand('ytmp4')
 
         if (isDoc) {
           await ctx.sock.sendMessage(ctx.chat, {
-            document: { url: localFilePath },
+            document: await prepareOutboundMedia(localFilePath),
             mimetype: 'video/mp4',
             fileName: safeName,
             caption: `🎬 *${dlTitle}*`
           }, { quoted: ctx.rawMsg });
         } else {
           await ctx.sock.sendMessage(ctx.chat, {
-            video: { url: localFilePath },
+            video: await prepareOutboundMedia(localFilePath),
             mimetype: 'video/mp4',
             caption: `🎬 *${dlTitle}*`
           }, { quoted: ctx.rawMsg });

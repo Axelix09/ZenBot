@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -105,26 +106,26 @@ export default new ZenCommand('gdrive')
 
       if (tipo === 'audio') {
         await ctx.sock.sendMessage(chatId, {
-          audio: { url: file.path },
+          audio: await prepareOutboundMedia(file.path),
           mimetype: contentType,
           ptt: false,
           fileName
         }, { quoted: ctx.rawMsg });
       } else if (tipo === 'video') {
         await ctx.sock.sendMessage(chatId, {
-          video: { url: file.path },
+          video: await prepareOutboundMedia(file.path),
           mimetype: contentType,
           fileName,
           caption
         }, { quoted: ctx.rawMsg });
       } else if (tipo === 'image') {
         await ctx.sock.sendMessage(chatId, {
-          image: { url: file.path },
+          image: await prepareOutboundMedia(file.path),
           caption
         }, { quoted: ctx.rawMsg });
       } else {
         await ctx.sock.sendMessage(chatId, {
-          document: { url: file.path },
+          document: await prepareOutboundMedia(file.path),
           mimetype: contentType,
           fileName,
           caption

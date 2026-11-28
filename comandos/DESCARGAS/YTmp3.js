@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -5,9 +6,12 @@ import axios from 'axios';
 import fs from 'fs';
 import path from 'path';
 import { rm } from 'fs/promises';
-import { spawn } from 'child_process';
 import { pipeline } from 'stream/promises';
 import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
+import { sanitizeFilename } from '../../lib/media/local-document.js';
+import { compressAudio } from '../../lib/media/audio-transcode.js';
+
+const DL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 async function streamToFile(url, outputPath) {
   const response = await axios({
@@ -97,14 +101,14 @@ export default new ZenCommand('ytmp3')
 
         if (isDoc) {
           await ctx.sock.sendMessage(ctx.chat, {
-            document: { url: finalPath },
+            document: await prepareOutboundMedia(finalPath),
             mimetype: 'audio/mpeg',
             fileName: safeName,
             caption: `🎧 *${dlTitle}*`
           }, { quoted: ctx.rawMsg });
         } else {
           await ctx.sock.sendMessage(ctx.chat, {
-            audio: { url: finalPath },
+            audio: await prepareOutboundMedia(finalPath),
             mimetype: 'audio/mpeg',
             fileName: safeName
           }, { quoted: ctx.rawMsg });

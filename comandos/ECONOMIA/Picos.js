@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { PICKAXES } from '../../lib/game/pickaxes.js';
@@ -53,7 +54,7 @@ export default new ZenCommand('picos')
         `✦ *${ZenConfig.prefix}${ctx.commandName} comprar [id]* ➜ Adquirir pico\n✦ *${ZenConfig.prefix}${ctx.commandName} mejorar* ➜ Subir nivel (+${ZenConfig.currencies.lux.name})\n✦ *${ZenConfig.prefix}${ctx.commandName} reparar* ➜ Restaurar durabilidad`;
 
       return ctx.sock.sendMessage(ctx.chat, {
-        image: { url: getPickaxeImage(active.id, user.pickaxeLevel || 1, currentD, maxD) || BLACKSMITH_CATALOG_IMAGE },
+        image: await prepareOutboundMedia(getPickaxeImage(active.id, user.pickaxeLevel || 1, currentD, maxD) || BLACKSMITH_CATALOG_IMAGE),
         caption: catalogText,
         mentions: [ctx.sender]
       }, { quoted: ctx.rawMsg });
@@ -149,7 +150,7 @@ export default new ZenCommand('picos')
 
       if (img) {
         return ctx.sock.sendMessage(ctx.chat, {
-          image: { url: img },
+          image: await prepareOutboundMedia(img),
           caption: successText,
           mentions: [ctx.sender]
         }, { quoted: ctx.rawMsg });

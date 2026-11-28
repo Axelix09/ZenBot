@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { writeFileSync, readFileSync, existsSync, statSync } from 'fs';
 import { writeFile, readFile, rm } from 'fs/promises';
@@ -79,7 +80,7 @@ async function runEmojimix2(ctx, e1, e2) {
   const json = await res.json();
   if (!json.results?.length) throw new Error('noExiste');
   for (const r of json.results) {
-    await ctx.sock.sendMessage(ctx.chat, { image: { url: r.url } }, { quoted: ctx.rawMsg });
+    await ctx.sock.sendMessage(ctx.chat, { image: await prepareOutboundMedia(r.url) }, { quoted: ctx.rawMsg });
   }
 }
 

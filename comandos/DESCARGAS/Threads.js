@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -67,7 +68,7 @@ export default new ZenCommand('threads')
             idLine +
             `╚═━═━═━═━═━═━═━═᳀`;
           await ctx.sock.sendMessage(chatId, {
-            [item.type]: { url: file },
+            [item.type]: await prepareOutboundMedia(file),
             mimetype: item.type === 'video' ? 'video/mp4' : undefined,
             caption
           }, { quoted: ctx.rawMsg });
@@ -76,7 +77,7 @@ export default new ZenCommand('threads')
             try {
               const file = await files.download(item.url, { prefix: 'threads', extension: item.type === 'video' ? 'mp4' : 'jpg', timeout: 120000, minBytes: 100 });
               return {
-                [item.type]: { url: file },
+                [item.type]: await prepareOutboundMedia(file),
                 mimetype: item.type === 'video' ? 'video/mp4' : undefined,
                 caption: i === 0 ? `╔━᳀『 🧵 *THREADS CARRUSEL* 』═᳀\n⌬ *Archivos:* ${media.length}\n${idLine}╚═━═━═━═━═━═━═━═᳀` : ''
               };

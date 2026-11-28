@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -137,7 +138,7 @@ export default new ZenCommand('aptoide')
 
       if (info.thumb) {
         await ctx.sock.sendMessage(chatId, {
-          image: { url: info.thumb },
+          image: await prepareOutboundMedia(info.thumb),
           caption: `╔━᳀『 📱 *${info.title}* 』═᳀\n` +
             `⌬ *Versión:* ${info.version}\n` +
             `⌬ *Tamaño:* ${info.size}\n` +
@@ -154,7 +155,7 @@ export default new ZenCommand('aptoide')
       const safeFileName = `${info.title.replace(/[\\/:*?"<>|]/g, '')} v${info.version}.apk`;
 
       await ctx.sock.sendMessage(chatId, {
-        document: { url: tmpPath },
+        document: await prepareOutboundMedia(tmpPath),
         mimetype: 'application/vnd.android.package-archive',
         fileName: safeFileName,
         caption: `✅ *${info.title}*`

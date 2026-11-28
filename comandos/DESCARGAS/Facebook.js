@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -80,13 +81,13 @@ export default new ZenCommand('fbdl')
 
       if (isAudio) {
         await ctx.sock.sendMessage(chatId, {
-          audio: { url: filePath },
+          audio: await prepareOutboundMedia(filePath),
           mimetype: 'audio/mpeg',
           ptt: false
         }, { quoted: ctx.rawMsg });
       } else {
         await ctx.sock.sendMessage(chatId, {
-          video: { url: filePath },
+          video: await prepareOutboundMedia(filePath),
           mimetype: 'video/mp4',
           caption
         }, { quoted: ctx.rawMsg });

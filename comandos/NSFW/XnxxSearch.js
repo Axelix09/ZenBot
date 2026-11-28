@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import axios from 'axios';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
@@ -54,7 +55,7 @@ export default new ZenCommand('xnxxsearch')
       
       await ctx.react('✅');
       if (firstThumb) {
-        return ctx.sock.sendMessage(ctx.chat, { image: { url: firstThumb }, caption }, { quoted: ctx.rawMsg });
+        return ctx.sock.sendMessage(ctx.chat, { image: await prepareOutboundMedia(firstThumb), caption }, { quoted: ctx.rawMsg });
       } else {
         return ctx.sock.sendMessage(ctx.chat, { text: caption }, { quoted: ctx.rawMsg });
       }

@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -69,7 +70,7 @@ export default new ZenCommand('an1')
       const versionStr = info.version || '-';
 
       await ctx.sock.sendMessage(chatId, {
-        image: { url: info.thumb || 'https://an1.com/templates/an1/images/logo.png' },
+        image: await prepareOutboundMedia(info.thumb || 'https://an1.com/templates/an1/images/logo.png'),
         caption: `╔━᳀『 📱 *${titleStr}* 』═᳀\n` +
           `⌬ *Versión:* ${versionStr}\n` +
           (developer ? `⌬ *Desarrollador:* ${developer}\n` : '') +
@@ -82,7 +83,7 @@ export default new ZenCommand('an1')
       const fileName = `${titleStr.replace(/[^\w\s.-]/g, '').trim()} v${versionStr}.apk`;
 
       await ctx.sock.sendMessage(chatId, {
-        document: { url: tmpPath },
+        document: await prepareOutboundMedia(tmpPath),
         mimetype: 'application/vnd.android.package-archive',
         fileName,
         caption: `✅ *${titleStr}* v${versionStr}`

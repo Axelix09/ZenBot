@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -56,7 +57,7 @@ export default new ZenCommand('ttkdl')
             try {
               const imgFile = await files.download(imgUrl, { prefix: 'tiktok-image', extension: 'jpg', timeout: 60000, minBytes: 100 });
               return {
-                image: { url: imgFile },
+                image: await prepareOutboundMedia(imgFile),
                 caption: i === 0 ? caption : ''
               };
             } catch (err) {}
@@ -65,7 +66,7 @@ export default new ZenCommand('ttkdl')
           if (data.music) {
             const mp3File = await files.download(data.music, { prefix: 'tiktok-audio', extension: 'mp3', timeout: 60000, minBytes: 100 });
             await ctx.sock.sendMessage(chatId, {
-              audio: { url: mp3File },
+              audio: await prepareOutboundMedia(mp3File),
               mimetype: 'audio/mpeg',
               ptt: false
             }, { quoted: ctx.rawMsg });
@@ -78,7 +79,7 @@ export default new ZenCommand('ttkdl')
           const videoFile = await files.download(videoUrl, { prefix: 'tiktok-video', extension: 'mp4', timeout: 120000, minBytes: 1000 });
 
           await ctx.sock.sendMessage(chatId, {
-            video: { url: videoFile },
+            video: await prepareOutboundMedia(videoFile),
             mimetype: 'video/mp4',
             caption: captionVid
           }, { quoted: ctx.rawMsg });

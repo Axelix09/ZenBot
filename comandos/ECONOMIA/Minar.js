@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { readMinerals } from '../../lib/database/minerals.js';
@@ -235,7 +236,7 @@ export default new ZenCommand('minar')
 
       if (wikiImg) {
         return ctx.sock.sendMessage(ctx.chat, {
-          image: { url: wikiImg },
+          image: await prepareOutboundMedia(wikiImg),
           caption: outText,
           mentions: [ctx.sender]
         }, { quoted: ctx.rawMsg });

@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -104,7 +105,7 @@ export default new ZenCommand('apk2')
       const fileName = `${(infoData.name || app.name).replace(/[^\w\s.-]/g, '').trim()}${version}.${isXapk ? 'xapk' : 'apk'}`;
 
       await ctx.sock.sendMessage(chatId, {
-        document: { url: tmpPath },
+        document: await prepareOutboundMedia(tmpPath),
         mimetype: isXapk ? 'application/zip' : 'application/vnd.android.package-archive',
         fileName,
         caption: `📦 *${sizeMB} MB*${isXapk ? ' · XAPK' : ''}`

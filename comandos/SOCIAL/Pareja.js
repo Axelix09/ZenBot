@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 
@@ -330,7 +331,7 @@ export const cmdPareja = new ZenCommand('pareja')
       `✦ *Biografía:* _"${partner.bio}"_`;
 
     return ctx.sock.sendMessage(ctx.chat, {
-      image: { url: partnerPfp },
+      image: await prepareOutboundMedia(partnerPfp),
       caption: textCard,
       mentions: [user.marriedWith]
     }, { quoted: ctx.rawMsg });

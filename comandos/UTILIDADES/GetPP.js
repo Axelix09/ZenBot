@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { jidNormalizedUser } from 'baileys';
@@ -32,7 +33,7 @@ export default new ZenCommand('getpp')
       const pp = await ctx.sock.profile.pictureUrl(user, 'image');
       await ctx.react('📸');
       return ctx.sock.sendMessage(ctx.chat, {
-        image: { url: pp },
+        image: await prepareOutboundMedia(pp),
         caption: `『 📸 』 *FOTO DE PERFIL*\n\n> Aquí tenés la foto de ${name} 😌`,
         mentions: [user]
       }, { quoted: ctx.rawMsg });
@@ -42,7 +43,7 @@ export default new ZenCommand('getpp')
         const ppPreview = await ctx.sock.profile.pictureUrl(user, 'preview');
         await ctx.react('📸');
         return ctx.sock.sendMessage(ctx.chat, {
-          image: { url: ppPreview },
+          image: await prepareOutboundMedia(ppPreview),
           caption: `『 📸 』 *FOTO MINIATURA*\n\n> No pude obtener la imagen original por privacidad 😄\n> Aquí tenés la de miniatura para ${name}`,
           mentions: [user]
         }, { quoted: ctx.rawMsg });

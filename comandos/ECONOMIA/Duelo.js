@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { resolveTargetJid, findRegisteredUser } from '../../lib/core/targetResolver.js';
@@ -297,7 +298,7 @@ export const acceptDuel = new ZenCommand('dueloaceptar')
       `> _Cooldown: 15 minutos para ambos._`;
 
     await ctx.sock.sendMessage(ctx.chat, {
-      image: { url: pfpUrl },
+      image: await prepareOutboundMedia(pfpUrl),
       caption: textOut,
       mentions: [pending.challenger, ctx.sender]
     }, { quoted: ctx.rawMsg });

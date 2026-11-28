@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -70,7 +71,7 @@ export default new ZenCommand('twitter')
             idLine + '╚═━═━═━═━═━═━═━═᳀';
           const file = await files.download(item.url, { prefix: 'twitter', extension: item.type === 'video' ? 'mp4' : 'jpg', timeout: 120000, minBytes: 100 });
           await ctx.sock.sendMessage(chatId, {
-            [item.type]: { url: file },
+            [item.type]: await prepareOutboundMedia(file),
             mimetype: item.type === 'video' ? 'video/mp4' : undefined,
             caption: captionMsg
           }, { quoted: ctx.rawMsg });
@@ -82,7 +83,7 @@ export default new ZenCommand('twitter')
             try {
               const file = await files.download(item.url, { prefix: 'twitter', extension: item.type === 'video' ? 'mp4' : 'jpg', timeout: 120000, minBytes: 100 });
               return {
-                [item.type]: { url: file },
+                [item.type]: await prepareOutboundMedia(file),
                 caption: i === 0 ? carouselCaption : ''
               };
             } catch (err) {}
@@ -145,7 +146,7 @@ export const twitterAudioHandler = new ZenCommand('twitteraudio')
       try {
         const audioFile = await files.download(res.audio, { prefix: 'twitter-audio', extension: 'mp3', timeout: 120000, minBytes: 100 });
         await ctx.sock.sendMessage(ctx.chat, {
-          audio: { url: audioFile },
+          audio: await prepareOutboundMedia(audioFile),
           mimetype: 'audio/mpeg'
         }, { quoted: ctx.rawMsg });
       } finally {

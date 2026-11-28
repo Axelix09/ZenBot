@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -86,7 +87,7 @@ export default new ZenCommand('gitclone')
         const updated = data.pushed_at ? data.pushed_at.slice(0, 10) : '';
 
         await ctx.sock.sendMessage(chatId, {
-          document: { url: zipPath },
+          document: await prepareOutboundMedia(zipPath),
           mimetype: 'application/zip',
           fileName: `${data.name}.zip`,
           caption: `╔━᳀『 📂 *${data.name}* 』═᳀\n` +

@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 
@@ -86,7 +87,7 @@ export default new ZenCommand('manhwa')
       ].join('\n');
 
       if (imagen) {
-        return ctx.sock.sendMessage(ctx.chat, { image: { url: imagen }, caption }, { quoted: ctx.rawMsg });
+        return ctx.sock.sendMessage(ctx.chat, { image: await prepareOutboundMedia(imagen), caption }, { quoted: ctx.rawMsg });
       } else {
         return ctx.reply(caption);
       }

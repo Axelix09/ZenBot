@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -169,7 +170,7 @@ export default new ZenCommand('tienda')
       const itemImage = SHOP_ITEM_IMAGES[item.id];
       if (itemImage) {
         return ctx.sock.sendMessage(ctx.chat, {
-          image: { url: itemImage },
+          image: await prepareOutboundMedia(itemImage),
           caption: purchaseText,
           mentions: [ctx.sender]
         }, { quoted: ctx.rawMsg });

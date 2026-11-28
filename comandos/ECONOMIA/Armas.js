@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { WEAPONS } from '../../lib/game/weapons.js';
@@ -41,7 +42,7 @@ export default new ZenCommand('armas')
       }).join('\n\n');
       const active = WEAPONS[user.currentWeapon] || WEAPONS.lanza_rustica;
       return ctx.sock.sendMessage(ctx.chat, {
-        image: { url: ARMORY_CATALOG_IMAGE },
+        image: await prepareOutboundMedia(ARMORY_CATALOG_IMAGE),
         caption: `『 ⚔️ 』 *ARMERÍA DE CAZA*\n\n✦ *Equipo actual:* ${active.name}\n✦ *Nivel:* ${user.weaponLevel || 1}/10\n✦ *Estado:* ${user.weaponDurability ?? active.maxDurability}/${active.maxDurability} ⚙️\n\n${weaponList}\n\n✦ *${ZenConfig.prefix}${ctx.commandName} comprar [id]*\n✦ *${ZenConfig.prefix}${ctx.commandName} mejorar*\n✦ *${ZenConfig.prefix}${ctx.commandName} reparar*`,
         mentions: [ctx.sender]
       }, { quoted: ctx.rawMsg });
@@ -85,7 +86,7 @@ export default new ZenCommand('armas')
       user.weaponDurability = weapon.maxDurability;
       await user.save();
       const successText = `『 ⚔️ 』 *ARMA ADQUIRIDA*\n\n> Equipaste un *${weapon.name}* [Nvl. 1] 😉\n\n✦ *Ataque:* ${weapon.baseAttack}\n✦ *Velocidad:* ${weapon.baseSpeed}\n✦ *Durabilidad:* ${weapon.maxDurability} ⚙️\n${BENEFITS[id] ? `\n${BENEFITS[id]}` : ''}`;
-      if (WEAPON_IMAGES[id]) return ctx.sock.sendMessage(ctx.chat, { image: { url: WEAPON_IMAGES[id] }, caption: successText, mentions: [ctx.sender] }, { quoted: ctx.rawMsg });
+      if (WEAPON_IMAGES[id]) return ctx.sock.sendMessage(ctx.chat, { image: await prepareOutboundMedia(WEAPON_IMAGES[id]), caption: successText, mentions: [ctx.sender] }, { quoted: ctx.rawMsg });
       return ctx.reply(successText);
     }
 

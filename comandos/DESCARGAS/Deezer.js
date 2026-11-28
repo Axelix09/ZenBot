@@ -1,3 +1,4 @@
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -80,7 +81,7 @@ export default new ZenCommand('deezer')
         
         await ctx.sock.sendMessage(
           chatId,
-          cover ? { image: { url: cover }, caption: captionText } : { text: captionText },
+          cover ? { image: await prepareOutboundMedia(cover), caption: captionText } : { text: captionText },
           { quoted: ctx.rawMsg }
         );
 
@@ -113,7 +114,7 @@ export default new ZenCommand('deezer')
         ).join('\n\n');
         
         await ctx.sock.sendMessage(chatId, {
-          image: { url: res.data[0].cover_xl || res.data[0].cover_medium },
+          image: await prepareOutboundMedia(res.data[0].cover_xl || res.data[0].cover_medium),
           caption: `╔━᳀『 💿 *ÁLBUMES — "${query}"* 』═᳀\n${lines}\n╚═━═━═━═━═━═━═━═᳀`
         }, { quoted: ctx.rawMsg });
         return;
@@ -129,7 +130,7 @@ export default new ZenCommand('deezer')
         ).join('\n\n');
         
         await ctx.sock.sendMessage(chatId, {
-          image: { url: res.data[0].picture_xl || res.data[0].picture_medium },
+          image: await prepareOutboundMedia(res.data[0].picture_xl || res.data[0].picture_medium),
           caption: `╔━᳀『 👤 *ARTISTAS — "${query}"* 』═᳀\n${lines}\n╚═━═━═━═━═━═━═━═᳀`
         }, { quoted: ctx.rawMsg });
         return;
@@ -142,7 +143,7 @@ export default new ZenCommand('deezer')
         const lines = album.tracks.data.map((tr, i) => `⌬ *${i + 1}.* ${tr.title} _(${formatDuration(tr.duration)})_`).join('\n');
         
         await ctx.sock.sendMessage(chatId, {
-          image: { url: album.cover_xl || album.cover_medium },
+          image: await prepareOutboundMedia(album.cover_xl || album.cover_medium),
           caption: `╔━᳀『 💿 *${album.title}* 』═᳀\n⌬ _${album.artist.name}_\n${lines}\n╚═━═━═━═━═━═━═━═᳀`
         }, { quoted: ctx.rawMsg });
         return;
@@ -156,7 +157,7 @@ export default new ZenCommand('deezer')
         const lines = top.data.map((tr, i) => `⌬ *${i + 1}.* ${tr.title} — (${formatDuration(tr.duration)})`).join('\n');
         
         await ctx.sock.sendMessage(chatId, {
-          image: { url: artist.picture_xl || artist.picture_medium },
+          image: await prepareOutboundMedia(artist.picture_xl || artist.picture_medium),
           caption: `╔━᳀『 🎤 *TOP — ${artist.name}* 』═᳀\n${lines}\n╚═━═━═━═━═━═━═━═᳀`
         }, { quoted: ctx.rawMsg });
         return;
