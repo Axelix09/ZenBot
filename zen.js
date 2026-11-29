@@ -1,4 +1,6 @@
 import 'dotenv/config';
+import fs from 'node:fs';
+import path from 'node:path';
 import { cleanOrphanTmp } from './lib/runtime/tmpdir.js';
 import pino from 'pino';
 import { start, clientProfiles, promptPhone } from './lib/baileys.js';
@@ -17,6 +19,19 @@ const { reset, magenta, cyan } = colors;
 
 const SESSION_DIR = 'ZenSessions/main';
 const MAINTENANCE_INTERVAL_MS = 300000;
+
+const configuredPhone = () => String(ZenConfig.botPhoneNumber || '').replace(/\D/g, '');
+
+const hasMainSession = () => {
+  try {
+    const creds = JSON.parse(fs.readFileSync(path.join(SESSION_DIR, 'creds.json'), 'utf8'));
+    return Boolean(creds?.registered);
+  } catch {
+    return false;
+  }
+};
+
+const isSubBotsOnly = () => !configuredPhone() && !hasMainSession();
 
 process.on('unhandledRejection', (reason) => {
   console.error('[unhandledRejection]', reason?.stack || reason);
@@ -39,7 +54,7 @@ const startMaintenance = () => {
 };
 
 const resolvePhone = async () => {
-  const configured = String(ZenConfig.botPhoneNumber || '').replace(/\D/g, '');
+  const configured = configuredPhone();
 
   if (configured) {
     box('VINCULACIÓN AUTOMÁTICA', ['Usando el número configurado 😎', `${cyan}${configured}${reset}`]);
@@ -71,7 +86,6 @@ const launcherEvents = {
     announced = true;
     console.clear();
     box('CONEXIÓN EXITOSA', [`${cyan}${ZenConfig.botName}${reset} ya quedó enlazado de forma`, 'segura con los servidores de WhatsApp 😎']);
-    autoStartSubBots().catch((error) => console.error('[subbots] Error al iniciar:', error));
   },
 
   status: ({ state, reason, name, why }) => {
@@ -103,6 +117,19 @@ async function main() {
   // portal y al panel. Sin credenciales configuradas no se expone nada.
   if (process.env.ZENBOT_SERVICE_TOKEN || process.env.ZENBOT_ADMIN_PASSWORD) {
     startInternalApi();
+  }
+
+  await autoStartSubBots().catch((error) => console.error('[subbots] Error al iniciar:', error));
+
+  if (isSubBotsOnly()) {
+    box('MODO SOLO SUB-BOTS', [
+      'No hay sesión principal ni número configurado 😎',
+      `${cyan}${ZenConfig.botName}${reset} arranca como portal de sub-bots.`,
+      'Para tener bot principal de nuevo, configurá',
+      'botPhoneNumber en zen.config.js o restaurá la sesión.'
+    ]);
+    setInterval(() => {}, 2147483647);
+    return;
   }
 
   await start({

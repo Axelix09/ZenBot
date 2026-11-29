@@ -120,7 +120,9 @@ ownerNumbers: [],
 botPhoneNumber: '',
 ```
 
-Agregá tus números a `ownerNumbers` usando código de país y solo dígitos. Si dejás `botPhoneNumber` vacío, ZenBot te va a pedir el número al iniciar. No subas tu configuración personal ya completada a un repositorio público.
+Agregá tus números a `ownerNumbers` usando código de país y solo dígitos. Si dejás `botPhoneNumber` vacío y no hay sesión principal guardada, ZenBot arranca en **modo solo sub-bots**: no pide número, no levanta socket principal y los sub-bots guardados se inician igual al arrancar. Para volver a tener bot principal, configurá `botPhoneNumber` o restaurá la sesión. No subas tu configuración personal ya completada a un repositorio público.
+
+Los sub-bots son independientes del bot principal: se inician al arrancar el proceso y, si el principal se cae o no está vinculado, siguen respondiendo en grupos y en privado.
 
 En el mismo archivo podés cambiar el prefijo, el nombre del bot, el límite de subbots y otros ajustes. `nsfwEnabled` controla los comandos para adultos; la edad del registro es declarada por el usuario y no se verifica de forma independiente.
 
