@@ -81,6 +81,7 @@ export default new ZenCommand('ranking')
         })),
         caption: 'Solo evalúa saldos en billetera local'
       });
+      if (!card) return ctx.reply(texto);
       return ctx.sock.sendMessage(ctx.chat, { image: card, caption: texto }, { quoted: ctx.rawMsg });
     } catch (error) {
       if (process.env.DEBUG) console.debug('[ranking card] fallback:', error.message);

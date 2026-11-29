@@ -161,11 +161,6 @@ export default new ZenCommand('verperfil')
       );
     }
 
-    let pfpUrl = DEFAULT_AVATAR;
-    try {
-      pfpUrl = await ctx.sock.profile.pictureUrl(targetJid, 'image');
-    } catch (_) {}
-
     const targetPartnerName = targetUser.marriedWith
       ? (await ctx.getUserById(targetUser.marriedWith))?.name
       : null;
@@ -231,6 +226,8 @@ export default new ZenCommand('verperfil')
         caption: targetPartnerName ? `Pareja: ${targetPartnerName}` : 'Explorador independiente'
       });
 
+      if (!cardBuffer) return ctx.reply(caption, { mentions: [targetJid] });
+
       return ctx.sock.sendMessage(ctx.chat, {
         image: cardBuffer,
         caption,
@@ -238,17 +235,7 @@ export default new ZenCommand('verperfil')
       }, { quoted: ctx.rawMsg });
 
     } catch (error) {
-      console.error('[verperfil] Falló la tarjeta HTML o su envío; intentando el PNG de respaldo:', error?.stack || error);
-      try {
-        const fallbackBuffer = await generateProfileImage(targetUser, pfpUrl, targetPartnerName, titleName);
-        return await ctx.sock.sendMessage(ctx.chat, {
-          image: fallbackBuffer,
-          caption,
-          mentions: [targetJid]
-        }, { quoted: ctx.rawMsg });
-      } catch (fallbackError) {
-        console.error('[verperfil] Falló también el envío PNG de respaldo:', fallbackError?.stack || fallbackError);
-        return ctx.reply(caption);
-      }
+      console.error('[verperfil] Falló la tarjeta HTML; se envía solo el texto:', error?.stack || error);
+      return ctx.reply(caption, { mentions: [targetJid] });
     }
   });

@@ -47,7 +47,7 @@ Necesitás una **terminal** (o cualquier entorno que te deje correr comandos) co
 - **Node.js 20 o superior** y **npm**. Con Node 22.5 o superior la base de datos funciona sin compilar nada; en Node 20 hace falta `better-sqlite3`.
 - **FFmpeg**: lo usan las conversiones, stickers animados, audios y varias descargas.
 - Una cuenta de WhatsApp para vincular el bot.
-- Opcional: Chromium, solo para las tarjetas con render HTML (si no está, ZenBot usa una tarjeta SVG automáticamente).
+- Opcional: Chromium, solo para las tarjetas con render HTML (si no está, esos comandos mandan solo el texto).
 
 Sirve cualquier terminal de Linux, macOS, Windows, Termux en Android o la consola de un hosting, siempre que tenga lo de arriba.
 
@@ -92,7 +92,7 @@ npm start
 - **Base de datos**: `better-sqlite3` es opcional. Si no compila, ZenBot usa `node:sqlite`, el módulo SQLite que ya trae Node 22.5 o superior, y guarda en el mismo archivo de siempre.
 - **Imágenes**: `sharp` también es opcional. Si no hay binario para Android, prueba el build WebAssembly: `npm install @img/sharp-wasm32`. Es más lento, pero genera tarjetas y stickers.
 - **Alternativa nativa**: `pkg install libvips` y después `PKG_CONFIG_PATH=$PREFIX/lib/pkgconfig npm install --build-from-source sharp`. Rinde mejor que WebAssembly.
-- **Chromium**: no se usa. Las tarjetas HTML caen a la versión SVG, que se rasteriza con `sharp`.
+- **Chromium**: no se usa. Sin Chromium (o en Termux) las tarjetas HTML no se generan y el comando responde solo con su texto.
 - **FFmpeg**: sale de `pkg install ffmpeg` y lo necesitan conversiones, stickers animados y descargas.
 
 ### ⚠️ Limitaciones de Android

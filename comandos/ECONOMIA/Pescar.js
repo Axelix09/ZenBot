@@ -64,6 +64,7 @@ export default new ZenCommand('pescar')
           ],
           caption: 'Cuando haya batalla activa usa .pescar [acción]'
         });
+        if (!card) return ctx.reply(instructions);
         return ctx.sock.sendMessage(ctx.chat, { image: card, caption: instructions }, { quoted: ctx.rawMsg });
       } catch (error) {
         if (process.env.DEBUG) console.debug('[fishing card] fallback:', error.message);

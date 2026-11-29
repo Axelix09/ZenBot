@@ -99,6 +99,7 @@ export default new ZenCommand('tienda')
           })),
           caption: 'Los límites se reinician cada 24 horas'
         });
+        if (!card) return ctx.reply(txt);
         return ctx.sock.sendMessage(ctx.chat, { image: card, caption: txt }, { quoted: ctx.rawMsg });
       } catch (error) {
         if (process.env.DEBUG) console.debug('[shop card] fallback:', error.message);

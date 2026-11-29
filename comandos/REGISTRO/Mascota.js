@@ -30,13 +30,10 @@ const sendPet = async (ctx, caption, streak, card = {}) => {
       rows: card.rows || [],
       caption: card.caption || ''
     });
+    if (!image) return ctx.reply(caption, { mentions: [ctx.sender] });
     return await ctx.sock.sendMessage(ctx.chat, { image, ...payload }, { quoted: ctx.rawMsg });
   } catch {
-    try {
-      return await ctx.sock.sendMessage(ctx.chat, { image: getStreakPetImage(streak), ...payload }, { quoted: ctx.rawMsg });
-    } catch {
-      return ctx.reply(caption);
-    }
+    return ctx.reply(caption, { mentions: [ctx.sender] });
   }
 };
 

@@ -328,21 +328,14 @@ export default new ZenCommand('registro')
         ],
         caption: `Usa ${ZenConfig.prefix}menu para comenzar`
       });
+      if (!cardBuffer) return ctx.reply(caption);
+
       return ctx.sock.sendMessage(ctx.chat, {
         image: cardBuffer,
         caption
       }, { quoted: ctx.rawMsg });
     } catch (error) {
-      console.error('[registro] Falló la tarjeta HTML o su envío; intentando el PNG de respaldo:', error?.stack || error);
-      try {
-        const fallbackBuffer = await generateRegisterCard(name, age, GENDER_LABEL[genderKey], isPrimera);
-        return await ctx.sock.sendMessage(ctx.chat, {
-          image: fallbackBuffer,
-          caption
-        }, { quoted: ctx.rawMsg });
-      } catch (fallbackError) {
-        console.error('[registro] Falló también el envío PNG de respaldo:', fallbackError?.stack || fallbackError);
-        return ctx.reply(caption);
-      }
+      console.error('[registro] Falló la tarjeta HTML; se envía solo el texto:', error?.stack || error);
+      return ctx.reply(caption);
     }
   });

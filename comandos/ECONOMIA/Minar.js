@@ -262,6 +262,7 @@ export default new ZenCommand('minar')
           ],
           caption: 'La veta ha sido añadida a tu progreso'
         });
+        if (!card) return ctx.reply(outText);
         return ctx.sock.sendMessage(ctx.chat, { image: card, caption: outText }, { quoted: ctx.rawMsg });
       } catch (error) {
         if (process.env.DEBUG) console.debug('[mining card] fallback:', error.message);

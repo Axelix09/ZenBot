@@ -151,6 +151,7 @@ export default new ZenCommand('balance')
         ],
         caption: 'Usa .einfo para ver tus enfriamientos'
       });
+      if (!card) return ctx.reply(texto);
       return ctx.sock.sendMessage(ctx.chat, { image: card, caption: texto }, { quoted: ctx.rawMsg });
     } catch (error) {
       if (process.env.DEBUG) console.debug('[balance card] fallback:', error.message);

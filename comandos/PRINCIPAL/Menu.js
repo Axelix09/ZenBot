@@ -5,6 +5,7 @@ import { ZenConfig } from '../../zen.config.js';
 import { STREAK_ACTIVATION_DAYS } from '../../lib/database/userCore.js';
 import { getEngineName } from '../../lib/database/db.js';
 import { getMenuQuoted } from '../../lib/messaging/fakeQuoted.js';
+import { fuenteTitulo } from '../../lib/messaging/text.js';
 
 const DEAD_TTL_MS = 10 * 60 * 1000;
 const CACHE_TTL_MS = 5 * 60 * 1000;
@@ -380,7 +381,7 @@ async function sendMenuWithPicker(ctx) {
       const cmdCount = categories[key].length;
       return {
         id: `${prefix}menu ${key}`,
-        title: info.nombre,
+        title: fuenteTitulo(info.nombre),
         description: `${cmdCount} comandos disponibles`
       };
     });

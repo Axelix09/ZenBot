@@ -16,7 +16,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const QUIET_COOLDOWN_MAX_SECONDS = 30;
-const HEAVY_CATEGORIES = new Set(['descargas', 'nsfw', 'convertidores', 'ia', 'busquedas', 'imagenes', 'tools', 'anime']);
 const memoryCooldowns = new Map();
 
 setInterval(() => {
@@ -299,23 +298,10 @@ class ZenSoul {
       }
     }
 
-    const isHeavy = HEAVY_CATEGORIES.has(normalizeCategory(command.categoryName));
-
-    let lockKeys;
-    if (isHeavy) {
-      lockKeys = [ctx.sender];
-    } else {
-      const [resolvedMentionTarget, implicitTargets] = await Promise.all([
-        ctx.resolveMentionTarget().catch(() => null),
-        ctx.getImplicitRelationTargets().catch(() => [])
-      ]);
-      lockKeys = Array.from(new Set([
-        ctx.sender,
-        ...(ctx.mentions || []),
-        ...(resolvedMentionTarget ? [resolvedMentionTarget] : []),
-        ...implicitTargets
-      ]));
-    }
+    // Cada usuario tiene su propia cola: un sticker, un audio o una descarga
+    // lenta solo frena las próximas peticiones de ese mismo usuario; el resto
+    // de la gente sigue siendo atendida sin esperar.
+    const lockKeys = [ctx.sender];
     const previousList = lockKeys.map(k => this.queues.get(k) || Promise.resolve());
     const task = Promise.all(previousList.map(p => p.catch(() => {})))
       .then(() => {

@@ -67,6 +67,7 @@ export default new ZenCommand('casino')
           ],
           caption: `Ejemplo: ${ZenConfig.prefix}${ctx.commandName} 1000`
         });
+        if (!card) return ctx.reply(texto);
         return ctx.sock.sendMessage(ctx.chat, { image: card, caption: texto }, { quoted: ctx.rawMsg });
       } catch (error) {
         if (process.env.DEBUG) console.debug('[casino card] fallback:', error.message);

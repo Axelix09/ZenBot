@@ -131,6 +131,8 @@ export default new ZenCommand('ping')
         sys
       );
 
+      if (!dashboard) return ctx.reply(caption);
+
       return ctx.sock.sendMessage(ctx.chat, {
         image: dashboard,
         caption
