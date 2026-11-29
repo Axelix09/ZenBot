@@ -182,7 +182,7 @@ Todos los mensajes que salen a WhatsApp pasan por `sock.sendMessage`, así que l
 
 ## 🌐 Portal de sub-bots y panel administrativo
 
-Cada número puede tener su propio sub-bot vinculado desde el portal oficial [luxinfinity.vercel.app/zenbot](https://luxinfinity.vercel.app/zenbot): el usuario ingresa su número, recibe el código real de vinculación de WhatsApp y el bot queda activo. El comando `.code` responde con ese enlace, sin crear instancias automáticamente.
+El comando `.code` distingue el socket principal de los sub-bots mediante un modo explícito de instancia, no por la presencia de credenciales o variables de entorno. En una instalación independiente, `.code` genera con Baileys un código real de vinculación y lo envía al chat; el flujo local respeta los límites y sesiones de sub-bots de esa instalación. En un socket `managed-subbot`, `.code` dirige al portal oficial [luxinfinity.vercel.app/zenbot](https://luxinfinity.vercel.app/zenbot), que conserva la administración centralizada.
 
 El servicio interno de ZenBot atiende al portal y al panel privado `/admin` (resumen, sub-bots, sesiones, límites, recursos de Akirax, configuración y registros). Se levanta junto al bot cuando existen `ZENBOT_SERVICE_TOKEN` o `ZENBOT_ADMIN_PASSWORD`; para correrlo solo, usá `npm run service`. La API Client de Akirax se consulta únicamente desde el backend.
 

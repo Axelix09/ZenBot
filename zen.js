@@ -8,6 +8,7 @@ import { setupSocket } from './lib/runtime/socket-setup.js';
 import { autoStartSubBots } from './lib/services/subbots.js';
 import { startInternalApi } from './lib/server/internal-api.js';
 import { connectDB } from './lib/database/db.js';
+import { INSTANCE_MODE } from './lib/runtime/instance-mode.js';
 import { clearCatalogImageCache } from './lib/messaging/catalog.js';
 import { Soul } from './soul.js';
 import { ZenConfig } from './zen.config.js';
@@ -106,6 +107,7 @@ async function main() {
 
   await start({
     session: SESSION_DIR,
+    instanceMode: INSTANCE_MODE.STANDALONE,
     phoneNumber: resolvePhone,
     signals: true,
     setup: setupSocket,
