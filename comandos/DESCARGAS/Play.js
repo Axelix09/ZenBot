@@ -7,6 +7,7 @@ import path from 'node:path';
 import { rm } from 'node:fs/promises';
 import { pipeline } from 'node:stream/promises';
 import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
+import { cnvConvert } from '../../lib/scraping/cnv.js';
 import { createLocalDocument, sanitizeFilename } from '../../lib/media/local-document.js';
 import { compressAudio } from '../../lib/media/audio-transcode.js';
 
@@ -70,6 +71,27 @@ async function streamToFile(url, outputPath) {
   const { size } = await fs.promises.stat(outputPath);
   if (size < MIN_MEDIA_BYTES) throw new Error(`La descarga quedó incompleta (${size} bytes)`);
   return { size, contentType };
+}
+
+async function resolvePlayMedia(videoId, requestedType) {
+  const link = `https://youtu.be/${videoId}`;
+  const format = requestedType === 'audio' ? 'mp3' : 'mp4';
+
+  try {
+    const cnv = await cnvConvert({ link, format });
+    if (!cnv?.url) throw new Error('CNV no devolvió una URL');
+    console.log(`[playdl] CNV respondió con ${cnv.provider || 'proveedor desconocido'}.`);
+    return {
+      ...cnv,
+      extension: cnv.extension || format,
+      source: 'cnv'
+    };
+  } catch (error) {
+    console.warn(`[playdl] CNV falló; uso el fallback actual: ${error?.message || error}`);
+    const fallback = await youtubeMedia(link, { type: requestedType });
+    if (!fallback?.url) throw new Error('El fallback no entregó el enlace multimedia');
+    return { ...fallback, source: 'fallback' };
+  }
 }
 
 const searchMedia = youtubeSearch;
@@ -157,7 +179,7 @@ export const playDlHandler = new ZenCommand('playdl')
 
     try {
       await ctx.react('⏳');
-      const dl = await youtubeMedia(`https://youtu.be/${videoId}`, { type: requestedType });
+      const dl = await resolvePlayMedia(videoId, requestedType);
       if (!dl?.url) throw new Error('El servicio no entregó el enlace multimedia');
 
       const rawExtension = isAudio ? normalizeExtension(dl.extension, 'm4a') : normalizeVideoExtension(dl.extension);
