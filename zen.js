@@ -1,7 +1,10 @@
 import 'dotenv/config';
+import fs from 'node:fs';
+import path from 'node:path';
+import readline from 'node:readline';
 import { cleanOrphanTmp } from './lib/runtime/tmpdir.js';
 import pino from 'pino';
-import { start, clientProfiles, promptPhone } from './lib/baileys.js';
+import { start, clientProfiles, promptPhone, parsePhoneNumber } from './lib/baileys.js';
 import { box, colors } from './lib/runtime/console-ui.js';
 import { printBanner } from './lib/runtime/banner.js';
 import { setupSocket } from './lib/runtime/socket-setup.js';
@@ -16,7 +19,59 @@ import { ZenConfig } from './zen.config.js';
 const { reset, magenta, cyan } = colors;
 
 const SESSION_DIR = 'ZenSessions/main';
+const SUBBOTS_DIR = path.join('ZenSessions', 'subbots');
 const MAINTENANCE_INTERVAL_MS = 300000;
+
+const configuredPhone = () => String(ZenConfig.botPhoneNumber || '').replace(/\D/g, '');
+
+const readRegistered = (dir) => {
+  try {
+    return Boolean(JSON.parse(fs.readFileSync(path.join(dir, 'creds.json'), 'utf8'))?.registered);
+  } catch {
+    return false;
+  }
+};
+
+const hasMainSession = () => readRegistered(SESSION_DIR);
+
+const hasSubBotSessions = () => {
+  try {
+    return fs.readdirSync(SUBBOTS_DIR, { withFileTypes: true }).some((item) =>
+      item.isDirectory() && /^\d{8,15}$/.test(item.name) && readRegistered(path.join(SUBBOTS_DIR, item.name))
+    );
+  } catch {
+    return false;
+  }
+};
+
+const isSubBotsOnly = () => !configuredPhone() && !hasMainSession() && hasSubBotSessions();
+
+const waitForMainNumber = () => new Promise((resolve) => {
+  if (!process.stdin.isTTY) return resolve(null);
+
+  let settled = false;
+  const finish = (value) => {
+    if (settled) return;
+    settled = true;
+    rl.close();
+    resolve(value);
+  };
+
+  const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout,
+    prompt: `  ${magenta}✦${cyan} NÚMERO ${reset}─── `
+  });
+  rl.prompt();
+  rl.on('line', (line) => {
+    const phone = parsePhoneNumber(line.trim());
+    if (phone) return finish(phone);
+    console.log(`  Ese número no vale 🤪 Escribilo con código de país (ej: ${magenta}5491122334455${reset})`);
+    rl.prompt();
+  });
+  rl.on('close', () => finish(null));
+  rl.on('SIGINT', () => finish(null));
+});
 
 process.on('unhandledRejection', (reason) => {
   console.error('[unhandledRejection]', reason?.stack || reason);
@@ -39,7 +94,7 @@ const startMaintenance = () => {
 };
 
 const resolvePhone = async () => {
-  const configured = String(ZenConfig.botPhoneNumber || '').replace(/\D/g, '');
+  const configured = configuredPhone();
 
   if (configured) {
     box('VINCULACIÓN AUTOMÁTICA', ['Usando el número configurado 😎', `${cyan}${configured}${reset}`]);
@@ -71,7 +126,6 @@ const launcherEvents = {
     announced = true;
     console.clear();
     box('CONEXIÓN EXITOSA', [`${cyan}${ZenConfig.botName}${reset} ya quedó enlazado de forma`, 'segura con los servidores de WhatsApp 😎']);
-    autoStartSubBots().catch((error) => console.error('[subbots] Error al iniciar:', error));
   },
 
   status: ({ state, reason, name, why }) => {
@@ -105,10 +159,12 @@ async function main() {
     startInternalApi();
   }
 
-  await start({
+  await autoStartSubBots().catch((error) => console.error('[subbots] Error al iniciar:', error));
+
+  const launchMain = (phoneNumber = resolvePhone) => start({
     session: SESSION_DIR,
     instanceMode: INSTANCE_MODE.STANDALONE,
-    phoneNumber: resolvePhone,
+    phoneNumber,
     signals: true,
     setup: setupSocket,
     on: launcherEvents,
@@ -118,6 +174,27 @@ async function main() {
     markOnlineOnConnect: false,
     queryTimeoutMs: 20000
   });
+
+  if (isSubBotsOnly()) {
+    box('MODO SOLO SUB-BOTS', [
+      'No hay bot principal vinculado en esta instalación 😎',
+      `${cyan}${ZenConfig.botName}${reset} levanta los sub-bots guardados.`,
+      '¿Querés un bot principal? Escribí tu número acá en la',
+      'consola (con código de país) y lo vinculo al instante 📲',
+      `También podés configurar ${magenta}botPhoneNumber${reset} en zen.config.js.`
+    ]);
+
+    const phone = await waitForMainNumber();
+    if (phone) {
+      await launchMain(phone);
+      return;
+    }
+
+    setInterval(() => {}, 2147483647);
+    return;
+  }
+
+  await launchMain();
 }
 
 main().catch((error) => {

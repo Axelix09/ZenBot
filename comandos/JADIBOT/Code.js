@@ -1,5 +1,6 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
+import { INSTANCE_MODE, getInstanceMode } from '../../lib/runtime/instance-mode.js';
 import {
   startSubBot, isRunning, hasSession, countRunning, getLimit,
   requesterNumber, isMainOwner, mainNumber, digits
@@ -15,11 +16,12 @@ export default new ZenCommand('serbot')
   .onExecute(async (ctx) => {
     const prefix = ZenConfig.prefix;
 
-    if (ctx.sock.isSubBot) {
+    if (ctx.sock.isSubBot && getInstanceMode(ctx.sock) === INSTANCE_MODE.MANAGED_SUBBOT) {
+      const main = mainNumber();
       return ctx.reply(
         `『 ⚠️ 』 *SOLO BOT PRINCIPAL*\n\n` +
-        `> Este comando solo se puede usar en el bot oficial 😉\n` +
-        `> 👉 Escribí aquí: wa.me/${mainNumber()}?text=${prefix}serbot`
+        `> Este comando solo se puede usar en el bot principal 😉` +
+        (main ? `\n> 👉 Escribí aquí: wa.me/${main}?text=${prefix}serbot` : '')
       );
     }
 
