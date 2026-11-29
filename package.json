@@ -39,6 +39,7 @@
     "start": "node tools/parche-sticker-audio.mjs && node --expose-gc zen.js",
     "build:font": "node tools/build-font-atlas.mjs",
     "dev": "node --watch --expose-gc zen.js",
+    "service": "node tools/start-service.mjs",
     "test": "node --test",
     "postinstall": "node tools/parche-sticker-audio.mjs"
   },

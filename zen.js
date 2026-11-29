@@ -6,6 +6,7 @@ import { box, colors } from './lib/runtime/console-ui.js';
 import { printBanner } from './lib/runtime/banner.js';
 import { setupSocket } from './lib/runtime/socket-setup.js';
 import { autoStartSubBots } from './lib/services/subbots.js';
+import { startInternalApi } from './lib/server/internal-api.js';
 import { connectDB } from './lib/database/db.js';
 import { clearCatalogImageCache } from './lib/messaging/catalog.js';
 import { Soul } from './soul.js';
@@ -96,6 +97,12 @@ async function main() {
   await connectDB();
   await Soul.loadCommands();
   startMaintenance();
+
+  // El servicio interno es el único que habla con Akirax y el que atiende al
+  // portal y al panel. Sin credenciales configuradas no se expone nada.
+  if (process.env.ZENBOT_SERVICE_TOKEN || process.env.ZENBOT_ADMIN_PASSWORD) {
+    startInternalApi();
+  }
 
   await start({
     session: SESSION_DIR,

@@ -180,6 +180,14 @@ Todos los mensajes que salen a WhatsApp pasan por `sock.sendMessage`, así que l
 - **Comunidad de WhatsApp:** entrá a la [comunidad](https://chat.whatsapp.com/EvpkXAuDcCvJuU8HJT1n6V) para ayuda, ideas y charla con otros usuarios.
 - **API de descargas:** [LuxInfinity](https://luxinfinity.vercel.app/) es la fuente principal de ZenBot para bajar y buscar contenido: YouTube, TikTok, Instagram, X, Facebook, Threads, Pinterest, Drive, MediaFire, Deezer, APKs, letras y el catálogo +18. Es gratuita, pública y no necesita clave, y sus endpoints están en el [panel](https://luxinfinity.vercel.app/dashboard). Cuando un servicio no responde, varios comandos caen a los scrapers locales de `lib/scraping/`.
 
+## 🌐 Portal de sub-bots y panel administrativo
+
+Cada número puede tener su propio sub-bot vinculado desde el portal oficial [luxinfinity.vercel.app/zenbot](https://luxinfinity.vercel.app/zenbot): el usuario ingresa su número, recibe el código real de vinculación de WhatsApp y el bot queda activo. El comando `.code` responde con ese enlace, sin crear instancias automáticamente.
+
+El servicio interno de ZenBot atiende al portal y al panel privado `/admin` (resumen, sub-bots, sesiones, límites, recursos de Akirax, configuración y registros). Se levanta junto al bot cuando existen `ZENBOT_SERVICE_TOKEN` o `ZENBOT_ADMIN_PASSWORD`; para correrlo solo, usá `npm run service`. La API Client de Akirax se consulta únicamente desde el backend.
+
+Las variables de entorno, las rutas de Pterodactyl verificadas, los límites aplicados y las pruebas están en [docs/INTEGRACION-LUXINFINITY-ZENBOT.md](docs/INTEGRACION-LUXINFINITY-ZENBOT.md). El portal público vive en el repositorio de LuxInfinity: `public/zenbot.html` y `routes/zenbot.js`.
+
 ## 🛡️ Antes de dejarlo corriendo
 
 - No compartas `ZenSessions/`: contiene la autenticación de WhatsApp.

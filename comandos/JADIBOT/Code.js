@@ -8,7 +8,7 @@ import {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default new ZenCommand('serbot')
-  .addAlias('code', 'jadibot', 'subbot')
+  .addAlias('jadibot', 'subbot')
   .setCooldown(10)
   .setCategory('jadibot')
   .setUsage('')
