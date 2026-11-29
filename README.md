@@ -120,7 +120,7 @@ ownerNumbers: [],
 botPhoneNumber: '',
 ```
 
-Agregá tus números a `ownerNumbers` usando código de país y solo dígitos. Si dejás `botPhoneNumber` vacío, ZenBot te pide el número al iniciar como siempre; la excepción es si ya tenés sub-bots vinculados y sin sesión principal: ahí arranca en **modo solo sub-bots** (no pide número, no levanta socket principal y los sub-bots guardados se inician igual). Para volver a tener bot principal, configurá `botPhoneNumber` o restaurá la sesión. No subas tu configuración personal ya completada a un repositorio público.
+Agregá tus números a `ownerNumbers` usando código de país y solo dígitos. Si dejás `botPhoneNumber` vacío, ZenBot te pide el número al iniciar como siempre; la excepción es si ya tenés sub-bots vinculados y sin sesión principal: ahí arranca en **modo solo sub-bots** (no levanta socket principal y los sub-bots guardados se inician igual). En ese modo, si querés un bot principal de nuevo, escribí tu número directamente en la consola (con código de país) o configurá `botPhoneNumber` y reiniciá. No subas tu configuración personal ya completada a un repositorio público.
 
 Los sub-bots son independientes del bot principal: se inician al arrancar el proceso y, si el principal se cae o no está vinculado, siguen respondiendo en grupos y en privado.
 

@@ -1,9 +1,10 @@
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
+import readline from 'node:readline';
 import { cleanOrphanTmp } from './lib/runtime/tmpdir.js';
 import pino from 'pino';
-import { start, clientProfiles, promptPhone } from './lib/baileys.js';
+import { start, clientProfiles, promptPhone, parsePhoneNumber } from './lib/baileys.js';
 import { box, colors } from './lib/runtime/console-ui.js';
 import { printBanner } from './lib/runtime/banner.js';
 import { setupSocket } from './lib/runtime/socket-setup.js';
@@ -44,6 +45,33 @@ const hasSubBotSessions = () => {
 };
 
 const isSubBotsOnly = () => !configuredPhone() && !hasMainSession() && hasSubBotSessions();
+
+const waitForMainNumber = () => new Promise((resolve) => {
+  if (!process.stdin.isTTY) return resolve(null);
+
+  let settled = false;
+  const finish = (value) => {
+    if (settled) return;
+    settled = true;
+    rl.close();
+    resolve(value);
+  };
+
+  const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout,
+    prompt: `  ${magenta}✦${cyan} NÚMERO ${reset}─── `
+  });
+  rl.prompt();
+  rl.on('line', (line) => {
+    const phone = parsePhoneNumber(line.trim());
+    if (phone) return finish(phone);
+    console.log(`  Ese número no vale 🤪 Escribilo con código de país (ej: ${magenta}5491122334455${reset})`);
+    rl.prompt();
+  });
+  rl.on('close', () => finish(null));
+  rl.on('SIGINT', () => finish(null));
+});
 
 process.on('unhandledRejection', (reason) => {
   console.error('[unhandledRejection]', reason?.stack || reason);
@@ -133,21 +161,10 @@ async function main() {
 
   await autoStartSubBots().catch((error) => console.error('[subbots] Error al iniciar:', error));
 
-  if (isSubBotsOnly()) {
-    box('MODO SOLO SUB-BOTS', [
-      'No hay sesión principal ni número configurado 😎',
-      `${cyan}${ZenConfig.botName}${reset} arranca como portal de sub-bots.`,
-      'Para tener bot principal de nuevo, configurá',
-      'botPhoneNumber en zen.config.js o restaurá la sesión.'
-    ]);
-    setInterval(() => {}, 2147483647);
-    return;
-  }
-
-  await start({
+  const launchMain = (phoneNumber = resolvePhone) => start({
     session: SESSION_DIR,
     instanceMode: INSTANCE_MODE.STANDALONE,
-    phoneNumber: resolvePhone,
+    phoneNumber,
     signals: true,
     setup: setupSocket,
     on: launcherEvents,
@@ -157,6 +174,27 @@ async function main() {
     markOnlineOnConnect: false,
     queryTimeoutMs: 20000
   });
+
+  if (isSubBotsOnly()) {
+    box('MODO SOLO SUB-BOTS', [
+      'No hay sesión principal ni número configurado 😎',
+      `${cyan}${ZenConfig.botName}${reset} arranca como portal de sub-bots.`,
+      '¿Querés un bot principal? Escribí tu número acá en la',
+      'consola (con código de país) y lo vinculo al instante 📲',
+      `También podés configurar ${magenta}botPhoneNumber${reset} en zen.config.js.`
+    ]);
+
+    const phone = await waitForMainNumber();
+    if (phone) {
+      await launchMain(phone);
+      return;
+    }
+
+    setInterval(() => {}, 2147483647);
+    return;
+  }
+
+  await launchMain();
 }
 
 main().catch((error) => {
