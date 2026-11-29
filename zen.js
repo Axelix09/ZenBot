@@ -12,6 +12,7 @@ import { autoStartSubBots } from './lib/services/subbots.js';
 import { startInternalApi } from './lib/server/internal-api.js';
 import { connectDB } from './lib/database/db.js';
 import { INSTANCE_MODE } from './lib/runtime/instance-mode.js';
+import { startTunnel } from './lib/runtime/tunnel.js';
 import { clearCatalogImageCache } from './lib/messaging/catalog.js';
 import { Soul } from './soul.js';
 import { ZenConfig } from './zen.config.js';
@@ -152,6 +153,7 @@ async function main() {
   await connectDB();
   await Soul.loadCommands();
   startMaintenance();
+  startTunnel();
 
   // El servicio interno es el único que habla con Akirax y el que atiende al
   // portal y al panel. Sin credenciales configuradas no se expone nada.

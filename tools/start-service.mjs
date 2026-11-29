@@ -4,6 +4,7 @@
 import 'dotenv/config';
 import { startInternalApi } from '../lib/server/internal-api.js';
 import { adminEnabled } from '../lib/server/admin-auth.js';
+import { startTunnel } from '../lib/runtime/tunnel.js';
 
 if (!adminEnabled() && !process.env.ZENBOT_SERVICE_TOKEN) {
   console.warn('[service] Sin ZENBOT_ADMIN_PASSWORD ni ZENBOT_SERVICE_TOKEN el servicio queda cerrado.');
@@ -11,6 +12,7 @@ if (!adminEnabled() && !process.env.ZENBOT_SERVICE_TOKEN) {
 
 const port = Number(process.env.ZENBOT_SERVICE_PORT || process.env.PORT) || 8787;
 startInternalApi({ port });
+startTunnel();
 
 const shutdown = () => {
   console.log('\n[service] Cerrando servicio...');

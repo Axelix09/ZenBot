@@ -190,6 +190,17 @@ El servicio interno de ZenBot atiende al portal y al panel privado `/admin` (res
 
 Las variables de entorno, las rutas de Pterodactyl verificadas, los límites aplicados y las pruebas están en [docs/INTEGRACION-LUXINFINITY-ZENBOT.md](docs/INTEGRACION-LUXINFINITY-ZENBOT.md). El portal público vive en el repositorio de LuxInfinity: `public/zenbot.html` y `routes/zenbot.js`.
 
+### 🕳️ Túnel estable con Cloudflare (opcional)
+
+Si el servicio interno se expone con un túnel quick de `trycloudflare.com`, la URL cambia en cada reinicio y hay que actualizar `ZENBOT_SERVICE_URL` en Vercel a mano. La solución permanente es un **túnel nombrado**, que mantiene siempre la misma URL:
+
+1. En [Cloudflare Zero Trust](https://one.dash.cloudflare.com/) → **Networks → Tunnels → Create a tunnel** (necesitás un dominio en Cloudflare, el plan gratis alcanza).
+2. En la config del túnel, agregá un **Public hostname** (ej: `zenbot.tudominio.com`) apuntando al servicio `http://localhost:8787`.
+3. Copiá el **token** del túnel y ponelo en `.env` del hosting como `ZENBOT_TUNNEL_TOKEN`.
+4. En Vercel, configurá `ZENBOT_SERVICE_URL=https://zenbot.tudominio.com` **una sola vez**.
+
+Con `ZENBOT_TUNNEL_TOKEN` configurado, ZenBot lanza `cloudflared` al arrancar, lo mantiene vivo (si se corta, lo relanza solo) y la URL sigue siendo la misma en cada reinicio.
+
 ## 🛡️ Antes de dejarlo corriendo
 
 - No compartas `ZenSessions/`: contiene la autenticación de WhatsApp.
