@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="Node 20 o superior" src="https://img.shields.io/badge/node-%E2%89%A520-1b2d5f?style=flat-square">
+  <img alt="Node 22.5 o superior" src="https://img.shields.io/badge/node-%E2%89%A522.5-1b2d5f?style=flat-square">
   <img alt="Baileys 7" src="https://img.shields.io/badge/baileys-7.0.0--rc14-1b2d5f?style=flat-square">
   <img alt="Licencia GPL-3.0-only" src="https://img.shields.io/badge/licencia-GPL--3.0--only-1b2d5f?style=flat-square">
 </p>
@@ -44,7 +44,7 @@ ZenBot junta en un solo bot comandos para grupos, juegos, economía, multimedia 
 
 Necesitás una **terminal** (o cualquier entorno que te deje correr comandos) con:
 
-- **Node.js 20 o superior** y **npm**. Con Node 22.5 o superior la base de datos funciona sin compilar nada; en Node 20 hace falta `better-sqlite3`.
+- **Node.js 22.5 o superior** y **npm**. Es obligatorio: desde esa versión viene `node:sqlite` (sin `--experimental-sqlite` desde 22.13) y la base de datos funciona sin compilar nada. Con Node 20 o anterior el bot no arranca, y `file-type` y `better-sqlite3` tampoco aceptan versiones viejas.
 - **FFmpeg**: lo usan las conversiones, stickers animados, audios y varias descargas.
 - Una cuenta de WhatsApp para vincular el bot.
 - Opcional: Chromium, solo para las tarjetas con render HTML (si no está, esos comandos mandan solo el texto).
@@ -89,7 +89,7 @@ npm start
 
 ### 🔧 Qué se adapta solo
 
-- **Base de datos**: `better-sqlite3` es opcional. Si no compila, ZenBot usa `node:sqlite`, el módulo SQLite que ya trae Node 22.5 o superior, y guarda en el mismo archivo de siempre.
+- **Base de datos**: `better-sqlite3` es opcional. Si no compila, ZenBot usa `node:sqlite`, el módulo SQLite que ya trae Node 22.5 o superior, y guarda en el mismo archivo de siempre. Con Node 20 o anterior no hay ninguno de los dos y el bot se detiene al iniciar.
 - **Imágenes**: `sharp` también es opcional. Si no hay binario para Android, prueba el build WebAssembly: `npm install @img/sharp-wasm32`. Es más lento, pero genera tarjetas y stickers.
 - **Alternativa nativa**: `pkg install libvips` y después `PKG_CONFIG_PATH=$PREFIX/lib/pkgconfig npm install --build-from-source sharp`. Rinde mejor que WebAssembly.
 - **Chromium**: no se usa. Sin Chromium (o en Termux) las tarjetas HTML no se generan y el comando responde solo con su texto.

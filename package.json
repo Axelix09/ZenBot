@@ -33,7 +33,7 @@
     "stickers"
   ],
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.5.0"
   },
   "scripts": {
     "start": "node tools/parche-sticker-audio.mjs && node --expose-gc zen.js",
