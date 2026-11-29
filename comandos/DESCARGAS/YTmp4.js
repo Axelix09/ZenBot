@@ -8,6 +8,7 @@ import path from 'path';
 import { rm } from 'fs/promises';
 import { pipeline } from 'stream/promises';
 import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
+import { cnvConvert } from '../../lib/scraping/cnv.js';
 import { sanitizeFilename } from '../../lib/media/local-document.js';
 
 const DL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -28,9 +29,19 @@ const searchAudio = youtubeSearch;
 const searchVideo = youtubeSearch;
 
 async function downloadYoutube(videoId, type, outputPath) {
-  const media = await youtubeMedia(`https://youtu.be/${videoId}`, { type });
-  await streamToFile(media.url, outputPath);
-  return { title: media.title, source: 'lux' };
+  const link = `https://youtu.be/${videoId}`;
+  try {
+    const media = await cnvConvert({ link, format: type === 'audio' ? 'mp3' : 'mp4' });
+    if (!media?.url) throw new Error('CNV no devolvió una URL');
+    await streamToFile(media.url, outputPath);
+    console.log(`[ytmp4] CNV respondió con ${media.provider || 'proveedor desconocido'}.`);
+    return { title: media.title, source: 'cnv' };
+  } catch (error) {
+    console.warn(`[ytmp4] CNV falló; uso youtubeMedia como fallback: ${error?.message || error}`);
+    const media = await youtubeMedia(link, { type });
+    await streamToFile(media.url, outputPath);
+    return { title: media.title, source: 'lux' };
+  }
 }
 
 export default new ZenCommand('ytmp4')
