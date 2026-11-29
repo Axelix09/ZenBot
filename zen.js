@@ -18,20 +18,32 @@ import { ZenConfig } from './zen.config.js';
 const { reset, magenta, cyan } = colors;
 
 const SESSION_DIR = 'ZenSessions/main';
+const SUBBOTS_DIR = path.join('ZenSessions', 'subbots');
 const MAINTENANCE_INTERVAL_MS = 300000;
 
 const configuredPhone = () => String(ZenConfig.botPhoneNumber || '').replace(/\D/g, '');
 
-const hasMainSession = () => {
+const readRegistered = (dir) => {
   try {
-    const creds = JSON.parse(fs.readFileSync(path.join(SESSION_DIR, 'creds.json'), 'utf8'));
-    return Boolean(creds?.registered);
+    return Boolean(JSON.parse(fs.readFileSync(path.join(dir, 'creds.json'), 'utf8'))?.registered);
   } catch {
     return false;
   }
 };
 
-const isSubBotsOnly = () => !configuredPhone() && !hasMainSession();
+const hasMainSession = () => readRegistered(SESSION_DIR);
+
+const hasSubBotSessions = () => {
+  try {
+    return fs.readdirSync(SUBBOTS_DIR, { withFileTypes: true }).some((item) =>
+      item.isDirectory() && /^\d{8,15}$/.test(item.name) && readRegistered(path.join(SUBBOTS_DIR, item.name))
+    );
+  } catch {
+    return false;
+  }
+};
+
+const isSubBotsOnly = () => !configuredPhone() && !hasMainSession() && hasSubBotSessions();
 
 process.on('unhandledRejection', (reason) => {
   console.error('[unhandledRejection]', reason?.stack || reason);
