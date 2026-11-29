@@ -177,8 +177,8 @@ async function main() {
 
   if (isSubBotsOnly()) {
     box('MODO SOLO SUB-BOTS', [
-      'No hay sesión principal ni número configurado 😎',
-      `${cyan}${ZenConfig.botName}${reset} arranca como portal de sub-bots.`,
+      'No hay bot principal vinculado en esta instalación 😎',
+      `${cyan}${ZenConfig.botName}${reset} levanta los sub-bots guardados.`,
       '¿Querés un bot principal? Escribí tu número acá en la',
       'consola (con código de país) y lo vinculo al instante 📲',
       `También podés configurar ${magenta}botPhoneNumber${reset} en zen.config.js.`
