@@ -11,6 +11,7 @@ import { PermissionLevel } from './lib/core/permissions.js';
 import { checkTitles, getTitleById } from './lib/game/titles.js';
 import { notifListener } from './lib/messaging/notif-listener.js';
 import { checkSpam, SPAM_LIMIT } from './lib/runtime/antispam-bot.js';
+import { getSubBotSettings } from './lib/runtime/subbot-settings.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -41,6 +42,15 @@ const normalizeCategory = (catName) => {
     'group': 'group'
   };
   return manualMap[normalized] || normalized;
+};
+
+// Comandos que un sub-bot no puede bloquear por ajustes propios:
+// sin ellos el dueño no podría ni revisar ni recuperar su instancia.
+const PROTECTED_COMMANDS = new Set(['menu', 'help', 'comandos', 'code', 'serbot', 'bot', 'delbot', 'ping']);
+
+const subBotPrefs = (sock) => {
+  const numero = sock?.subbotNumber;
+  return numero ? getSubBotSettings(numero) : null;
 };
 
 const cleanCommandName = (cmdName) => {
@@ -174,7 +184,10 @@ class ZenSoul {
 
     if (!body) body = getMessageCommandText(parsed);
 
-    if (!body || !body.startsWith(ZenConfig.prefix)) return;
+    const prefs = subBotPrefs(sock);
+    const prefix = prefs?.prefix || ZenConfig.prefix;
+
+    if (!body || !body.startsWith(prefix)) return;
 
     const ownerJids = ZenConfig.ownerNumbers.map(
       (num) => num.replace(/[^0-9]/g, '') + '@s.whatsapp.net'
@@ -204,7 +217,7 @@ class ZenSoul {
       }
     }
 
-    const parts = body.slice(ZenConfig.prefix.length).trim().split(/ +/);
+    const parts = body.slice(prefix.length).trim().split(/ +/);
     const rawCommandName = parts.shift();
     const commandName = cleanCommandName(rawCommandName);
     const args = parts;
@@ -213,6 +226,16 @@ class ZenSoul {
     const command = this.commands.get(actualName);
 
     if (!command) return;
+
+    if (prefs && !PROTECTED_COMMANDS.has(command.name)) {
+      const cmdCategory = normalizeCategory(command.categoryName);
+      if (prefs.disabledCommands.includes(command.name) || prefs.disabledCategories.includes(cmdCategory)) return;
+      if (ctx.isGroup) {
+        const groupDigits = String(ctx.chat || '').split('@')[0].replace(/\D/g, '');
+        if (prefs.allowedGroups.length && !prefs.allowedGroups.includes(groupDigits)) return;
+        if (prefs.blockedGroups.includes(groupDigits)) return;
+      }
+    }
 
     ctx.args = args;
     ctx.commandName = commandName;
