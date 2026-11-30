@@ -10,6 +10,7 @@ import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
 import { cnvConvert } from '../../lib/scraping/cnv.js';
 import { createLocalDocument, sanitizeFilename } from '../../lib/media/local-document.js';
 import { compressAudio } from '../../lib/media/audio-transcode.js';
+import { compressVideo } from '../../lib/media/video-compress.js';
 
 const DL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const MIN_MEDIA_BYTES = 1000;
@@ -26,6 +27,7 @@ const AUDIO_MIME_TYPES = {
   webm: 'audio/webm'
 };
 const VIDEO_EXTENSIONS = new Set(['3gp', 'mkv', 'mov', 'mp4', 'webm']);
+const VIDEO_MAX_BYTES = 25 * 1024 * 1024;
 const VIDEO_MIME_TYPES = {
   '3gp': 'video/3gpp',
   mkv: 'video/x-matroska',
@@ -195,6 +197,16 @@ export const playDlHandler = new ZenCommand('playdl')
           extension = 'mp3';
         } else {
           console.warn('[playdl] Envío el audio original de tmp porque no se pudo convertir a MP3.');
+        }
+      } else if ((downloaded.size || 0) > VIDEO_MAX_BYTES) {
+        optFilePath = path.join(tmpDir, `play_${token}.mp4`);
+        if (await compressVideo(rawFilePath, optFilePath)) {
+          const optimizado = (await fs.promises.stat(optFilePath)).size;
+          console.log(`[playdl] Video optimizado: ${(downloaded.size / 1048576).toFixed(1)}MB -> ${(optimizado / 1048576).toFixed(1)}MB`);
+          finalPath = optFilePath;
+          extension = 'mp4';
+        } else {
+          console.warn('[playdl] Video grande: envío el original porque no se pudo comprimir.');
         }
       }
 
