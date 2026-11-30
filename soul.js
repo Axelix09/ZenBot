@@ -19,17 +19,6 @@ import { runWithBotBranding } from './lib/runtime/zen-branding.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const QUIET_COOLDOWN_MAX_SECONDS = 30;
-const memoryCooldowns = new Map();
-
-setInterval(() => {
-  const now = Date.now();
-  for (const [key, expiresAt] of memoryCooldowns.entries()) {
-    if (now >= expiresAt) {
-      memoryCooldowns.delete(key);
-    }
-  }
-}, 60000).unref?.();
 
 const extraerNum = (jid = '') => (typeof jid === 'string' ? jid : '').split('@')[0].split(':')[0].replace(/\D/g, '');
 
@@ -392,24 +381,6 @@ class ZenSoul {
       if (command.needsRegistration && !userDb.registered) {
         await ctx.react('⚠️');
         return sendAlert(ctx, Dialogues.notRegistered(commandName));
-      }
-
-      if (command.cooldownSeconds > 0) {
-        const cooldownKey = `${ctx.sender}:${command.name}`;
-        const now = Date.now();
-        const expirationTime = memoryCooldowns.get(cooldownKey) || 0;
-
-        if (now < expirationTime) {
-          if (command.cooldownSeconds <= QUIET_COOLDOWN_MAX_SECONDS) {
-            await ctx.react('⏳').catch(() => {});
-            return;
-          }
-          const timeLeft = ((expirationTime - now) / 1000).toFixed(1);
-          await sendAlert(ctx, Dialogues.cooldown(timeLeft));
-          return;
-        }
-
-        memoryCooldowns.set(cooldownKey, now + (command.cooldownSeconds * 1000));
       }
 
       let streakMsg = null;
