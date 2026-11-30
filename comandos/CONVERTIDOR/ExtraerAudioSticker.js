@@ -3,7 +3,7 @@ import { findQuoted, tipoDe, unwrap } from '../../lib/media/quotedMedia.js';
 
 export default new ZenCommand('saa')
   .addAlias('saaudio', 'extraersa')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('convertidores')
   .requireRegistration()
   .setUsage('Respondé a un sticker con sonido para extraer su audio')

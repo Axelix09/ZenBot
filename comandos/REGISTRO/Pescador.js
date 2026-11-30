@@ -40,7 +40,7 @@ const readFishes = () => {
 
 export default new ZenCommand('pescador')
   .addAlias('licenciadepescador', 'fisherman')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('registro')
   .requireRegistration()
   .setUsage('<acción>')

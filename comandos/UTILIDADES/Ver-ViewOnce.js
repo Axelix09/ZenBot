@@ -28,7 +28,7 @@ const getInnerViewOnce = (message) => {
 
 export default new ZenCommand('ver')
   .addAlias('verfoto', 'verview', 'verft', 'vervideo', 'vervid', 'veraudio', 'voaudio')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('tools')
   .setUsage('Respondé a un mensaje de una sola vez')
   .onExecute(async (ctx) => {

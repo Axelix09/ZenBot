@@ -19,7 +19,7 @@ const safeDisplayName = (value, fallback) => {
 
 export default new ZenCommand('gay')
   .addAlias('medirgay', 'gaytest', 'que tan gay')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Juegos')
   .requireRegistration()
   .setUsage('@usuario (opcional)')

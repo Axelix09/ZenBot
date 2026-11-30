@@ -128,7 +128,7 @@ function cleanTitle(str) {
 
 export default new ZenCommand('xvideos')
   .addAlias('xv', 'xvdl', 'xvideo')
-  .setCooldown(8)
+  .setCooldown(5)
   .setCategory('Nsfw')
   .setNSFW()
   .requireGroup()

@@ -8,7 +8,7 @@ const tmp = ext => join(tmpdir(), `doc_${Date.now()}_${Math.random().toString(36
 
 export default new ZenCommand('todoc')
   .addAlias('todocumento', 'doc')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('convertidores')
   .requireRegistration()
   .setUsage('<nombre>')

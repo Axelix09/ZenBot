@@ -67,7 +67,7 @@ const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 export default new ZenCommand('miequipo')
   .addAlias('miarma', 'mipico', 'equipo', 'myweapon', 'mypickaxe')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Perfil')
   .requireRegistration()
   .setUsage('@usuario (opcional)')

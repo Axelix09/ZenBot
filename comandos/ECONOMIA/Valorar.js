@@ -16,7 +16,7 @@ const verdict = (item, estimated, detected, demand, antiqueBonus) => {
 
 export default new ZenCommand('valorar')
   .addAlias('appraise', 'evaluate', 'tasar')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Economía')
   .requireRegistration()
   .setUsage('<n>')

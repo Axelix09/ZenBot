@@ -86,7 +86,7 @@ function cleanTitle(str) {
 
 export default new ZenCommand('xhamster')
   .addAlias('xh', 'xhdl', 'xhamsterdl')
-  .setCooldown(8).setCategory('Nsfw').setNSFW().requireGroup().requireRegistration().setUsage('<link>')
+  .setCooldown(5).setCategory('Nsfw').setNSFW().requireGroup().requireRegistration().setUsage('<link>')
   .onExecute(async (ctx) => {
     const group = await ctx.getGroup();
     if (!group.nsfw) {

@@ -35,7 +35,7 @@ const esToxic = (text) => {
 };
 
 export default new ZenCommand('antitoxic')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

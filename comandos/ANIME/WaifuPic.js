@@ -55,7 +55,7 @@ async function fetchRandomImage() {
 
 export default new ZenCommand('waifupic')
   .addAlias('waifuimg', 'imgwaifu', 'waifuanime')
-  .setCooldown(4)
+  .setCooldown(3)
   .setCategory('anime')
   .requireRegistration()
   .onExecute(async (ctx) => {

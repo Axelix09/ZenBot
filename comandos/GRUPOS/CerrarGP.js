@@ -3,7 +3,7 @@ import { ZenConfig } from '../../zen.config.js';
 
 export default new ZenCommand('cerrar')
   .addAlias('closegroup', 'close')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

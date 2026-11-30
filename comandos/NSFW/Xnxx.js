@@ -95,7 +95,7 @@ function cleanTitle(str) {
 
 export default new ZenCommand('xnxx')
   .addAlias('xx', 'xxdl', 'xnxxdl')
-  .setCooldown(8).setCategory('Nsfw').setNSFW().requireGroup().requireRegistration().setUsage('<link>')
+  .setCooldown(5).setCategory('Nsfw').setNSFW().requireGroup().requireRegistration().setUsage('<link>')
   .onExecute(async (ctx) => {
     const group = await ctx.getGroup();
     if (!group.nsfw) {

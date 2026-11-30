@@ -109,7 +109,7 @@ const transcodeGifToMp4 = async (gifBuffer) => {
 
 export default new ZenCommand('reaccion')
   .addAlias(...Object.keys(ACCIONES))
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('anime')
   .setUsage('@usuario')
   .onExecute(async (ctx) => {

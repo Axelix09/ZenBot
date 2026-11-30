@@ -46,7 +46,7 @@ function buildPasos(expr) {
 
 export default new ZenCommand('calc')
   .addAlias('calcular', 'calculator')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('convertidores')
   .requireRegistration()
   .setUsage('<expresión>')

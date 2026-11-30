@@ -3,7 +3,7 @@ import { ZenConfig } from '../../zen.config.js';
 
 export default new ZenCommand('promesa')
   .addAlias('promise', 'prom')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Economía')
   .requireRegistration()
   .setUsage('<días>')

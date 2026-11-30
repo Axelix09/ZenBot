@@ -4,7 +4,7 @@ import { resolveTargetJid, findRegisteredUser } from '../../lib/core/targetResol
 
 export default new ZenCommand('banuser')
   .addAlias('baneo', 'bloquearuser')
-  .setCooldown(2)
+  .setCooldown(1)
   .setCategory('Owner')
   .requireOwner()
   .setUsage('@usuario <razón>')

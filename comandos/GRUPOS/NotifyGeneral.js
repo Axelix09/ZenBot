@@ -8,7 +8,7 @@ import {
 
 export default new ZenCommand('adminnotif')
   .addAlias('notifadmin', 'notificaciones', 'anotif')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

@@ -13,7 +13,7 @@ const getRealMessage = (message) => {
 
 export default new ZenCommand('antimenciongp')
   .addAlias('antiestado')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

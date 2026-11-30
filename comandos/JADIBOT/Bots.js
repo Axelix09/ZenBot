@@ -4,7 +4,7 @@ import { listRunning, countRunning, getLimit } from '../../lib/services/subbots.
 
 export default new ZenCommand('bots')
   .addAlias('listabots', 'subbots')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('jadibot')
   .onExecute(async (ctx) => {
     const prefix = ZenConfig.prefix;

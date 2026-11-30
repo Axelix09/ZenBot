@@ -74,7 +74,7 @@ const CAPTION = `『 🍑 』 *ANAL*\n\n> *{name1}* le hace anal a *{name2}* sin
 
 export default new ZenCommand('anal')
   .addAlias('nsfwanal', 'xxxanal', 'porculear', 'culito')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Nsfw')
   .setNSFW()
   .requireRegistration()

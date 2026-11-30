@@ -20,7 +20,7 @@ const previewBank = (u) => {
 
 export default new ZenCommand('balance')
   .addAlias('bal', 'cartera', 'wallet')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Economía')
   .requireRegistration()
   .setUsage('@usuario (opcional)')

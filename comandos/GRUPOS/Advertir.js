@@ -6,7 +6,7 @@ const chatKey = (jid) => (jid || '').replace(/\./g, '_').replace(/@/g, '_at_');
 
 export default new ZenCommand('warn')
   .addAlias('unwarn', 'delwarn', 'setwarnlimit', 'warns')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .setUsage('@usuario <razón>')

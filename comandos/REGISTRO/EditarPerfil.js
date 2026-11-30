@@ -61,7 +61,7 @@ const containsInsult = (text) => {
 
 export default new ZenCommand('editarperfil')
   .addAlias('editar', 'ep')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('registro')
   .requireRegistration()
   .setUsage('<campo> <valor>')

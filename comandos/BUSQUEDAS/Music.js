@@ -4,7 +4,7 @@ import { lyricsSearch } from '../../lib/services/lux.js';
 
 export default new ZenCommand('genius')
   .addAlias('geniuslyrics', 'letragenius', 'lyrics', 'letracancion', 'songlyrics', 'letra', 'letras')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Busquedas')
   .requireRegistration()
   .setUsage('<canción>')

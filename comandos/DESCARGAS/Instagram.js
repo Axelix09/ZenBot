@@ -8,7 +8,7 @@ import { createRuntimeFiles } from '../../lib/runtime/download-file.js';
 import { instagramDownload } from '../../lib/services/lux.js';
 export default new ZenCommand('igdl')
   .addAlias('ig', 'instagram', 'instagramdl', 'reel', 'reeldl')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<link>')

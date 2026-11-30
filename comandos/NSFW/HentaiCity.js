@@ -39,7 +39,7 @@ const buscar = async (ctx, query) => {
 
 export default new ZenCommand('hentai')
   .addAlias('hentaicity', 'hc', 'hentaivid')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Nsfw')
   .setNSFW()
   .requireGroup()

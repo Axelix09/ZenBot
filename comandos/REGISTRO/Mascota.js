@@ -39,7 +39,7 @@ const sendPet = async (ctx, caption, streak, card = {}) => {
 
 export default new ZenCommand('mascota')
   .addAlias('pet', 'lobito', 'lobo', 'vermascota')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Perfil')
   .requireRegistration()
   .setUsage('<activar|eclosionar|ver>')

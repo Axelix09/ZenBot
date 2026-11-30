@@ -92,7 +92,7 @@ async function getProfilePic(sock, jid) {
 
 export default new ZenCommand('goodbye')
   .addAlias('despedida', 'setgoodbye', 'bye')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

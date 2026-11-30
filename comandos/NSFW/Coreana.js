@@ -3,7 +3,7 @@ import axios from 'axios';
 
 export default new ZenCommand('coreana')
   .addAlias('nsfwcoreana', 'xxxcoreana', 'korean')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Nsfw')
   .setNSFW()
   .requireRegistration()

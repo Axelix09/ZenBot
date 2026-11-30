@@ -9,7 +9,7 @@ import { sendAlbum } from '../../lib/messaging/album.js';
 import { createRuntimeFiles } from '../../lib/runtime/download-file.js';
 export default new ZenCommand('twitter')
   .addAlias('tw', 'tweet', 'x')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<link>')
@@ -121,7 +121,7 @@ export default new ZenCommand('twitter')
 
 export const twitterAudioHandler = new ZenCommand('twitteraudio')
   .setHidden(true)
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Descargas')
   .requireRegistration()
   .onExecute(async (ctx) => {

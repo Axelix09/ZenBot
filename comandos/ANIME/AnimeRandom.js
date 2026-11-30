@@ -55,7 +55,7 @@ async function fetchRandomImage() {
 
 export default new ZenCommand('animerandom')
   .addAlias('randomanime', 'animepic', 'animeimg', 'imganime')
-  .setCooldown(4)
+  .setCooldown(3)
   .setCategory('anime')
   .requireRegistration()
   .onExecute(async (ctx) => {

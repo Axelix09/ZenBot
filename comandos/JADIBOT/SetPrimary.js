@@ -48,7 +48,7 @@ const isControllerSocket = (ctx, target) => {
 
 export default new ZenCommand('setprimary')
   .addAlias('primary', 'primario')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('jadibot')
   .requireGroup()
   .setUsage('main | número | reset')

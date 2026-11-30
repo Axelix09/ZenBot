@@ -3,7 +3,7 @@ import { ZenConfig } from '../../zen.config.js';
 
 export default new ZenCommand('leavegp')
   .addAlias('leavegroup', 'abandonar', 'salirgp', 'byezen')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Owner')
   .requireOwner()
   .setUsage('<jid>')

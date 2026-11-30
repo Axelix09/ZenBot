@@ -21,7 +21,7 @@ function formatBytes(bytes) {
 
 export default new ZenCommand('mega')
   .addAlias('mg')
-  .setCooldown(20)
+  .setCooldown(12)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<link>')

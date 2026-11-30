@@ -3,7 +3,7 @@ import { ZenConfig } from '../../zen.config.js';
 
 export default new ZenCommand('nsfw')
   .addAlias('adult', 'contenidoadulto')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

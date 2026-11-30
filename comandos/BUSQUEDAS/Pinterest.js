@@ -42,7 +42,7 @@ async function getPinsSinRepetir(text, sender) {
 
 export default new ZenCommand('pinterest')
   .addAlias('pin', 'pinimg', 'pinterestimg', 'pinterestbuscar', 'pinsearch')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Busquedas')
   .requireRegistration()
   .setUsage('<búsqueda>')

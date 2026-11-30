@@ -5,7 +5,7 @@ import { ZenConfig } from '../../zen.config.js';
 
 export default new ZenCommand('transferir')
   .addAlias('transfer', 'pay', 'pagar')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Economía')
   .requireRegistration()
   .setUsage('@usuario <cantidad>')

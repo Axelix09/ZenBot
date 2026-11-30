@@ -35,7 +35,7 @@ async function fetchBuf(url) {
 
 export default new ZenCommand('apk2')
   .addAlias('apkpure')
-  .setCooldown(15)
+  .setCooldown(10)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<nombre>')

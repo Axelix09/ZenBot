@@ -5,7 +5,7 @@ import { jidNormalizedUser } from 'baileys';
 
 export default new ZenCommand('getpp')
   .addAlias('pfp', 'pp', 'foto')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('tools')
   .requireRegistration()
   .setUsage('@usuario')

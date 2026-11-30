@@ -14,7 +14,7 @@ function formatDisplayNumber(p) {
 
 export default new ZenCommand('tagall')
   .addAlias('todos', 'invocar', 'mencionartodos', 'avisar')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

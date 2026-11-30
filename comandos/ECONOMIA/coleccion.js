@@ -8,7 +8,7 @@ const coin = ZenConfig.currencies.zencoins.emoji;
 
 export default new ZenCommand('coleccion')
   .addAlias('collection', 'inventario')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Economía')
   .requireRegistration()
   .onExecute(async (ctx) => {

@@ -49,7 +49,7 @@ const sendStreakCard = async (ctx, text, streak, pet = {}, card = {}) => {
 
 export default new ZenCommand('racha')
   .addAlias('streak', 'rachas')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Perfil')
   .requireRegistration()
   .onExecute(async (ctx) => {

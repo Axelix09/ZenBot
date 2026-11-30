@@ -52,7 +52,7 @@ function obtenerImagenObjetivo(rawMsg) {
 function crearComandoTexto(nombre, aliases, motores, label, icon) {
   return new ZenCommand(nombre)
     .addAlias(...aliases)
-    .setCooldown(5)
+    .setCooldown(3)
     .setCategory('ia')
     .requireRegistration()
     .setUsage('<mensaje>')
@@ -104,7 +104,7 @@ function crearComandoTexto(nombre, aliases, motores, label, icon) {
 function crearComandoImagen(nombre, aliases, motores, label) {
   return new ZenCommand(nombre)
     .addAlias(...aliases)
-    .setCooldown(5)
+    .setCooldown(3)
     .setCategory('ia')
     .requireRegistration()
     .setUsage('<descripción>')
@@ -201,7 +201,7 @@ export const cmdSdxl = crearComandoImagen('sdxl', ['aimg'], [ia.sdxl, ia.flux], 
 
 export const cmdRemovebg = new ZenCommand('removebg')
   .addAlias('delfon')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('ia')
   .requireRegistration()
   .onExecute(async (ctx) => {
@@ -259,7 +259,7 @@ export const cmdRemovebg = new ZenCommand('removebg')
 
 export const cmdVoz = new ZenCommand('voz')
   .addAlias('decir')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('ia')
   .requireRegistration()
   .setUsage('<texto>')

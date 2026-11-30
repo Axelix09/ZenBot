@@ -18,7 +18,7 @@ const RESPUESTAS = [
 
 export default new ZenCommand('8ball')
   .addAlias('bola8', 'prediccion')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Juegos')
   .requireRegistration()
   .setUsage('<pregunta>')

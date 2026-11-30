@@ -4,7 +4,7 @@ import axios from 'axios';
 
 export default new ZenCommand('npm')
   .addAlias('popnpm')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('tools')
   .requireRegistration()
   .setUsage('<paquete>')

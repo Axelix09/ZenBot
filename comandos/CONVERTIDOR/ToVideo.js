@@ -12,7 +12,7 @@ const VELOCIDADES = [0.25, 0.5, 1.5, 2, 3];
 
 export default new ZenCommand('tovideo')
   .addAlias('tomp4', 'reversevid', 'speedvid')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('convertidores')
   .requireRegistration()
   .setUsage('<velocidad>')

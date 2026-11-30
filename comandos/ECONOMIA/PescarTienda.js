@@ -5,7 +5,7 @@ import { FISHING_GEAR as GEAR, BAITS, UTILITIES } from '../../lib/game/fishing.j
 
 export default new ZenCommand('pescartienda')
   .addAlias('shoppesca', 'tiendapesca')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Economía')
   .requireRegistration()
   .setUsage('<comprar|vender> <categoría> <item> <cantidad>')

@@ -6,7 +6,7 @@ import { getTitleById } from '../../lib/game/titles.js';
 
 export default new ZenCommand('minero')
   .addAlias('licenciademinero', 'miner', 'minerales', 'coleccion-minerales')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('registro')
   .requireRegistration()
   .setUsage('<acción>')

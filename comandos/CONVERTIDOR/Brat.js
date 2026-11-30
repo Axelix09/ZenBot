@@ -4,7 +4,7 @@ import { addExifWithUser } from '../../lib/media/sticker.js';
 
 export default new ZenCommand('brat')
   .addAlias('bratvid', 'brattext', 'bratsticker')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Convertidores')
   .requireRegistration()
   .setUsage('<texto>')

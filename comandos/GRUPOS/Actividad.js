@@ -55,7 +55,7 @@ async function getActivityData(ctx) {
 
 export default new ZenCommand('actividad')
   .addAlias('activos', 'activity', 'rank', 'inactivos', 'inactive', 'nulos')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('group')
   .requireGroup()
   .setUsage('[reset|límite <número>]')

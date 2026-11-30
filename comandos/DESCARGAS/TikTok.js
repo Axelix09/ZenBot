@@ -9,7 +9,7 @@ import { tiktokDownload } from '../../lib/services/lux.js';
 
 export default new ZenCommand('ttkdl')
   .addAlias('tiktok', 'tiktokdl', 'ttk')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<link>')

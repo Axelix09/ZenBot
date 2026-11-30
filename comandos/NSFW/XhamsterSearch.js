@@ -20,7 +20,7 @@ function buildListMsg(query, results) {
 
 export default new ZenCommand('xhamstersearch')
   .addAlias('xhsearch')
-  .setCooldown(8)
+  .setCooldown(5)
   .setCategory('Nsfw')
   .setNSFW()
   .requireGroup()

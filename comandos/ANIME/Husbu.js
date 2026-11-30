@@ -55,7 +55,7 @@ async function fetchRandomImage() {
 
 export default new ZenCommand('husbu')
   .addAlias('husbando', 'husbandos')
-  .setCooldown(4)
+  .setCooldown(3)
   .setCategory('anime')
   .requireRegistration()
   .onExecute(async (ctx) => {

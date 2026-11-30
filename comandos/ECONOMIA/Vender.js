@@ -7,7 +7,7 @@ const coin = ZenConfig.currencies.zencoins.emoji;
 
 export default new ZenCommand('vender')
   .addAlias('sell', 'liquidar')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Economía')
   .requireRegistration()
   .setUsage('<n|todo>')

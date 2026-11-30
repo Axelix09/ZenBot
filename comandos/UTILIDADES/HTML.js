@@ -11,7 +11,7 @@ const TMP_DIR = path.join(process.cwd(), 'tmp');
 
 export default new ZenCommand('htmlextract')
   .addAlias('html', 'source')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('tools')
   .requireRegistration()
   .setUsage('<url>')

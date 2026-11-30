@@ -3,7 +3,7 @@ import { ZenConfig } from '../../zen.config.js';
 
 export default new ZenCommand('sendcode')
   .addAlias('ejecutarjson', 'runjson')
-  .setCooldown(2)
+  .setCooldown(1)
   .setCategory('Owner')
   .requireOwner()
   .setUsage('(responder a JSON)')

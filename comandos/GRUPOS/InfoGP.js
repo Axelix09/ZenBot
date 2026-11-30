@@ -4,7 +4,7 @@ import { UserModel } from '../../lib/database/adapter.js';
 
 export default new ZenCommand('infogrupo')
   .addAlias('groupinfo', 'ginfo', 'grupoinfo')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('group')
   .requireGroup()
   .onExecute(async (ctx) => {

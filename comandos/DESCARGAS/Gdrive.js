@@ -30,7 +30,7 @@ function formatSize(bytes) {
 
 export default new ZenCommand('gdrive')
   .addAlias('googledrive', 'gdl')
-  .setCooldown(15)
+  .setCooldown(10)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<link>')

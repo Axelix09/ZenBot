@@ -7,7 +7,7 @@ const DAILY_LIMIT = 200;
 
 export default new ZenCommand('kbuy')
   .addAlias('comprarkogen', 'kogenbuy', 'buykogen')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Economía')
   .requireRegistration()
   .setUsage('<cantidad>')

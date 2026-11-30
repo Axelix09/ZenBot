@@ -110,7 +110,7 @@ const checkAndBlockUser = async (user) => {
 
 export default new ZenCommand('banco')
   .addAlias('bank', 'deposito', 'retirar', 'bancario', 'dp', 'dep', 'depositar', 'd', 'r', 'with', 'prestamo', 'loan', 'credito', 'promesa')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Economía')
   .requireRegistration()
   .onExecute(async (ctx) => {

@@ -74,7 +74,7 @@ const CAPTION = `『 💧 』 *MOJADA*\n\n> *{name2}* está empapada y lista, no
 
 export default new ZenCommand('mojada')
   .addAlias('yuri', 'wetgirl', 'nsfwmojada', 'xxxmojada')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Nsfw')
   .setNSFW()
   .requireRegistration()

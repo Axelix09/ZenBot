@@ -14,7 +14,7 @@ setInterval(() => {
 
 export default new ZenCommand('silenciar')
   .addAlias('desilenciar', 'dessilenciar', 'mute', 'unmute')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

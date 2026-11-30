@@ -60,7 +60,7 @@ function getCompat(porcentaje) {
 
 export default new ZenCommand('parejas')
   .addAlias('formarparejas', 'ship', 'shippear', 'amor', 'enamorados', 'shipuser', 'shippearuser', 'compatibilidad')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Juegos')
   .requireRegistration()
   .requireGroup()

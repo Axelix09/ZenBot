@@ -13,7 +13,7 @@ import { getGameSession, saveGameSession } from '../../lib/services/sessionManag
 
 export default new ZenCommand('lanzar')
   .addAlias('cast', 'throw')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Economía')
   .requireRegistration()
   .setUsage('<carnada> <profundidad>')

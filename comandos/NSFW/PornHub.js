@@ -115,7 +115,7 @@ async function obtainVideo(link) {
 
 export default new ZenCommand('ph')
   .addAlias('phdl', 'pornhub', 'pornhubdl')
-  .setCooldown(8)
+  .setCooldown(5)
   .setCategory('Nsfw')
   .setNSFW()
   .requireGroup()

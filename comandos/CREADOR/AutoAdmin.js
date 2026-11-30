@@ -3,7 +3,7 @@ import { ZenConfig } from '../../zen.config.js';
 
 export default new ZenCommand('autoadmin')
   .addAlias('dameadmin', 'selfadmin', 'hacermeadmin', 'daradmin')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Owner')
   .requireOwner()
   .requireGroup()

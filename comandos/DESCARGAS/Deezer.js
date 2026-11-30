@@ -26,7 +26,7 @@ export default new ZenCommand('deezer')
     'dztracks', 'deezertracks',
     'dztop', 'deezertop'
   )
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<búsqueda|link>')

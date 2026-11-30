@@ -446,7 +446,7 @@ async function sendMenuWithPicker(ctx) {
 
 export default new ZenCommand('menu')
   .addAlias('help', 'comandos')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('General')
   .onExecute(async (ctx) => {
     await ctx.react('✨');

@@ -38,7 +38,7 @@ const normalizeInput = (input) => {
 
 export default new ZenCommand('disable')
   .addAlias('desactivar', 'enable', 'activar')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

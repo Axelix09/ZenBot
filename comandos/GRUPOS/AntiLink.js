@@ -217,7 +217,7 @@ const getRealMessage = (message) => {
 
 export default new ZenCommand('antilink')
   .addAlias('antienlace')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

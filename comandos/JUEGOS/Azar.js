@@ -49,7 +49,7 @@ async function duelo(ctx, user, apuesta) {
 }
 
 export default new ZenCommand('dado')
-  .setCooldown(8)
+  .setCooldown(5)
   .setCategory('Juegos')
   .requireRegistration()
   .setUsage('[apuesta]')

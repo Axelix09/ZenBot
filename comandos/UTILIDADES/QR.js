@@ -4,7 +4,7 @@ import { qrGenerate } from '@axel-dev09/zen-dl';
 
 export default new ZenCommand('qrcode')
   .addAlias('qr')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('tools')
   .requireRegistration()
   .setUsage('<texto>')

@@ -9,7 +9,7 @@ const OFF = ['off', 'desactivar'];
 
 export default new ZenCommand('anticallbot')
   .addAlias('anticallsub', 'antillamadabot')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('jadibot')
   .setUsage('on|off')
   .onExecute(async (ctx) => {

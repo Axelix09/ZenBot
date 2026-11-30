@@ -7,7 +7,7 @@ const execAsync = promisify(exec);
 
 export default new ZenCommand('terminal')
   .addAlias('consola', 'comandosistema')
-  .setCooldown(2)
+  .setCooldown(1)
   .setCategory('Owner')
   .requireOwner()
   .setUsage('<comando>')

@@ -13,7 +13,7 @@ const comandosDir = path.join(__dirname, '..');
 
 export default new ZenCommand('analyzer')
   .addAlias('diagnostico', 'revisar', 'scanbot')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Owner')
   .requireOwner()
   .setUsage('<all|syntax|alias|modules|files|duplicados|imports|plugins>')

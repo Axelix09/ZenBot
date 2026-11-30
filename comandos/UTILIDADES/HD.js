@@ -61,7 +61,7 @@ async function hdEnhance(inputBuf, inputMime) {
 
 export default new ZenCommand('hd')
   .addAlias('enhance', 'remini')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('tools')
   .requireRegistration()
   .onExecute(async (ctx) => {

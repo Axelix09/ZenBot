@@ -57,7 +57,7 @@ async function downloadMp3(url) {
 
 export default new ZenCommand('spotify')
   .addAlias('spoti', 'sp', 'spotifydl')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<link de track>')

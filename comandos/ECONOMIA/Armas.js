@@ -9,7 +9,7 @@ const ARMORY_CATALOG_IMAGE = WEAPON_CATALOG_IMAGE;
 
 export default new ZenCommand('armas')
   .addAlias('armeria', 'weapon')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Economía')
   .requireRegistration()
   .setUsage('<comprar|reparar|mejorar> <id>')

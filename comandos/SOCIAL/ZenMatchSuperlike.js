@@ -5,7 +5,7 @@ import { pushUniqueJid } from '../../lib/database/zenmatch-helpers.js';
 
 export default new ZenCommand('matchsuper')
   .addAlias('superlike')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Social')
   .setHidden(true)
   .requireRegistration()

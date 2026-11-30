@@ -10,7 +10,7 @@ const clean = async (...ps) => { for (const p of ps) if (p) await rm(p, { force:
 
 export default new ZenCommand('toaudio')
   .addAlias('tomp3', 'todoc')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('convertidores')
   .requireRegistration()
   .onExecute(async (ctx) => {

@@ -17,7 +17,7 @@ const ITEMS = [
 
 export default new ZenCommand('tienda')
   .addAlias('shop', 'pociones', 'alquimia', 'buy', 'comprar')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Economía')
   .requireRegistration()
   .setUsage('<comprar> <item>')

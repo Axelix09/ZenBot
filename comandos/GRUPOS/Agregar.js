@@ -8,7 +8,7 @@ function extractDigits(str = '') {
 
 export default new ZenCommand('add')
   .addAlias('agregar', 'añadir')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

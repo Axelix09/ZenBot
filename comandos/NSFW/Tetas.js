@@ -56,7 +56,7 @@ function sendNsfwRandom(ctx, list, title) {
 
 export default new ZenCommand('boobs')
   .addAlias('nsfwboobs', 'xxxboobs', 'tetas')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Nsfw')
   .setNSFW()
   .requireRegistration()

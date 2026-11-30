@@ -17,7 +17,7 @@ const usage = (prefix) =>
 
 export default new ZenCommand('bot')
   .addAlias('botonoff')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('jadibot')
   .setUsage('on | off')
   .onExecute(async (ctx) => {

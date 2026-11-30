@@ -15,7 +15,7 @@ const conTiempoLimite = (promesa, nombre) => Promise.race([
 
 export default new ZenCommand('sa')
   .addAlias('saudio', 'figusonido', 'stickeraudio')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('convertidores')
   .requireRegistration()
   .onExecute(async (ctx) => {

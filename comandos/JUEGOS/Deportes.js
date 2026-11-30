@@ -110,7 +110,7 @@ async function jugar(ctx, cfg, silencioso) {
 function crear(cfg) {
   return new ZenCommand(cfg.nombre)
     .addAlias(...cfg.alias)
-    .setCooldown(3)
+    .setCooldown(2)
     .setCategory('Juegos')
     .requireRegistration()
     .onExecute((ctx) => jugar(ctx, cfg, false));

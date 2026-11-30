@@ -74,7 +74,7 @@ const CAPTION = `『 🤤 』 *TOCÁNDOSE*\n\n> *{name2}* se toca solita hasta c
 
 export default new ZenCommand('tocarse')
   .addAlias('masturbarse', 'solo', 'nsfwsolo', 'xxxsolo')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Nsfw')
   .setNSFW()
   .requireRegistration()

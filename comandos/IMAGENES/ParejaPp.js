@@ -60,7 +60,7 @@ async function fetchRandomCouple() {
 
 export default new ZenCommand('parejapp')
   .addAlias('couplepp', 'ppparejas', 'cpp')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('imagenes')
   .requireRegistration()
   .onExecute(async (ctx) => {

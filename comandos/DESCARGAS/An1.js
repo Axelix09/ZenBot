@@ -28,7 +28,7 @@ async function downloadApk(url, destPath) {
 }
 
 export default new ZenCommand('an1')
-  .setCooldown(15)
+  .setCooldown(10)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<nombre>')

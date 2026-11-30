@@ -4,7 +4,7 @@ import { findQuoted, tipoDe, tipoMedia, unwrap } from '../../lib/media/quotedMed
 
 export default new ZenCommand('ssin')
   .addAlias('saoff', 'sinaudio')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('convertidores')
   .requireRegistration()
   .setUsage('Respondé a un sticker para mandarlo sin sonido')

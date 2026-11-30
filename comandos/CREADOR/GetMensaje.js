@@ -7,7 +7,7 @@ function toBase64(buf) {
 
 export default new ZenCommand('getcode')
   .addAlias('gen', 'msgcode')
-  .setCooldown(2)
+  .setCooldown(1)
   .setCategory('Owner')
   .requireOwner()
   .setUsage('(responder a mensaje)')

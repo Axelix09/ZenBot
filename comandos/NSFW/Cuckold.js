@@ -56,7 +56,7 @@ function sendNsfwRandom(ctx, list, title) {
 
 export default new ZenCommand('cuckold')
   .addAlias('nsfwcuckold', 'xxxcuckold', 'cornudo')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Nsfw')
   .setNSFW()
   .requireRegistration()

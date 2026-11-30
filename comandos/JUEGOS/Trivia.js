@@ -32,7 +32,7 @@ function premioPorRacha(racha) {
 
 export default new ZenCommand('trivia')
   .addAlias('tv')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Juegos')
   .requireRegistration()
   .setUsage('[categoría]')

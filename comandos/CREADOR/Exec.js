@@ -7,7 +7,7 @@ const execAsync = promisify(exec);
 
 export default new ZenCommand('exec')
   .addAlias('ejecutarcomando', 'syscmd')
-  .setCooldown(2)
+  .setCooldown(1)
   .setCategory('Owner')
   .requireOwner()
   .setUsage('<comando>')

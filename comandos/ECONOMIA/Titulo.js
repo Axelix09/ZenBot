@@ -5,7 +5,7 @@ import { getTitleById, formatTitleList, TITLES } from '../../lib/game/titles.js'
 
 export default new ZenCommand('titulo')
   .addAlias('title', 'titles', 'misTitulos')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Perfil')
   .requireRegistration()
   .setUsage('<equipar|quitar> <título>')

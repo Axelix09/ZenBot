@@ -101,7 +101,7 @@ async function downloadApk(url, destPath) {
 
 export default new ZenCommand('aptoide')
   .addAlias('apk')
-  .setCooldown(15)
+  .setCooldown(10)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<nombre>')

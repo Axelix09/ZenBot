@@ -7,7 +7,7 @@ const coin = ZenConfig.currencies.zencoins.emoji;
 
 export default new ZenCommand('analizar')
   .addAlias('analyze', 'analisis')
-  .setCooldown(15)
+  .setCooldown(10)
   .setCategory('Economía')
   .requireRegistration()
   .setUsage('<empresa>')

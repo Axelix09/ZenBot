@@ -74,7 +74,7 @@ const CAPTION = `『 💋 』 *MAMADA*\n\n> *{name1}* le chupa la verga a *{name
 
 export default new ZenCommand('mamar')
   .addAlias('chupar', 'blowjob', 'nsfwmamar', 'xxxmamar', 'blowjobnsfw', 'nsfwblowjob', 'xxxblowjob')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Nsfw')
   .setNSFW()
   .requireRegistration()

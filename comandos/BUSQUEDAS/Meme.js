@@ -3,7 +3,7 @@ import { ZenConfig } from '../../zen.config.js';
 
 export default new ZenCommand('meme')
   .addAlias('memardo', 'chiste')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Busquedas')
   .requireRegistration()
   .onExecute(async (ctx) => {

@@ -104,7 +104,7 @@ function intentarDecodificar(text) {
 
 export default new ZenCommand('encriptar')
   .addAlias('encrypt', 'criptografar', 'desencriptar', 'decrypt', 'descriptografar')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('convertidores')
   .requireRegistration()
   .setUsage('<tipo>: <texto>')

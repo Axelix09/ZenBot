@@ -5,7 +5,7 @@ import { pauseSubBot, isRunning, requesterNumber, isMainOwner, digits } from '..
 
 export default new ZenCommand('stopbot')
   .addAlias('pausarbot')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('jadibot')
   .onExecute(async (ctx) => {
     const prefix = ZenConfig.prefix;

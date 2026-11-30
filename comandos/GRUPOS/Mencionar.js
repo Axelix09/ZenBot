@@ -2,7 +2,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 
 export default new ZenCommand('tag')
   .addAlias('n', 'mensaje', 'notify', 'mencionar')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

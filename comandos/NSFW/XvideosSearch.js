@@ -17,7 +17,7 @@ function buildListMsg(query, results) {
 
 export default new ZenCommand('xvideossearch')
   .addAlias('xvsearch')
-  .setCooldown(8)
+  .setCooldown(5)
   .setCategory('Nsfw')
   .setNSFW()
   .requireGroup()

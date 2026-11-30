@@ -4,7 +4,7 @@ import { downloadMediaBuffer } from '../../lib/media/sticker.js';
 
 export default new ZenCommand('stickerlegend')
   .addAlias('stickertexto', 'stickerleyenda', 'slegend')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Convertidores')
   .requireRegistration()
   .setUsage('<texto> (responder a imagen)')

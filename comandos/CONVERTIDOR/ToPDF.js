@@ -11,7 +11,7 @@ const clean = async p => { if (p) await rm(p, { force: true }).catch(() => {}); 
 
 export default new ZenCommand('topdf')
   .addAlias('crearpdf', 'createpdf', 'criarpdf')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('convertidores')
   .requireRegistration()
   .setUsage('<texto>')

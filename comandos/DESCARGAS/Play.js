@@ -111,7 +111,7 @@ const searchMedia = youtubeSearch;
 
 export default new ZenCommand('play')
   .addAlias('playvid', 'play2')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<texto|link>')
@@ -161,7 +161,7 @@ export default new ZenCommand('play')
 
 export const playDlHandler = new ZenCommand('playdl')
   .setHidden(true)
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Descargas')
   .requireRegistration()
   .onExecute(async (ctx) => {

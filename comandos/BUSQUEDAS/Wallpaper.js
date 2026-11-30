@@ -5,7 +5,7 @@ import { wallpaperSearch } from '../../lib/services/lux.js';
 
 export default new ZenCommand('wallpaper')
   .addAlias('fondo', 'wallpapers', 'wp')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Busquedas')
   .requireRegistration()
   .setUsage('<búsqueda>')

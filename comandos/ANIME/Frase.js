@@ -3,7 +3,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 
 export default new ZenCommand('animefrase')
   .addAlias('fraseanime')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('anime')
   .requireRegistration()
   .onExecute(async (ctx) => {

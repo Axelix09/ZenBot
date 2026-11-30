@@ -3,7 +3,7 @@ import axios from 'axios';
 
 export default new ZenCommand('ppcp')
   .addAlias('ppcouple')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('tools')
   .requireRegistration()
   .onExecute(async (ctx) => {

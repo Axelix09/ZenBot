@@ -3,7 +3,7 @@ import { ZenConfig } from '../../zen.config.js';
 
 export default new ZenCommand('todocvid')
   .addAlias('docvid', 'videodoc')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('convertidores')
   .requireRegistration()
   .setUsage('<nombre>')

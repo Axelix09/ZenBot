@@ -43,7 +43,7 @@ function generarOperacion(dif) {
 
 export default new ZenCommand('math')
   .addAlias('matematica', 'matematicas', 'mates')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Juegos')
   .requireRegistration()
   .setUsage('<dificultad>')

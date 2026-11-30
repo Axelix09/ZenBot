@@ -13,7 +13,7 @@ async function fetchTikTokSearch(query) {
 
 export default new ZenCommand('ttsearch')
   .addAlias('tiktoksearch', 'tts')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Búsquedas')
   .requireRegistration()
   .setUsage('<término>')

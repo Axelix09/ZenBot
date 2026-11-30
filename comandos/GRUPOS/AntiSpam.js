@@ -87,7 +87,7 @@ function resetWarnings(jid) {
 
 export default new ZenCommand('antispam')
   .addAlias('spam', 'spamfilter')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

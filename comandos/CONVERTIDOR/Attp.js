@@ -50,7 +50,7 @@ async function generateWithFFmpeg(text) {
 
 export default new ZenCommand('attp')
   .addAlias('atextpng', 'textgif')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Convertidores')
   .requireRegistration()
   .setUsage('<texto>')

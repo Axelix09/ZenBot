@@ -27,7 +27,7 @@ const cacheDel = (jid, id) => antideleteCache.delete(`${jid}-${id}`);
 
 export default new ZenCommand('antidelete')
   .addAlias('antidel')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

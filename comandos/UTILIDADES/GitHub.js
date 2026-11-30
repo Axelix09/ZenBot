@@ -5,7 +5,7 @@ import axios from 'axios';
 
 export default new ZenCommand('github')
   .addAlias('popgithub')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('tools')
   .requireRegistration()
   .setUsage('<usuario>')

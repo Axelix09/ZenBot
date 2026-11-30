@@ -33,7 +33,7 @@ const formatTime = (ms) => {
 
 export default new ZenCommand('einfo')
   .addAlias('cooldowns', 'tiempos', 'cd', 'miscd')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Economía')
   .requireRegistration()
   .onExecute(async (ctx) => {

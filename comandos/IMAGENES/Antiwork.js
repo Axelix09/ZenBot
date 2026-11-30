@@ -54,7 +54,7 @@ async function fetchRandomImage() {
 }
 
 export default new ZenCommand('antiwork')
-  .setCooldown(4)
+  .setCooldown(3)
   .setCategory('imagenes')
   .requireRegistration()
   .onExecute(async (ctx) => {

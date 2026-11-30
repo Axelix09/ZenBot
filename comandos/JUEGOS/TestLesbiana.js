@@ -78,7 +78,7 @@ function generarPreguntasUnicas(sesion, total = 22) {
 
 export default new ZenCommand('testlesbiana')
   .addAlias('soylesbiana', 'tortatest')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Juegos')
   .requireRegistration()
   .onExecute(async (ctx) => {

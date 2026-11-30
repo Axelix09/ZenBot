@@ -26,7 +26,7 @@ const findQuoted = (message) => {
 
 export default new ZenCommand('sticker')
   .addAlias('s', 'stiker', 'stic', 'figurinha')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('convertidores')
   .requireRegistration()
   .onExecute(async (ctx) => {

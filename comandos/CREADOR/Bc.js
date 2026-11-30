@@ -4,7 +4,7 @@ import { UserModel } from '../../lib/database/adapter.js';
 
 export default new ZenCommand('broadcast')
   .addAlias('bc', 'anuncio', 'global')
-  .setCooldown(30)
+  .setCooldown(20)
   .setCategory('Owner')
   .requireOwner()
   .setUsage('<mensaje>')

@@ -160,7 +160,7 @@ const registrationGuide = (prefix, reason = '') => [
 
 export default new ZenCommand('registro')
   .addAlias('register', 'reg')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('registro')
   .setUsage('<nombre, edad, género> | <nombre.edad.género> | <nombre edad género>')
   .onExecute(async (ctx) => {

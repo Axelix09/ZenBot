@@ -95,7 +95,7 @@ async function runEmojiSticker(ctx, text, userName) {
 
 export default new ZenCommand('emojimix')
   .addAlias('emojicombine', 'emojimixar', 'emojimix2', 'emojicombine2', 'emojimixar2', 'emojisticker', 'emojianim', 'stickeremoji')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('convertidores')
   .requireRegistration()
   .setUsage('<emoji+emoji>')

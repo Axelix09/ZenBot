@@ -47,7 +47,7 @@ function letrasRestantes(p) {
 
 export default new ZenCommand('ahorcado')
   .addAlias('ah', 'hangman', 'forca')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Juegos')
   .requireRegistration()
   .onExecute(async (ctx) => {

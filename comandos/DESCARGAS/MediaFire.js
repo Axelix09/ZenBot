@@ -145,7 +145,7 @@ async function resolveMediafire(url) {
 
 export default new ZenCommand('mediafire')
   .addAlias('mf', 'mfire', 'mediafiredl')
-  .setCooldown(15)
+  .setCooldown(10)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<link>')

@@ -30,7 +30,7 @@ async function fetchRepo(owner, repo) {
 
 export default new ZenCommand('gitclone')
   .addAlias('git', 'repositorio', 'repo', 'gitc')
-  .setCooldown(20)
+  .setCooldown(12)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<link>')

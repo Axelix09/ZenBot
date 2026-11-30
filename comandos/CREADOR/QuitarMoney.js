@@ -24,7 +24,7 @@ function parseParams(ctx) {
 
 export default new ZenCommand('removeuser')
   .addAlias('quitaruser', 'restaruser', 'quitarkogen', 'quitarzen', 'quitarlux')
-  .setCooldown(2)
+  .setCooldown(1)
   .setCategory('Owner')
   .requireOwner()
   .setUsage('[mención|responder|auto] <zen|kogen|lux> <cantidad|all>')

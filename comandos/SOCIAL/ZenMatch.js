@@ -5,7 +5,7 @@ import { getDefaultAgeRange, buscarSiguientePerfil } from '../../lib/database/ze
 
 export default new ZenCommand('zenmatch')
   .addAlias('match', 'tinder', 'citas', 'matchexplorar')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Social')
   .requireRegistration()
   .onExecute(async (ctx) => {

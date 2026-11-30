@@ -74,7 +74,7 @@ const CAPTION = `『 👅 』 *PUSSY LICK*\n\n> *{name1}* le come el coño a *{n
 
 export default new ZenCommand('chuparpussy')
   .addAlias('pussylick', 'chuparcoño', 'lamerpussy', 'nsfwpussy', 'xxxpussy')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Nsfw')
   .setNSFW()
   .requireRegistration()

@@ -8,7 +8,7 @@ function extractDigits(str = '') {
 
 export default new ZenCommand('ban')
   .addAlias('kick', 'echar', 'expulsar')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

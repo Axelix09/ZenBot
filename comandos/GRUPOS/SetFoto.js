@@ -3,7 +3,7 @@ import { sharp } from '../../lib/media/imaging.js';
 
 export default new ZenCommand('fotog')
   .addAlias('setfoto', 'groupfoto')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

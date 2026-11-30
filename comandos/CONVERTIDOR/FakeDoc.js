@@ -3,7 +3,7 @@ import { ZenConfig } from '../../zen.config.js';
 
 export default new ZenCommand('fakedoc')
   .addAlias('fdoc', 'falso')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('convertidores')
   .requireRegistration()
   .setUsage('<nombre> <tamaño> <formato>')

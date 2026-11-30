@@ -2,7 +2,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 
 export default new ZenCommand('link')
   .addAlias('invitar', 'invite')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

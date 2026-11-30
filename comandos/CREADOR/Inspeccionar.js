@@ -4,7 +4,7 @@ import { resolveTargetJid, findRegisteredUser } from '../../lib/core/targetResol
 
 export default new ZenCommand('inspect')
   .addAlias('userinfo', 'getuser')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Owner')
   .requireOwner()
   .setUsage('@usuario')

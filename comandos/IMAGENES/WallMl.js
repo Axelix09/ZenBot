@@ -55,7 +55,7 @@ async function fetchRandomImage() {
 
 export default new ZenCommand('wallml')
   .addAlias('mlwall', 'wallpaperml')
-  .setCooldown(4)
+  .setCooldown(3)
   .setCategory('imagenes')
   .requireRegistration()
   .onExecute(async (ctx) => {

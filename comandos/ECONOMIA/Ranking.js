@@ -5,7 +5,7 @@ import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
 
 export default new ZenCommand('ranking')
   .addAlias('ricos', 'leaderboard', 'millonarios')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('General')
   .requireRegistration()
   .onExecute(async (ctx) => {

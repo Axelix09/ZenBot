@@ -112,7 +112,7 @@ async function nextRound(sock, session) {
 
 export default new ZenCommand('bandera')
   .addAlias('pais', 'adivinabandera', 'flags')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Juegos')
   .setUsage('[facil | medio | dificil | extremo | stop]')
   .onExecute(async (ctx) => {

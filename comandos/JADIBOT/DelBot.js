@@ -8,7 +8,7 @@ const sessionExists = (numero) => fs.existsSync(path.resolve('ZenSessions', 'sub
 
 export default new ZenCommand('delbot')
   .addAlias('borrarbot')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('jadibot')
   .onExecute(async (ctx) => {
     const sender = requesterNumber(ctx);

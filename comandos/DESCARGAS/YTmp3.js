@@ -46,7 +46,7 @@ async function downloadYoutube(videoId, type, outputPath) {
 
 export default new ZenCommand('ytmp3')
   .addAlias('yta', 'ytaudio', 'ytmp3dl')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<link|texto>')

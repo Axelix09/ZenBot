@@ -5,7 +5,7 @@ import path from 'path';
 
 export default new ZenCommand('cleansession')
   .addAlias('ds', 'limpiar', 'purga')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Owner')
   .requireOwner()
   .setUsage('[--force]')

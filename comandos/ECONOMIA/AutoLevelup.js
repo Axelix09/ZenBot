@@ -4,7 +4,7 @@ import { ZenConfig } from '../../zen.config.js';
 
 export default new ZenCommand('autolevelup')
   .addAlias('levelnotif', 'notiflevel', 'desactivarnivel')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('economia')
   .requireRegistration()
   .setUsage('on|off')

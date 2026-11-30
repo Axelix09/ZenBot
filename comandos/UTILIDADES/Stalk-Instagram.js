@@ -5,7 +5,7 @@ import { igStalk } from '../../lib/scraping/instagram.js';
 
 export default new ZenCommand('igstalk')
   .addAlias('instagramstalk')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('tools')
   .requireRegistration()
   .setUsage('<usuario>')

@@ -5,7 +5,7 @@ import { tiktokStalk } from '../../lib/services/lux.js';
 
 export default new ZenCommand('tiktokstalk')
   .addAlias('ttstalk', 'tkstal')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('tools')
   .requireRegistration()
   .setUsage('<usuario>')

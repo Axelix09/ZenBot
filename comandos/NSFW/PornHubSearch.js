@@ -36,7 +36,7 @@ function buildListMsg(query, results) {
 
 export default new ZenCommand('phsearch')
   .addAlias('phs', 'pornhubsearch')
-  .setCooldown(8)
+  .setCooldown(5)
   .setCategory('Nsfw')
   .setNSFW()
   .requireGroup()

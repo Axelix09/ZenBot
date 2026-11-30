@@ -8,7 +8,7 @@ const perLevelText = (spec) => `${spec.text(bonusPercent(spec.perLevel))} por ni
 
 export default new ZenCommand('especializar')
   .addAlias('specialize', 'especialidad')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Economía')
   .requireRegistration()
   .setUsage('<tipo>')

@@ -117,7 +117,7 @@ async function generateWelcomeVideo(userName, userId) {
 
 export default new ZenCommand('welcome')
   .addAlias('bienvenida', 'setwelcome', 'wel')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

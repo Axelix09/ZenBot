@@ -11,7 +11,7 @@ const comandosDir = path.join(__dirname, '..');
 
 export default new ZenCommand('plugin')
   .addAlias('plugins', 'comandosadmin')
-  .setCooldown(2)
+  .setCooldown(1)
   .setCategory('Owner')
   .requireOwner()
   .setUsage('<list|info|create|delete|get|send|reload|rename|move>')
@@ -242,7 +242,7 @@ export default new ZenCommand('plugin')
             return ctx.reply(`『 ⚠️ 』 *PLUGIN YA EXISTE*\n\n> ${name}.js ya existe en ${category} 😅`);
           }
 
-          const template = `import { ZenCommand } from '../../lib/core/factory.js';\nimport { ZenConfig } from '../../zen.config.js';\n\nexport default new ZenCommand('${name}')\n  .addAlias('${name}2')\n  .setCooldown(5)\n  .setCategory('${category.toUpperCase()}')\n  .requireRegistration()\n  .setUsage('<texto>')\n  .onExecute(async (ctx) => {\n    const [text] = ctx.args;\n    const prefix = ZenConfig.prefix;\n\n    if (!text) {\n      await ctx.react('⚠️');\n      return ctx.reply(\n        \`『 ⚠️ 』 *TEXTO REQUERIDO*\\n\\n\` +\n        \`> Eso no me cierra 😵‍💫\n> Usá: *\${prefix}${name} [texto]*\\n\` +\n        \`> _Ejemplo: \${prefix}${name} Hola_\`\n      );\n    }\n\n    await ctx.react('✅');\n    return ctx.reply(\`『 ✅ 』 *${name.toUpperCase()}*\\n\\n> Tu texto: \${text}\`);\n  });\n`;
+          const template = `import { ZenCommand } from '../../lib/core/factory.js';\nimport { ZenConfig } from '../../zen.config.js';\n\nexport default new ZenCommand('${name}')\n  .addAlias('${name}2')\n  .setCooldown(3)\n  .setCategory('${category.toUpperCase()}')\n  .requireRegistration()\n  .setUsage('<texto>')\n  .onExecute(async (ctx) => {\n    const [text] = ctx.args;\n    const prefix = ZenConfig.prefix;\n\n    if (!text) {\n      await ctx.react('⚠️');\n      return ctx.reply(\n        \`『 ⚠️ 』 *TEXTO REQUERIDO*\\n\\n\` +\n        \`> Eso no me cierra 😵‍💫\n> Usá: *\${prefix}${name} [texto]*\\n\` +\n        \`> _Ejemplo: \${prefix}${name} Hola_\`\n      );\n    }\n\n    await ctx.react('✅');\n    return ctx.reply(\`『 ✅ 』 *${name.toUpperCase()}*\\n\\n> Tu texto: \${text}\`);\n  });\n`;
 
           fs.writeFileSync(pluginPath, template, 'utf8');
           await ctx.react('✅');

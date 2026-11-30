@@ -89,7 +89,7 @@ const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 export default new ZenCommand('penetrar')
   .addAlias('penetrado')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Nsfw')
   .setNSFW()
   .requireRegistration()

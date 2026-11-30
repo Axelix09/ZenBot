@@ -6,7 +6,7 @@ import { findQuoted, unwrap } from '../../lib/media/quotedMedia.js';
 
 export default new ZenCommand('wm')
   .addAlias('take', 'watermark', 'stickerinfo', 'setwm')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('convertidores')
   .requireRegistration()
   .setUsage('<pack | autor>')

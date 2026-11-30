@@ -7,7 +7,7 @@ const coin = ZenConfig.currencies.zencoins.emoji;
 
 export default new ZenCommand('portafolio')
   .addAlias('portfolio', 'misinversiones')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Economía')
   .requireRegistration()
   .onExecute(async (ctx) => {

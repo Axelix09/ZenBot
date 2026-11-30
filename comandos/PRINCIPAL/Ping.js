@@ -57,7 +57,7 @@ function generatePingDashboard(latency, mem, uptime, totalUsers, totalGroups, to
 
 export default new ZenCommand('ping')
   .addAlias('pulso', 'estado')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('tools')
   .onExecute(async (ctx) => {
     const start = performance.now();

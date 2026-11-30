@@ -165,7 +165,7 @@ const isTextResponse = (contentType, ext) => {
 };
 
 export default new ZenCommand('get')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('tools')
   .requireRegistration()
   .setUsage('<url>')

@@ -74,7 +74,7 @@ const CAPTION = `『 💦 』 *LECHADA*\n\n> *{name1}* se corre encima de *{name
 
 export default new ZenCommand('cum')
   .addAlias('lechear', 'correrse', 'nsfwcum', 'xxxcum')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Nsfw')
   .setNSFW()
   .requireRegistration()

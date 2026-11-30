@@ -62,7 +62,7 @@ const rnd = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 export default new ZenCommand('edad')
   .addAlias('age', 'idade', 'nacimiento', 'cumpleaños')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Juegos')
   .requireRegistration()
   .setUsage('<DD/MM/AAAA>')

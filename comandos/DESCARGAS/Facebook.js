@@ -26,7 +26,7 @@ async function resolveFacebook(url) {
 
 export default new ZenCommand('fbdl')
   .addAlias('fb', 'facebook', 'facebookdl')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<link>')

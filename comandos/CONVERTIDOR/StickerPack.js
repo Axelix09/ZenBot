@@ -42,7 +42,7 @@ const enviarSueltos = async (ctx, stickers) => {
 
 export default new ZenCommand('pack')
   .addAlias('packsticker', 'stickerpack', 'paquete')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('convertidores')
   .setUsage('pack Nombre | Autor (respondé a un sticker, imagen, video o álbum)')
   .requireRegistration()

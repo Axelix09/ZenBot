@@ -16,7 +16,7 @@ const traducir = async (texto) => {
 
 export default new ZenCommand('manhwa')
   .addAlias('manga')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('anime')
   .requireRegistration()
   .setUsage('<nombre>')

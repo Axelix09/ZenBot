@@ -5,7 +5,7 @@ import { getMarket, describeImpacts, timeLeft, trendEmoji } from '../../lib/game
 
 export default new ZenCommand('noticias')
   .addAlias('news', 'marketnews')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Economía')
   .requireRegistration()
   .onExecute(async (ctx) => {

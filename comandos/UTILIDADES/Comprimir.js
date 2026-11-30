@@ -4,7 +4,7 @@ import { upload } from '@axel-dev09/zen-dl';
 
 export default new ZenCommand('comprimir')
   .addAlias('compress')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('tools')
   .requireRegistration()
   .onExecute(async (ctx) => {

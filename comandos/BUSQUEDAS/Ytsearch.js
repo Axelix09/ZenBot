@@ -10,7 +10,7 @@ function extractVideoId(input) {
 
 export default new ZenCommand('ytsearch')
   .addAlias('yts', 'ytbuscar', 'youtubesearch')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Búsquedas')
   .requireRegistration()
   .setUsage('<texto>')

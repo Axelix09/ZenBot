@@ -74,7 +74,7 @@ const CAPTION = `『 🔥 』 *SEXO*\n\n> *{name1}* se folla a *{name2}* hasta d
 
 export default new ZenCommand('sexo')
   .addAlias('sex', 'follar', 'nsfwsexo', 'xxxsexo')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Nsfw')
   .setNSFW()
   .requireRegistration()

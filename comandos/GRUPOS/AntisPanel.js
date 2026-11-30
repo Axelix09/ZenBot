@@ -15,7 +15,7 @@ const CONFIGS = [
 
 export default new ZenCommand('antis')
   .addAlias('panel')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('group')
   .requireGroup()
   .requireAdmin()

@@ -13,7 +13,7 @@ const BLACKSMITH_CATALOG_IMAGE = PICKAXE_CATALOG_IMAGE;
 
 export default new ZenCommand('picos')
   .addAlias('herrería', 'herrera', 'pico', 'pickaxe', 'upgrade-pico')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Economía')
   .requireRegistration()
   .setUsage('<comprar|equipar> <pico>')

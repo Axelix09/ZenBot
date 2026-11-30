@@ -4,7 +4,7 @@ import { sendAlbum } from '../../lib/messaging/album.js';
 
 export default new ZenCommand('gif')
   .addAlias('buscargif', 'tenorgif')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Busquedas')
   .requireRegistration()
   .setUsage('<búsqueda>')

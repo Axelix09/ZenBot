@@ -129,7 +129,7 @@ async function generateProfileImage(user, avatarUrl, partnerName, titleName) {
 
 export default new ZenCommand('verperfil')
   .addAlias('perfil', 'profile', 'vp')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Perfil')
   .requireRegistration()
   .setUsage('[@usuario|Z-XXXXXXXX]')

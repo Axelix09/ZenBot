@@ -8,7 +8,7 @@ const LIMIT = 40 * 1024 * 1024;
 
 export default new ZenCommand('pene')
   .addAlias('dick', 'penealeatorio', 'randompene')
-  .setCooldown(8)
+  .setCooldown(5)
   .setCategory('Nsfw')
   .setNSFW()
   .requireGroup()

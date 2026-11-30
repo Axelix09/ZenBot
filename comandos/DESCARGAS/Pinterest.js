@@ -11,7 +11,7 @@ import { pinvid } from '../../lib/services/lux.js';
 
 export default new ZenCommand('pinvid')
   .addAlias('pin2')
-  .setCooldown(10)
+  .setCooldown(7)
   .setCategory('Descargas')
   .requireRegistration()
   .setUsage('<link>')

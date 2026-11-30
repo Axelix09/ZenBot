@@ -144,7 +144,7 @@ const normalizar = (text) =>
 
 export default new ZenCommand('top5')
   .addAlias('topcinco', 'top')
-  .setCooldown(8)
+  .setCooldown(5)
   .setCategory('Juegos')
   .requireGroup()
   .setUsage('<categoria>')

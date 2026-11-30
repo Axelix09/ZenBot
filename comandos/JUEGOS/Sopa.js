@@ -137,7 +137,7 @@ function ayuda(prefix) {
 
 export default new ZenCommand('sopa')
   .addAlias('letras', 'sopadeletras')
-  .setCooldown(5)
+  .setCooldown(3)
   .setCategory('Juegos')
   .requireRegistration()
   .setUsage('[facil | medio | dificil]')
@@ -175,7 +175,7 @@ export default new ZenCommand('sopa')
 
 export const cmdSopaPista = new ZenCommand('sopapista')
   .addAlias('pistasopa')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Juegos')
   .requireRegistration()
   .onExecute(async (ctx) => {
@@ -191,7 +191,7 @@ export const cmdSopaPista = new ZenCommand('sopapista')
 
 export const cmdSopaFin = new ZenCommand('sopafin')
   .addAlias('nuevasopa', 'rendirsopa')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Juegos')
   .requireRegistration()
   .onExecute(async (ctx) => {

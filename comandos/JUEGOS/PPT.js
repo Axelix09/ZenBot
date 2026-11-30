@@ -15,7 +15,7 @@ function ganador(a, b) {
 
 export default new ZenCommand('ppt')
   .addAlias('rps', 'jkp', 'piedrapapeltijera')
-  .setCooldown(3)
+  .setCooldown(2)
   .setCategory('Juegos')
   .requireRegistration()
   .setUsage('ia|@usuario [apuesta]')
