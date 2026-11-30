@@ -14,7 +14,7 @@ import { compressAudio } from '../../lib/media/audio-transcode.js';
 
 const DL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
-async function streamToFile(url, outputPath) {
+async function streamToFile(url, outputPath, extraHeaders = {}) {
   const response = await axios({
     url,
     method: 'GET',
@@ -33,7 +33,7 @@ async function downloadYoutube(videoId, type, outputPath) {
   try {
     const media = await cnvConvert({ link, format: type === 'audio' ? 'mp3' : 'mp4' });
     if (!media?.url) throw new Error('CNV no devolvió una URL');
-    await streamToFile(media.url, outputPath);
+    await streamToFile(media.url, outputPath, media.downloadHeaders);
     console.log(`[ytmp3] CNV respondió con ${media.provider || 'proveedor desconocido'}.`);
     return { title: media.title, source: 'cnv' };
   } catch (error) {
