@@ -1,9 +1,8 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { downloadMediaBuffer, stickerFromBuffer } from '../../lib/media/sticker.js';
-import { audioOpusDesdeMedia, DURACION_MAXIMA, sendStickerWithAudio, soportaStickerConAudio } from '../../lib/media/audioSticker.js';
+import { audioOpusDesdeMedia, esWebpAnimado, DURACION_MAXIMA, sendStickerWithAudio, soportaStickerConAudio } from '../../lib/media/audioSticker.js';
+import { findQuoted, tipoDe, tipoMedia, unwrap, VISUALES } from '../../lib/media/quotedMedia.js';
 
-const MEDIA_KEYS = ['videoMessage', 'stickerMessage', 'audioMessage', 'imageMessage'];
-const VISUALES = new Set(['stickerMessage', 'imageMessage']);
 const OPERACION_TIMEOUT_MS = 45000;
 
 const conTiempoLimite = (promesa, nombre) => Promise.race([
@@ -13,30 +12,6 @@ const conTiempoLimite = (promesa, nombre) => Promise.race([
     OPERACION_TIMEOUT_MS
   ))
 ]);
-
-const unwrap = (message) => {
-  let current = message;
-  for (let i = 0; i < 5 && current; i++) {
-    const wrapper = ['ephemeralMessage', 'viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension', 'documentWithCaptionMessage']
-      .find((key) => current[key]?.message);
-    if (!wrapper) break;
-    current = current[wrapper].message;
-  }
-  return current || {};
-};
-
-const findQuoted = (message) => {
-  const unwrapped = unwrap(message);
-  for (const value of Object.values(unwrapped)) {
-    if (value && typeof value === 'object' && value.contextInfo?.quotedMessage) {
-      return value.contextInfo.quotedMessage;
-    }
-  }
-  return null;
-};
-
-const tipoDe = (fuente) => MEDIA_KEYS.find((clave) => fuente?.[clave]) || null;
-const tipoMedia = (tipo) => tipo.replace('Message', '').toLowerCase();
 
 export default new ZenCommand('sa')
   .addAlias('saudio', 'figusonido', 'stickeraudio')
@@ -123,9 +98,13 @@ export default new ZenCommand('sa')
     };
 
     try {
-      const origen = await descargar(fuenteVisual);
-      const bufferAudio = fuenteSonido === fuenteVisual ? origen : await descargar(fuenteSonido);
+      const [origen, otroAudio] = await Promise.all([
+        descargar(fuenteVisual),
+        fuenteSonido === fuenteVisual ? Promise.resolve(null) : descargar(fuenteSonido)
+      ]);
+      const bufferAudio = otroAudio || origen;
 
+      const esAnimado = fuenteVisual.tipo === 'videoMessage' || esWebpAnimado(origen);
       const sticker = fuenteVisual.tipo === 'stickerMessage'
         ? origen
         : await conTiempoLimite(
@@ -133,7 +112,7 @@ export default new ZenCommand('sa')
           'La conversión del sticker'
         );
 
-      const audio = await conTiempoLimite(
+      const { audio, duracion } = await conTiempoLimite(
         audioOpusDesdeMedia(bufferAudio, { ext: fuenteSonido.tipo === 'audioMessage' ? '.ogg' : '.mp4' }),
         'La conversión del audio'
       );
@@ -141,7 +120,8 @@ export default new ZenCommand('sa')
       await conTiempoLimite(sendStickerWithAudio(ctx.sock, ctx.chat, {
         sticker,
         audio,
-        animated: fuenteVisual.tipo === 'videoMessage',
+        animated: esAnimado,
+        seconds: duracion,
         quoted: ctx.rawMsg,
         contextInfo: { mentionedJid: [ctx.sender] }
       }), 'El envío del sticker');
