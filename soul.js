@@ -53,6 +53,15 @@ const subBotPrefs = (sock) => {
   return numero ? getSubBotSettings(numero) : null;
 };
 
+// En modo privado el sub-bot solo atiende a su dueño: el número vinculado.
+const isOwnerSender = (sock, ctx) => {
+  if (ctx?.fromMe) return true;
+  const owner = String(sock?.subbotNumber || '').replace(/\D/g, '');
+  if (!owner) return false;
+  const sender = String(ctx?.sender || ctx?.senderAlt || '').split('@')[0].replace(/\D/g, '');
+  return Boolean(sender) && sender === owner;
+};
+
 const cleanCommandName = (cmdName) => {
   return (cmdName || '')
     .toLowerCase()
@@ -127,6 +136,13 @@ class ZenSoul {
   }
 
   async handleGroupEvent(sock, event) {
+    const prefs = subBotPrefs(sock);
+    if (prefs?.mode === 'private') {
+      const author = String(event.author || event.participants?.[0]?.id || '').split('@')[0].replace(/\D/g, '');
+      const owner = String(sock?.subbotNumber || '').replace(/\D/g, '');
+      if (!author || author !== owner) return;
+    }
+
     let ctx;
     try {
       const author = event.author || event.participants?.[0]?.id;
@@ -157,6 +173,9 @@ class ZenSoul {
   async handleMessage(sock, msg) {
     const ctx = new CommandContext(sock, msg, [], '');
 
+    const prefs = subBotPrefs(sock);
+    if (prefs?.mode === 'private' && !isOwnerSender(sock, ctx)) return;
+
     for (const listener of this.listeners) {
       try {
         await listener(msg, sock, ctx);
@@ -184,7 +203,6 @@ class ZenSoul {
 
     if (!body) body = getMessageCommandText(parsed);
 
-    const prefs = subBotPrefs(sock);
     const prefixes = prefs?.prefix ? [prefs.prefix, ZenConfig.prefix] : [ZenConfig.prefix];
     const activePrefix = prefixes.find((candidate) => body.startsWith(candidate));
 
