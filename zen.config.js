@@ -50,3 +50,28 @@ export const ZenConfig = {
     welcome: '✨'
   }
 };
+// Los valores de zen.config.local.js (si existe) pisan estos por defecto.
+// Ese archivo no vive en el repo ni en las actualizaciones: poné ahí tu
+// configuración personal (ownerNumbers, botPhoneNumber, etc.).
+const LOCAL_CONFIG = join(process.cwd(), 'zen.config.local.js');
+
+const deepMerge = (base, extra) => {
+  for (const [key, value] of Object.entries(extra ?? {})) {
+    if (value && typeof value === 'object' && !Array.isArray(value) && base[key] && typeof base[key] === 'object' && !Array.isArray(base[key])) {
+      deepMerge(base[key], value);
+    } else {
+      base[key] = value;
+    }
+  }
+  return base;
+};
+
+if (fs.existsSync(LOCAL_CONFIG)) {
+  try {
+    const local = await import(`file://${LOCAL_CONFIG}?t=${Date.now()}`);
+    deepMerge(ZenConfig, local.ZenConfig ?? local.default ?? local);
+    console.log('[config] Configuración local aplicada desde zen.config.local.js');
+  } catch (error) {
+    console.warn(`[config] zen.config.local.js tiene errores y se ignora: ${error?.message || error}`);
+  }
+}
