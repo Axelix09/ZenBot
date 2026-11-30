@@ -12,6 +12,7 @@ import { checkTitles, getTitleById } from './lib/game/titles.js';
 import { notifListener } from './lib/messaging/notif-listener.js';
 import { checkSpam, SPAM_LIMIT } from './lib/runtime/antispam-bot.js';
 import { getSubBotSettings } from './lib/runtime/subbot-settings.js';
+import { recordSubBotMessage, recordSubBotCommand } from './lib/runtime/subbot-stats.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -175,6 +176,8 @@ class ZenSoul {
 
     const prefs = subBotPrefs(sock);
     if (prefs?.mode === 'private' && !isOwnerSender(sock, ctx)) return;
+
+    if (sock?.subbotNumber) recordSubBotMessage(sock.subbotNumber);
 
     for (const listener of this.listeners) {
       try {
@@ -350,6 +353,8 @@ class ZenSoul {
         ctx._selfUser = null;
         return this.executeCommand(command, ctx, commandName, msg);
       });
+
+    if (sock?.subbotNumber) recordSubBotCommand(sock.subbotNumber, command.name);
 
     lockKeys.forEach(k => this.queues.set(k, task));
     task.finally(() => {

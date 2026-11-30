@@ -42,6 +42,7 @@
         <button class="nav-item" data-view="resources">Recursos</button>
         <button class="nav-item" data-view="settings">Configuración</button>
         <button class="nav-item" data-view="logs">Registros</button>
+        <button class="nav-item" data-view="suggestions">Sugerencias</button>
       </nav>
       <div class="sidebar-foot">
         <span class="dot" id="health-dot"></span>
@@ -210,6 +211,22 @@
         <div class="card">
           <h2>Errores de instancias</h2>
           <div id="errors-list" class="stack"></div>
+        </div>
+      </section>
+
+      <section class="view hidden" id="view-suggestions">
+        <div class="card">
+          <div class="row between">
+            <h2>Sugerencias de sub-bots</h2>
+            <button class="btn ghost small" id="mark-read">Marcar todas leídas</button>
+          </div>
+          <p class="muted" id="suggestions-unread"></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fecha</th><th>Número</th><th>Sugerencia</th><th>Estado</th></tr></thead>
+              <tbody id="suggestions-body"></tbody>
+            </table>
+          </div>
         </div>
       </section>
     </main>
