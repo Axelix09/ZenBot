@@ -13,6 +13,7 @@ import { notifListener } from './lib/messaging/notif-listener.js';
 import { checkSpam, SPAM_LIMIT } from './lib/runtime/antispam-bot.js';
 import { getSubBotSettings } from './lib/runtime/subbot-settings.js';
 import { recordSubBotMessage, recordSubBotCommand } from './lib/runtime/subbot-stats.js';
+import { runWithBotBranding } from './lib/runtime/zen-branding.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -137,6 +138,10 @@ class ZenSoul {
   }
 
   async handleGroupEvent(sock, event) {
+    return runWithBotBranding(sock?.subbotNumber || null, () => this._handleGroupEvent(sock, event));
+  }
+
+  async _handleGroupEvent(sock, event) {
     const prefs = subBotPrefs(sock);
     if (prefs?.mode === 'private') {
       const author = String(event.author || event.participants?.[0]?.id || '').split('@')[0].replace(/\D/g, '');
@@ -172,6 +177,10 @@ class ZenSoul {
   }
 
   async handleMessage(sock, msg) {
+    return runWithBotBranding(sock?.subbotNumber || null, () => this._handleMessage(sock, msg));
+  }
+
+  async _handleMessage(sock, msg) {
     const ctx = new CommandContext(sock, msg, [], '');
 
     const prefs = subBotPrefs(sock);
