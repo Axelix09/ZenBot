@@ -33,6 +33,6 @@ const executeCode = (ctx) => handleCodeCommand(ctx, {
 
 export default new ZenCommand('code')
   .setCooldown(8)
-  .setCategory('principal')
+  .setCategory('jadibot')
   .setUsage('[número, solo propietario]')
   .onExecute(executeCode);
