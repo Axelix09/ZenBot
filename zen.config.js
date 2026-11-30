@@ -1,5 +1,28 @@
 import fs from 'fs';
 import { join } from 'path';
+import { currentBotNumber } from './lib/runtime/zen-branding.js';
+import { getSubBotSettings } from './lib/runtime/subbot-settings.js';
+
+// Resuelve un valor personalizado del sub-bot que esta procesando el mensaje
+// actual; si no hay sub-bot o el campo esta vacio, usa el valor global.
+const subSettings = () => {
+  try {
+    const numero = currentBotNumber();
+    return numero ? getSubBotSettings(numero) : null;
+  } catch {
+    return null;
+  }
+};
+const subValue = (value, fallback) =>
+  value === undefined || value === null || value === '' ? fallback : value;
+const subCurrency = (key, fallback) => {
+  const settings = subSettings();
+  const custom = settings?.currencies?.[key];
+  return {
+    name: subValue(custom?.name, fallback.name),
+    emoji: subValue(custom?.emoji, fallback.emoji)
+  };
+};
 
 const GLOBAL_TMP = join(process.cwd(), 'tmp');
 fs.mkdirSync(GLOBAL_TMP, { recursive: true });
@@ -15,9 +38,9 @@ export const ZenConfig = {
   ownerNumbers: [], // Configurá acá los números autorizados.
   botPhoneNumber: '', // Vacío para pedir el número al iniciar.
   publicBotMode: true,
-  newsletterJid: '120363403631501323@newsletter',
-  newsletterName: 'Canal ZenBot ✦',
-  channelUrl: 'https://whatsapp.com/channel/0029Vb6OR9O2v1IvoXO5oT2c',
+  get newsletterJid() { return subValue(subSettings()?.newsletterJid, '120363403631501323@newsletter'); },
+  get newsletterName() { return subValue(subSettings()?.channelName, 'Canal ZenBot ✦'); },
+  get channelUrl() { return subValue(subSettings()?.channelUrl, 'https://whatsapp.com/channel/0029Vb6OR9O2v1IvoXO5oT2c'); },
   
   subbotLimit: 15,
 
@@ -30,9 +53,9 @@ export const ZenConfig = {
   devMode: true,
 
   currencies: {
-    zencoins: { name: 'ZenCoins', emoji: '⌬' },
-    kogen: { name: 'Kōgen', emoji: '✦' },
-    lux: { name: 'Lux', emoji: '✵' }
+    get zencoins() { return subCurrency('zencoins', { name: 'ZenCoins', emoji: '⌬' }); },
+    get kogen() { return subCurrency('kogen', { name: 'Kōgen', emoji: '✦' }); },
+    get lux() { return subCurrency('lux', { name: 'Lux', emoji: '✵' }); }
   },
 
   emojis: {
