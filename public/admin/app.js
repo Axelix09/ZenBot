@@ -68,8 +68,6 @@ const banner = (message) => {
   box.classList.remove('hidden');
 };
 
-/* ------------------------------------------------------------ toasts */
-
 const toast = (message, tone = 'ok') => {
   const box = document.createElement('div');
   box.className = `toast ${tone}`;
@@ -77,8 +75,6 @@ const toast = (message, tone = 'ok') => {
   $('toasts').append(box);
   setTimeout(() => box.remove(), tone === 'err' ? 6000 : 3200);
 };
-
-/* ------------------------------------------------------------ modal */
 
 let modalResolve = null;
 
@@ -105,8 +101,6 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !$('modal-overlay').classList.contains('hidden')) closeModal(false);
 });
 
-/* ------------------------------------------------------------ api */
-
 const api = async (path, { method = 'GET', body } = {}) => {
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
@@ -128,8 +122,6 @@ const api = async (path, { method = 'GET', body } = {}) => {
   }
   return data;
 };
-
-/* ------------------------------------------------------------ auth */
 
 const showLogin = () => {
   $('login').classList.remove('hidden');
@@ -189,8 +181,6 @@ setInterval(() => {
   if (state.token && !document.hidden) checkHealth();
 }, 30000);
 
-/* ------------------------------------------------------------ badge sugerencias */
-
 const updateUnreadBadge = async () => {
   try {
     const data = await api('/api/admin/suggestions');
@@ -200,8 +190,6 @@ const updateUnreadBadge = async () => {
     badge.classList.toggle('hidden', !unread);
   } catch {}
 };
-
-/* ------------------------------------------------------------ overview */
 
 const statCard = (label, value, tone = '', goto = '') =>
   goto
@@ -244,8 +232,6 @@ $('stat-cards').addEventListener('click', (event) => {
   loadView(state.view);
 });
 
-/* ------------------------------------------------------------ acciones */
-
 const ACTION_LABEL = {
   pause: 'Sub-bot pausado.',
   resume: 'Sub-bot reanudado.',
@@ -284,8 +270,6 @@ const runAction = async (path, { method = 'POST', confirm, button, success } = {
     }
   });
 };
-
-/* ------------------------------------------------------------ subbots */
 
 let searchTimer = null;
 
@@ -343,8 +327,6 @@ $('sb-body').addEventListener('click', (event) => {
   return runAction(`/api/admin/subbots/${number}/${action}`, { confirm: confirms[action], button, success: ACTION_LABEL[action] });
 });
 
-/* ------------------------------------------------------------ sessions */
-
 const loadSessions = async () => {
   const data = await api('/api/admin/sessions');
   const body = $('sessions-body');
@@ -377,8 +359,6 @@ $('sessions-body').addEventListener('click', (event) => {
   });
 });
 
-/* ------------------------------------------------------------ forms comunes */
-
 const fillForm = (form, values) => {
   for (const [key, value] of Object.entries(values)) {
     const field = form.elements.namedItem(key);
@@ -396,8 +376,6 @@ const formValues = (form) => {
   }
   return values;
 };
-
-/* ------------------------------------------------------------ limits */
 
 const loadLimits = async () => {
   const data = await api('/api/admin/limits');
@@ -417,8 +395,6 @@ $('limits-form').addEventListener('submit', async (event) => {
     }
   });
 });
-
-/* ------------------------------------------------------------ resources */
 
 const loadResources = async () => {
   const serverBox = $('akirax-server');
@@ -486,8 +462,6 @@ $('load-logs').addEventListener('click', async () => {
   }
 });
 
-/* ------------------------------------------------------------ settings */
-
 const loadSettings = async () => {
   const data = await api('/api/admin/settings');
   fillForm($('settings-form'), data);
@@ -510,8 +484,6 @@ $('settings-form').addEventListener('submit', async (event) => {
   });
 });
 
-/* ------------------------------------------------------------ logs */
-
 const loadLogs = async () => {
   const [audit, errors] = await Promise.all([api('/api/admin/audit?limit=200'), api('/api/admin/errors?limit=50')]);
 
@@ -529,8 +501,6 @@ const loadLogs = async () => {
     ? errors.errors.map((item) => `<div class="item"><span>+${esc(item.number)} · ${fmtDate(item.at)}</span><strong>${esc(item.error)}</strong></div>`).join('')
     : '<p class="muted">Sin errores recientes.</p>';
 };
-
-/* ------------------------------------------------------------ suggestions */
 
 const loadSuggestions = async () => {
   const data = await api('/api/admin/suggestions');
@@ -582,8 +552,6 @@ $('suggestions-list').addEventListener('click', (event) => {
   });
 });
 
-/* ------------------------------------------------------------ views */
-
 const VIEWS = {
   overview: { title: 'Resumen', subtitle: 'Estado real del servidor y de las instancias.', load: loadOverview },
   subbots: { title: 'Sub-bots', subtitle: 'Todas las instancias registradas, con su estado actual.', load: loadSubbots },
@@ -631,8 +599,6 @@ $('refresh').addEventListener('click', () => loadView(state.view));
 setInterval(() => {
   if (state.token && !document.hidden && state.view === 'overview') loadView('overview');
 }, 20000);
-
-/* ------------------------------------------------------------ boot */
 
 if (state.token) showApp();
 else showLogin();

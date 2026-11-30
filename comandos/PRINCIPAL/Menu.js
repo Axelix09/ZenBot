@@ -100,8 +100,6 @@ async function pickWorkingImage(urls = []) {
 
 const READ_MORE = String.fromCharCode(8206).repeat(4000);
 
-// Prioriza la imagen configurada en el panel del sub-bot; si falla o no hay,
-// usa el pool por defecto.
 const pickMenuImage = async (ctx) => {
   const number = ctx?.sock?.subbotNumber;
   if (number) {
@@ -456,8 +454,6 @@ export default new ZenCommand('menu')
     const [sub] = ctx.args;
     let key = sub?.toLowerCase();
 
-    // "menu 3" abre la tercera categoría del listado numerado (mismo orden
-    // que se muestra en el menú y en el modo sin botones).
     if (key && /^\d{1,2}$/.test(key)) {
       const groupDb = await ctx.getGroup();
       const categories = getCategoriesMap(groupDb);

@@ -1,6 +1,3 @@
-// Levanta solo el servicio HTTP interno (panel + API para LuxInfinity),
-// sin conectar el bot principal a WhatsApp. Útil para probar el panel y
-// para operar varias instancias desde un proceso dedicado.
 import 'dotenv/config';
 import { startInternalApi } from '../lib/server/internal-api.js';
 import { adminEnabled } from '../lib/server/admin-auth.js';

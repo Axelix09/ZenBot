@@ -43,7 +43,6 @@ export default new ZenCommand('add')
         targetDigits = '521' + targetDigits.slice(2);
       }
 
-
       let meta;
       try {
         meta = await ctx.sock.groupMetadata(ctx.chat);
@@ -106,7 +105,6 @@ export default new ZenCommand('add')
         const response = await ctx.sock.groups.add(ctx.chat, [canonicalJid]);
         const result = Array.isArray(response) ? response[0] : response;
         const status = String(result?.status || '200');
-
 
         if (status === '200') {
           await ctx.react('🪂');

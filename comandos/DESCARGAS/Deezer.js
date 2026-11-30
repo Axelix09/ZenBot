@@ -163,7 +163,6 @@ export default new ZenCommand('deezer')
         return;
       }
 
-      // 6. BÚSQUEDA GENERAL (Default)
       await ctx.react('🔎');
       const results = await deezerSearch(query, 10);
       

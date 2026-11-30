@@ -28,8 +28,6 @@ function formatSize(bytes) {
   return mb >= 1 ? `${mb.toFixed(1)} MB` : `${(bytes / 1024).toFixed(0)} KB`;
 }
 
-
-
 export default new ZenCommand('gdrive')
   .addAlias('googledrive', 'gdl')
   .setCooldown(15)

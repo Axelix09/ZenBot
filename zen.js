@@ -155,8 +155,6 @@ async function main() {
   startMaintenance();
   startTunnel();
 
-  // El servicio interno es el único que habla con Akirax y el que atiende al
-  // portal y al panel. Sin credenciales configuradas no se expone nada.
   if (process.env.ZENBOT_SERVICE_TOKEN || process.env.ZENBOT_ADMIN_PASSWORD) {
     startInternalApi();
   }
