@@ -9,3 +9,4 @@ lib/database/sqlite/*.db
 coverage/
 *.log
 .DS_Store
+zen.config.local.js
