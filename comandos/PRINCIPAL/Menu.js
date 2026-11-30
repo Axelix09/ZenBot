@@ -393,6 +393,7 @@ async function sendMenuWithPicker(ctx) {
 
   const categoryRows = Object.keys(categories)
     .filter((key) => categories[key].length > 0 && !groupDb?.disabledCategories?.includes(key))
+    .sort()
     .map((key) => {
       const info = CATEGORIA_INFO[key] || { nombre: key.toUpperCase(), emoji: '📦' };
       const cmdCount = categories[key].length;
@@ -453,7 +454,22 @@ export default new ZenCommand('menu')
     await ctx.react('✨');
 
     const [sub] = ctx.args;
-    const key = sub?.toLowerCase();
+    let key = sub?.toLowerCase();
+
+    // "menu 3" abre la tercera categoría del listado numerado (mismo orden
+    // que se muestra en el menú y en el modo sin botones).
+    if (key && /^\d{1,2}$/.test(key)) {
+      const groupDb = await ctx.getGroup();
+      const categories = getCategoriesMap(groupDb);
+      const visibles = Object.keys(categories)
+        .filter((k) => categories[k].length > 0 && !groupDb?.disabledCategories?.includes(k))
+        .sort();
+      const elegida = visibles[Number(key) - 1];
+      if (!elegida) {
+        return ctx.reply(`⚠️ Ese número no corresponde a ninguna categoría. Probá con un número del 1 al ${visibles.length}.`);
+      }
+      key = elegida;
+    }
 
     if (!key) {
       return sendMenuWithPicker(ctx);
