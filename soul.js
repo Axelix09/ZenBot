@@ -47,8 +47,6 @@ const normalizeCategory = (catName) => {
   return manualMap[normalized] || normalized;
 };
 
-// Comandos que un sub-bot no puede bloquear por ajustes propios:
-// sin ellos el dueño no podría ni revisar ni recuperar su instancia.
 const PROTECTED_COMMANDS = new Set(['menu', 'help', 'comandos', 'code', 'serbot', 'bot', 'delbot', 'ping']);
 
 const subBotPrefs = (sock) => {
@@ -56,7 +54,6 @@ const subBotPrefs = (sock) => {
   return numero ? getSubBotSettings(numero) : null;
 };
 
-// En modo privado el sub-bot solo atiende a su dueño: el número vinculado.
 const isOwnerSender = (sock, ctx) => {
   if (ctx?.fromMe) return true;
   const owner = String(sock?.subbotNumber || '').replace(/\D/g, '');
@@ -77,7 +74,6 @@ class ZenSoul {
   constructor() {
     this.commands = new Map();
     this.aliases = new Map();
-    this.queues = new Map();
     this.listeners = [];
     this.groupListeners = [];
   }
@@ -361,27 +357,12 @@ class ZenSoul {
       }
     }
 
-    // Cada usuario tiene su propia cola: un sticker, un audio o una descarga
-    // lenta solo frena las próximas peticiones de ese mismo usuario; el resto
-    // de la gente sigue siendo atendida sin esperar.
-    const lockKeys = [ctx.sender];
-    const previousList = lockKeys.map(k => this.queues.get(k) || Promise.resolve());
-    const task = Promise.all(previousList.map(p => p.catch(() => {})))
-      .then(() => {
-        ctx._selfUser = null;
-        return this.executeCommand(command, ctx, commandName, msg);
-      });
-
     if (sock?.subbotNumber) recordSubBotCommand(sock.subbotNumber, command.name);
 
-    lockKeys.forEach(k => this.queues.set(k, task));
-    task.finally(() => {
-      lockKeys.forEach(k => {
-        if (this.queues.get(k) === task) this.queues.delete(k);
-      });
+    ctx._selfUser = null;
+    this.executeCommand(command, ctx, commandName, msg).catch((error) => {
+      console.error('[executeCommand] Error:', error);
     });
-
-    await task;
   }
 
   async executeCommand(command, ctx, commandName, msg) {

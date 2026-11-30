@@ -1,6 +1,8 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import { addExifWithUser } from '../../lib/media/sticker.js';
+import { addExif } from '../../lib/media/sticker.js';
+import { esWebpAnimado, DURACION_MAXIMA, sendStickerWithAudio } from '../../lib/media/audioSticker.js';
+import { findQuoted, unwrap } from '../../lib/media/quotedMedia.js';
 
 export default new ZenCommand('wm')
   .addAlias('take', 'watermark', 'stickerinfo', 'setwm')
@@ -11,28 +13,20 @@ export default new ZenCommand('wm')
   .onExecute(async (ctx) => {
     const text = ctx.args.join(' ');
     const prefix = ZenConfig.prefix;
-    const quoted = ctx.rawMsg.message?.extendedTextMessage?.contextInfo?.quotedMessage;
+    const citado = unwrap(findQuoted(ctx.rawMsg.message) || {});
+    const propio = unwrap(ctx.rawMsg.message);
+    const sticker = [{ media: propio }, { media: citado }]
+      .map((media) => media.media.stickerMessage ? media.media : null)
+      .find(Boolean);
     const user = await ctx.getUser();
     const userName = user.name || user.nickname || 'Usuario';
 
-    if (!quoted) {
+    if (!sticker) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *STICKER REQUERIDO*\n\n> Eso no me cierra 😵‍💫\n\n` +
+        `〖 ⚠️ 〗 *STICKER REQUERIDO*\n\n> Eso no me cierra 😵‍💫\n\n` +
         `> Respondé a un sticker para editarle el nombre 🧐\n` +
         `> _Ejemplo: ${prefix}wm MiPack | MiAutor_`
-      );
-    }
-
-    const mtype = Object.keys(quoted)[0] || '';
-    const mediaMsg = quoted[mtype];
-    const mime = mediaMsg?.mimetype || '';
-
-    if (!/webp/i.test(mime)) {
-      await ctx.react('⚠️');
-      return ctx.reply(
-        `『 ⚠️ 』 *STICKER REQUERIDO*\n\n> Eso no me cierra 😵‍💫\n\n` +
-        `> Solo se soportan stickers 🧐`
       );
     }
 
@@ -48,21 +42,34 @@ export default new ZenCommand('wm')
     await ctx.react('⏳');
 
     try {
-      const buffer = Buffer.from(await ctx.sock.downloadMedia(mediaMsg, 'sticker'));
+      const buffer = Buffer.from(await ctx.sock.downloadMedia(sticker, 'sticker'));
+      const stickerBuf = await addExif(buffer, packname, author);
 
-      const stickerBuf = await addExifWithUser(buffer, author);
+      const audioEmbebido = sticker.stickerMessage.audioMessage;
+      if (audioEmbebido) {
+        const audio = Buffer.from(await ctx.sock.downloadMedia({ audioMessage: audioEmbebido }, 'audio'));
+        await sendStickerWithAudio(ctx.sock, ctx.chat, {
+          sticker: stickerBuf,
+          audio,
+          animated: esWebpAnimado(buffer),
+          seconds: Math.min(Number(audioEmbebido.seconds) || DURACION_MAXIMA, DURACION_MAXIMA),
+          quoted: ctx.rawMsg
+        });
+      } else {
+        await ctx.sock.sendMessage(ctx.chat, { sticker: stickerBuf }, { quoted: ctx.rawMsg });
+      }
+
       await ctx.react('✅');
-      await ctx.sock.sendMessage(ctx.chat, { sticker: stickerBuf }, { quoted: ctx.rawMsg });
-
       return ctx.reply(
-        `『 ✅ 』 *STICKER EDITADO*\n\n` +
-        `✦ *Pack:* ${packname}\n` +
-        `✦ *Autor:* ${author}`
+        `〖 ✅ 〗 *STICKER EDITADO*\n\n` +
+        `✧ *Pack:* ${packname}\n` +
+        `✧ *Autor:* ${author}`
       );
-    } catch {
+    } catch (error) {
+      console.error(`[wm] Error: ${error?.message || error}`);
       await ctx.react('❌');
       return ctx.reply(
-        `『 ❌ 』 *ERROR AL EDITAR*\n\n` +
+        `〖 ❌ 〗 *ERROR AL EDITAR*\n\n` +
         `> No pude editar el sticker 😵`
       );
     }
