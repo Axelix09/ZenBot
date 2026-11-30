@@ -28,6 +28,17 @@ const AUDIO_MIME_TYPES = {
 };
 const VIDEO_EXTENSIONS = new Set(['3gp', 'mkv', 'mov', 'mp4', 'webm']);
 const VIDEO_MAX_BYTES = 25 * 1024 * 1024;
+const VIDEO_TARGET_BYTES = 24 * 1024 * 1024;
+const VIDEO_MAX_DURATION_SECONDS = 15 * 60;
+
+const parseDuration = (value) => {
+  const text = String(value || '').trim();
+  const m = /^(\d+):([0-5]?\d)(?::([0-5]?\d))?$/.exec(text);
+  if (!m) return null;
+  return m[3]
+    ? Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3])
+    : Number(m[1]) * 60 + Number(m[2]);
+};
 const VIDEO_MIME_TYPES = {
   '3gp': 'video/3gpp',
   mkv: 'video/x-matroska',
@@ -170,6 +181,21 @@ export const playDlHandler = new ZenCommand('playdl')
 
     const isAudio = type === 'audio' || type === 'mp3';
     const requestedType = isAudio ? 'audio' : 'video';
+
+    let duracionSegundos = null;
+    if (!isAudio) {
+      try {
+        duracionSegundos = parseDuration((await searchMedia(videoId)).duration);
+      } catch {}
+      if (duracionSegundos && duracionSegundos > VIDEO_MAX_DURATION_SECONDS) {
+        await ctx.react('⚠️');
+        return ctx.reply(
+          `〖 ⚠️ 〗 *VIDEO MUY LARGO*\n\n` +
+          `> El video dura más de 15 minutos y no es práctico enviarlo por aquí 😅\n` +
+          `> Probá con uno más corto. Para audios no hay límite 🎧`
+        );
+      }
+    }
     const tmpDir = path.resolve('./tmp');
     await fs.promises.mkdir(tmpDir, { recursive: true });
 
@@ -200,7 +226,11 @@ export const playDlHandler = new ZenCommand('playdl')
         }
       } else if ((downloaded.size || 0) > VIDEO_MAX_BYTES) {
         optFilePath = path.join(tmpDir, `play_${token}.mp4`);
-        if (await compressVideo(rawFilePath, optFilePath)) {
+        const maxHeight = duracionSegundos && duracionSegundos > 480 ? 360 : 480;
+        const videoKbps = duracionSegundos
+          ? Math.max(Math.min((VIDEO_TARGET_BYTES * 8) / 1000 / duracionSegundos - 96, 2500), 120)
+          : null;
+        if (await compressVideo(rawFilePath, optFilePath, { maxHeight, videoKbps })) {
           const optimizado = (await fs.promises.stat(optFilePath)).size;
           console.log(`[playdl] Video optimizado: ${(downloaded.size / 1048576).toFixed(1)}MB -> ${(optimizado / 1048576).toFixed(1)}MB`);
           finalPath = optFilePath;
