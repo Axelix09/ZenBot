@@ -100,6 +100,22 @@ async function pickWorkingImage(urls = []) {
 
 const READ_MORE = String.fromCharCode(8206).repeat(4000);
 
+// Prioriza la imagen configurada en el panel del sub-bot; si falla o no hay,
+// usa el pool por defecto.
+const pickMenuImage = async (ctx) => {
+  const number = ctx?.sock?.subbotNumber;
+  if (number) {
+    const { menuImage } = getSubBotSettings(number);
+    if (menuImage) {
+      try {
+        const { buffer } = await loadImage(menuImage);
+        return buffer;
+      } catch {}
+    }
+  }
+  return pickWorkingImage(IMAGENES);
+};
+
 const IMAGENES = [
   'https://i.ibb.co/ZzDLjShT/6-Pdo7j-Jq-fond-decran-Gojo-Sotaru-49.jpg',
   'https://i.ibb.co/gstbvMx/wp11845569.jpg',
@@ -343,7 +359,7 @@ async function drawCategoryMenu(ctx, key) {
   lines.push(`─━━━⊱ ❀ ⊰━━━─`);
   lines.push(`_Presiona abajo para volver al menú principal._`);
 
-  const randomImage = await pickWorkingImage(IMAGENES);
+  const randomImage = await pickMenuImage(ctx);
   const menuText = lines.join('\n');
 
   await ctx.sock.sendButtons(ctx.chat, {
@@ -387,7 +403,7 @@ async function sendMenuWithPicker(ctx) {
       };
     });
 
-  const randomImage = await pickWorkingImage(IMAGENES);
+  const randomImage = await pickMenuImage(ctx);
 
   const buttons = [
     {
@@ -448,7 +464,7 @@ export default new ZenCommand('menu')
       const pushName = ctx.rawMsg.pushName || user.name || 'Usuario';
       const menuQuoted = getMenuQuoted(ctx.sender, pushName);
       const completeText = await getCompleteCommandsText(ctx);
-      const randomImage = await pickWorkingImage(IMAGENES);
+      const randomImage = await pickMenuImage(ctx);
 
       return ctx.sock.sendButtons(ctx.chat, {
         text: completeText,
