@@ -65,7 +65,9 @@
     "yt-search": "^2.13.1"
   },
   "optionalDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "better-sqlite3": "^13.0.3",
+    "dejavu-fonts-ttf": "^2.37.3",
     "sharp": "^0.35.5"
   },
   "devDependencies": {
