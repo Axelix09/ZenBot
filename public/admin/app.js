@@ -132,43 +132,6 @@ const checkHealth = async () => {
   }
 };
 
-/* ------------------------------------------------------------ views */
-
-const VIEWS = {
-  overview: { title: 'Resumen', subtitle: 'Estado real del servidor y de las instancias.', load: loadOverview },
-  subbots: { title: 'Sub-bots', subtitle: 'Todas las instancias registradas, con su estado actual.', load: loadSubbots },
-  sessions: { title: 'Sesiones', subtitle: 'Estado de autenticación de WhatsApp de cada instancia.', load: loadSessions },
-  limits: { title: 'Límites', subtitle: 'Los valores se aplican en el backend al crear e iniciar instancias.', load: loadLimits },
-  resources: { title: 'Recursos', subtitle: 'Servidor y consumo según la API Client de Akirax.', load: loadResources },
-  settings: { title: 'Configuración', subtitle: 'Ajustes generales del sistema de sub-bots.', load: loadSettings },
-  logs: { title: 'Registros', subtitle: 'Historial administrativo y errores recientes.', load: loadLogs }
-};
-
-const loadView = async (view) => {
-  banner('');
-  const config = VIEWS[view] || VIEWS.overview;
-  $('view-title').textContent = config.title;
-  $('view-subtitle').textContent = config.subtitle;
-  for (const key of Object.keys(VIEWS)) $(`view-${key}`).classList.toggle('hidden', key !== view);
-  for (const button of document.querySelectorAll('.nav-item')) {
-    button.classList.toggle('active', button.dataset.view === view);
-  }
-  try {
-    await config.load();
-  } catch (error) {
-    banner(error.message);
-  }
-};
-
-for (const button of document.querySelectorAll('.nav-item')) {
-  button.addEventListener('click', () => {
-    state.view = button.dataset.view;
-    loadView(state.view);
-  });
-}
-
-$('refresh').addEventListener('click', () => loadView(state.view));
-
 /* ------------------------------------------------------------ overview */
 
 const statCard = (label, value) => `<div class="stat"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`;
@@ -438,6 +401,73 @@ const loadLogs = async () => {
     ? errors.errors.map((item) => `<div class="item"><span>+${esc(item.number)} · ${fmtDate(item.at)}</span><strong>${esc(item.error)}</strong></div>`).join('')
     : '<p class="muted">Sin errores recientes.</p>';
 };
+
+/* ------------------------------------------------------------ suggestions */
+
+const loadSuggestions = async () => {
+  const data = await api('/api/admin/suggestions');
+  const { suggestions, unread } = data;
+
+  $('suggestions-unread').textContent = unread
+    ? `${unread} sugerencia(s) sin leer.`
+    : 'Todo leído.';
+
+  $('suggestions-body').innerHTML = suggestions.length
+    ? suggestions.map((item) => `<tr>
+        <td>${fmtDate(item.at)}</td>
+        <td>+${esc(item.number)}</td>
+        <td>${esc(item.message)}</td>
+        <td>${item.read ? 'Leída' : '<strong>No leída</strong>'}</td>
+      </tr>`).join('')
+    : '<tr><td colspan="4"><div class="empty">Sin sugerencias todavía.</div></td></tr>';
+};
+
+$('mark-read').addEventListener('click', async () => {
+  try {
+    await api('/api/admin/suggestions/read', { method: 'POST', body: {} });
+    await loadSuggestions();
+  } catch (error) {
+    banner(error.message);
+  }
+});
+
+/* ------------------------------------------------------------ views */
+
+const VIEWS = {
+  overview: { title: 'Resumen', subtitle: 'Estado real del servidor y de las instancias.', load: loadOverview },
+  subbots: { title: 'Sub-bots', subtitle: 'Todas las instancias registradas, con su estado actual.', load: loadSubbots },
+  sessions: { title: 'Sesiones', subtitle: 'Estado de autenticación de WhatsApp de cada instancia.', load: loadSessions },
+  limits: { title: 'Límites', subtitle: 'Los valores se aplican en el backend al crear e iniciar instancias.', load: loadLimits },
+  resources: { title: 'Recursos', subtitle: 'Servidor y consumo según la API Client de Akirax.', load: loadResources },
+  settings: { title: 'Configuración', subtitle: 'Ajustes generales del sistema de sub-bots.', load: loadSettings },
+  logs: { title: 'Registros', subtitle: 'Historial administrativo y errores recientes.', load: loadLogs },
+  suggestions: { title: 'Sugerencias', subtitle: 'Mensajes que envían los dueños de sub-bots desde el portal.', load: loadSuggestions }
+};
+
+const loadView = async (view) => {
+  banner('');
+  const config = VIEWS[view] || VIEWS.overview;
+  $('view-title').textContent = config.title;
+  $('view-subtitle').textContent = config.subtitle;
+  for (const key of Object.keys(VIEWS)) $(`view-${key}`).classList.toggle('hidden', key !== view);
+  for (const button of document.querySelectorAll('.nav-item')) {
+    button.classList.toggle('active', button.dataset.view === view);
+  }
+  try {
+    await config.load();
+  } catch (error) {
+    banner(error.message);
+  }
+};
+
+for (const button of document.querySelectorAll('.nav-item')) {
+  button.addEventListener('click', () => {
+    state.view = button.dataset.view;
+    loadView(state.view);
+  });
+}
+
+$('refresh').addEventListener('click', () => loadView(state.view));
 
 /* ------------------------------------------------------------ boot */
 
