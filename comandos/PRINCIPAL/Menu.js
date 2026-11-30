@@ -5,6 +5,7 @@ import { ZenConfig } from '../../zen.config.js';
 import { STREAK_ACTIVATION_DAYS } from '../../lib/database/userCore.js';
 import { getEngineName } from '../../lib/database/db.js';
 import { getMenuQuoted } from '../../lib/messaging/fakeQuoted.js';
+import { getSubBotSettings } from '../../lib/runtime/subbot-settings.js';
 import { fuenteTitulo } from '../../lib/messaging/text.js';
 
 const DEAD_TTL_MS = 10 * 60 * 1000;
@@ -347,7 +348,7 @@ async function drawCategoryMenu(ctx, key) {
 
   await ctx.sock.sendButtons(ctx.chat, {
     text: menuText,
-    footer: ZenConfig.botName,
+    footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
     image: randomImage,
     quoted: menuQuoted,
     buttons: [
@@ -420,7 +421,7 @@ async function sendMenuWithPicker(ctx) {
   });
   await ctx.sock.sendButtons(ctx.chat, {
     text: fullMenuText,
-    footer: ZenConfig.botName,
+    footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
     image: randomImage,
     quoted: menuQuoted,
     buttons,
@@ -451,7 +452,7 @@ export default new ZenCommand('menu')
 
       return ctx.sock.sendButtons(ctx.chat, {
         text: completeText,
-        footer: ZenConfig.botName,
+        footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
         image: randomImage,
         quoted: menuQuoted,
         buttons: [
