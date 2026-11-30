@@ -185,9 +185,10 @@ class ZenSoul {
     if (!body) body = getMessageCommandText(parsed);
 
     const prefs = subBotPrefs(sock);
-    const prefix = prefs?.prefix || ZenConfig.prefix;
+    const prefixes = prefs?.prefix ? [prefs.prefix, ZenConfig.prefix] : [ZenConfig.prefix];
+    const activePrefix = prefixes.find((candidate) => body.startsWith(candidate));
 
-    if (!body || !body.startsWith(prefix)) return;
+    if (!body || !activePrefix) return;
 
     const ownerJids = ZenConfig.ownerNumbers.map(
       (num) => num.replace(/[^0-9]/g, '') + '@s.whatsapp.net'
@@ -217,7 +218,7 @@ class ZenSoul {
       }
     }
 
-    const parts = body.slice(prefix.length).trim().split(/ +/);
+    const parts = body.slice(activePrefix.length).trim().split(/ +/);
     const rawCommandName = parts.shift();
     const commandName = cleanCommandName(rawCommandName);
     const args = parts;
