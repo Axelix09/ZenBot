@@ -11,6 +11,19 @@ const fmtDate = (value) => {
   return date.toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
 };
 
+const fmtAgo = (value) => {
+  if (!value) return '—';
+  const date = new Date(Number(value));
+  if (Number.isNaN(date.getTime())) return '—';
+  const seconds = Math.floor((Date.now() - date.getTime()) / 1000);
+  if (seconds < 45) return 'hace un momento';
+  if (seconds < 3600) return `hace ${Math.floor(seconds / 60)} min`;
+  if (seconds < 86400) return `hace ${Math.floor(seconds / 3600)} h`;
+  const days = Math.floor(seconds / 86400);
+  if (days < 30) return `hace ${days}d`;
+  return fmtDate(value);
+};
+
 const fmtBytes = (bytes) => {
   const value = Number(bytes) || 0;
   if (!value) return '0 B';
@@ -54,6 +67,45 @@ const banner = (message) => {
   box.textContent = message;
   box.classList.remove('hidden');
 };
+
+/* ------------------------------------------------------------ toasts */
+
+const toast = (message, tone = 'ok') => {
+  const box = document.createElement('div');
+  box.className = `toast ${tone}`;
+  box.innerHTML = `<span class="t-dot"></span><span>${esc(message)}</span>`;
+  $('toasts').append(box);
+  setTimeout(() => box.remove(), tone === 'err' ? 6000 : 3200);
+};
+
+/* ------------------------------------------------------------ modal */
+
+let modalResolve = null;
+
+const confirmDialog = (title, text, confirmLabel = 'Confirmar') => {
+  $('modal-title').textContent = title;
+  $('modal-text').textContent = text;
+  $('modal-confirm').textContent = confirmLabel;
+  $('modal-overlay').classList.remove('hidden');
+  $('modal-confirm').focus();
+  return new Promise((resolve) => { modalResolve = resolve; });
+};
+
+const closeModal = (result) => {
+  $('modal-overlay').classList.add('hidden');
+  if (modalResolve) { modalResolve(result); modalResolve = null; }
+};
+
+$('modal-confirm').addEventListener('click', () => closeModal(true));
+$('modal-cancel').addEventListener('click', () => closeModal(false));
+$('modal-overlay').addEventListener('click', (event) => {
+  if (event.target === event.currentTarget) closeModal(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !$('modal-overlay').classList.contains('hidden')) closeModal(false);
+});
+
+/* ------------------------------------------------------------ api */
 
 const api = async (path, { method = 'GET', body } = {}) => {
   const headers = {};
@@ -110,6 +162,7 @@ $('login-form').addEventListener('submit', async (event) => {
     sessionStorage.setItem('zenbot.admin.token', data.token);
     $('password').value = '';
     showApp();
+    toast('Bienvenido de nuevo.');
   } catch (loginError) {
     error.textContent = loginError.message;
   } finally {
@@ -132,9 +185,28 @@ const checkHealth = async () => {
   }
 };
 
+setInterval(() => {
+  if (state.token && !document.hidden) checkHealth();
+}, 30000);
+
+/* ------------------------------------------------------------ badge sugerencias */
+
+const updateUnreadBadge = async () => {
+  try {
+    const data = await api('/api/admin/suggestions');
+    const unread = Number(data.unread) || 0;
+    const badge = $('badge-suggestions');
+    badge.textContent = unread > 99 ? '99+' : String(unread);
+    badge.classList.toggle('hidden', !unread);
+  } catch {}
+};
+
 /* ------------------------------------------------------------ overview */
 
-const statCard = (label, value) => `<div class="stat"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`;
+const statCard = (label, value, tone = '', goto = '') =>
+  goto
+    ? `<button type="button" class="stat ${tone}" data-goto="${goto}"><span>${esc(label)}</span><b>${esc(value)}</b></button>`
+    : `<div class="stat ${tone}"><span>${esc(label)}</span><b>${esc(value)}</b></div>`;
 
 const loadOverview = async () => {
   const data = await api('/api/admin/overview');
@@ -142,11 +214,11 @@ const loadOverview = async () => {
   const counts = system.counts;
 
   $('stat-cards').innerHTML = [
-    statCard('Sub-bots registrados', counts.registered),
-    statCard('Activos', counts.running),
-    statCard('Conectados', counts.connected),
-    statCard('Pausados', counts.paused),
-    statCard('Memoria usada', `${system.memory.usedPercent}%`),
+    statCard('Sub-bots registrados', counts.registered, '', 'subbots'),
+    statCard('Activos', counts.running, 'tone-ok', 'subbots'),
+    statCard('Conectados', counts.connected, 'tone-ok', 'sessions'),
+    statCard('Pausados', counts.paused, counts.paused ? 'tone-warn' : '', 'subbots'),
+    statCard('Memoria usada', `${system.memory.usedPercent}%`, system.memory.usedPercent >= 85 ? 'tone-bad' : ''),
     statCard('CPU (1 min)', system.cpu.loadAverage[0])
   ].join('');
 
@@ -162,21 +234,60 @@ const loadOverview = async () => {
     : '<p class="muted">Sin errores registrados.</p>';
 
   checkHealth();
+  updateUnreadBadge();
+};
+
+$('stat-cards').addEventListener('click', (event) => {
+  const card = event.target.closest('button[data-goto]');
+  if (!card) return;
+  state.view = card.dataset.goto;
+  loadView(state.view);
+});
+
+/* ------------------------------------------------------------ acciones */
+
+const ACTION_LABEL = {
+  pause: 'Sub-bot pausado.',
+  resume: 'Sub-bot reanudado.',
+  restart: 'Reiniciando el sub-bot…',
+  delete: 'Sub-bot eliminado.',
+  reset: 'Sesión borrada.'
+};
+
+const withBusy = async (button, task) => {
+  if (!button) return task();
+  const original = button.innerHTML;
+  button.disabled = true;
+  button.innerHTML = '<span class="spin"></span>Un momento…';
+  try {
+    await task();
+  } finally {
+    button.disabled = false;
+    button.innerHTML = original;
+  }
+};
+
+const runAction = async (path, { method = 'POST', confirm, button, success } = {}) => {
+  if (confirm) {
+    const yes = await confirmDialog(confirm.title, confirm.text, confirm.label || 'Confirmar');
+    if (!yes) return;
+  }
+  banner('');
+  await withBusy(button, async () => {
+    try {
+      await api(path, { method });
+      if (success !== false) toast(success || 'Listo.');
+      await loadView(state.view);
+    } catch (error) {
+      banner(error.message);
+      toast(error.message, 'err');
+    }
+  });
 };
 
 /* ------------------------------------------------------------ subbots */
 
-const runAction = async (path, method = 'POST', confirmText) => {
-  if (confirmText && !window.confirm(confirmText)) return;
-  banner('');
-  try {
-    const data = await api(path, { method });
-    if (data.token) return;
-    await loadView(state.view);
-  } catch (error) {
-    banner(error.message);
-  }
-};
+let searchTimer = null;
 
 const loadSubbots = async () => {
   const q = encodeURIComponent($('sb-search').value.trim());
@@ -197,19 +308,20 @@ const loadSubbots = async () => {
     actions.push(`<button class="btn small danger" data-action="delete" data-number="${esc(item.number)}">Eliminar</button>`);
 
     return `<tr>
-      <td>+${esc(item.number)}</td>
+      <td><span class="num">+${esc(item.number)}</span></td>
       <td>${pill(item.status, item.status)}</td>
-      <td>${fmtDate(item.createdAt)}</td>
-      <td>${fmtDate(item.lastConnectionAt)}</td>
-      <td>${esc(item.lastError || '—')}</td>
+      <td title="${fmtDate(item.createdAt)}">${fmtAgo(item.createdAt)}</td>
+      <td title="${fmtDate(item.lastConnectionAt)}">${fmtAgo(item.lastConnectionAt)}</td>
+      <td class="cell-error" title="${esc(item.lastError || '')}">${esc(item.lastError || '—')}</td>
       <td class="actions">${actions.join('')}</td>
     </tr>`;
   }).join('');
 };
 
-$('sb-refresh').addEventListener('click', () => loadView('subbots'));
-$('sb-search').addEventListener('keydown', (event) => {
-  if (event.key === 'Enter') loadView('subbots');
+$('sb-status').addEventListener('change', () => loadView('subbots'));
+$('sb-search').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => loadView('subbots'), 300);
 });
 
 $('sb-body').addEventListener('click', (event) => {
@@ -218,10 +330,17 @@ $('sb-body').addEventListener('click', (event) => {
   const number = button.dataset.number;
   const action = button.dataset.action;
 
+  const confirms = {
+    delete: { title: 'Eliminar sub-bot', text: `¿Eliminar el sub-bot +${number} y borrar su sesión de WhatsApp? Esta acción no se puede deshacer.`, label: 'Eliminar' },
+    restart: { title: 'Reiniciar sub-bot', text: `¿Reiniciar +${number}? El bot se desconecta unos segundos y vuelve a conectar solo.`, label: 'Reiniciar' },
+    pause: { title: 'Pausar sub-bot', text: `¿Pausar +${number}? Deja de responder hasta que lo reanudes.`, label: 'Pausar' },
+    resume: { title: 'Reanudar sub-bot', text: `¿Reanudar +${number}? Vuelve a responder de inmediato.`, label: 'Reanudar' }
+  };
+
   if (action === 'delete') {
-    return runAction(`/api/admin/subbots/${number}`, 'DELETE', `¿Eliminar el sub-bot +${number} y borrar su sesión de WhatsApp?`);
+    return runAction(`/api/admin/subbots/${number}`, { method: 'DELETE', confirm: confirms.delete, button, success: 'Sub-bot eliminado.' });
   }
-  return runAction(`/api/admin/subbots/${number}/${action}`);
+  return runAction(`/api/admin/subbots/${number}/${action}`, { confirm: confirms[action], button, success: ACTION_LABEL[action] });
 });
 
 /* ------------------------------------------------------------ sessions */
@@ -236,11 +355,11 @@ const loadSessions = async () => {
   }
 
   body.innerHTML = data.sessions.map((item) => `<tr>
-    <td>+${esc(item.number)}</td>
+    <td><span class="num">+${esc(item.number)}</span></td>
     <td>${pill(item.status, item.status)}</td>
     <td>${item.hasSession ? 'Sí' : 'No'}</td>
     <td>${item.connected ? 'Sí' : 'No'}</td>
-    <td>${esc(item.lastError || '—')}</td>
+    <td class="cell-error" title="${esc(item.lastError || '')}">${esc(item.lastError || '—')}</td>
     <td class="actions">
       <button class="btn small" data-session="reset" data-number="${esc(item.number)}">Re-vincular</button>
     </td>
@@ -251,14 +370,14 @@ $('sessions-body').addEventListener('click', (event) => {
   const button = event.target.closest('button[data-session]');
   if (!button) return;
   const number = button.dataset.number;
-  runAction(
-    `/api/admin/sessions/${number}/reset`,
-    'POST',
-    `¿Borrar la sesión guardada de +${number}? Deberá vincularse de nuevo desde el portal.`
-  );
+  runAction(`/api/admin/sessions/${number}/reset`, {
+    button,
+    confirm: { title: 'Borrar sesión', text: `¿Borrar la sesión guardada de +${number}? El dueño tendrá que vincularse de nuevo desde el portal.`, label: 'Borrar sesión' },
+    success: 'Sesión borrada.'
+  });
 });
 
-/* ------------------------------------------------------------ limits */
+/* ------------------------------------------------------------ forms comunes */
 
 const fillForm = (form, values) => {
   for (const [key, value] of Object.entries(values)) {
@@ -278,6 +397,8 @@ const formValues = (form) => {
   return values;
 };
 
+/* ------------------------------------------------------------ limits */
+
 const loadLimits = async () => {
   const data = await api('/api/admin/limits');
   fillForm($('limits-form'), data);
@@ -285,13 +406,16 @@ const loadLimits = async () => {
 
 $('limits-form').addEventListener('submit', async (event) => {
   event.preventDefault();
-  try {
-    await api('/api/admin/limits', { method: 'PUT', body: formValues($('limits-form')) });
-    $('limits-ok').classList.remove('hidden');
-    setTimeout(() => $('limits-ok').classList.add('hidden'), 2500);
-  } catch (error) {
-    banner(error.message);
-  }
+  const button = event.submitter || $('limits-form').querySelector('button[type=submit]');
+  await withBusy(button, async () => {
+    try {
+      await api('/api/admin/limits', { method: 'PUT', body: formValues($('limits-form')) });
+      toast('Límites guardados.');
+    } catch (error) {
+      banner(error.message);
+      toast(error.message, 'err');
+    }
+  });
 });
 
 /* ------------------------------------------------------------ resources */
@@ -338,15 +462,16 @@ const loadResources = async () => {
 };
 
 for (const button of document.querySelectorAll('[data-power]')) {
-  button.addEventListener('click', async () => {
+  button.addEventListener('click', () => {
     const signal = button.dataset.power;
-    if (!window.confirm(`¿Enviar la acción "${signal}" al servidor de Akirax?`)) return;
-    try {
-      await api('/api/admin/akirax/power', { method: 'POST', body: { signal } });
-      await loadResources();
-    } catch (error) {
-      banner(error.message);
-    }
+    const labels = { start: 'Iniciar', restart: 'Reiniciar', stop: 'Detener', kill: 'Forzar parada' };
+    runAction('/api/admin/akirax/power', {
+      method: 'POST',
+      body: { signal },
+      button,
+      confirm: { title: labels[signal] || signal, text: `¿Enviar la acción "${signal}" al servidor de Akirax?`, label: labels[signal] || 'Confirmar' },
+      success: `Acción "${signal}" enviada.`
+    });
   });
 }
 
@@ -373,13 +498,16 @@ $('settings-form').addEventListener('submit', async (event) => {
   const values = formValues($('settings-form'));
   values.pairingTimeoutSeconds = Number(values.pairingTimeoutSeconds);
   values.startGapSeconds = Number(values.startGapSeconds);
-  try {
-    await api('/api/admin/settings', { method: 'PUT', body: values });
-    $('settings-ok').classList.remove('hidden');
-    setTimeout(() => $('settings-ok').classList.add('hidden'), 2500);
-  } catch (error) {
-    banner(error.message);
-  }
+  const button = event.submitter || $('settings-form').querySelector('button[type=submit]');
+  await withBusy(button, async () => {
+    try {
+      await api('/api/admin/settings', { method: 'PUT', body: values });
+      toast('Configuración guardada.');
+    } catch (error) {
+      banner(error.message);
+      toast(error.message, 'err');
+    }
+  });
 });
 
 /* ------------------------------------------------------------ logs */
@@ -389,7 +517,7 @@ const loadLogs = async () => {
 
   $('audit-body').innerHTML = audit.entries.length
     ? audit.entries.map((entry) => `<tr>
-        <td>${fmtDate(entry.at)}</td>
+        <td title="${esc(entry.detail || '')}">${fmtDate(entry.at)}</td>
         <td>${esc(entry.actor)}</td>
         <td>${esc(entry.action)}</td>
         <td>${esc(entry.target || '—')}</td>
@@ -412,23 +540,46 @@ const loadSuggestions = async () => {
     ? `${unread} sugerencia(s) sin leer.`
     : 'Todo leído.';
 
-  $('suggestions-body').innerHTML = suggestions.length
-    ? suggestions.map((item) => `<tr>
-        <td>${fmtDate(item.at)}</td>
-        <td>+${esc(item.number)}</td>
-        <td>${esc(item.message)}</td>
-        <td>${item.read ? 'Leída' : '<strong>No leída</strong>'}</td>
-      </tr>`).join('')
-    : '<tr><td colspan="4"><div class="empty">Sin sugerencias todavía.</div></td></tr>';
+  const box = $('suggestions-list');
+  box.innerHTML = suggestions.length
+    ? suggestions.map((item) => `<div class="suggestion${item.read ? '' : ' unread'}">
+        <div class="suggestion-head">
+          <span class="who">+${esc(item.number)}</span>
+          <span class="when">${fmtDate(item.at)}</span>
+          ${item.read ? '' : '<span class="tag-unread">Nueva</span>'}
+        </div>
+        <p>${esc(item.message)}</p>
+        ${item.read ? '' : `<div class="suggestion-foot"><button class="btn ghost small" data-read="${esc(item.id)}">Marcar leída</button></div>`}
+      </div>`).join('')
+    : '<div class="empty">Sin sugerencias todavía.</div>';
+
+  updateUnreadBadge();
 };
 
-$('mark-read').addEventListener('click', async () => {
-  try {
-    await api('/api/admin/suggestions/read', { method: 'POST', body: {} });
-    await loadSuggestions();
-  } catch (error) {
-    banner(error.message);
-  }
+$('mark-read').addEventListener('click', (event) => {
+  const button = event.currentTarget;
+  withBusy(button, async () => {
+    try {
+      await api('/api/admin/suggestions/read', { method: 'POST', body: {} });
+      toast('Sugerencias marcadas como leídas.');
+      await loadSuggestions();
+    } catch (error) {
+      toast(error.message, 'err');
+    }
+  });
+});
+
+$('suggestions-list').addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-read]');
+  if (!button) return;
+  withBusy(button, async () => {
+    try {
+      await api('/api/admin/suggestions/read', { method: 'POST', body: { ids: [button.dataset.read] } });
+      await loadSuggestions();
+    } catch (error) {
+      toast(error.message, 'err');
+    }
+  });
 });
 
 /* ------------------------------------------------------------ views */
@@ -444,6 +595,8 @@ const VIEWS = {
   suggestions: { title: 'Sugerencias', subtitle: 'Mensajes que envían los dueños de sub-bots desde el portal.', load: loadSuggestions }
 };
 
+let refreshing = false;
+
 const loadView = async (view) => {
   banner('');
   const config = VIEWS[view] || VIEWS.overview;
@@ -453,10 +606,15 @@ const loadView = async (view) => {
   for (const button of document.querySelectorAll('.nav-item')) {
     button.classList.toggle('active', button.dataset.view === view);
   }
+  if (refreshing) return;
+  refreshing = true;
   try {
     await config.load();
+    $('updated-at').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
   } catch (error) {
     banner(error.message);
+  } finally {
+    refreshing = false;
   }
 };
 
@@ -464,10 +622,15 @@ for (const button of document.querySelectorAll('.nav-item')) {
   button.addEventListener('click', () => {
     state.view = button.dataset.view;
     loadView(state.view);
+    if (state.view === 'suggestions') updateUnreadBadge();
   });
 }
 
 $('refresh').addEventListener('click', () => loadView(state.view));
+
+setInterval(() => {
+  if (state.token && !document.hidden && state.view === 'overview') loadView('overview');
+}, 20000);
 
 /* ------------------------------------------------------------ boot */
 
