@@ -44,7 +44,7 @@ function normalizeVideoExtension(value) {
   return VIDEO_EXTENSIONS.has(extension) ? extension : 'mp4';
 }
 
-async function streamToFile(url, outputPath) {
+async function streamToFile(url, outputPath, extraHeaders = {}) {
   let parsedUrl;
   try {
     parsedUrl = new URL(url);
@@ -59,7 +59,7 @@ async function streamToFile(url, outputPath) {
     responseType: 'stream',
     timeout: 120000,
     maxRedirects: 8,
-    headers: { 'User-Agent': DL_UA }
+    headers: { 'User-Agent': DL_UA, ...extraHeaders }
   });
   const contentType = String(response.headers?.['content-type'] || '').toLowerCase();
   if (contentType.includes('text/html')) {
@@ -184,7 +184,7 @@ export const playDlHandler = new ZenCommand('playdl')
 
       const rawExtension = isAudio ? normalizeExtension(dl.extension, 'm4a') : normalizeVideoExtension(dl.extension);
       rawFilePath = path.join(tmpDir, `play_raw_${token}.${rawExtension}`);
-      const downloaded = await streamToFile(dl.url, rawFilePath);
+      const downloaded = await streamToFile(dl.url, rawFilePath, dl.downloadHeaders);
 
       let finalPath = rawFilePath;
       let extension = rawExtension;
