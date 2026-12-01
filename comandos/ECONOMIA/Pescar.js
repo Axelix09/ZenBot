@@ -11,6 +11,7 @@ import {
 import { ZenConfig } from '../../zen.config.js';
 import { getGameSession, saveGameSession, deleteGameSession } from '../../lib/services/sessionManager.js';
 import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
+import { wikiSummary } from '../../lib/game/wiki-summary.js';
 
 export default new ZenCommand('pescar')
   .addAlias('recolectar')
@@ -242,16 +243,9 @@ export default new ZenCommand('pescar')
 
       await user.save();
 
-      let wikiImg = null;
-      let wikiDesc = '';
-      try {
-        const res = await fetch(battle.fish.photoUrl);
-        if (res.ok) {
-          const json = await res.json();
-          wikiImg = json.thumbnail?.source || null;
-          wikiDesc = json.extract || '';
-        }
-      } catch (_) {}
+      const wiki = await wikiSummary(battle.fish);
+      const wikiImg = wiki.img;
+      const wikiDesc = wiki.desc;
 
       const rLabels = { basico: 'Básico', comun: 'Común', poco_comun: 'Poco Común', raro: 'Raro', mistico: 'Místico ✦', legendario: 'Legendario 👑' };
       const recordText = isNewRecord ? `\n👑 *¡NUEVO RÉCORD PERSONAL!* Es tu captura más pesada.` : '';

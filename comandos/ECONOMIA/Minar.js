@@ -3,6 +3,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { readMinerals } from '../../lib/database/minerals.js';
 import { PICKAXES } from '../../lib/game/pickaxes.js';
+import { wikiSummary } from '../../lib/game/wiki-summary.js';
 import { ZenConfig } from '../../zen.config.js';
 import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
 
@@ -212,16 +213,9 @@ export default new ZenCommand('minar')
 
       await user.save();
 
-      let wikiImg = null;
-      let wikiDesc = '';
-      try {
-        const res = await fetch(mineral.photoUrl);
-        if (res.ok) {
-          const json = await res.json();
-          wikiImg = json.thumbnail?.source || null;
-          wikiDesc = json.extract || '';
-        }
-      } catch (_) {}
+      const wiki = await wikiSummary(mineral);
+      const wikiImg = wiki.img;
+      const wikiDesc = wiki.desc;
 
       const rLabels = { basico: 'Básico', comun: 'Común', poco_comun: 'Poco Común', raro: 'Raro', mistico: 'Místico ✦', legendario: 'Legendario 👑' };
       const outText =
