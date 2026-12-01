@@ -1,6 +1,6 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { downloadMediaBuffer, stickerFromBuffer } from '../../lib/media/sticker.js';
-import { audioOpusDesdeMedia, esWebpAnimado, DURACION_MAXIMA, sendStickerWithAudio, soportaStickerConAudio } from '../../lib/media/audioSticker.js';
+import { audioOpusDesdeMedia, DURACION_MAXIMA, duracionDeMedia, duracionDeWebp, esWebpAnimado, sendStickerWithAudio, soportaStickerConAudio } from '../../lib/media/audioSticker.js';
 import { findQuoted, tipoDe, tipoMedia, unwrap, VISUALES } from '../../lib/media/quotedMedia.js';
 
 const OPERACION_TIMEOUT_MS = 45000;
@@ -104,24 +104,45 @@ export default new ZenCommand('sa')
       ]);
       const bufferAudio = otroAudio || origen;
 
-      const esAnimado = fuenteVisual.tipo === 'videoMessage' || esWebpAnimado(origen);
-      const sticker = fuenteVisual.tipo === 'stickerMessage'
+      // Sticker y audio tienen que durar lo mismo: si no, el clip se corta o
+      // queda desincronizado al repegar el sticker.
+      const segundosVideo = fuenteVisual.tipo === 'videoMessage'
+        ? Number(fuenteVisual.media.videoMessage?.seconds) || null
+        : null;
+      const segundosAudio = await conTiempoLimite(duracionDeMedia(bufferAudio), 'La lectura del audio')
+        .catch(() => null);
+      const objetivo = Math.min(
+        segundosAudio || DURACION_MAXIMA,
+        segundosVideo || DURACION_MAXIMA,
+        DURACION_MAXIMA
+      );
+
+      // Un sticker animado se reutiliza tal cual; una imagen se anima para que
+      // WhatsApp reproduzca el audio (con una imagen quieta no suena).
+      const yaAnimado = fuenteVisual.tipo === 'stickerMessage' && esWebpAnimado(origen);
+      const sticker = yaAnimado
         ? origen
         : await conTiempoLimite(
-          stickerFromBuffer(origen, { isVideo: fuenteVisual.tipo === 'videoMessage', userName: ctx.rawMsg.pushName || 'Usuario' }),
+          stickerFromBuffer(origen, {
+            isVideo: fuenteVisual.tipo === 'videoMessage',
+            userName: ctx.rawMsg.pushName || 'Usuario',
+            durationSeconds: objetivo,
+            forceAnimated: true
+          }),
           'La conversión del sticker'
         );
 
-      const { audio, duracion } = await conTiempoLimite(
-        audioOpusDesdeMedia(bufferAudio, { ext: fuenteSonido.tipo === 'audioMessage' ? '.ogg' : '.mp4' }),
+      const duracionSticker = (await duracionDeWebp(sticker).catch(() => null)) || objetivo;
+      const { audio } = await conTiempoLimite(
+        audioOpusDesdeMedia(bufferAudio, { duracion: duracionSticker }),
         'La conversión del audio'
       );
 
       await conTiempoLimite(sendStickerWithAudio(ctx.sock, ctx.chat, {
         sticker,
         audio,
-        animated: esAnimado,
-        seconds: duracion,
+        animated: esWebpAnimado(sticker),
+        seconds: duracionSticker,
         quoted: ctx.rawMsg,
         contextInfo: { mentionedJid: [ctx.sender] }
       }), 'El envío del sticker');
