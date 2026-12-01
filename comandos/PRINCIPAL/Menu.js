@@ -8,6 +8,8 @@ import { getMenuQuoted } from '../../lib/messaging/fakeQuoted.js';
 import { getSubBotSettings } from '../../lib/runtime/subbot-settings.js';
 import { fuenteTitulo } from '../../lib/messaging/text.js';
 
+const READ_MORE = String.fromCharCode(8206).repeat(4000);
+
 const DEAD_TTL_MS = 10 * 60 * 1000;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const CACHE_MAX = 8;
@@ -98,8 +100,6 @@ async function pickWorkingImage(urls = []) {
   return undefined;
 }
 
-const READ_MORE = String.fromCharCode(8206).repeat(4000);
-
 const pickMenuImage = async (ctx) => {
   const number = ctx?.sock?.subbotNumber;
   if (number) {
@@ -112,6 +112,22 @@ const pickMenuImage = async (ctx) => {
     }
   }
   return pickWorkingImage(IMAGENES);
+};
+
+const buildMenuAdReply = (ctx, body) => {
+  const number = ctx?.sock?.subbotNumber;
+  const settings = number ? getSubBotSettings(number) : {};
+  const botName = settings.botName || ZenConfig.botName;
+  const thumbnailUrl = settings.menuImage || IMAGENES[Math.floor(Math.random() * IMAGENES.length)];
+  return {
+    title: botName,
+    body: body || botName,
+    thumbnailUrl,
+    sourceUrl: ZenConfig.channelUrl,
+    mediaType: 1,
+    renderLargerThumbnail: true,
+    mentions: [ctx.sender]
+  };
 };
 
 const IMAGENES = [
@@ -357,13 +373,14 @@ async function drawCategoryMenu(ctx, key) {
   lines.push(`─━━━⊱ ❀ ⊰━━━─`);
   lines.push(`_Presiona abajo para volver al menú principal._`);
 
-  const randomImage = await pickMenuImage(ctx);
   const menuText = lines.join('\n');
+  const randomImage = await pickMenuImage(ctx);
 
   await ctx.sock.sendButtons(ctx.chat, {
     text: menuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
     image: randomImage,
+    adReply: buildMenuAdReply(ctx, `${cmds.length} comandos`),
     quoted: menuQuoted,
     buttons: [
       {
@@ -402,8 +419,6 @@ async function sendMenuWithPicker(ctx) {
       };
     });
 
-  const randomImage = await pickMenuImage(ctx);
-
   const buttons = [
     {
       type: 'single_select',
@@ -427,6 +442,8 @@ async function sendMenuWithPicker(ctx) {
     }
   ];
 
+  const randomImage = await pickMenuImage(ctx);
+
   const messageParamsJson = JSON.stringify({
     bottom_sheet: {
       in_thread_buttons_limit: 0,
@@ -438,6 +455,7 @@ async function sendMenuWithPicker(ctx) {
     text: fullMenuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
     image: randomImage,
+    adReply: buildMenuAdReply(ctx, 'Menú principal'),
     quoted: menuQuoted,
     buttons,
     messageParamsJson
@@ -482,6 +500,7 @@ export default new ZenCommand('menu')
         text: completeText,
         footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
         image: randomImage,
+        adReply: buildMenuAdReply(ctx, 'Lista general de comandos'),
         quoted: menuQuoted,
         buttons: [
           {
