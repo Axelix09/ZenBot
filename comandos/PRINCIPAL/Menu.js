@@ -368,23 +368,18 @@ async function drawCategoryMenu(ctx, key) {
   const menuQuoted = getMenuQuoted(ctx.sender, pushName);
 
   const lines = [
-    `*+:｡.｡ ˚ ༘♡ ·˚꒰ ${info.nombre} ꒱ ₊˚ˑ ｡.｡:+*`,
-    ``,
     `₍ᐢ..ᐢ₎ Comandos en sección: *${cmds.length}*`,
-    `˗ˏˋ ✦ ˎˊ˗ Prefijo asignado: \`[ ${prefix} ]\``,
     ``,
-    `─━━━⊱ ❀ ⊰━━━─`,
+    `୨୧ ─ ─ ─ ─ ─ ─ ୨୧`,
     ``,
-    `✦ *COMANDOS DISPONIBLES:*`,
-    ``
   ];
 
   cmds.forEach((cmd) => {
-    lines.push(`  ⋆｡˚ ☁︎ \`${formatCommandLine(prefix, cmd)}\``);
+    lines.push(`ᝰ \`${formatCommandLine(prefix, cmd)}\``);
   });
 
   lines.push(``);
-  lines.push(`─━━━⊱ ❀ ⊰━━━─`);
+  lines.push(`୨୧ ─ ─ ─ ─ ─ ─ ୨୧`);
 
   const menuText = lines.join('\n');
   const randomImage = await pickMenuImage(ctx);
@@ -393,7 +388,7 @@ async function drawCategoryMenu(ctx, key) {
     text: menuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
     image: randomImage,
-    adReply: await buildMenuAdReply(ctx, botNameMenu(ctx), randomImage, `꒰ ${fuenteTitulo(info.nombre)} ꒱`),
+    adReply: await buildMenuAdReply(ctx, botNameMenu(ctx), randomImage, `꒰ ${info.emoji} ${fuenteTitulo(info.nombre)} ꒱`),
     minimalFallback: true,
     quoted: menuQuoted,
     buttons: [
