@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { addExif } from '../../lib/media/sticker.js';
-import { esWebpAnimado, DURACION_MAXIMA, sendStickerWithAudio } from '../../lib/media/audioSticker.js';
+import { audioOpusDesdeMedia, duracionDeWebp, esWebpAnimado, DURACION_MAXIMA, sendStickerWithAudio } from '../../lib/media/audioSticker.js';
 import { findQuoted, unwrap } from '../../lib/media/quotedMedia.js';
 
 export default new ZenCommand('wm')
@@ -48,11 +48,15 @@ export default new ZenCommand('wm')
       const audioEmbebido = sticker.stickerMessage.audioMessage;
       if (audioEmbebido) {
         const audio = Buffer.from(await ctx.sock.downloadMedia({ audioMessage: audioEmbebido }, 'audio'));
+        // El clip tiene que durar lo mismo que la animación del sticker.
+        const duracionSticker = (await duracionDeWebp(stickerBuf).catch(() => null))
+          || Math.min(Number(audioEmbebido.seconds) || DURACION_MAXIMA, DURACION_MAXIMA);
+        const { audio: audioOpus } = await audioOpusDesdeMedia(audio, { duracion: duracionSticker });
         await sendStickerWithAudio(ctx.sock, ctx.chat, {
           sticker: stickerBuf,
-          audio,
-          animated: esWebpAnimado(buffer),
-          seconds: Math.min(Number(audioEmbebido.seconds) || DURACION_MAXIMA, DURACION_MAXIMA),
+          audio: audioOpus,
+          animated: esWebpAnimado(stickerBuf),
+          seconds: duracionSticker,
           quoted: ctx.rawMsg
         });
       } else {
