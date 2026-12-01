@@ -1,30 +1,78 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import { findQuoted, unwrap } from '../../lib/media/quotedMedia.js';
+import { findQuotedContext } from '../../lib/media/quotedMedia.js';
 
-const CAPAS = ['viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension'];
+const CAPAS_EFIMERAS = ['viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension'];
+const ENVOLTORIOS = [
+  'ephemeralMessage',
+  'deviceSentMessage',
+  'documentWithCaptionMessage',
+  'editedMessage',
+  'groupStatusMessage',
+  'groupStatusMessageV2',
+  'associatedChildMessage'
+];
+const CLAVES = [
+  'conversation',
+  'extendedTextMessage',
+  'imageMessage',
+  'videoMessage',
+  'ptvMessage',
+  'audioMessage',
+  'documentMessage',
+  'stickerMessage',
+  'lottieStickerMessage'
+];
 
-const getInnerViewOnce = (message) => {
-  if (!message) return null;
-  let m = message;
-  if (m.ephemeralMessage) m = m.ephemeralMessage.message || m.ephemeralMessage;
+const contenidoDirecto = (message) => {
+  if (!message || typeof message !== 'object') return null;
+  const clave = CLAVES.find((k) => message[k] != null);
+  return clave ? { type: clave, payload: message[clave] } : null;
+};
 
-  for (const capa of CAPAS) {
-    if (m[capa]?.message) {
-      const interno = unwrap(m[capa].message);
-      const type = Object.keys(interno).find((k) => k.endsWith('Message'));
-      if (type) return { type, message: interno };
-    }
+const contenidoInterior = (message, profundidad = 0) => {
+  if (!message || typeof message !== 'object' || profundidad > 8) return null;
+
+  const directo = contenidoDirecto(message);
+  if (directo) return directo;
+
+  for (const capa of ENVOLTORIOS) {
+    const interno = message[capa]?.message;
+    if (!interno) continue;
+    const encontrado = contenidoInterior(interno, profundidad + 1);
+    if (encontrado) return encontrado;
   }
 
-  const interno = unwrap(m);
-  const mtype = Object.keys(interno)[0] || '';
-  const innerMsg = interno[mtype];
-  if (innerMsg && (innerMsg.viewOnce || innerMsg.viewOnceV2)) {
-    return { type: mtype, message: interno };
-  }
   return null;
 };
+
+/**
+ * Devuelve el contenido de un mensaje de una sola vez. No se usa `unwrap` para
+ * el citado porque borra justamente el envoltorio que hay que detectar.
+ */
+export const buscarEfimero = (message, profundidad = 0) => {
+  if (!message || typeof message !== 'object' || profundidad > 8) return null;
+
+  for (const capa of CAPAS_EFIMERAS) {
+    if (!message[capa]?.message) continue;
+    const contenido = contenidoInterior(message[capa].message);
+    if (contenido) return contenido;
+  }
+
+  const directo = contenidoDirecto(message);
+  if (directo && (directo.payload?.viewOnce || directo.payload?.viewOnceV2)) return directo;
+
+  for (const capa of ENVOLTORIOS) {
+    const interno = message[capa]?.message;
+    if (!interno) continue;
+    const encontrado = buscarEfimero(interno, profundidad + 1);
+    if (encontrado) return encontrado;
+  }
+
+  return null;
+};
+
+const textoDe = (payload) => payload?.text ?? payload?.caption ?? '';
 
 export default new ZenCommand('ver')
   .addAlias('verfoto', 'verview', 'verft', 'vervideo', 'vervid', 'veraudio', 'voaudio')
@@ -32,15 +80,14 @@ export default new ZenCommand('ver')
   .setCategory('tools')
   .setUsage('Respondé a un mensaje de una sola vez')
   .onExecute(async (ctx) => {
-    const citado = unwrap(findQuoted(ctx.rawMsg.message) || {});
-    const propio = unwrap(ctx.rawMsg.message);
-    const viewOnceObj = getInnerViewOnce(citado) || getInnerViewOnce(propio);
+    const contexto = findQuotedContext(ctx.rawMsg.message);
+    const efimero = buscarEfimero(contexto?.quotedMessage) || buscarEfimero(ctx.rawMsg.message);
 
-    if (!viewOnceObj) {
+    if (!efimero) {
       await ctx.react('⚠️');
       return ctx.reply(
         `〖 👁️ 〗 *SIN CONTENIDO EFÍMERO*\n\n` +
-        `> Respondé a un mensaje de imagen, video o nota de voz de *una sola vez* para revelarlo 🤔`
+        `> Respondé a un mensaje de imagen, video, audio o texto de *una sola vez* para revelarlo 🤔`
       );
     }
 
@@ -56,41 +103,56 @@ export default new ZenCommand('ver')
     await ctx.react('👁️');
 
     try {
-      const innerType = viewOnceObj.type;
-      const mediaMsg = viewOnceObj.message[innerType];
-      const mediaType = innerType.replace('Message', '');
-      const buffer = Buffer.from(await ctx.sock.downloadMedia(mediaMsg, mediaType));
+      const { type, payload } = efimero;
+      const mediaType = type.replace('Message', '').toLowerCase();
 
-      if (innerType === 'imageMessage') {
+      if (type === 'conversation' || type === 'extendedTextMessage') {
+        const texto = textoDe(payload);
+        if (!texto) throw new Error('el mensaje de texto estaba vacío');
+
         await ctx.sock.sendMessage(ctx.chat, {
-          image: buffer,
-          caption: `〖 👁️ 〗 *CONTENIDO REVELADO*\n\n> Esta imagen era de una sola vista 🙂`
+          text: `〖 👁️ 〗 *CONTENIDO REVELADO*\n\n> ${texto}`
         }, { quoted: ctx.rawMsg });
-      } else if (innerType === 'videoMessage') {
-        await ctx.sock.sendMessage(ctx.chat, {
-          video: buffer,
-          caption: `〖 👁️ 〗 *CONTENIDO REVELADO*\n\n> Este video era de una sola vista 🙂`
-        }, { quoted: ctx.rawMsg });
-      } else if (innerType === 'audioMessage') {
-        await ctx.sock.sendMessage(ctx.chat, {
-          audio: buffer,
-          mimetype: mediaMsg.mimetype || 'audio/mpeg',
-          ptt: mediaMsg.ptt || false
-        }, { quoted: ctx.rawMsg });
-      } else if (innerType === 'documentMessage') {
-        await ctx.sock.sendMessage(ctx.chat, {
-          document: buffer,
-          mimetype: mediaMsg.mimetype || 'application/octet-stream',
-          fileName: mediaMsg.fileName || 'archivo'
-        }, { quoted: ctx.rawMsg });
-      } else if (innerType === 'stickerMessage') {
-        await ctx.sock.sendMessage(ctx.chat, { sticker: buffer }, { quoted: ctx.rawMsg });
-      } else {
+      } else if (type === 'lottieStickerMessage') {
         await ctx.react('⚠️');
         return ctx.reply(
           `〖 👁️ 〗 *TIPO NO SOPORTADO*\n\n` +
           `> Ese contenido efímero no lo sé revelar todavía 🤔`
         );
+      } else {
+        const buffer = Buffer.from(await ctx.sock.downloadMedia(payload, mediaType));
+
+        if (type === 'imageMessage') {
+          await ctx.sock.sendMessage(ctx.chat, {
+            image: buffer,
+            caption: `〖 👁️ 〗 *CONTENIDO REVELADO*\n\n> Esta imagen era de una sola vista 🙂`
+          }, { quoted: ctx.rawMsg });
+        } else if (type === 'videoMessage' || type === 'ptvMessage') {
+          await ctx.sock.sendMessage(ctx.chat, {
+            video: buffer,
+            caption: `〖 👁️ 〗 *CONTENIDO REVELADO*\n\n> Este video era de una sola vista 🙂`
+          }, { quoted: ctx.rawMsg });
+        } else if (type === 'audioMessage') {
+          await ctx.sock.sendMessage(ctx.chat, {
+            audio: buffer,
+            mimetype: payload.mimetype || 'audio/mpeg',
+            ptt: payload.ptt || false
+          }, { quoted: ctx.rawMsg });
+        } else if (type === 'documentMessage') {
+          await ctx.sock.sendMessage(ctx.chat, {
+            document: buffer,
+            mimetype: payload.mimetype || 'application/octet-stream',
+            fileName: payload.fileName || 'archivo'
+          }, { quoted: ctx.rawMsg });
+        } else if (type === 'stickerMessage') {
+          await ctx.sock.sendMessage(ctx.chat, { sticker: buffer }, { quoted: ctx.rawMsg });
+        } else {
+          await ctx.react('⚠️');
+          return ctx.reply(
+            `〖 👁️ 〗 *TIPO NO SOPORTADO*\n\n` +
+            `> Ese contenido efímero no lo sé revelar todavía 🤔`
+          );
+        }
       }
 
       await ctx.react('✅');
