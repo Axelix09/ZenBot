@@ -310,7 +310,7 @@
         "defense": 2,
         "speed": 60
       },
-      "photoUrl": "https://es.wikipedia.org/api/rest_v1/page/summary/Puntigrus_tetrazona"
+      "photoUrl": "https://es.wikipedia.org/api/rest_v1/page/summary/Puntius_tetrazona"
     },
     {
       "id": 20,
@@ -2150,7 +2150,7 @@
         "defense": 29,
         "speed": 86
       },
-      "photoUrl": "https://es.wikipedia.org/api/rest_v1/page/summary/Pez_obispo"
+      "photoUrl": "https://es.wikipedia.org/api/rest_v1/page/summary/Pez_Obispo"
     },
     {
       "id": 136,
@@ -2278,7 +2278,7 @@
         "defense": 32,
         "speed": 76
       },
-      "photoUrl": "https://es.wikipedia.org/api/rest_v1/page/summary/Ceto"
+      "photoUrl": "https://es.wikipedia.org/api/rest_v1/page/summary/Cetus"
     },
     {
       "id": 144,
@@ -2310,7 +2310,7 @@
         "defense": 24,
         "speed": 94
       },
-      "photoUrl": "https://es.wikipedia.org/api/rest_v1/page/summary/Ahuitzotl_%28mitolog%C3%ADa%29"
+      "photoUrl": "https://es.wikipedia.org/api/rest_v1/page/summary/Ahu%C3%ADzotl_(criatura)"
     },
     {
       "id": 146,

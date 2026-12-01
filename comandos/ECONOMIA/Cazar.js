@@ -3,6 +3,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { readAnimals } from '../../lib/database/animals.js';
 import { WEAPONS } from '../../lib/game/weapons.js';
+import { wikiSummary } from '../../lib/game/wiki-summary.js';
 import { ZenConfig } from '../../zen.config.js';
 
 const getRarityByLevel = (level) => {
@@ -202,16 +203,9 @@ export default new ZenCommand('cazar')
 
       await user.save();
 
-      let wikiImg = null;
-      let wikiDesc = '';
-      try {
-        const res = await fetch(animal.photoUrl);
-        if (res.ok) {
-          const json = await res.json();
-          wikiImg = json.thumbnail?.source || null;
-          wikiDesc = json.extract || '';
-        }
-      } catch (_) {}
+      const wiki = await wikiSummary(animal);
+      const wikiImg = wiki.img;
+      const wikiDesc = wiki.desc;
 
       const rLabels = { basico: 'Básico', comun: 'Común', poco_comun: 'Poco Común', raro: 'Raro', mistico: 'Místico ✦', legendario: 'Legendario 👑' };
       const outText = 
