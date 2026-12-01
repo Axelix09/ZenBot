@@ -115,7 +115,12 @@ const pickMenuImage = async (ctx) => {
   return pickWorkingImage(IMAGENES);
 };
 
-const buildMenuAdReply = async (ctx, body, imageBuffer) => {
+const botNameMenu = (ctx) => {
+  const number = ctx?.sock?.subbotNumber;
+  return (number ? getSubBotSettings(number).botName : '') || ZenConfig.botName;
+};
+
+const buildMenuAdReply = async (ctx, body, imageBuffer, title) => {
   const number = ctx?.sock?.subbotNumber;
   const settings = number ? getSubBotSettings(number) : {};
   const botName = settings.botName || ZenConfig.botName;
@@ -128,7 +133,7 @@ const buildMenuAdReply = async (ctx, body, imageBuffer) => {
     }
   }
   return {
-    title: botName,
+    title: title || botName,
     body: body || botName,
     thumbnail,
     thumbnailUrl: thumbnail ? undefined : (settings.menuImage || IMAGENES[Math.floor(Math.random() * IMAGENES.length)]),
@@ -388,7 +393,7 @@ async function drawCategoryMenu(ctx, key) {
     text: menuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
     image: randomImage,
-    adReply: await buildMenuAdReply(ctx, `${cmds.length} comandos`, randomImage),
+    adReply: await buildMenuAdReply(ctx, botNameMenu(ctx), randomImage, `꒰ ${fuenteTitulo(info.nombre)} ꒱`),
     minimalFallback: true,
     quoted: menuQuoted,
     buttons: [
@@ -464,7 +469,7 @@ async function sendMenuWithPicker(ctx) {
     text: fullMenuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
     image: randomImage,
-    adReply: await buildMenuAdReply(ctx, 'Menú principal', randomImage),
+    adReply: await buildMenuAdReply(ctx, botNameMenu(ctx), randomImage, `꒰ ${fuenteTitulo('MENÚ PRINCIPAL')} ꒱`),
     quoted: menuQuoted,
     buttons,
     messageParamsJson
@@ -509,7 +514,7 @@ export default new ZenCommand('menu')
         text: completeText,
         footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
         image: randomImage,
-        adReply: await buildMenuAdReply(ctx, 'Lista general de comandos', randomImage),
+        adReply: await buildMenuAdReply(ctx, botNameMenu(ctx), randomImage, `꒰ ${fuenteTitulo('MENÚ COMPLETO')} ꒱`),
         quoted: menuQuoted,
         buttons: [
           {
