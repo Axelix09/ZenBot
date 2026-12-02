@@ -201,7 +201,10 @@ class ZenSoul {
 
     if (!body) body = getMessageCommandText(parsed);
 
-    const prefixes = prefs?.prefix ? [prefs.prefix, ZenConfig.prefix] : [ZenConfig.prefix];
+    const configPrefixes = Array.isArray(ZenConfig.prefixes) && ZenConfig.prefixes.length
+      ? ZenConfig.prefixes.filter((p) => typeof p === 'string' && p)
+      : [ZenConfig.prefix];
+    const prefixes = prefs?.prefix ? [prefs.prefix, ...configPrefixes] : configPrefixes;
     let activePrefix = prefixes.find((candidate) => body.startsWith(candidate));
 
     if ((!body || !activePrefix) && parsed?.text) {
