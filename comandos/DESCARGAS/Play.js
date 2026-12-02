@@ -91,19 +91,23 @@ async function resolvePlayMedia(videoId, requestedType) {
   const format = requestedType === 'audio' ? 'mp3' : 'mp4';
 
   try {
+    const media = await youtubeMedia(link, { type: requestedType });
+    if (!media?.url) throw new Error('LuxInfinity no entregó el enlace multimedia');
+    console.log('[playdl] LuxInfinity respondió con el enlace multimedia.');
+    return {
+      ...media,
+      extension: media.extension || format,
+      source: 'lux'
+    };
+  } catch (error) {
+    console.warn(`[playdl] LuxInfinity falló; uso CNV como respaldo: ${error?.message || error}`);
     const cnv = await cnvConvert({ link, format });
     if (!cnv?.url) throw new Error('CNV no devolvió una URL');
-    console.log(`[playdl] CNV respondió con ${cnv.provider || 'proveedor desconocido'}.`);
     return {
       ...cnv,
       extension: cnv.extension || format,
       source: 'cnv'
     };
-  } catch (error) {
-    console.warn(`[playdl] CNV falló; uso el fallback actual: ${error?.message || error}`);
-    const fallback = await youtubeMedia(link, { type: requestedType });
-    if (!fallback?.url) throw new Error('El fallback no entregó el enlace multimedia');
-    return { ...fallback, source: 'fallback' };
   }
 }
 

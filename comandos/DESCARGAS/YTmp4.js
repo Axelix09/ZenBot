@@ -31,16 +31,17 @@ const searchVideo = youtubeSearch;
 async function downloadYoutube(videoId, type, outputPath) {
   const link = `https://youtu.be/${videoId}`;
   try {
+    const media = await youtubeMedia(link, { type });
+    if (!media?.url) throw new Error('LuxInfinity no entregó el enlace multimedia');
+    await streamToFile(media.url, outputPath);
+    console.log('[ytmp4] LuxInfinity respondió con el enlace multimedia.');
+    return { title: media.title, source: 'lux' };
+  } catch (error) {
+    console.warn(`[ytmp4] LuxInfinity falló; uso CNV como respaldo: ${error?.message || error}`);
     const media = await cnvConvert({ link, format: type === 'audio' ? 'mp3' : 'mp4' });
     if (!media?.url) throw new Error('CNV no devolvió una URL');
     await streamToFile(media.url, outputPath, media.downloadHeaders);
-    console.log(`[ytmp4] CNV respondió con ${media.provider || 'proveedor desconocido'}.`);
     return { title: media.title, source: 'cnv' };
-  } catch (error) {
-    console.warn(`[ytmp4] CNV falló; uso youtubeMedia como fallback: ${error?.message || error}`);
-    const media = await youtubeMedia(link, { type });
-    await streamToFile(media.url, outputPath);
-    return { title: media.title, source: 'lux' };
   }
 }
 
