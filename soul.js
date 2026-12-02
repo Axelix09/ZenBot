@@ -6,7 +6,7 @@ import { ZenConfig } from './zen.config.js';
 import { Dialogues, sendAlert } from './lib/messaging/dialogues.js';
 import { getButtonReply } from './lib/messaging/interactions.js';
 import { getMessageCommandText } from './lib/messaging/command-input.js';
-import { pendingChoiceFor } from './lib/runtime/button-fallback.js';
+import { botNumberFor, pendingChoiceFor } from './lib/runtime/button-fallback.js';
 import { STREAK_ACTIVATION_DAYS } from './lib/database/userCore.js';
 import { PermissionLevel } from './lib/core/permissions.js';
 import { checkTitles, getTitleById } from './lib/game/titles.js';
@@ -205,7 +205,7 @@ class ZenSoul {
     let activePrefix = prefixes.find((candidate) => body.startsWith(candidate));
 
     if ((!body || !activePrefix) && parsed?.text) {
-      const elegida = pendingChoiceFor(sock?.subbotNumber, ctx.chat, parsed.text);
+      const elegida = pendingChoiceFor(botNumberFor(sock), ctx.chat, parsed.text);
       if (elegida) {
         body = elegida;
         activePrefix = prefixes.find((candidate) => body.startsWith(candidate));
