@@ -48,7 +48,6 @@ export default new ZenCommand('wm')
       const audioEmbebido = sticker.stickerMessage.audioMessage;
       if (audioEmbebido) {
         const audio = Buffer.from(await ctx.sock.downloadMedia({ audioMessage: audioEmbebido }, 'audio'));
-        // El clip tiene que durar lo mismo que la animación del sticker.
         const duracionSticker = (await duracionDeWebp(stickerBuf).catch(() => null))
           || Math.min(Number(audioEmbebido.seconds) || DURACION_MAXIMA, DURACION_MAXIMA);
         const { audio: audioOpus } = await audioOpusDesdeMedia(audio, { duracion: duracionSticker });

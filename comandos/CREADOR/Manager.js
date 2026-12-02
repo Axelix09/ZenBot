@@ -44,7 +44,7 @@ export default new ZenCommand('plugin')
             .map(d => d.name);
 
           let output = `『 📂 』 *PLUGINS INSTALADOS*\n\n`;
-          
+
           for (const cat of categories) {
             const catPath = path.join(comandosDir, cat);
             const files = fs.readdirSync(catPath).filter(f => f.endsWith('.js'));
@@ -180,9 +180,9 @@ export default new ZenCommand('plugin')
           try {
             const module = await import(`${modulePath}?t=${Date.now()}`);
             const cmd = module.default;
-            
+
             let removed = false;
-            
+
             if (cmd.aliases) {
               for (const alias of cmd.aliases) {
                 if (Soul.aliases.get(alias) === cmd.name) {
@@ -190,7 +190,7 @@ export default new ZenCommand('plugin')
                 }
               }
             }
-            
+
             if (Soul.commands.has(cmd.name)) {
               Soul.commands.delete(cmd.name);
               removed = true;

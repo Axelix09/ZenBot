@@ -46,10 +46,6 @@ const contenidoInterior = (message, profundidad = 0) => {
   return null;
 };
 
-/**
- * Devuelve el contenido de un mensaje de una sola vez. No se usa `unwrap` para
- * el citado porque borra justamente el envoltorio que hay que detectar.
- */
 export const buscarEfimero = (message, profundidad = 0) => {
   if (!message || typeof message !== 'object' || profundidad > 8) return null;
 

@@ -112,8 +112,8 @@ export default new ZenCommand('parejas')
         );
         if (res.status === 200) {
           imageBuffer = Buffer.from(res.data);
-          porcentaje = res.headers['ship-percentage'] 
-            ? parseInt(res.headers['ship-percentage']) 
+          porcentaje = res.headers['ship-percentage']
+            ? parseInt(res.headers['ship-percentage'])
             : Math.floor(Math.random() * 101);
         }
       } catch {}

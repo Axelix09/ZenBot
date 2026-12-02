@@ -39,10 +39,10 @@ export default new ZenCommand('comprimir')
     try {
       const { url: urlCatbox } = await upload(buffer, `compress_${Date.now()}.jpg`);
       const response = await fetch(`https://api.siputzx.my.id/api/iloveimg/compress?image=${encodeURIComponent(urlCatbox)}`);
-      
+
       if (!response.ok) throw new Error();
       const compressed = Buffer.from(await response.arrayBuffer());
-      
+
       await ctx.react('✅');
       return ctx.sock.sendMessage(ctx.chat, {
         image: compressed,

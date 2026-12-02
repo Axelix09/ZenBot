@@ -10,11 +10,11 @@ import { attp } from '@axel-dev09/zen-dl';
 async function generateWithAPI(text) {
   const res = await fetch(`https://zone.api.br/canvas/attp?text=${encodeURIComponent(text)}`);
   const json = await res.json();
-  
+
   if (!json.status || !json.imagem) {
     throw new Error('API falló');
   }
-  
+
   const imgRes = await fetch(json.imagem);
   return Buffer.from(await imgRes.arrayBuffer());
 }
@@ -22,10 +22,10 @@ async function generateWithAPI(text) {
 async function generateWithFFmpeg(text) {
   const inputPath = path.join(tmpdir(), `${randomUUID()}.gif`);
   const outputPath = path.join(tmpdir(), `${randomUUID()}.webp`);
-  
+
   const gifBuf = await attp(text);
   await writeFile(inputPath, gifBuf);
-  
+
   const stickerBuf = await new Promise((resolve, reject) => {
     const ff = spawn('ffmpeg', [
       '-i', inputPath,
@@ -44,7 +44,7 @@ async function generateWithFFmpeg(text) {
       resolve(buf);
     });
   });
-  
+
   return stickerBuf;
 }
 

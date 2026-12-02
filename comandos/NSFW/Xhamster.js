@@ -97,7 +97,7 @@ export default new ZenCommand('xhamster')
     const link = ctx.args.join(' ').trim();
     const prefix = ZenConfig.prefix;
     await ctx.react('🔞');
-    
+
     if (!LINK_REGEX.test(link)) {
       return ctx.reply(`『 🔞 』 *XHAMSTER DOWNLOAD*\n\n✦ *Uso:* ${prefix}xhamster <link>\n✦ *Costo:* ${COST} ${ZenConfig.currencies.kogen.emoji}\n\n> _Ejemplo: ${prefix}xhamster https://xhamster.com/videos/xxx_\n\n💡 *Buscar videos:* ${prefix}xhamstersearch <término>`);
     }
@@ -105,7 +105,7 @@ export default new ZenCommand('xhamster')
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *${ZenConfig.currencies.kogen.name.toUpperCase()} INSUFICIENTE*\n\n> Necesitás *${COST} ${ZenConfig.currencies.kogen.name}* para descargar 😅\n> Usá *${prefix}kbuy <cantidad>* o *${prefix}kbuy all*.`);
     }
-    
+
     await ctx.reply(`『 ⏳ 』 *Descargando video, esto puede tardar...*\n\n> Aguantame un cachito 😅`);
     let filePath = null;
     try {
@@ -114,7 +114,7 @@ export default new ZenCommand('xhamster')
       const { info, source } = result;
       const cleanName = cleanTitle(info.title);
       const thumbBuffer = await getThumbnailBuffer(info.thumb);
-      
+
       await ctx.sock.sendMessage(ctx.chat, {
         document: await prepareOutboundMedia(filePath),
         mimetype: 'video/mp4',
@@ -122,7 +122,7 @@ export default new ZenCommand('xhamster')
         jpegThumbnail: thumbBuffer,
         caption: `╔━᳀『 🔞 *XHAMSTER* 』═᳀\n⌬ *Título:* ${cleanName}\n⌬ *Duración:* ${info.duration || 'N/A'}\n⌬ *Vistas:* ${info.views ? Number(info.views).toLocaleString() : '0'}\n⌬ *Calidad:* ${source.quality}\n╚═━═━═━═━═━═━═━═᳀`
       }, { quoted: ctx.rawMsg });
-      
+
       user.kogen -= COST;
       await user.save();
       await ctx.react('✅');

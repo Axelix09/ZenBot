@@ -16,7 +16,6 @@ const insertar = (texto, { desde, antes, agregado }) => {
   return `${texto.slice(0, indice)}${agregado}${texto.slice(indice)}`;
 };
 
-// Campo 26 de StickerMessage: el audio va embebido en el sticker.
 const GRUPO_STICKER = {
   nombre: 'StickerMessage.audioMessage (campo 26)',
   marca: 'StickerMessage.prototype.audioMessage = null;',
@@ -61,8 +60,6 @@ const GRUPO_STICKER = {
   ]
 };
 
-// Campo 134 de Message: WhatsApp envuelve el sticker sonoro acá. Sin esto los
-// stickers con audio que llegan se decodifican como mensaje vacío.
 const GRUPO_CONTENEDOR = {
   nombre: 'Message.audioStickerMessage (campo 134)',
   marca: 'Message.prototype.audioStickerMessage = null;',

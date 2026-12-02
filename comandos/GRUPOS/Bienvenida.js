@@ -129,7 +129,7 @@ export default new ZenCommand('welcome')
     if (!modo) {
       const estado = group.welcome ? '✅ Activado' : '❌ Desactivado';
       const msg = group.welcomeMsg || '✨ ¡Bienvenido/a %user al grupo %group! 🎉\n\n👥 Somos %count miembros';
-      
+
       return ctx.reply(
         `『 📋 』 *CONFIGURACIÓN DE BIENVENIDA*\n\n` +
         `✦ *Estado:* ${estado}\n` +
@@ -181,7 +181,7 @@ export default new ZenCommand('welcome')
       const metadata = await ctx.sock.groupMetadata(ctx.chat).catch(() => null);
       const groupName = metadata?.subject || 'Este grupo';
       const totalMembers = metadata?.participants?.length || 0;
-      
+
       let testMsg = msg
         .replace(/%user/g, 'UsuarioPrueba')
         .replace(/%group/g, groupName)

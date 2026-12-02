@@ -28,16 +28,16 @@ function hlsToMp4(playlistUrl) {
       '-movflags', '+faststart',
       output
     ], { stdio: ['ignore', 'ignore', 'pipe'] });
-    
+
     let stderr = '';
     ff.stderr.on('data', (chunk) => { stderr += chunk; });
     const timer = setTimeout(() => ff.kill('SIGKILL'), 300000);
-    
+
     ff.on('error', (error) => {
       clearTimeout(timer);
       reject(error);
     });
-    
+
     ff.on('close', (code) => {
       clearTimeout(timer);
       if (code === 0) return resolve(output);
@@ -71,7 +71,7 @@ async function getThumbnailBuffer(url) {
 
 async function obtainVideo(link) {
   const data = await siteVideo('xvideos', link);
-  
+
   if (!data.download || (!data.download.high && !data.download.low && !data.download.hls)) {
     throw new Error('No se encontraron fuentes de video en el enlace.');
   }
@@ -96,19 +96,19 @@ async function obtainVideo(link) {
           headers: { 'User-Agent': UA, Referer: REFERER }
         });
       }
-      
+
       await assertVideoFile(filePath);
-      return { 
-        info: { title: data.title, duration: data.duration, views: data.views, thumb: data.thumb }, 
-        source, 
-        filePath 
+      return {
+        info: { title: data.title, duration: data.duration, views: data.views, thumb: data.thumb },
+        source,
+        filePath
       };
     } catch (error) {
       if (filePath) await removeRuntimeFile(filePath);
       failures.push(`${source.quality}: ${error.message}`);
     }
   }
-  
+
   throw new Error(`No se pudo descargar. Errores: ${failures.join(' | ')}`);
 }
 
@@ -142,13 +142,13 @@ export default new ZenCommand('xvideos')
         V.nsfw.off()
       );
     }
-    
+
     const user = await ctx.getUser();
     const link = ctx.args.join(' ').trim();
     const prefix = ZenConfig.prefix;
-    
+
     await ctx.react('🔞');
-    
+
     if (!LINK_REGEX.test(link)) {
       return ctx.reply(
         `『 🔞 』 *XVIDEOS DOWNLOAD*\n\n` +
@@ -158,7 +158,7 @@ export default new ZenCommand('xvideos')
         `💡 *Buscar videos:* ${prefix}xvideossearch <término>`
       );
     }
-    
+
     if (user.kogen < COST) {
       await ctx.react('⚠️');
       return ctx.reply(
@@ -167,18 +167,18 @@ export default new ZenCommand('xvideos')
         `> Usá *${prefix}kbuy <cantidad>* o *${prefix}kbuy all*.`
       );
     }
-    
+
     await ctx.reply(`『 ⏳ 』 *Descargando video, esto puede tardar...*\n\n> Dame un toque que ya viene 🙂`);
-    
+
     let filePath = null;
     try {
       const result = await obtainVideo(link);
       filePath = result.filePath;
       const { info, source } = result;
-      
+
       const cleanName = cleanTitle(info.title);
       const thumbBuffer = await getThumbnailBuffer(info.thumb);
-      
+
       await ctx.sock.sendMessage(ctx.chat, {
         document: await prepareOutboundMedia(filePath),
         mimetype: 'video/mp4',
@@ -192,14 +192,14 @@ export default new ZenCommand('xvideos')
           `⌬ *Calidad:* ${source.quality}\n` +
           `╚═━═━═━═━═━═━═━═᳀`
       }, { quoted: ctx.rawMsg });
-      
+
       user.kogen -= COST;
       await user.save();
       await ctx.react('✅');
       return ctx.reply(
         V.kogen.charged(COST)
       );
-      
+
     } catch (e) {
       console.error('[xvideos]', e);
       await ctx.react('❌');

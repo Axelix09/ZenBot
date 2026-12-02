@@ -84,7 +84,7 @@ async function generateProfileImage(user, avatarUrl, partnerName, titleName) {
       <circle cx="120" cy="130" r="82" fill="none" stroke="#8b5cf6" stroke-width="3"/>
 
       <text x="235" y="98" font-family="DejaVu Sans, Arial, sans-serif" font-size="34" font-weight="bold" fill="#f8fafc">${name}</text>
-      
+
       <rect x="235" y="118" width="180" height="30" rx="15" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="1.5"/>
       <text x="325" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#c084fc" text-anchor="middle">${role.toUpperCase()}</text>
 

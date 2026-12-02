@@ -26,4 +26,3 @@ export default new ZenCommand('coreana')
       await ctx.reply(`『 ❌ 』 *ERROR*\n\n> Eso no cargó 😣 Probá otra vez.`);
     }
   });
-  

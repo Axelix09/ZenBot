@@ -104,8 +104,6 @@ export default new ZenCommand('sa')
       ]);
       const bufferAudio = otroAudio || origen;
 
-      // Sticker y audio tienen que durar lo mismo: si no, el clip se corta o
-      // queda desincronizado al repegar el sticker.
       const segundosVideo = fuenteVisual.tipo === 'videoMessage'
         ? Number(fuenteVisual.media.videoMessage?.seconds) || null
         : null;
@@ -117,8 +115,6 @@ export default new ZenCommand('sa')
         DURACION_MAXIMA
       );
 
-      // Un sticker animado se reutiliza tal cual; una imagen se anima para que
-      // WhatsApp reproduzca el audio (con una imagen quieta no suena).
       const yaAnimado = fuenteVisual.tipo === 'stickerMessage' && esWebpAnimado(origen);
       const sticker = yaAnimado
         ? origen

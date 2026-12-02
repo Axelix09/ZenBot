@@ -105,7 +105,7 @@ export default new ZenCommand('goodbye')
       const estado = group.goodbye ? '✅ Activado' : '❌ Desactivado';
       const msg = group.goodbyeMsg || '👋 %user ha salido del grupo. ¡Hasta luego!';
       const img = group.goodbyeImage || '📸 Foto de perfil del usuario';
-      
+
       return ctx.reply(
         `『 📋 』 *CONFIGURACIÓN DE DESPEDIDA*\n\n` +
         `✦ *Estado:* ${estado}\n` +
@@ -179,7 +179,7 @@ export default new ZenCommand('goodbye')
       const metadata = await ctx.sock.groupMetadata(ctx.chat).catch(() => null);
       const groupName = metadata?.subject || 'Este grupo';
       const totalMembers = metadata?.participants?.length || 0;
-      
+
       let testMsg = msg
         .replace(/%user/g, 'UsuarioPrueba')
         .replace(/%group/g, groupName)

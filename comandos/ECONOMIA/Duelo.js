@@ -139,7 +139,7 @@ export default new ZenCommand('duelo')
 
     await saveGameSession(targetJid, 'duel', duelRequest);
 
-    const requestMsg = 
+    const requestMsg =
       `『 ⚔️ 』 *SOLICITUD DE DUELO*\n\n` +
       `✦ *Retador:* ${user.name}\n✦ *Oponente:* ${opponent.name}\n✦ *Apuesta:* ${apuesta} ${ZenConfig.currencies.zencoins.emoji}\n${esAleatoria ? '✦ *Apuesta aleatoria*' : ''}\n\n` +
       `> _Tienes 1 minuto para aceptar 😌_\n> _Aceptar: ${ZenConfig.prefix}dueloaceptar_\n> _Rechazar: ${ZenConfig.prefix}duelorechazar_`;
@@ -288,7 +288,7 @@ export const acceptDuel = new ZenCommand('dueloaceptar')
       pfpUrl = 'https://i.ibb.co/nNkgRQjK/images-4.jpg';
     }
 
-    let textOut = 
+    let textOut =
       `『 ⚔️ 』 *RESULTADO DEL DUELO*\n\n` +
       (pending.isRandom ? `✦ *Apuesta aleatoria:* ${pending.bet} ${ZenConfig.currencies.zencoins.emoji}\n\n` : '') +
       `✦ *ESTADO DE ENTRADA:*\n  • @${pending.challenger.split('@')[0]}: ${usedA.p ? '200' : '100'} HP ${usedA.s ? '⚔️ (+15% ATK)' : ''}\n  • @${ctx.sender.split('@')[0]}: ${usedB.p ? '200' : '100'} HP ${usedB.s ? '⚔️ (+15% ATK)' : ''}\n\n` +

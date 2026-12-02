@@ -177,7 +177,7 @@ export const cmdAceptarCasar = new ZenCommand('aceptarcasar')
       proposer.marriedWith = originalProposerMarriedWith;
       proposer.marriedSince = originalProposerMarriedSince;
       await proposer.save().catch(() => {});
-      
+
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *ERROR DE SISTEMA*\n\n> La operación fue revertida 😤`);
     }
