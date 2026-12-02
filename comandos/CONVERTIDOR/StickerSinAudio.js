@@ -6,7 +6,6 @@ export default new ZenCommand('ssin')
   .addAlias('saoff', 'sinaudio')
   .setCooldown(3)
   .setCategory('convertidores')
-  .requireRegistration()
   .setUsage('Respondé a un sticker para mandarlo sin sonido')
   .onExecute(async (ctx) => {
     const citado = unwrap(findQuoted(ctx.rawMsg.message) || {});

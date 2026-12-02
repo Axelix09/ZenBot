@@ -103,7 +103,6 @@ export default new ZenCommand('aptoide')
   .addAlias('apk')
   .setCooldown(10)
   .setCategory('Descargas')
-  .requireRegistration()
   .setUsage('<nombre>')
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();

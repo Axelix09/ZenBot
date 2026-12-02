@@ -48,7 +48,6 @@ export default new ZenCommand('calc')
   .addAlias('calcular', 'calculator')
   .setCooldown(2)
   .setCategory('convertidores')
-  .requireRegistration()
   .setUsage('<expresión>')
   .onExecute(async (ctx) => {
     const expr = ctx.args.join(' ');

@@ -113,7 +113,6 @@ export default new ZenCommand('play')
   .addAlias('playvid', 'play2')
   .setCooldown(7)
   .setCategory('Descargas')
-  .requireRegistration()
   .setUsage('<texto|link>')
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
@@ -163,7 +162,6 @@ export const playDlHandler = new ZenCommand('playdl')
   .setHidden(true)
   .setCooldown(2)
   .setCategory('Descargas')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     const type = String(ctx.args[0] || '').toLowerCase();

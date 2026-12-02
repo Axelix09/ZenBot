@@ -48,7 +48,6 @@ export default new ZenCommand('ytmp4')
   .addAlias('ytv', 'ytvideo', 'ytmp4dl')
   .setCooldown(7)
   .setCategory('Descargas')
-  .requireRegistration()
   .setUsage('<link|texto>')
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();

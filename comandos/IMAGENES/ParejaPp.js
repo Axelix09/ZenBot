@@ -62,7 +62,6 @@ export default new ZenCommand('parejapp')
   .addAlias('couplepp', 'ppparejas', 'cpp')
   .setCooldown(3)
   .setCategory('imagenes')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     await ctx.react('💞');
     try {

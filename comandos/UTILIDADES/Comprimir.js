@@ -6,7 +6,6 @@ export default new ZenCommand('comprimir')
   .addAlias('compress')
   .setCooldown(7)
   .setCategory('tools')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const [url] = ctx.args;
     const quoted = ctx.rawMsg.message?.extendedTextMessage?.contextInfo?.quotedMessage;

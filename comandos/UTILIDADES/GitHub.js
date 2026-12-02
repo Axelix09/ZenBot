@@ -7,7 +7,6 @@ export default new ZenCommand('github')
   .addAlias('popgithub')
   .setCooldown(3)
   .setCategory('tools')
-  .requireRegistration()
   .setUsage('<usuario>')
   .onExecute(async (ctx) => {
     const [username] = ctx.args;

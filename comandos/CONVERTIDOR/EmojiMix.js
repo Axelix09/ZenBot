@@ -97,7 +97,6 @@ export default new ZenCommand('emojimix')
   .addAlias('emojicombine', 'emojimixar', 'emojimix2', 'emojicombine2', 'emojimixar2', 'emojisticker', 'emojianim', 'stickeremoji')
   .setCooldown(3)
   .setCategory('convertidores')
-  .requireRegistration()
   .setUsage('<emoji+emoji>')
   .onExecute(async (ctx) => {
     const command = ctx.commandName.toLowerCase();

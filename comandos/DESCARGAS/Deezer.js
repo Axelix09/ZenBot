@@ -28,7 +28,6 @@ export default new ZenCommand('deezer')
   )
   .setCooldown(7)
   .setCategory('Descargas')
-  .requireRegistration()
   .setUsage('<búsqueda|link>')
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();

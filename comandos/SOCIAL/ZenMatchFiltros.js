@@ -6,7 +6,6 @@ import { pushUniqueJid } from '../../lib/database/zenmatch-helpers.js';
 
 export const cmdMatchFiltro = new ZenCommand('matchfiltro')
   .setCategory('Social')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     const [action, value] = ctx.args;
@@ -71,7 +70,6 @@ export const cmdMatchFiltro = new ZenCommand('matchfiltro')
 export const cmdMatchReportar = new ZenCommand('matchreportar')
   .setCategory('Social')
   .setHidden(true)
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     const [targetRef] = ctx.args;

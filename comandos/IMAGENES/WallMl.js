@@ -57,7 +57,6 @@ export default new ZenCommand('wallml')
   .addAlias('mlwall', 'wallpaperml')
   .setCooldown(3)
   .setCategory('imagenes')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     await ctx.react('⚔️');
     try {

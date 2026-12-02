@@ -4,7 +4,6 @@ import { ZenConfig } from '../../zen.config.js';
 export const cmdMatchBorrar = new ZenCommand('matchborrar')
   .addAlias('matchpausa', 'matchsalir')
   .setCategory('Social')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     const zm = user.zenmatch || {};
@@ -29,7 +28,6 @@ export const cmdMatchBorrar = new ZenCommand('matchborrar')
 export const cmdMatchMisMatches = new ZenCommand('matchmismatches')
   .addAlias('mismatches', 'misconexiones')
   .setCategory('Social')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     const zm = user.zenmatch || {};

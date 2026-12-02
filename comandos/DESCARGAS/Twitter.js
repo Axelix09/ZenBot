@@ -11,7 +11,6 @@ export default new ZenCommand('twitter')
   .addAlias('tw', 'tweet', 'x')
   .setCooldown(7)
   .setCategory('Descargas')
-  .requireRegistration()
   .setUsage('<link>')
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
@@ -123,7 +122,6 @@ export const twitterAudioHandler = new ZenCommand('twitteraudio')
   .setHidden(true)
   .setCooldown(3)
   .setCategory('Descargas')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const tweetId = ctx.args[0];
 

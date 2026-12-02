@@ -18,7 +18,6 @@ export default new ZenCommand('manhwa')
   .addAlias('manga')
   .setCooldown(3)
   .setCategory('anime')
-  .requireRegistration()
   .setUsage('<nombre>')
   .onExecute(async (ctx) => {
     const queryInput = ctx.args.join(' ');

@@ -11,7 +11,6 @@ export default new ZenCommand('threads')
   .addAlias('th', 'threadspost', 'threadsvid')
   .setCooldown(7)
   .setCategory('Descargas')
-  .requireRegistration()
   .setUsage('<link>')
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();

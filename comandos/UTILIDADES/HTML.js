@@ -13,7 +13,6 @@ export default new ZenCommand('htmlextract')
   .addAlias('html', 'source')
   .setCooldown(7)
   .setCategory('tools')
-  .requireRegistration()
   .setUsage('<url>')
   .onExecute(async (ctx) => {
     const [url] = ctx.args;

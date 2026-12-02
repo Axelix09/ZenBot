@@ -28,7 +28,6 @@ export default new ZenCommand('fbdl')
   .addAlias('fb', 'facebook', 'facebookdl')
   .setCooldown(7)
   .setCategory('Descargas')
-  .requireRegistration()
   .setUsage('<link>')
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();

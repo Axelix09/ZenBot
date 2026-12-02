@@ -6,7 +6,6 @@ export default new ZenCommand('brat')
   .addAlias('bratvid', 'brattext', 'bratsticker')
   .setCooldown(3)
   .setCategory('Convertidores')
-  .requireRegistration()
   .setUsage('<texto>')
   .onExecute(async (ctx) => {
     const [text] = ctx.args;

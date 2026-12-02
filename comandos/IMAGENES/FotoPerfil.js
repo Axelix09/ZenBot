@@ -57,7 +57,6 @@ export default new ZenCommand('fotoperfil')
   .addAlias('profilepic', 'perfilpic', 'randompfp')
   .setCooldown(3)
   .setCategory('imagenes')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     await ctx.react('🖼️');
     try {

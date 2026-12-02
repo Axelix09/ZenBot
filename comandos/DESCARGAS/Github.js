@@ -32,7 +32,6 @@ export default new ZenCommand('gitclone')
   .addAlias('git', 'repositorio', 'repo', 'gitc')
   .setCooldown(12)
   .setCategory('Descargas')
-  .requireRegistration()
   .setUsage('<link>')
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();

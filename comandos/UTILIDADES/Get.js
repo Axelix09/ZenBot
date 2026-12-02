@@ -167,7 +167,6 @@ const isTextResponse = (contentType, ext) => {
 export default new ZenCommand('get')
   .setCooldown(7)
   .setCategory('tools')
-  .requireRegistration()
   .setUsage('<url>')
   .onExecute(async (ctx) => {
     const [rawURL] = ctx.args;

@@ -63,7 +63,6 @@ export default new ZenCommand('editarperfil')
   .addAlias('editar', 'ep')
   .setCooldown(3)
   .setCategory('registro')
-  .requireRegistration()
   .setUsage('<campo> <valor>')
   .onExecute(async (ctx) => {
     const [subcmd, ...rest] = ctx.args;

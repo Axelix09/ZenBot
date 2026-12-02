@@ -57,7 +57,6 @@ export default new ZenCommand('wallhp')
   .addAlias('fondohp')
   .setCooldown(3)
   .setCategory('imagenes')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     await ctx.react('📱');
     try {

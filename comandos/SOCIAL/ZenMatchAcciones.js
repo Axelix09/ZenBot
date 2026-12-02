@@ -6,7 +6,6 @@ import { buscarSiguientePerfil, containsJidIdentity, pushUniqueJid, removeJidIde
 export const cmdMatchLike = new ZenCommand('matchlike')
   .setCategory('Social')
   .setHidden(true)
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     if (!user.zenmatch?.active) {
@@ -94,7 +93,6 @@ export const cmdMatchLike = new ZenCommand('matchlike')
 export const cmdMatchSkip = new ZenCommand('matchskip')
   .setCategory('Social')
   .setHidden(true)
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     if (!user.zenmatch?.active) return;
@@ -117,7 +115,6 @@ export const cmdMatchSkip = new ZenCommand('matchskip')
 
 export const cmdMatchSolicitudes = new ZenCommand('matchsolicitudes')
   .setCategory('Social')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     const zm = user.zenmatch || {};
@@ -155,7 +152,6 @@ export const cmdMatchSolicitudes = new ZenCommand('matchsolicitudes')
 export const cmdMatchAceptar = new ZenCommand('matchaceptar')
   .setCategory('Social')
   .setHidden(true)
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     if (!user.zenmatch?.active) {

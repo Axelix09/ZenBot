@@ -5,7 +5,6 @@ export default new ZenCommand('animefrase')
   .addAlias('fraseanime')
   .setCooldown(3)
   .setCategory('anime')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     try {
       const res = await fetch('https://katanime.vercel.app/api/getrandom');

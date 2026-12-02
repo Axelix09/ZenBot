@@ -57,7 +57,6 @@ export default new ZenCommand('gatito')
   .addAlias('cat', 'gatitos', 'gatos', 'minino')
   .setCooldown(3)
   .setCategory('imagenes')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     await ctx.react('🐈');
     try {

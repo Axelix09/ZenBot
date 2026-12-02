@@ -56,7 +56,6 @@ async function fetchRandomImage() {
 export default new ZenCommand('notnot')
   .setCooldown(3)
   .setCategory('imagenes')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     await ctx.react('✨');
     try {

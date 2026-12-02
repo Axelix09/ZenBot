@@ -30,7 +30,6 @@ async function downloadApk(url, destPath) {
 export default new ZenCommand('an1')
   .setCooldown(10)
   .setCategory('Descargas')
-  .requireRegistration()
   .setUsage('<nombre>')
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();

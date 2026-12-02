@@ -8,7 +8,6 @@ export default new ZenCommand('wm')
   .addAlias('take', 'watermark', 'stickerinfo', 'setwm')
   .setCooldown(2)
   .setCategory('convertidores')
-  .requireRegistration()
   .setUsage('<pack | autor>')
   .onExecute(async (ctx) => {
     const text = ctx.args.join(' ');

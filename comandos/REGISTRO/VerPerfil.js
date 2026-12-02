@@ -131,7 +131,6 @@ export default new ZenCommand('verperfil')
   .addAlias('perfil', 'profile', 'vp')
   .setCooldown(3)
   .setCategory('Perfil')
-  .requireRegistration()
   .setUsage('[@usuario|Z-XXXXXXXX]')
   .onExecute(async (ctx) => {
     await ctx.react('👤');

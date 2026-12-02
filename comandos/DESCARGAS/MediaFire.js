@@ -147,7 +147,6 @@ export default new ZenCommand('mediafire')
   .addAlias('mf', 'mfire', 'mediafiredl')
   .setCooldown(10)
   .setCategory('Descargas')
-  .requireRegistration()
   .setUsage('<link>')
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
