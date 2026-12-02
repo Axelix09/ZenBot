@@ -6,7 +6,6 @@ export default new ZenCommand('gif')
   .addAlias('buscargif', 'tenorgif')
   .setCooldown(3)
   .setCategory('Busquedas')
-  .requireRegistration()
   .setUsage('<búsqueda>')
   .onExecute(async (ctx) => {
     const [text] = ctx.args;

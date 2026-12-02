@@ -10,7 +10,6 @@ export default new ZenCommand('todoc')
   .addAlias('todocumento', 'doc')
   .setCooldown(2)
   .setCategory('convertidores')
-  .requireRegistration()
   .setUsage('<nombre>')
   .onExecute(async (ctx) => {
     const name = ctx.args.join(' ') || 'archivo';

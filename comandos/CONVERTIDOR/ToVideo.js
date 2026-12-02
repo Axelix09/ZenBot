@@ -14,7 +14,6 @@ export default new ZenCommand('tovideo')
   .addAlias('tomp4', 'reversevid', 'speedvid')
   .setCooldown(3)
   .setCategory('convertidores')
-  .requireRegistration()
   .setUsage('<velocidad>')
   .onExecute(async (ctx) => {
     const command = ctx.commandName.toLowerCase();

@@ -28,7 +28,6 @@ export default new ZenCommand('sticker')
   .addAlias('s', 'stiker', 'stic', 'figurinha')
   .setCooldown(2)
   .setCategory('convertidores')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     const own = unwrap(ctx.rawMsg.message);

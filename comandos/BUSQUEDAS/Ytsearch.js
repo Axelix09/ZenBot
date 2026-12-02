@@ -12,7 +12,6 @@ export default new ZenCommand('ytsearch')
   .addAlias('yts', 'ytbuscar', 'youtubesearch')
   .setCooldown(3)
   .setCategory('Búsquedas')
-  .requireRegistration()
   .setUsage('<texto>')
   .onExecute(async (ctx) => {
     const query = ctx.args.join(' ').trim();

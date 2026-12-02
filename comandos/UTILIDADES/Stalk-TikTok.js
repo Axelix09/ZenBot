@@ -7,7 +7,6 @@ export default new ZenCommand('tiktokstalk')
   .addAlias('ttstalk', 'tkstal')
   .setCooldown(3)
   .setCategory('tools')
-  .requireRegistration()
   .setUsage('<usuario>')
   .onExecute(async (ctx) => {
     const username = (ctx.args[0] || '').replace(/^@/, '').trim();

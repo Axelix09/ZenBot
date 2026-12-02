@@ -12,7 +12,6 @@ export default new ZenCommand('toimg')
   .addAlias('togif')
   .setCooldown(2)
   .setCategory('convertidores')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const command = ctx.commandName.toLowerCase();
     const quoted = ctx.rawMsg.message?.extendedTextMessage?.contextInfo?.quotedMessage;

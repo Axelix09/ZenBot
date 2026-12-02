@@ -45,7 +45,6 @@ export default new ZenCommand('pack')
   .setCooldown(7)
   .setCategory('convertidores')
   .setUsage('pack Nombre | Autor (respondé a un sticker, imagen, video o álbum)')
-  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     const userName = user?.name || user?.nickname || ctx.rawMsg?.pushName || 'Usuario';
