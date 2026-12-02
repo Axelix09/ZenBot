@@ -63,7 +63,7 @@ export default new ZenCommand('serbot')
           `> ⏳ El código dura 2 minutos.`
         );
         await sleep(1000);
-        await ctx.reply(formatted);
+        await ctx.reply('`' + formatted + '`');
       },
       onOpen: () => ctx.reply(
         reconnecting
