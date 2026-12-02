@@ -52,6 +52,7 @@ export default new ZenCommand('attp')
   .addAlias('atextpng', 'textgif')
   .setCooldown(3)
   .setCategory('Convertidores')
+  .requireRegistration()
   .setUsage('<texto>')
   .onExecute(async (ctx) => {
     const [text] = ctx.args;

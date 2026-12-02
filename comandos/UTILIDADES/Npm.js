@@ -6,6 +6,7 @@ export default new ZenCommand('npm')
   .addAlias('popnpm')
   .setCooldown(3)
   .setCategory('tools')
+  .requireRegistration()
   .setUsage('<paquete>')
   .onExecute(async (ctx) => {
     const [query] = ctx.args;

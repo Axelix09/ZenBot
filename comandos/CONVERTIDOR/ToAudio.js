@@ -12,6 +12,7 @@ export default new ZenCommand('toaudio')
   .addAlias('tomp3', 'todoc')
   .setCooldown(3)
   .setCategory('convertidores')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     const command = ctx.commandName.toLowerCase();
     const quoted = ctx.rawMsg.message?.extendedTextMessage?.contextInfo?.quotedMessage;

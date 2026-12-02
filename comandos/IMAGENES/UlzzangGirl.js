@@ -57,6 +57,7 @@ export default new ZenCommand('ulzzanggirl')
   .addAlias('ulzzangchica')
   .setCooldown(3)
   .setCategory('imagenes')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     await ctx.react('👩');
     try {

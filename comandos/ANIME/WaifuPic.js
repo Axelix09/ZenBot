@@ -57,6 +57,7 @@ export default new ZenCommand('waifupic')
   .addAlias('waifuimg', 'imgwaifu', 'waifuanime')
   .setCooldown(3)
   .setCategory('anime')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     await ctx.react('💖');
     try {

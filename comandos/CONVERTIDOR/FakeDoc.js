@@ -5,6 +5,7 @@ export default new ZenCommand('fakedoc')
   .addAlias('fdoc', 'falso')
   .setCooldown(2)
   .setCategory('convertidores')
+  .requireRegistration()
   .setUsage('<nombre> <tamaño> <formato>')
   .onExecute(async (ctx) => {
     const args = ctx.args.join(' ').trim();

@@ -5,6 +5,7 @@ import { checkNsfwImage, getDefaultAgeRange } from '../../lib/database/zenmatch-
 
 export const cmdMatchCrear = new ZenCommand('matchcrear')
   .setCategory('Social')
+  .requireRegistration()
   .setUsage('<Edad>, <M/F/O>, <Busco M/F/BOTH>, <Nombre>')
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
@@ -77,6 +78,7 @@ export const cmdMatchCrear = new ZenCommand('matchcrear')
 
 export const cmdMatchPerfil = new ZenCommand('matchperfil')
   .setCategory('Social')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     const zm = user.zenmatch || {};

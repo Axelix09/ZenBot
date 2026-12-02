@@ -17,6 +17,7 @@ export default new ZenCommand('casar')
   .addAlias('casarse', 'proponer', 'marry')
   .setCooldown(7)
   .setCategory('Social')
+  .requireRegistration()
   .setUsage('@usuario')
   .onExecute(async (ctx) => {
     const [subcmd] = ctx.args;
@@ -114,6 +115,7 @@ export const cmdAceptarCasar = new ZenCommand('aceptarcasar')
   .setCooldown(3)
   .setCategory('Social')
   .setHidden(true)
+  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
 
@@ -194,6 +196,7 @@ export const cmdRechazarCasar = new ZenCommand('rechazarcasar')
   .setCooldown(3)
   .setCategory('Social')
   .setHidden(true)
+  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
 
@@ -216,6 +219,7 @@ export const cmdDivorciar = new ZenCommand('divorciar')
   .addAlias('divorcio', 'divorce')
   .setCooldown(7)
   .setCategory('Social')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     const [subcmd] = ctx.args;
@@ -288,6 +292,7 @@ export const cmdPareja = new ZenCommand('pareja')
   .addAlias('partner', 'conyuge')
   .setCooldown(3)
   .setCategory('Social')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
 
@@ -336,6 +341,7 @@ export const cmdBesar = new ZenCommand('besar')
   .addAlias('mimar', 'beso')
   .setCooldown(3600)
   .setCategory('Social')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
 

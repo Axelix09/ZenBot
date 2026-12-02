@@ -6,6 +6,7 @@ export default new ZenCommand('stickerlegend')
   .addAlias('stickertexto', 'stickerleyenda', 'slegend')
   .setCooldown(3)
   .setCategory('Convertidores')
+  .requireRegistration()
   .setUsage('<texto> (responder a imagen)')
   .onExecute(async (ctx) => {
     const [text] = ctx.args;

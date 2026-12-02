@@ -170,6 +170,7 @@ export default new ZenCommand('tourl')
   .addAlias('tovideourl', 'togifurl', 'tomediaurl', 'tofotourl', 'subir', 'upload')
   .setCooldown(3)
   .setCategory('convertidores')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     const media = extraerMedia(ctx);
 

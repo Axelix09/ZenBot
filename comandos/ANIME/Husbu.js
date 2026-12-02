@@ -57,6 +57,7 @@ export default new ZenCommand('husbu')
   .addAlias('husbando', 'husbandos')
   .setCooldown(3)
   .setCategory('anime')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     await ctx.react('💙');
     try {

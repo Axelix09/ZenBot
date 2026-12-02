@@ -8,6 +8,7 @@ export default new ZenCommand('matchsuper')
   .setCooldown(3)
   .setCategory('Social')
   .setHidden(true)
+  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
 

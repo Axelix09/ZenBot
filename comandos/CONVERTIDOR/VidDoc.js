@@ -5,6 +5,7 @@ export default new ZenCommand('todocvid')
   .addAlias('docvid', 'videodoc')
   .setCooldown(2)
   .setCategory('convertidores')
+  .requireRegistration()
   .setUsage('<nombre>')
   .onExecute(async (ctx) => {
     const name = ctx.args.join(' ') || 'video';

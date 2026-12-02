@@ -7,6 +7,7 @@ export default new ZenCommand('imagen')
   .addAlias('img', 'image', 'gimage')
   .setCooldown(3)
   .setCategory('Busquedas')
+  .requireRegistration()
   .setUsage('<búsqueda>')
   .onExecute(async (ctx) => {
     const text = ctx.args.join(' ').trim();

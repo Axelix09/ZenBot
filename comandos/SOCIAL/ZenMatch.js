@@ -7,6 +7,7 @@ export default new ZenCommand('zenmatch')
   .addAlias('match', 'tinder', 'citas', 'matchexplorar')
   .setCooldown(2)
   .setCategory('Social')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     const prefix = ZenConfig.prefix;

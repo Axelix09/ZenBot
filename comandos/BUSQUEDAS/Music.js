@@ -6,6 +6,7 @@ export default new ZenCommand('genius')
   .addAlias('geniuslyrics', 'letragenius', 'lyrics', 'letracancion', 'songlyrics', 'letra', 'letras')
   .setCooldown(3)
   .setCategory('Busquedas')
+  .requireRegistration()
   .setUsage('<canción>')
   .onExecute(async (ctx) => {
     const text = ctx.args.join(' ').trim();

@@ -5,6 +5,7 @@ export default new ZenCommand('meme')
   .addAlias('memardo', 'chiste')
   .setCooldown(3)
   .setCategory('Busquedas')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     await ctx.react('⏳');
     await ctx.reply(`『 ⏳ 』 *Buscando memes...*\n\n> Preparando algo para reírnos 😂`);

@@ -106,6 +106,7 @@ export default new ZenCommand('encriptar')
   .addAlias('encrypt', 'criptografar', 'desencriptar', 'decrypt', 'descriptografar')
   .setCooldown(2)
   .setCategory('convertidores')
+  .requireRegistration()
   .setUsage('<tipo>: <texto>')
   .onExecute(async (ctx) => {
     const command = ctx.commandName.toLowerCase();

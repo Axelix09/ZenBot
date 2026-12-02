@@ -54,6 +54,7 @@ function crearComandoTexto(nombre, aliases, motores, label, icon) {
     .addAlias(...aliases)
     .setCooldown(3)
     .setCategory('ia')
+    .requireRegistration()
     .setUsage('<mensaje>')
     .onExecute(async (ctx) => {
       const query = ctx.args.join(' ').trim();
@@ -105,6 +106,7 @@ function crearComandoImagen(nombre, aliases, motores, label) {
     .addAlias(...aliases)
     .setCooldown(3)
     .setCategory('ia')
+    .requireRegistration()
     .setUsage('<descripción>')
     .onExecute(async (ctx) => {
       const user = await ctx.getUser();
@@ -201,6 +203,7 @@ export const cmdRemovebg = new ZenCommand('removebg')
   .addAlias('delfon')
   .setCooldown(3)
   .setCategory('ia')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
     const mediaMsg = obtenerImagenObjetivo(ctx.rawMsg);
@@ -258,6 +261,7 @@ export const cmdVoz = new ZenCommand('voz')
   .addAlias('decir')
   .setCooldown(3)
   .setCategory('ia')
+  .requireRegistration()
   .setUsage('<texto>')
   .onExecute(async (ctx) => {
     const query = ctx.args.join(' ').trim();

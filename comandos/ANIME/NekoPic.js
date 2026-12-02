@@ -57,6 +57,7 @@ export default new ZenCommand('nekopic')
   .addAlias('nekoimg', 'imgneko', 'nekoanime', 'nekogirl')
   .setCooldown(3)
   .setCategory('anime')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     await ctx.react('🐱');
     try {

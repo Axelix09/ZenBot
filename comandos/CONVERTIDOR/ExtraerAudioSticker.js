@@ -10,6 +10,7 @@ export default new ZenCommand('saa')
   .addAlias('saaudio', 'extraersa')
   .setCooldown(3)
   .setCategory('convertidores')
+  .requireRegistration()
   .setUsage('Respondé a un sticker con sonido para extraer su audio')
   .onExecute(async (ctx) => {
     const contexto = findQuotedContext(ctx.rawMsg.message);

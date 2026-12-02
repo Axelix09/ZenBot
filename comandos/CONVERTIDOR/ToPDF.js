@@ -13,6 +13,7 @@ export default new ZenCommand('topdf')
   .addAlias('crearpdf', 'createpdf', 'criarpdf')
   .setCooldown(3)
   .setCategory('convertidores')
+  .requireRegistration()
   .setUsage('<texto>')
   .onExecute(async (ctx) => {
     const command = ctx.commandName.toLowerCase();

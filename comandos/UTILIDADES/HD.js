@@ -63,6 +63,7 @@ export default new ZenCommand('hd')
   .addAlias('enhance', 'remini')
   .setCooldown(7)
   .setCategory('tools')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     const quoted = ctx.rawMsg.message?.extendedTextMessage?.contextInfo?.quotedMessage;
     if (!quoted) {

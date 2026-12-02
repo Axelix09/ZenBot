@@ -6,6 +6,7 @@ export default new ZenCommand('qrcode')
   .addAlias('qr')
   .setCooldown(3)
   .setCategory('tools')
+  .requireRegistration()
   .setUsage('<texto>')
   .onExecute(async (ctx) => {
     const [text] = ctx.args;

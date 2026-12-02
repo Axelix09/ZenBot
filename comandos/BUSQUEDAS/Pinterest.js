@@ -44,6 +44,7 @@ export default new ZenCommand('pinterest')
   .addAlias('pin', 'pinimg', 'pinterestimg', 'pinterestbuscar', 'pinsearch')
   .setCooldown(3)
   .setCategory('Busquedas')
+  .requireRegistration()
   .setUsage('<búsqueda>')
   .onExecute(async (ctx) => {
     const text = ctx.args.join(' ').trim();

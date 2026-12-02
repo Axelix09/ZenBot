@@ -17,6 +17,7 @@ export default new ZenCommand('sa')
   .addAlias('saudio', 'figusonido', 'stickeraudio')
   .setCooldown(3)
   .setCategory('convertidores')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     if (!soportaStickerConAudio()) {
       await ctx.react('⚠️');

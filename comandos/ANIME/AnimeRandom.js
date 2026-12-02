@@ -57,6 +57,7 @@ export default new ZenCommand('animerandom')
   .addAlias('randomanime', 'animepic', 'animeimg', 'imganime')
   .setCooldown(3)
   .setCategory('anime')
+  .requireRegistration()
   .onExecute(async (ctx) => {
     await ctx.react('🎌');
     try {
