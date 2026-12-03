@@ -380,9 +380,9 @@ async function drawCategoryMenu(ctx, key) {
 
   const temporada = TEMPORADA_TEXTOS[getSeason()];
   const lines = [
-    `₍ᐢ..ᐢ₎ Comandos en sección: *${cmds.length}*`,
+    `┏━━•❈ ꒰ ${info.nombre} ꒱ ❈•━━┓`,
     ``,
-    `୨୧ ─ ─ ─ ─ ─ ─ ୨୧`,
+    `₍ᐢ..ᐢ₎ Comandos en sección: *${cmds.length}*`,
     ``,
   ];
 
@@ -390,8 +390,7 @@ async function drawCategoryMenu(ctx, key) {
     lines.push(`ᝰ \`${formatCommandLine(prefix, cmd)}\``);
   });
 
-  lines.push(``);
-  lines.push(`୨୧ ─ ─ ─ ─ ─ ─ ୨୧`);
+  lines.push(``, `┗━━━•❅•°•❈•°•❅•━━━┛`);
   if (temporada) lines.push(temporada.pie);
 
   const menuText = lines.join('\n');
