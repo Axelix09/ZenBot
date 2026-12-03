@@ -1,18 +1,25 @@
 <p align="center">
-  <img src="assets/readme/zenbot-banner.svg" alt="ZenBot" width="100%">
+  <img src="https://capsule-render.vercel.app/api?type=soft&height=210&color=0:8A2BE2,45:F107A3,100:FF8FC7&text=ZenBot&fontSize=85&fontColor=ffffff&animation=fadeIn&desc=BOT%20DE%20WHATSAPP%20%E2%9C%A7%20224%20COMANDOS%20%C2%B7%2014%20CATEGOR%C3%8DAS&descSize=18&descAlignY=72" alt="ZenBot" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://whatsapp.com/channel/0029Vb6OR9O2v1IvoXO5oT2c"><img src="assets/readme/buttons/canal.svg" width="256" height="55" alt="Canal de WhatsApp"></a>
-  <a href="https://chat.whatsapp.com/EvpkXAuDcCvJuU8HJT1n6V"><img src="assets/readme/buttons/comunidad.svg" width="256" height="55" alt="Comunidad de WhatsApp"></a>
-  <a href="https://luxinfinity.vercel.app/"><img src="assets/readme/buttons/api.svg" width="256" height="55" alt="API gratuita"></a>
+  <img src="https://readme-typing-svg.demolab.com?font=Baloo+2&weight=600&size=23&duration=2800&pause=1200&color=C77DFF&background=FFFFFF00&center=true&vCenter=true&width=640&height=52&lines=%E0%AD%A8%E0%AD%A7%20juegos%2C%20econom%C3%ADa%20y%20rachas;%E1%9D%B0%20descargas%20de%20todo;%E2%9C%A7%20anime%2C%20b%C3%BAsquedas%20e%20IA;%E2%82%8D%E1%90%A2..%E1%90%A2%E2%82%8E%20subbots%20ilimitados" alt="Qué trae ZenBot">
 </p>
 
 <p align="center">
-  <img alt="Node 22.5 o superior" src="https://img.shields.io/badge/node-%E2%89%A522.5-1b2d5f?style=flat-square">
-  <img alt="Baileys 7" src="https://img.shields.io/badge/baileys-7.0.0--rc14-1b2d5f?style=flat-square">
-  <img alt="Licencia GPL-3.0-only" src="https://img.shields.io/badge/licencia-GPL--3.0--only-1b2d5f?style=flat-square">
+  <a href="https://whatsapp.com/channel/0029Vb6OR9O2v1IvoXO5oT2c"><img src="https://img.shields.io/badge/CANAL-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Canal de WhatsApp"></a>
+  <a href="https://chat.whatsapp.com/EvpkXAuDcCvJuU8HJT1n6V"><img src="https://img.shields.io/badge/COMUNIDAD-128C7E?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Comunidad de WhatsApp"></a>
+  <a href="https://luxinfinity.vercel.app/"><img src="https://img.shields.io/badge/API%20LUXINFINITY-8A2BE2?style=for-the-badge&logo=vercel&logoColor=white" alt="API gratuita"></a>
 </p>
+
+<p align="center">
+  <img alt="Node 22.5 o superior" src="https://img.shields.io/badge/node-%E2%89%A522.5-2b1d4f?style=flat-square">
+  <img alt="Baileys 7" src="https://img.shields.io/badge/baileys-7.0.0--rc14-2b1d4f?style=flat-square">
+  <img alt="SQLite y MongoDB" src="https://img.shields.io/badge/datos-sqlite%20%7C%20mongodb-2b1d4f?style=flat-square">
+  <img alt="Licencia GPL-3.0-only" src="https://img.shields.io/badge/licencia-GPL--3.0--only-F107A3?style=flat-square">
+</p>
+
+---
 
 ZenBot junta en un solo bot comandos para grupos, juegos, economía, multimedia y otras utilidades. El menú que aparece en cada chat depende de la configuración de esa instalación: escribí **`.menu`** para verlo.
 
@@ -33,12 +40,13 @@ ZenBot junta en un solo bot comandos para grupos, juegos, economía, multimedia 
 
 ## ✨ Qué trae
 
-- Comandos para grupos y moderación.
-- Juegos, economía, rankings y rachas.
-- Descargas, conversiones e imágenes.
-- Anime, búsquedas, IA y utilidades.
-- Registro, funciones sociales y subbots.
-- Herramientas de administración para el propietario.
+| 💬 **Grupos** | 🎮 **Juegos** | 💰 **Economía** |
+|:---|:---|:---|
+| Moderación, anti-link, bienvenidas, avisos | Trivia, ttt, ship, acertijos y más | Monedas, banco, tienda, trabajos y rachas |
+| **📥 Descargas** | **🌸 Anime y búsquedas** | **🤖 IA y utilidades** |
+| YouTube, TikTok, Instagram, Drive y más | Waifus, wallpapers, stickers y webs | Chatbot, convertidores y herramientas del día a día |
+| **👥 Registro y social** | **🛰️ Sub-bots** | **🛠️ Panel de owner** |
+| Perfiles, parejas, mascotas y rankings | Sockets independientes que no dependen del principal | Administración completa desde el chat |
 
 ## 📋 Requisitos
 
@@ -205,3 +213,11 @@ El `.gitignore` excluye `.env`, sesiones, temporales y bases SQLite para ayudar 
 ## 📄 Licencia
 
 ZenBot se distribuye bajo **GPL-3.0-only**. Consultá el archivo `LICENSE` incluido en el repositorio.
+
+---
+
+<p align="center">
+  <a href="https://github.com/Axelix09/ZenBot"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Axelix09&repo=ZenBot&theme=tokyonight&show_owner=true" alt="ZenBot en GitHub"></a>
+</p>
+
+<p align="center">₍ᐢ..ᐢ₎ hecho con cariño por Axelix09 ୨୧</p>
