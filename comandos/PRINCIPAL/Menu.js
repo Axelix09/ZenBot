@@ -6,6 +6,7 @@ import { STREAK_ACTIVATION_DAYS } from '../../lib/database/userCore.js';
 import { getEngineName } from '../../lib/database/db.js';
 import { getMenuQuoted } from '../../lib/messaging/fakeQuoted.js';
 import { getSubBotSettings } from '../../lib/runtime/subbot-settings.js';
+import { getSeason } from '../../lib/runtime/season.js';
 import { fuenteTitulo } from '../../lib/messaging/text.js';
 
 const READ_MORE = String.fromCharCode(8206).repeat(4000);
@@ -111,7 +112,7 @@ const pickMenuImage = async (ctx) => {
       } catch {}
     }
   }
-  return pickWorkingImage(IMAGENES);
+  return pickWorkingImage(IMAGENES_TEMPORADA[getSeason()] || IMAGENES);
 };
 
 const IMAGENES = [
@@ -136,6 +137,44 @@ const IMAGENES = [
   'https://i.ibb.co/zhcv1W2Q/IMG-20260512-WA0004.jpg',
   'https://i.ibb.co/hFVLh9f1/IMG-20260512-WA0003.jpg'
 ];
+
+const IMAGENES_TEMPORADA = {
+  navidad: [
+    'https://wallpapers.com/images/hd/anime-christmas-santa-girl-i7ts0j13zw128bxm.jpg',
+    'https://wallpapers.com/images/hd/anime-girl-santa-hat-instagram-pfp-delgqlcrsqdz2bzp.jpg',
+    'https://wallpapers.com/images/featured/anime-girl-christmas-ywjr4u6puvrkz31a.jpg',
+    'https://wallpapers.com/images/featured/anime-christmas-3djdam8xtbh4r6uq.jpg',
+    'https://wallpapers.com/images/hd/christmas-pfp-cute-anime-girl-ib59dk8gl542fejs.jpg',
+    'https://wallpapers.com/images/hd/anime-christmas-santa-manga-girl-tqo3jac15g01x8l4.jpg',
+    'https://wallpapers.com/images/hd/nami-de-one-piece-com-chapeu-de-papai-noel-30x0zvshg0u7j0qy.jpg',
+    'https://wallpapers.com/images/hd/anime-santa-girl-christmas-pfp-ffi5q99ef61gslwa.jpg',
+    'https://wallpapers.com/images/hd/anime-christmas-k-on-santa-girls-x0efbk18po19crch.jpg',
+    'https://wallpapers.com/images/hd/anime-girl-christmas-characters-with-santa-8hnels65ssxgb3c0.jpg',
+    'https://wallpapers.com/images/featured/anime-christmas-background-63ac096zi2eyv8z5.jpg',
+    'https://images7.alphacoders.com/105/thumb-1920-1050919.png'
+  ],
+  halloween: [
+    'https://wallpapers.com/images/hd/halloween-witch-girl-anime-art-g3t3e73naptues80.jpg',
+    'https://wallpapers.com/images/hd/anime-halloween-3a3dj2nsizm84ud7.jpg',
+    'https://wallpapers.com/images/hd/halloween-anime-girl-4mvkf2o2uzkjt7tb.jpg',
+    'https://wallpapers.com/images/hd/halloween-anime-girl-j22cdzt0v2rp9gr0.jpg',
+    'https://wallpapers.com/images/hd/anime-witch-girl-halloween-pfp-ndx48jxozmkkysqr.jpg',
+    'https://wallpapers.com/images/hd/halloween-anime-girl-htzx2ejix1w6afoj.jpg',
+    'https://wallpapers.com/images/hd/halloween-anime-girl-ze7ec3sjdre6gpuv.jpg',
+    'https://wallpapers.com/images/hd/halloween-witch-anime-characterwith-pumpkin-nweedo53h6414lkb.jpg'
+  ]
+};
+
+const TEMPORADA_TEXTOS = {
+  navidad: {
+    saludo: '₊˚ ☃ ✧ ❄ ✧ ☃ ₊˚',
+    pie: '˚₊ · ☃ ୨୧ ❄ ୨୧ ☃ · ₊˚'
+  },
+  halloween: {
+    saludo: '₊˚ 🦇 ✧ 🎃 ✧ 🦇 ₊˚',
+    pie: '˚₊ · 🎃 ୨୧ 🦇 ୨୧ 🎃 · ₊˚'
+  }
+};
 
 const CATEGORIA_INFO = {
   rpg:          { nombre: '⚔️ RPG Y AVENTURA', emoji: '⚔️' },
@@ -266,12 +305,14 @@ async function getFullMenuText(ctx) {
   const senderNum = ctx.sender.split('@')[0].replace(/\D/g, '');
   const greetingText = getGreetingText();
 
+  const temporada = TEMPORADA_TEXTOS[getSeason()];
   const nextLevelXP = (user.level || 1) * 150;
   const streak = user.streak || 0;
 
   const lines = [
     `˚₊‧꒰ @${senderNum} 🌱 ꒱ ‧₊˚`,
     `ᓚ₍⑅^..^₎ ${greetingText} ♡`,
+    ...(temporada ? [temporada.saludo] : []),
     ``,
     `—͟͞͞ ✮❭❱ USUARIO`,
     `☾₊ ⊹ Nivel ${user.level || 1}`,
@@ -337,6 +378,7 @@ async function drawCategoryMenu(ctx, key) {
   const pushName = ctx.rawMsg.pushName || user.name || 'Usuario';
   const menuQuoted = getMenuQuoted(ctx.sender, pushName);
 
+  const temporada = TEMPORADA_TEXTOS[getSeason()];
   const lines = [
     `₍ᐢ..ᐢ₎ Comandos en sección: *${cmds.length}*`,
     ``,
@@ -350,6 +392,7 @@ async function drawCategoryMenu(ctx, key) {
 
   lines.push(``);
   lines.push(`୨୧ ─ ─ ─ ─ ─ ─ ୨୧`);
+  if (temporada) lines.push(temporada.pie);
 
   const menuText = lines.join('\n');
   const randomImage = await pickMenuImage(ctx);
