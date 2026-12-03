@@ -3,6 +3,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { Soul } from '../../soul.js';
 import { ZenConfig } from '../../zen.config.js';
 import { STREAK_ACTIVATION_DAYS } from '../../lib/database/userCore.js';
+import { getEngineName } from '../../lib/database/db.js';
 import { getMenuQuoted } from '../../lib/messaging/fakeQuoted.js';
 import { getSubBotSettings } from '../../lib/runtime/subbot-settings.js';
 import { getSeason } from '../../lib/runtime/season.js';
@@ -197,6 +198,13 @@ const CATEGORIA_INFO = {
   otros:        { nombre: '📦 OTROS COMANDOS', emoji: '📦' }
 };
 
+const getGreetingText = () => {
+  const hour = new Date().getHours();
+  if (hour >= 5 && hour < 12) return 'BUENOS DÍAS';
+  if (hour >= 12 && hour < 20) return 'BUENAS TARDES';
+  return 'BUENAS NOCHES';
+};
+
 const formatUptime = () => {
   const seconds = process.uptime();
   const d = Math.floor(seconds / (3600 * 24));
@@ -290,40 +298,33 @@ function getCategoryList() {
 async function getFullMenuText(ctx) {
   const user = await ctx.getUser();
   const groupDb = await ctx.getGroup();
+  const dbEngine = getEngineName();
   const categories = getCategoriesMap(groupDb);
   const totalCmds = Object.values(categories).reduce((acc, cmds) => acc + cmds.length, 0);
   const uptime = formatUptime();
-  const pushName = ctx.rawMsg.pushName || user.name || 'Usuario';
-  const botName = ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName;
+  const senderNum = ctx.sender.split('@')[0].replace(/\D/g, '');
+  const greetingText = getGreetingText();
 
   const temporada = TEMPORADA_TEXTOS[getSeason()];
   const nextLevelXP = (user.level || 1) * 150;
-
-  const listaCategorias = Object.keys(categories)
-    .filter((key) => categories[key].length > 0 && !groupDb?.disabledCategories?.includes(key))
-    .sort()
-    .map((key) => {
-      const info = CATEGORIA_INFO[key] || { nombre: key.toUpperCase() };
-      return `▢ ${info.nombre} · ${categories[key].length}`;
-    });
+  const streak = user.streak || 0;
 
   const lines = [
-    `*┏━━•❈ 🤖 ${botName} ❈•━━┓*`,
-    ``,
-    `> 👋 *Hola, ${pushName}*`,
+    `˚₊‧꒰ @${senderNum} 🌱 ꒱ ‧₊˚`,
+    `ᓚ₍⑅^..^₎ ${greetingText} ♡`,
     ...(temporada ? [temporada.saludo] : []),
     ``,
-    `*『 📊 ESTADÍSTICAS 』*`,
-    `▢ 👑 *Creador:* ${ZenConfig.ownerName}`,
-    `▢ ⚙️ *Prefijo:* [ *${ZenConfig.prefix}* ]`,
-    `▢ ⏱️ *Activo:* ${uptime}`,
-    `▢ 📦 *Comandos:* ${totalCmds}`,
-    `▢ ⭐ *Nivel:* ${user.level || 1} · ${user.xp || 0}/${nextLevelXP} XP`,
-    ``,
-    `*『 📁 CATEGORÍAS 』*`,
-    ...listaCategorias,
-    ``,
-    `*┗━━━━•❅•°•❈•°•❅•━━━━┛*`
+    `—͟͞͞ ✮❭❱ USUARIO`,
+    `☾₊ ⊹ Nivel ${user.level || 1}`,
+    `☾₊ ⊹ ${user.role || 'Iniciado V'}`,
+    `☾₊ ⊹ ${user.xp || 0}/${nextLevelXP} XP`,
+    `☾₊ ⊹ ${streak} días`,
+    `❁˖⁺‧₊˚❁˚₊‧⁺˖˖⁺‧₊˚❁˚₊‧⁺˖˖⁺‧₊˚❁˚₊‧⁺˖❁`,
+    `—͟͞͞ ✮❭❱ SISTEMA`,
+    `☾₊ ⊹ ${totalCmds} Comandos`,
+    `☾₊ ⊹ ${dbEngine}`,
+    `☾₊ ⊹ ${uptime}`,
+    `❁˖⁺‧₊˚❁˚₊‧⁺˖˖⁺‧₊˚❁˚₊‧⁺˖˖⁺‧₊˚❁˚₊‧⁺˖❁`
   ];
 
   return lines.join('\n');
