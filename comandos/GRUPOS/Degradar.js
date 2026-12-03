@@ -19,20 +19,20 @@ export default new ZenCommand('despromover')
     }
 
     let meta;
-    try { meta = await ctx.sock.groupMetadata(ctx.chat); } catch { return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude cargar el registro del grupo 😤`); }
+    try { meta = await ctx.sock.groupMetadata(ctx.chat); } catch { return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude cargar el registro del grupo`); }
     const participants = meta.participants || [];
     const p = participants.find(part => part.id === targetJid);
 
     if (p?.admin === 'superadmin' || p?.isCommunityAdmin) {
       await ctx.react('👑');
-      return ctx.reply(`『 ⚠️ 』 *CREADOR PROTEGIDO*\n\n> No puedo des-promover al creador del grupo 😄`);
+      return ctx.reply(`『 ⚠️ 』 *CREADOR PROTEGIDO*\n\n> No puedo des-promover al creador del grupo`);
     }
 
     await ctx.sock.groups.demote(ctx.chat, [targetJid]);
     await ctx.react('⬇️');
     return ctx.reply(
       `『 ⬇️ 』 *ADMINISTRADOR REVOCADO*\n\n` +
-      `> @${targetJid.split('@')[0]} ya no es administrador 😌`,
+      `> @${targetJid.split('@')[0]} ya no es administrador`,
       { mentions: [targetJid] }
     );
   });

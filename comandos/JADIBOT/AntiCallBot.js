@@ -18,7 +18,7 @@ export default new ZenCommand('anticallbot')
     if (!ctx.sock.isSubBot) {
       return ctx.reply(
         `『 📞 』 *ANTI-LLAMADA*\n\n` +
-        `> En el bot principal está siempre activo 😌\n` +
+        `> En el bot principal está siempre activo\n` +
         `> Este comando es solo para sub-bots.`
       );
     }
@@ -51,12 +51,12 @@ export default new ZenCommand('anticallbot')
     if (activar) {
       return ctx.reply(
         `『 📞 』 *ANTI-LLAMADA ACTIVADO*\n\n` +
-        `> Las llamadas a este sub-bot se rechazarán y quien insista será bloqueado 😄`
+        `> Las llamadas a este sub-bot se rechazarán y quien insista será bloqueado`
       );
     }
 
     return ctx.reply(
       `『 📞 』 *ANTI-LLAMADA DESACTIVADO*\n\n` +
-      `> Este sub-bot ya no toca las llamadas que recibas 😎`
+      `> Este sub-bot ya no toca las llamadas que recibas`
     );
   });

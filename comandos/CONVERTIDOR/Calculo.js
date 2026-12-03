@@ -57,7 +57,7 @@ export default new ZenCommand('calc')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *EXPRESIÓN REQUERIDA*\n\n` +
-        `> Indicá una expresión matemática para calcular 🤔\n` +
+        `> Indicá una expresión matemática para calcular\n` +
         `> _Ejemplo: ${prefix}calc 2 + 2 * 10_`
       );
     }
@@ -68,7 +68,7 @@ export default new ZenCommand('calc')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *EXPRESIÓN INVÁLIDA*\n\n` +
-          `> Revisá la expresión ingresada 😵‍💫`
+          `> Revisá la expresión ingresada`
         );
       }
 
@@ -83,7 +83,7 @@ export default new ZenCommand('calc')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR DE CÁLCULO*\n\n` +
-        `> Ocurrió un error al procesar la expresión 😵`
+        `> Ocurrió un error al procesar la expresión`
       );
     }
   });

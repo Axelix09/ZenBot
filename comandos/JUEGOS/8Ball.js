@@ -2,18 +2,18 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 
 const RESPUESTAS = [
-  '✅ Sí, seguro 😎',
-  '✅ Sin dudas 😌',
-  '✅ Obvio que sí 😄',
-  '✅ Podés contar con eso 😉',
-  '🌀 Preguntá más tarde 😴',
+  '✅ Sí, seguro',
+  '✅ Sin dudas',
+  '✅ Obvio que sí',
+  '✅ Podés contar con eso',
+  '🌀 Preguntá más tarde',
   '🌀 Ahora no puedo decirte 🤐',
   '🌀 Concentrate y preguntá de nuevo 🧘',
-  '🌀 Mejor no te lo digo ahora 😬',
-  '❌ Ni en pedo 😂',
-  '❌ Yo que vos no apostaría 😅',
+  '🌀 Mejor no te lo digo ahora',
+  '❌ Ni en pedo',
+  '❌ Yo que vos no apostaría',
   '❌ Muy dudoso 🤨',
-  '❌ No cuentes con eso 😔'
+  '❌ No cuentes con eso'
 ];
 
 export default new ZenCommand('8ball')
@@ -29,7 +29,7 @@ export default new ZenCommand('8ball')
     if (!pregunta) {
       await ctx.react('🎱');
       return ctx.reply(
-        `『 🎱 』 *8-BALL*\n\n> Haceme una pregunta 🔮😏\n> _Ejemplo: ${prefix}8ball ¿Voy a tener suerte hoy?_`
+        `『 🎱 』 *8-BALL*\n\n> Haceme una pregunta 🔮\n> _Ejemplo: ${prefix}8ball ¿Voy a tener suerte hoy?_`
       );
     }
 

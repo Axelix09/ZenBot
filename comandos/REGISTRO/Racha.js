@@ -64,7 +64,7 @@ export default new ZenCommand('racha')
     if (!user.streak) {
       return sendStreakCard(ctx,
         `『 🔥 』 *SIN RACHA ACTIVA*\n\n` +
-        `> Usá cualquier comando hoy para empezar a sumar días 🤔` +
+        `> Usá cualquier comando hoy para empezar a sumar días` +
         titleLine,
         0, pet,
         {

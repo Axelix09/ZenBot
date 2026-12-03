@@ -58,7 +58,7 @@ export default new ZenCommand('trivia')
       const catLines = CATS_LIST.map((cat, i) => `> ${CATEGORIAS[cat].emoji} *${i + 1}.* ${CATEGORIAS[cat].nombre.es} 🤨`).join('\n');
       return ctx.sock.sendMessage(ctx.chat, {
         image: await prepareOutboundMedia(TRIVIA_IMG),
-        caption: `『 🧠 』 *TRIVIA — ELEGÍ UNA CATEGORÍA*\n\n${catLines}\n\n> Respondé con *${prefix}trivia <número>* 😌\n> _Ejemplo: ${prefix}trivia 1_`
+        caption: `『 🧠 』 *TRIVIA — ELEGÍ UNA CATEGORÍA*\n\n${catLines}\n\n> Respondé con *${prefix}trivia <número>*\n> _Ejemplo: ${prefix}trivia 1_`
       }, { quoted: ctx.rawMsg });
     }
 
@@ -100,18 +100,18 @@ export default new ZenCommand('trivia')
       if (partida.idxActual !== result.idx) return;
       partidas.delete(chatId);
       await ctx.reply(
-        `『 ⏰ 』 *TIEMPO AGOTADO*\n\n> Se nos fue el tiempo 😬\n> La respuesta era: *${result.item.opciones.find(o => o.toUpperCase().startsWith(result.item.respuesta)) || result.item.respuesta}*`
+        `『 ⏰ 』 *TIEMPO AGOTADO*\n\n> Se nos fue el tiempo\n> La respuesta era: *${result.item.opciones.find(o => o.toUpperCase().startsWith(result.item.respuesta)) || result.item.respuesta}*`
       );
     }, TIEMPO_MAX);
 
     partidas.set(chatId, p);
 
     const sig = premioPorRacha(p.racha + 1);
-    const rachEmoji = p.racha >= 5 ? '🔥' : p.racha >= 3 ? '⚡' : '✨';
+    const rachEmoji = p.racha >= 5 ? '' : p.racha >= 3 ? '⚡' : '✨';
 
     let msg = `『 🧠 』 *TRIVIA ${CATEGORIAS[catKey]?.emoji || ''} ${getNombreCat(catKey)} — Racha ${rachEmoji} ${p.racha}*\n\n` +
       `_${result.item.pregunta}_\n\n` +
-      result.item.opciones.map(o => `> ${o} 🙂`).join('\n') +
+      result.item.opciones.map(o => `> ${o}`).join('\n') +
       `\n\n> 💰 Acumulado: *${p.acumulado}* ${ZenConfig.currencies.zencoins.emoji}\n` +
       `> ➕ Esta vale: *+${sig}* ${ZenConfig.currencies.zencoins.emoji}\n` +
       `> ⏱️ *30 segundos* — respondé *a, b, c* o *d* sin prefijo\n` +
@@ -155,7 +155,7 @@ export const cmdCobrar = new ZenCommand('cobrar')
 
     await ctx.react('💰');
     return ctx.reply(
-      `『 💰 』 *¡COBRADO!*\n\n> @${sender.split('@')[0]} cobró *${p.acumulado}* ${ZenConfig.currencies.zencoins.emoji} 😄\n> Racha final: *${p.racha}* preguntas seguidas`
+      `『 💰 』 *¡COBRADO!*\n\n> @${sender.split('@')[0]} cobró *${p.acumulado}* ${ZenConfig.currencies.zencoins.emoji}\n> Racha final: *${p.racha}* preguntas seguidas`
     );
   });
 
@@ -186,7 +186,7 @@ export const triviaListener = {
       const opCorrecta = p.preguntaActual.opciones.find(o => o.toUpperCase().startsWith(correcta)) || correcta;
       await ctx.react('❌');
       return ctx.reply(
-        `『 ❌ 』 *INCORRECTO*\n\n> Eso no me cierra 😵‍💫\n> La correcta era: *${opCorrecta}*\n> 💸 Perdiste *${p.acumulado}* ${ZenConfig.currencies.zencoins.emoji} acumulados\n> Racha perdida: *${p.racha}*`
+        `『 ❌ 』 *INCORRECTO*\n\n> Eso no me cierra\n> La correcta era: *${opCorrecta}*\n> 💸 Perdiste *${p.acumulado}* ${ZenConfig.currencies.zencoins.emoji} acumulados\n> Racha perdida: *${p.racha}*`
       );
     }
 
@@ -202,7 +202,7 @@ export const triviaListener = {
     await user.save();
 
     const opCorrecta = p.preguntaActual.opciones.find(o => o.toUpperCase().startsWith(correcta)) || correcta;
-    const emojiTit = p.racha >= 5 ? '🔥' : p.racha >= 3 ? '⚡' : '✅';
+    const emojiTit = p.racha >= 5 ? '' : p.racha >= 3 ? '⚡' : '✅';
 
     const siguiente = preguntaAleatoriaCat(p.cat, p.usadas);
 
@@ -213,7 +213,7 @@ export const triviaListener = {
 
       await ctx.react('🎉');
       return ctx.reply(
-        `『 🎉 』 *¡COMPLETASTE LA CATEGORÍA!*\n\n> Respondiste todas las preguntas de *${getNombreCat(p.cat)}* 😉\n> 💰 Total cobrado: *${p.acumulado}* ${ZenConfig.currencies.zencoins.emoji}\n> 🔥 Racha final: *${p.racha}*\n\n> Iniciá otra con *${ZenConfig.prefix}trivia*`
+        `『 🎉 』 *¡COMPLETASTE LA CATEGORÍA!*\n\n> Respondiste todas las preguntas de *${getNombreCat(p.cat)}*\n> 💰 Total cobrado: *${p.acumulado}* ${ZenConfig.currencies.zencoins.emoji}\n> 🔥 Racha final: *${p.racha}*\n\n> Iniciá otra con *${ZenConfig.prefix}trivia*`
       );
     }
 
@@ -225,7 +225,7 @@ export const triviaListener = {
       if (partida.idxActual !== siguiente.idx) return;
       partidas.delete(chatId);
       await ctx.reply(
-        `『 ⏰ 』 *TIEMPO AGOTADO*\n\n> Se nos fue el tiempo 😬\n> La respuesta era: *${siguiente.item.opciones.find(o => o.toUpperCase().startsWith(siguiente.item.respuesta)) || siguiente.item.respuesta}*`
+        `『 ⏰ 』 *TIEMPO AGOTADO*\n\n> Se nos fue el tiempo\n> La respuesta era: *${siguiente.item.opciones.find(o => o.toUpperCase().startsWith(siguiente.item.respuesta)) || siguiente.item.respuesta}*`
       );
     }, TIEMPO_MAX);
 
@@ -233,9 +233,9 @@ export const triviaListener = {
 
     await ctx.react(emojiTit);
     return ctx.reply(
-      `『 ✅ 』 *CORRECTO — ${opCorrecta}*\n\n> +${premio} ${ZenConfig.currencies.zencoins.emoji} | Acumulado: *${p.acumulado}* 😄\n> Racha: *${p.racha}*\n\n『 🧠 』 *SIGUIENTE PREGUNTA*\n\n` +
+      `『 ✅ 』 *CORRECTO — ${opCorrecta}*\n\n> +${premio} ${ZenConfig.currencies.zencoins.emoji} | Acumulado: *${p.acumulado}*\n> Racha: *${p.racha}*\n\n『 🧠 』 *SIGUIENTE PREGUNTA*\n\n` +
       `_${siguiente.item.pregunta}_\n\n` +
-      siguiente.item.opciones.map(o => `> ${o} 😉`).join('\n') +
+      siguiente.item.opciones.map(o => `> ${o}`).join('\n') +
       `\n\n> 💰 Acumulado: *${p.acumulado}* ${ZenConfig.currencies.zencoins.emoji}\n> ➕ Esta vale: *+${premioPorRacha(p.racha + 1)}* ${ZenConfig.currencies.zencoins.emoji}\n> ⏱️ *30 segundos* — respondé *a, b, c* o *d* sin prefijo\n> 💵 *${ZenConfig.prefix}cobrar* para cobrar | *${ZenConfig.prefix}tvstats* tus stats`
     );
   }

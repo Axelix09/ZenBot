@@ -55,29 +55,29 @@ export default new ZenCommand('armas')
       const maxD = active.maxDurability || 100;
       const currentD = user.weaponDurability ?? maxD;
       const missing = maxD - currentD;
-      if (missing <= 0) return ctx.reply(`『 ⚠️ 』 *ESTADO ÓPTIMO*\n\n> Tu *${active.name}* ya está al 100% 😌`);
+      if (missing <= 0) return ctx.reply(`『 ⚠️ 』 *ESTADO ÓPTIMO*\n\n> Tu *${active.name}* ya está al 100%`);
       if (active.id === 'lanza_rustica') {
         user.weaponDurability = maxD;
         await user.save();
-        return ctx.reply(`『 ✨ 』 *REEMPLAZO GRATUITO*\n\n> Tu Lanza Rústica fue renovada sin costo 😌`);
+        return ctx.reply(`『 ✨ 』 *REEMPLAZO GRATUITO*\n\n> Tu Lanza Rústica fue renovada sin costo`);
       }
       const costZen = missing * (user.weaponLevel || 1) * 3;
       const costLux = Math.ceil(missing * 0.1);
-      if (user.zencoins < costZen || user.lux < costLux) return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede 😬\n> Costo: ${costZen}${zc.emoji} + ${costLux}${lux.emoji}`);
+      if (user.zencoins < costZen || user.lux < costLux) return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede\n> Costo: ${costZen}${zc.emoji} + ${costLux}${lux.emoji}`);
       user.zencoins -= costZen;
       user.lux -= costLux;
       user.weaponDurability = maxD;
       await user.save();
-      return ctx.reply(`『 ✨ 』 *REPARACIÓN EXITOSA*\n\n> ¡Listo! 🤩\n\n> *${active.name}* restaurada al 100% (${maxD}/${maxD} ⚙️).`);
+      return ctx.reply(`『 ✨ 』 *REPARACIÓN EXITOSA*\n\n> ¡Listo!\n\n> *${active.name}* restaurada al 100% (${maxD}/${maxD} ⚙️).`);
     }
 
     if (sub === 'comprar') {
-      if (!target) return ctx.reply(`『 ⚠️ 』 *ID REQUERIDA*\n\n> Indicá la ID del arma 🤔`);
+      if (!target) return ctx.reply(`『 ⚠️ 』 *ID REQUERIDA*\n\n> Indicá la ID del arma`);
       const id = target.toLowerCase();
       const weapon = WEAPONS[id];
-      if (!weapon) return ctx.reply(`『 ⚠️ 』 *ID INVÁLIDA*\n\n> No existe un arma con ID: *${target}* 😵‍💫`);
-      if (user.currentWeapon === id) return ctx.reply(`『 ⚠️ 』 *YA EQUIPADA*\n\n> Ya tenés esa arma activa 😏`);
-      if ((user.hunterLevel || 1) < weapon.reqLevel) return ctx.reply(`『 ⚠️ 』 *NIVEL BAJO*\n\n> Requiere Nvl. ${weapon.reqLevel} de Cazador 😄`);
+      if (!weapon) return ctx.reply(`『 ⚠️ 』 *ID INVÁLIDA*\n\n> No existe un arma con ID: *${target}*`);
+      if (user.currentWeapon === id) return ctx.reply(`『 ⚠️ 』 *YA EQUIPADA*\n\n> Ya tenés esa arma activa`);
+      if ((user.hunterLevel || 1) < weapon.reqLevel) return ctx.reply(`『 ⚠️ 』 *NIVEL BAJO*\n\n> Requiere Nvl. ${weapon.reqLevel} de Cazador`);
       if (user.zencoins < weapon.costZen || user.lux < weapon.costLux) return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*`);
       user.zencoins -= weapon.costZen;
       user.lux -= weapon.costLux;
@@ -85,19 +85,19 @@ export default new ZenCommand('armas')
       user.weaponLevel = 1;
       user.weaponDurability = weapon.maxDurability;
       await user.save();
-      const successText = `『 ⚔️ 』 *ARMA ADQUIRIDA*\n\n> Equipaste un *${weapon.name}* [Nvl. 1] 😉\n\n✦ *Ataque:* ${weapon.baseAttack}\n✦ *Velocidad:* ${weapon.baseSpeed}\n✦ *Durabilidad:* ${weapon.maxDurability} ⚙️\n${BENEFITS[id] ? `\n${BENEFITS[id]}` : ''}`;
+      const successText = `『 ⚔️ 』 *ARMA ADQUIRIDA*\n\n> Equipaste un *${weapon.name}* [Nvl. 1]\n\n✦ *Ataque:* ${weapon.baseAttack}\n✦ *Velocidad:* ${weapon.baseSpeed}\n✦ *Durabilidad:* ${weapon.maxDurability} ⚙️\n${BENEFITS[id] ? `\n${BENEFITS[id]}` : ''}`;
       if (WEAPON_IMAGES[id]) return ctx.sock.sendMessage(ctx.chat, { image: await prepareOutboundMedia(WEAPON_IMAGES[id]), caption: successText, mentions: [ctx.sender] }, { quoted: ctx.rawMsg });
       return ctx.reply(successText);
     }
 
     if (sub === 'mejorar' || sub === 'upgrade') {
       const active = WEAPONS[user.currentWeapon] || WEAPONS.lanza_rustica;
-      if ((user.weaponLevel || 1) >= 10) return ctx.reply(`『 ⚠️ 』 *NIVEL MÁXIMO*\n\n> El arma ya alcanzó su tope 🙂`);
+      if ((user.weaponLevel || 1) >= 10) return ctx.reply(`『 ⚠️ 』 *NIVEL MÁXIMO*\n\n> El arma ya alcanzó su tope`);
       const upgradeCost = (user.weaponLevel || 1) * 50;
-      if (user.lux < upgradeCost) return ctx.reply(`『 ⚠️ 』 *${ZenConfig.currencies.lux.name.toUpperCase()} INSUFICIENTE*\n\n> Necesitás ${upgradeCost}${lux.emoji} 🥺`);
+      if (user.lux < upgradeCost) return ctx.reply(`『 ⚠️ 』 *${ZenConfig.currencies.lux.name.toUpperCase()} INSUFICIENTE*\n\n> Necesitás ${upgradeCost}${lux.emoji}`);
       user.lux -= upgradeCost;
       user.weaponLevel = (user.weaponLevel || 1) + 1;
       await user.save();
-      return ctx.reply(`『 ✨ 』 *MEJORA EXITOSA*\n\n> *${active.name}* subió a Nivel *${user.weaponLevel}* 🤩\n✦ *Nuevo Daño:* ${active.baseAttack + (user.weaponLevel * 5)} ATK`);
+      return ctx.reply(`『 ✨ 』 *MEJORA EXITOSA*\n\n> *${active.name}* subió a Nivel *${user.weaponLevel}*\n✦ *Nuevo Daño:* ${active.baseAttack + (user.weaponLevel * 5)} ATK`);
     }
   });

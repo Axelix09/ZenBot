@@ -156,7 +156,7 @@ export default new ZenCommand('verperfil')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *USUARIO NO REGISTRADO*\n\n` +
-        `> *${pushName}* no posee un registro activo en el bot 🤔\n` +
+        `> *${pushName}* no posee un registro activo en el bot\n` +
         `> Usá *${ZenConfig.prefix}registro Nombre, Edad, H/M/O* para unirte.`
       );
     }

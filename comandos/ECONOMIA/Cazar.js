@@ -74,7 +74,7 @@ export default new ZenCommand('cazar')
         const s = Math.floor(timeLeftSec % 60);
         const timeStr = m > 0 ? `${m}m ${s}s` : `${s}s`;
         await ctx.react('⏳');
-        return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${timeStr}* para cazar de nuevo 😴`);
+        return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${timeStr}* para cazar de nuevo`);
       }
     }
 
@@ -84,7 +84,7 @@ export default new ZenCommand('cazar')
 
     if (currentDurability <= 0) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ARMA ROTA*\n\n> Tu *${weapon.name}* está roto (0%). Usá *${ZenConfig.prefix}armas reparar* 😭`);
+      return ctx.reply(`『 ⚠️ 』 *ARMA ROTA*\n\n> Tu *${weapon.name}* está roto (0%). Usá *${ZenConfig.prefix}armas reparar*`);
     }
 
     const animals = readAnimals();
@@ -99,7 +99,7 @@ export default new ZenCommand('cazar')
         }
         await user.save();
       }
-      return ctx.reply(`『 ⚠️ 』 *ERROR DE DATOS*\n\n> No se cargó la base de datos de animales 😭`);
+      return ctx.reply(`『 ⚠️ 』 *ERROR DE DATOS*\n\n> No se cargó la base de datos de animales`);
     }
 
     await ctx.react('🏹');
@@ -117,7 +117,7 @@ export default new ZenCommand('cazar')
         }
         await user.save();
       }
-      return ctx.reply(`『 ⚠️ 』 *SIN PRESAS*\n\n> No encontré animales de rareza: ${rarity} 😕`);
+      return ctx.reply(`『 ⚠️ 』 *SIN PRESAS*\n\n> No encontré animales de rareza: ${rarity}`);
     }
 
     const animal = pool[Math.floor(Math.random() * pool.length)];
@@ -209,7 +209,7 @@ export default new ZenCommand('cazar')
 
       const rLabels = { basico: 'Básico', comun: 'Común', poco_comun: 'Poco Común', raro: 'Raro', mistico: 'Místico ✦', legendario: 'Legendario 👑' };
       const outText = 
-        `『 🎯 』 *PRESA CAPTURADA*\n\n> ¡Eso estuvo bueno! 😄\n\n` +
+        `『 🎯 』 *PRESA CAPTURADA*\n\n> ¡Eso estuvo bueno!\n\n` +
         `✦ *Presa:* ${animal.name} (${animal.scientificName})\n✦ *Rareza:* ${rLabels[animal.rarity]}\n✦ *Hábitat:* ${animal.habitat}\n✦ *Dieta:* ${animal.diet}\n\n` +
         `✦ *Recompensas:*\n  +${xpGained} XP de Caza\n  +${luxGained} ${ZenConfig.currencies.lux.emoji}\n  +${coinsGained} ${ZenConfig.currencies.zencoins.emoji}` +
         bonusText +
@@ -241,7 +241,7 @@ export default new ZenCommand('cazar')
       await ctx.react('💨');
       return ctx.reply(
         `『 🍃 』 *PRESA ESCAPÓ*\n\n` +
-        `> Intentaste acechar a un *${animal.name}* 😭\n> Detectó tu aproximación y se escabulló.\n\n` +
+        `> Intentaste acechar a un *${animal.name}*\n> Detectó tu aproximación y se escabulló.\n\n` +
         `✦ *Consejo:* Mejora tu *${weapon.name}* para aumentar tus posibilidades.`
       );
     }

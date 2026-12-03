@@ -21,7 +21,7 @@ export default new ZenCommand('wallpaper')
     }
 
     await ctx.react('⏳');
-    await ctx.reply(`『 ⏳ 』 *Buscando...*\n\n> Buscando wallpapers 😄`);
+    await ctx.reply(`『 ⏳ 』 *Buscando...*\n\n> Buscando wallpapers`);
 
     try {
       const res = await wallpaperSearch(text);

@@ -13,7 +13,7 @@ export default new ZenCommand('leavegp')
 
     if (!targetJid.endsWith('@g.us')) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *NO ES UN GRUPO*\n\n> El ID proporcionado no es un grupo válido 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *NO ES UN GRUPO*\n\n> El ID proporcionado no es un grupo válido`);
     }
 
     await ctx.react('👋');
@@ -28,7 +28,7 @@ export default new ZenCommand('leavegp')
       await ctx.reply(
         `『 👋 』 *SALIENDO DEL GRUPO*\n\n` +
         `✦ *Grupo:* ${targetJid}\n` +
-        `> El bot salió del grupo 😄`
+        `> El bot salió del grupo`
       );
 
     } catch (error) {

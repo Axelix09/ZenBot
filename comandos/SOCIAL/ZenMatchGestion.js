@@ -21,7 +21,7 @@ export const cmdMatchBorrar = new ZenCommand('matchborrar')
     await ctx.react('🛑');
     return ctx.reply(
       `『 🛑 』 *PERFIL DE ZENMATCH DESACTIVADO*\n\n` +
-      `> Tu perfil fue ocultado y ya no aparecerás en la sección de Explorar 😎\n` +
+      `> Tu perfil fue ocultado y ya no aparecerás en la sección de Explorar\n` +
       `> Podés reactivarlo en cualquier momento usando *${ZenConfig.prefix}matchcrear*.`
     );
   });
@@ -37,19 +37,19 @@ export const cmdMatchMisMatches = new ZenCommand('matchmismatches')
 
     if (!zm.active) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 Primero tenés que crear tu cuenta en ZenMatch 😉`);
+      return ctx.reply(`『 ⚠️ 』 Primero tenés que crear tu cuenta en ZenMatch`);
     }
 
     if (matches.length === 0) {
       await ctx.react('🔥');
       return ctx.reply(
         `『 🔥 』 *SIN MATCHES AÚN*\n\n` +
-        `> Aún no conectaste con nadie 😕\n` +
+        `> Aún no conectaste con nadie\n` +
         `> ¡Sigue explorando perfiles con *${ZenConfig.prefix}match explorar*!`
       );
     }
 
-    let text = `『 🔥 』 *TUS MATCHES GUARDADOS (${matches.length})*\n\n> ¡Qué crack! 🥳\n\n`;
+    let text = `『 🔥 』 *TUS MATCHES GUARDADOS (${matches.length})*\n\n> ¡Qué crack!\n\n`;
 
     for (let i = 0; i < matches.length; i++) {
       const matchJid = matches[i];

@@ -45,12 +45,12 @@ async function deliver(ctx, list, caption, mentions) {
     await ctx.sock.sendMessage(ctx.chat, content, { quoted: ctx.rawMsg });
   } catch {
     await ctx.react('❌');
-    await ctx.reply(`『 ❌ 』 *ERROR*\n\n> Se me trabó la carga 😵‍💫 Probá de nuevo en un rato.`);
+    await ctx.reply(`『 ❌ 』 *ERROR*\n\n> Se me trabó la carga 😵 Probá de nuevo en un rato.`);
   }
 }
 
 function sendNsfwRandom(ctx, list, title) {
-  const caption = `『 🔞 』 *${title.toUpperCase()}*\n\n> @${ctx.sender.split('@')[0]} solicitó contenido +18 🙂`;
+  const caption = `『 🔞 』 *${title.toUpperCase()}*\n\n> @${ctx.sender.split('@')[0]} solicitó contenido +18`;
   return deliver(ctx, list, caption, [ctx.sender]);
 }
 

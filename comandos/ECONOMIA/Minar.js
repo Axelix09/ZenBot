@@ -86,7 +86,7 @@ export default new ZenCommand('minar')
         const s = Math.floor(timeLeftSec % 60);
         const timeStr = m > 0 ? `${m}m ${s}s` : `${s}s`;
         await ctx.react('⏳');
-        return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${timeStr}* para minar de nuevo 😴`);
+        return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${timeStr}* para minar de nuevo`);
       }
     }
 
@@ -113,7 +113,7 @@ export default new ZenCommand('minar')
 
     if (currentDurability <= 0) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *PICO ROTO*\n\n> Tu *${pickaxe.name}* está roto (0%). Usá *${ZenConfig.prefix}picos reparar* 😭`);
+      return ctx.reply(`『 ⚠️ 』 *PICO ROTO*\n\n> Tu *${pickaxe.name}* está roto (0%). Usá *${ZenConfig.prefix}picos reparar*`);
     }
 
     const rarity = getRarityByMinerLevel(user.minerLevel || 1, pickaxe.maxRarity);
@@ -129,7 +129,7 @@ export default new ZenCommand('minar')
         }
         await user.save();
       }
-      return ctx.reply(`『 ⚠️ 』 *SIN VETAS*\n\n> No encontré vetas de rareza: ${rarity} 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *SIN VETAS*\n\n> No encontré vetas de rareza: ${rarity}`);
     }
 
     const mineral = pool[Math.floor(Math.random() * pool.length)];
@@ -277,7 +277,7 @@ export default new ZenCommand('minar')
       await ctx.react('💨');
       return ctx.reply(
         `『 💥 』 *PICO REBOTADO*\n\n` +
-        `> Intentaste picar una veta de *${mineral.name}* 🙂\n> La dureza superó la resistencia de tu *${pickaxe.name}*.\n\n` +
+        `> Intentaste picar una veta de *${mineral.name}*\n> La dureza superó la resistencia de tu *${pickaxe.name}*.\n\n` +
         `✦ *Consejo:* Compra o mejora tu pico con *${ZenConfig.prefix}picos*.`
       );
     }

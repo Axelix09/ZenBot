@@ -19,7 +19,7 @@ export default new ZenCommand('delbot')
       if (sender !== numero && !owner) {
         return ctx.reply(V.perm.owner(numero, 'eliminar este sub-bot'));
       }
-      await ctx.reply(`『 🗑️ 』 *ELIMINADO*\n\n> La sesión fue borrada permanentemente del servidor 😉`);
+      await ctx.reply(`『 🗑️ 』 *ELIMINADO*\n\n> La sesión fue borrada permanentemente del servidor`);
       return deleteSubBot(numero);
     }
 
@@ -27,7 +27,7 @@ export default new ZenCommand('delbot')
     const numero = owner && requested ? requested : sender;
 
     if (!isRunning(numero) && !sessionExists(numero)) {
-      return ctx.reply(`『 ❌ 』 *ERROR*\n\n> No tenés ninguna sesión guardada 😭`);
+      return ctx.reply(`『 ❌ 』 *ERROR*\n\n> No tenés ninguna sesión guardada`);
     }
 
     const wasRunning = isRunning(numero);

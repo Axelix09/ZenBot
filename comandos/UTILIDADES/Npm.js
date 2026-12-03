@@ -15,7 +15,7 @@ export default new ZenCommand('npm')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *PAQUETE REQUERIDO*\n\n` +
-        `> Indicá el nombre del paquete NPM 😵‍💫\n` +
+        `> Indicá el nombre del paquete NPM\n` +
         `> _Ejemplo: ${prefix}npm axios_`
       );
     }
@@ -40,7 +40,7 @@ export default new ZenCommand('npm')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *PAQUETE NO ENCONTRADO*\n\n` +
-        `> No encontré el paquete *${query}* en NPM 😕`
+        `> No encontré el paquete *${query}* en NPM`
       );
     }
   });

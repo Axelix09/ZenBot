@@ -73,7 +73,7 @@ export default new ZenCommand('edad')
     if (!fecha) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *FECHA REQUERIDA*\n\n> Ingresá tu fecha de nacimiento 😵‍💫\n> _Ejemplo: ${prefix}edad 15/08/2004_`
+        `『 ⚠️ 』 *FECHA REQUERIDA*\n\n> Ingresá tu fecha de nacimiento\n> _Ejemplo: ${prefix}edad 15/08/2004_`
       );
     }
 
@@ -82,7 +82,7 @@ export default new ZenCommand('edad')
     if (!match) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *FECHA INVÁLIDA*\n\n> Usá el formato DD/MM/AAAA 🤔\n> _Ejemplo: ${prefix}edad 24/12/2001_`
+        `『 ⚠️ 』 *FECHA INVÁLIDA*\n\n> Usá el formato DD/MM/AAAA\n> _Ejemplo: ${prefix}edad 24/12/2001_`
       );
     }
 
@@ -93,7 +93,7 @@ export default new ZenCommand('edad')
     if (dia < 1 || dia > 31 || mes < 1 || mes > 12) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *FECHA INVÁLIDA*\n\n> Usá el formato DD/MM/AAAA 🤔`
+        `『 ⚠️ 』 *FECHA INVÁLIDA*\n\n> Usá el formato DD/MM/AAAA`
       );
     }
 
@@ -102,11 +102,11 @@ export default new ZenCommand('edad')
 
     if (fechaNacimiento > hoy) {
       await ctx.react('🤨');
-      return ctx.reply(`『 🤨 』 *VIAJERO DEL TIEMPO*\n\n> Esa fecha está en el futuro 😄`);
+      return ctx.reply(`『 🤨 』 *VIAJERO DEL TIEMPO*\n\n> Esa fecha está en el futuro`);
     }
     if (anio < 1900) {
       await ctx.react('🦖');
-      return ctx.reply(`『 🦖 』 *MODO FÓSIL*\n\n> Nadie vive tantos años 😄`);
+      return ctx.reply(`『 🦖 』 *MODO FÓSIL*\n\n> Nadie vive tantos años`);
     }
 
     let edad = hoy.getFullYear() - fechaNacimiento.getFullYear();

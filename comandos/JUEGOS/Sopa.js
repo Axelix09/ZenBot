@@ -152,11 +152,11 @@ export default new ZenCommand('sopa')
     const nivelKey = argumentoNivel ? ALIAS_NIVEL[argumentoNivel] : 'medio';
     if (!nivelKey) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *NIVEL INVÁLIDO*\n\n> Eso no me cierra 😵‍💫\n> Usá: *facil | medio | dificil*`);
+      return ctx.reply(`『 ⚠️ 』 *NIVEL INVÁLIDO*\n\n> Eso no me cierra\n> Usá: *facil | medio | dificil*`);
     }
     if (partidas.has(chatId)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *YA HAY UNA SOPA ACTIVA*\n\n> Terminá esta partida o usá *${prefix}sopafin* 😅`);
+      return ctx.reply(`『 ⚠️ 』 *YA HAY UNA SOPA ACTIVA*\n\n> Terminá esta partida o usá *${prefix}sopafin*`);
     }
     const nivel = NIVELES[nivelKey];
     const { grilla, ocultas, coordenadas } = generar(nivel);
@@ -164,13 +164,13 @@ export default new ZenCommand('sopa')
       const p = partidas.get(chatId);
       if (!p) return;
       partidas.delete(chatId);
-      await ctx.reply(`『 ⏰ 』 *TIEMPO AGOTADO*\n\n> Se pasó el tiempo 😴\n> Las palabras eran: *${p.ocultas.join(', ')}*`).catch(() => {});
+      await ctx.reply(`『 ⏰ 』 *TIEMPO AGOTADO*\n\n> Se pasó el tiempo\n> Las palabras eran: *${p.ocultas.join(', ')}*`).catch(() => {});
     }, nivel.tiempo * 1000);
     timer.unref?.();
     const partida = { jugador: ctx.sender, nivel: nivelKey, ocultas, coordenadas, restantes: [...ocultas], encontradas: [], intentos: 0, timer, pistasUsadas: 0 };
     partidas.set(chatId, partida);
     await ctx.react('🍜');
-    return ctx.reply(`『 🍜 』 *SOPA DE LETRAS — ${nivel.nombre}*\n\n${dibujar(grilla)}\n${estado(partida)}\n\n> Encontrá *${nivel.palabras}* palabras en cualquier dirección 😄\n> Podés responder varias en un solo mensaje.\n> 💰 +${nivel.premio} ${moneda} por palabra y +${PREMIO_COMPLETO} ${moneda} al completar.\n> ⏱️ Tenés *${Math.floor(nivel.tiempo / 60)} min*.`);
+    return ctx.reply(`『 🍜 』 *SOPA DE LETRAS — ${nivel.nombre}*\n\n${dibujar(grilla)}\n${estado(partida)}\n\n> Encontrá *${nivel.palabras}* palabras en cualquier dirección\n> Podés responder varias en un solo mensaje.\n> 💰 +${nivel.premio} ${moneda} por palabra y +${PREMIO_COMPLETO} ${moneda} al completar.\n> ⏱️ Tenés *${Math.floor(nivel.tiempo / 60)} min*.`);
   });
 
 export const cmdSopaPista = new ZenCommand('sopapista')
@@ -180,13 +180,13 @@ export const cmdSopaPista = new ZenCommand('sopapista')
   .requireRegistration()
   .onExecute(async (ctx) => {
     const p = partidas.get(ctx.chat);
-    if (!p) return ctx.reply(`『 ⚠️ 』 *SIN SOPA ACTIVA*\n\n> Empezá una con *${ZenConfig.prefix}sopa medio* 😕`);
+    if (!p) return ctx.reply(`『 ⚠️ 』 *SIN SOPA ACTIVA*\n\n> Empezá una con *${ZenConfig.prefix}sopa medio*`);
     if (p.jugador !== ctx.sender) return ctx.reply('『 ⚠️ 』 *NO ES TU PARTIDA*');
     const palabra = p.restantes[0];
     const c = p.coordenadas[palabra];
     p.pistasUsadas++;
     await ctx.react('💡');
-    return ctx.reply(`『 💡 』 *PISTA*\n\n> Una palabra pendiente tiene ${palabra.length} letras 😄\n> Empieza en *fila ${c.inicio[0]}, columna ${c.inicio[1]}* y termina en *fila ${c.fin[0]}, columna ${c.fin[1]}*.\n> Dirección: *${c.direccion}*\n> Pistas usadas: *${p.pistasUsadas}*`);
+    return ctx.reply(`『 💡 』 *PISTA*\n\n> Una palabra pendiente tiene ${palabra.length} letras\n> Empieza en *fila ${c.inicio[0]}, columna ${c.inicio[1]}* y termina en *fila ${c.fin[0]}, columna ${c.fin[1]}*.\n> Dirección: *${c.direccion}*\n> Pistas usadas: *${p.pistasUsadas}*`);
   });
 
 export const cmdSopaFin = new ZenCommand('sopafin')
@@ -196,8 +196,8 @@ export const cmdSopaFin = new ZenCommand('sopafin')
   .requireRegistration()
   .onExecute(async (ctx) => {
     const p = partidas.get(ctx.chat);
-    if (!p) return ctx.reply(`『 ⚠️ 』 *SIN SOPA ACTIVA*\n\n> Empezá una con *${ZenConfig.prefix}sopa medio* 😕`);
-    if (p.jugador !== ctx.sender) return ctx.reply('『 ⚠️ 』 *NO ES TU PARTIDA*\n\n> Solo quien la empezó puede cerrarla 🤔');
+    if (!p) return ctx.reply(`『 ⚠️ 』 *SIN SOPA ACTIVA*\n\n> Empezá una con *${ZenConfig.prefix}sopa medio*`);
+    if (p.jugador !== ctx.sender) return ctx.reply('『 ⚠️ 』 *NO ES TU PARTIDA*\n\n> Solo quien la empezó puede cerrarla');
     clearTimeout(p.timer);
     partidas.delete(ctx.chat);
     await ctx.react('🏳️');

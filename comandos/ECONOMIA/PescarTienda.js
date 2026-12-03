@@ -80,7 +80,7 @@ export default new ZenCommand('pescartienda')
 
         if (user.zencoins < totalZen || (user.lux || 0) < totalLux) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede 😬\n> Costo: ${totalZen} ${ZenConfig.currencies.zencoins.emoji} + ${totalLux} ${ZenConfig.currencies.lux.emoji}`);
+          return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede\n> Costo: ${totalZen} ${ZenConfig.currencies.zencoins.emoji} + ${totalLux} ${ZenConfig.currencies.lux.emoji}`);
         }
 
         user.zencoins -= totalZen;
@@ -89,14 +89,14 @@ export default new ZenCommand('pescartienda')
 
         await user.save();
         await ctx.react('✨');
-        return ctx.reply(`『 ✨ 』 *COMPRA EXITOSA*\n\n> Compraste *${qty}* de *${bait.name}* 😉`);
+        return ctx.reply(`『 ✨ 』 *COMPRA EXITOSA*\n\n> Compraste *${qty}* de *${bait.name}*`);
       }
 
       if (cleanCat === 'objeto') {
         const util = UTILITIES[cleanTarget];
         if (!util) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *OBJETO NO ENCONTRADO*\n\n> Hmm, eso no aparece 🤔\n> ID: *${cleanTarget}* no existe.`);
+          return ctx.reply(`『 ⚠️ 』 *OBJETO NO ENCONTRADO*\n\n> Hmm, eso no aparece\n> ID: *${cleanTarget}* no existe.`);
         }
 
         if (cleanTarget === 'sonar' && user.inventory.item_sonar) {
@@ -109,7 +109,7 @@ export default new ZenCommand('pescartienda')
 
         if (user.zencoins < totalZen || (user.lux || 0) < totalLux) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede 😬\n> Costo: ${totalZen} ${ZenConfig.currencies.zencoins.emoji} + ${totalLux} ${ZenConfig.currencies.lux.emoji}`);
+          return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede\n> Costo: ${totalZen} ${ZenConfig.currencies.zencoins.emoji} + ${totalLux} ${ZenConfig.currencies.lux.emoji}`);
         }
 
         user.zencoins -= totalZen;
@@ -118,7 +118,7 @@ export default new ZenCommand('pescartienda')
 
         await user.save();
         await ctx.react('✨');
-        return ctx.reply(`『 ✨ 』 *COMPRA EXITOSA*\n\n> Adquiriste *${qty}* de *${util.name}* 😉`);
+        return ctx.reply(`『 ✨ 』 *COMPRA EXITOSA*\n\n> Adquiriste *${qty}* de *${util.name}*`);
       }
 
       if (cleanCat === 'cana') {
@@ -130,12 +130,12 @@ export default new ZenCommand('pescartienda')
 
         if (user.currentRod === cleanTarget) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *YA EQUIPADA*\n\n> Ya tenés esta caña 😏`);
+          return ctx.reply(`『 ⚠️ 』 *YA EQUIPADA*\n\n> Ya tenés esta caña`);
         }
 
         if (user.zencoins < rod.cost || (user.lux || 0) < rod.lux) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede 😬\n> Costo: ${rod.cost} ${ZenConfig.currencies.zencoins.emoji} + ${rod.lux} ${ZenConfig.currencies.lux.emoji}`);
+          return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede\n> Costo: ${rod.cost} ${ZenConfig.currencies.zencoins.emoji} + ${rod.lux} ${ZenConfig.currencies.lux.emoji}`);
         }
 
         user.zencoins -= rod.cost;
@@ -144,24 +144,24 @@ export default new ZenCommand('pescartienda')
 
         await user.save();
         await ctx.react('✨');
-        return ctx.reply(`『 ✨ 』 *CAÑA EQUIPADA*\n\n> Adquiriste una *${rod.name}* 😌`);
+        return ctx.reply(`『 ✨ 』 *CAÑA EQUIPADA*\n\n> Adquiriste una *${rod.name}*`);
       }
 
       if (cleanCat === 'carrete') {
         const reel = GEAR.reels[cleanTarget];
         if (!reel) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *CARRETE NO ENCONTRADO*\n\n> Hmm, eso no aparece 🤔\n> ID: *${cleanTarget}* no existe.`);
+          return ctx.reply(`『 ⚠️ 』 *CARRETE NO ENCONTRADO*\n\n> Hmm, eso no aparece\n> ID: *${cleanTarget}* no existe.`);
         }
 
         if (user.currentReel === cleanTarget) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *YA EQUIPADO*\n\n> Ya tenés este carrete 😏`);
+          return ctx.reply(`『 ⚠️ 』 *YA EQUIPADO*\n\n> Ya tenés este carrete`);
         }
 
         if (user.zencoins < reel.cost || (user.lux || 0) < reel.lux) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede 😬\n> Costo: ${reel.cost} ${ZenConfig.currencies.zencoins.emoji} + ${reel.lux} ${ZenConfig.currencies.lux.emoji}`);
+          return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede\n> Costo: ${reel.cost} ${ZenConfig.currencies.zencoins.emoji} + ${reel.lux} ${ZenConfig.currencies.lux.emoji}`);
         }
 
         user.zencoins -= reel.cost;
@@ -170,24 +170,24 @@ export default new ZenCommand('pescartienda')
 
         await user.save();
         await ctx.react('✨');
-        return ctx.reply(`『 ✨ 』 *CARRETE EQUIPADO*\n\n> Adquiriste un *${reel.name}* 😉`);
+        return ctx.reply(`『 ✨ 』 *CARRETE EQUIPADO*\n\n> Adquiriste un *${reel.name}*`);
       }
 
       if (cleanCat === 'sedal') {
         const line = GEAR.lines[cleanTarget];
         if (!line) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *SEDAL NO ENCONTRADO*\n\n> Hmm, eso no aparece 🤔\n> ID: *${cleanTarget}* no existe.`);
+          return ctx.reply(`『 ⚠️ 』 *SEDAL NO ENCONTRADO*\n\n> Hmm, eso no aparece\n> ID: *${cleanTarget}* no existe.`);
         }
 
         if (user.currentLine === cleanTarget) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *YA EQUIPADO*\n\n> Ya tenés este sedal 😏`);
+          return ctx.reply(`『 ⚠️ 』 *YA EQUIPADO*\n\n> Ya tenés este sedal`);
         }
 
         if (user.zencoins < line.cost || (user.lux || 0) < line.lux) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede 😬\n> Costo: ${line.cost} ${ZenConfig.currencies.zencoins.emoji} + ${line.lux} ${ZenConfig.currencies.lux.emoji}`);
+          return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede\n> Costo: ${line.cost} ${ZenConfig.currencies.zencoins.emoji} + ${line.lux} ${ZenConfig.currencies.lux.emoji}`);
         }
 
         user.zencoins -= line.cost;
@@ -196,10 +196,10 @@ export default new ZenCommand('pescartienda')
 
         await user.save();
         await ctx.react('✨');
-        return ctx.reply(`『 ✨ 』 *SEDAL EQUIPADO*\n\n> Adquiriste un *${line.name}* 😄`);
+        return ctx.reply(`『 ✨ 』 *SEDAL EQUIPADO*\n\n> Adquiriste un *${line.name}*`);
       }
     }
 
     await ctx.react('⚠️');
-    return ctx.reply(`『 ⚠️ 』 *ACCIÓN INVÁLIDA*\n\n> Usá *${ZenConfig.prefix}${ctx.commandName}* para ver el catálogo 🤔`);
+    return ctx.reply(`『 ⚠️ 』 *ACCIÓN INVÁLIDA*\n\n> Usá *${ZenConfig.prefix}${ctx.commandName}* para ver el catálogo`);
   });

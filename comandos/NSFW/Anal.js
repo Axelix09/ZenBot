@@ -57,7 +57,7 @@ async function sendNsfwReaction(ctx, { list, caption, needsTarget = true }) {
     await ctx.react('⚠️');
     return ctx.reply(
       `『 ⚠️ 』 *USUARIO REQUERIDO*\n\n> Uy, algo no cuadra 🤨\n\n` +
-      `> Mencioná o respondé a alguien primero 🧐\n` +
+      `> Mencioná o respondé a alguien primero\n` +
       `> *Ejemplo:* ${ZenConfig.prefix}${ctx.commandName.toLowerCase()} @usuario`
     );
   }
@@ -70,7 +70,7 @@ async function sendNsfwReaction(ctx, { list, caption, needsTarget = true }) {
   return deliver(ctx, list, text, [subject]);
 }
 
-const CAPTION = `『 🍑 』 *ANAL*\n\n> *{name1}* le hace anal a *{name2}* sin aviso y sin lubricante 🔥`;
+const CAPTION = `『 🍑 』 *ANAL*\n\n> *{name1}* le hace anal a *{name2}* sin aviso y sin lubricante`;
 
 export default new ZenCommand('anal')
   .addAlias('nsfwanal', 'xxxanal', 'porculear', 'culito')

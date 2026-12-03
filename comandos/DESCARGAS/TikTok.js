@@ -29,7 +29,7 @@ export default new ZenCommand('ttkdl')
 
     if (!/tiktok\.com|vt\.tiktok\.com/i.test(url)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de TikTok 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de TikTok`);
     }
 
     if (user.kogen < 1) {
@@ -43,7 +43,7 @@ export default new ZenCommand('ttkdl')
     try {
       const data = await tiktokDownload(url).catch(() => null);
 
-      if (!data) return ctx.reply(`『 ⚠️ 』 *ERROR DE SERVIDOR*\n\n> No pude obtener respuesta del servidor 😭`);
+      if (!data) return ctx.reply(`『 ⚠️ 』 *ERROR DE SERVIDOR*\n\n> No pude obtener respuesta del servidor`);
 
       const title = data.title || 'TikTok Media';
 

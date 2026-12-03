@@ -26,7 +26,7 @@ export default new ZenCommand('saa')
       return ctx.reply(
         `『 ⚠️ 』*SIN AUDIO ADENTRO*\n\n` +
         `> Respondé a un sticker con sonido para extraer su audio 🎧\n` +
-        `> Los stickers normales no tienen audio adentro 🤔`
+        `> Los stickers normales no tienen audio adentro`
       );
     }
 
@@ -51,7 +51,7 @@ export default new ZenCommand('saa')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』*ERROR*\n\n` +
-        `> No pude extraer el audio de ese sticker 😵‍💫 Probá de nuevo.`
+        `> No pude extraer el audio de ese sticker 😵 Probá de nuevo.`
       );
     }
   });

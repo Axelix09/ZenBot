@@ -20,7 +20,7 @@ export default new ZenCommand('toaudio')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *MEDIA REQUERIDA*\n\n` +
-        `> Respondé a un video o audio para procesarlo 🤔`
+        `> Respondé a un video o audio para procesarlo`
       );
     }
 
@@ -33,7 +33,7 @@ export default new ZenCommand('toaudio')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *VIDEO O AUDIO REQUERIDO*\n\n` +
-          `> Respondé a un video o audio para convertirlo a documento 🤔`
+          `> Respondé a un video o audio para convertirlo a documento`
         );
       }
 
@@ -63,7 +63,7 @@ export default new ZenCommand('toaudio')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *VIDEO REQUERIDO*\n\n` +
-        `> Respondé a un video para extraer el audio 🤔`
+        `> Respondé a un video para extraer el audio`
       );
     }
 
@@ -84,7 +84,7 @@ export default new ZenCommand('toaudio')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR AL EXTRAER AUDIO*\n\n` +
-        `> No pude extraer el audio del video 😭`
+        `> No pude extraer el audio del video`
       );
     } finally { await clean(i, o); }
   });

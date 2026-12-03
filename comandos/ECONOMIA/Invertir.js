@@ -46,7 +46,7 @@ export default new ZenCommand('invertir')
 
       return ctx.reply(
         `『 📈 』 *MERCADO DE INVERSIONES*\n\n` +
-        `> Elegí la empresa según las noticias y apostá con cabeza 😎\n\n` +
+        `> Elegí la empresa según las noticias y apostá con cabeza\n\n` +
         `✦ *Invertido en total:* ${invested} ${coin}\n✦ *Recibido en total:* ${returned} ${coin}\n✦ *Resultado:* ${net >= 0 ? '📈' : '📉'} ${net > 0 ? '+' : ''}${net} ${coin}\n\n` +
         `✦ *Empresas ahora:*\n${list}\n\n` +
         `✦ *Mercado cambia en:* ${timeLeft(market.endsAt - now)} ⏳\n` +
@@ -74,7 +74,7 @@ export default new ZenCommand('invertir')
 
     if (user.zencoins < investment) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${coin} 😬`);
+      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${coin}`);
     }
 
     if (!user.cooldowns) user.cooldowns = {};
@@ -82,7 +82,7 @@ export default new ZenCommand('invertir')
     if (now - lastUsed < COOLDOWN_MS) {
       const remaining = Math.ceil((COOLDOWN_MS - (now - lastUsed)) / 1000);
       await ctx.react('⏳');
-      return ctx.reply(`『 ⏳ 』 *MERCADO EN ANÁLISIS*\n\n> Esperá *${remaining}s* 😴`);
+      return ctx.reply(`『 ⏳ 』 *MERCADO EN ANÁLISIS*\n\n> Esperá *${remaining}s*`);
     }
 
     const company = market.companies[base.id];
@@ -145,7 +145,7 @@ export default new ZenCommand('invertir')
         `Los inversores vuelven a confiar en ${company.name}.`
       ];
       return ctx.reply(
-        `『 📈 』 *INVERSIÓN EXITOSA*\n\n> ¡Bien ahí! 😎\n\n` +
+        `『 📈 』 *INVERSIÓN EXITOSA*\n\n> ¡Bien ahí!\n\n` +
         summary + `✦ *Ganancia:* +${profit} ${coin}\n\n` +
         `📖 _${pickRandom(messages)}_\n\n` + total
       );
@@ -158,7 +158,7 @@ export default new ZenCommand('invertir')
       `${company.name} no cumplió las expectativas.`
     ];
     return ctx.reply(
-      `『 📉 』 *INVERSIÓN PERDIDA*\n\n> Noo, falló 😵\n\n` +
+      `『 📉 』 *INVERSIÓN PERDIDA*\n\n> Noo, falló\n\n` +
       summary + `✦ *Pérdida:* -${-profit} ${coin}\n\n` +
       `📖 _${pickRandom(messages)}_\n\n` + total
     );

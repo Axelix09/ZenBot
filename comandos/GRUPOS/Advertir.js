@@ -20,7 +20,7 @@ export default new ZenCommand('warn')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *ACCESO DENEGADO*\n\n` +
-          `> Para hacer esto necesitás ser admin 😬`
+          `> Para hacer esto necesitás ser admin`
         );
       }
 
@@ -29,7 +29,7 @@ export default new ZenCommand('warn')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *LÍMITE INVÁLIDO*\n\n` +
-          `> Ingresá un número entre 1 y 10 🤔`
+          `> Ingresá un número entre 1 y 10`
         );
       }
 
@@ -38,7 +38,7 @@ export default new ZenCommand('warn')
       await ctx.react('⚙️');
       return ctx.reply(
         `『 ⚙️ 』 *LÍMITE ACTUALIZADO*\n\n` +
-        `> ¡Eso estuvo bueno! 😄\n> Límite de advertencias: *${num}*`
+        `> ¡Eso estuvo bueno!\n> Límite de advertencias: *${num}*`
       );
     }
 
@@ -54,7 +54,7 @@ export default new ZenCommand('warn')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *ADVERTENCIAS*\n\n` +
-        `> @${who.split('@')[0]} tiene *${currentWarns} / ${limit}* advertencias 🙂`,
+        `> @${who.split('@')[0]} tiene *${currentWarns} / ${limit}* advertencias`,
         { mentions: [who] }
       );
     }
@@ -64,7 +64,7 @@ export default new ZenCommand('warn')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *ACCESO DENEGADO*\n\n` +
-        `> Para hacer esto necesitás ser admin 😬`
+        `> Para hacer esto necesitás ser admin`
       );
     }
 
@@ -78,11 +78,11 @@ export default new ZenCommand('warn')
 
     if (targetJid === ctx.sock.user.id.split('@')[0].split(':')[0] + '@s.whatsapp.net') {
       await ctx.react('🤖');
-      return ctx.reply(`『 ⚠️ 』 *AUTO-ADVERTENCIA*\n\n> No puedo advertirme a mí mismo 😄`);
+      return ctx.reply(`『 ⚠️ 』 *AUTO-ADVERTENCIA*\n\n> No puedo advertirme a mí mismo`);
     }
 
     let meta;
-    try { meta = await ctx.sock.groupMetadata(ctx.chat); } catch { return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude cargar el registro del grupo 😵`); }
+    try { meta = await ctx.sock.groupMetadata(ctx.chat); } catch { return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude cargar el registro del grupo`); }
     const participants = meta.participants || [];
     const pTarget = participants.find(p => p.id === targetJid);
 
@@ -90,7 +90,7 @@ export default new ZenCommand('warn')
       await ctx.react('🛡️');
       return ctx.reply(
         `『 ⚠️ 』 *ADMINISTRADOR PROTEGIDO*\n\n` +
-        `> No puedo advertir a administradores 😄`
+        `> No puedo advertir a administradores`
       );
     }
 
@@ -117,7 +117,7 @@ export default new ZenCommand('warn')
       await ctx.react('♻️');
       return ctx.reply(
         `『 ♻️ 』 *ADVERTENCIA REMOVIDA*\n\n` +
-        `> @${targetJid.split('@')[0]} ahora tiene *${currentWarns - 1} / ${limit}* 😉`,
+        `> @${targetJid.split('@')[0]} ahora tiene *${currentWarns - 1} / ${limit}*`,
         { mentions: [targetJid] }
       );
     }
@@ -142,7 +142,7 @@ export default new ZenCommand('warn')
         await ctx.react('🚫');
         return ctx.reply(
           `『 🚫 』 *USUARIO EXPULSADO*\n\n` +
-          `> @${targetJid.split('@')[0]} fue expulsado tras alcanzar *${limit} advertencias* 😌`,
+          `> @${targetJid.split('@')[0]} fue expulsado tras alcanzar *${limit} advertencias*`,
           { mentions: [targetJid] }
         );
       } else {
@@ -154,7 +154,7 @@ export default new ZenCommand('warn')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *ADVERTENCIA APLICADA*\n\n` +
-          `> @${targetJid.split('@')[0]}, has recibido una advertencia 🙂\n` +
+          `> @${targetJid.split('@')[0]}, has recibido una advertencia\n` +
           `> *Motivo:* ${reason}\n` +
           `> *Estado:* ${currentWarns} / ${limit}`,
           { mentions: [targetJid] }

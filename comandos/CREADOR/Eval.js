@@ -100,7 +100,7 @@ export default new ZenCommand('eval')
           document: Buffer.from(output),
           mimetype: 'application/json',
           fileName: 'eval_resultado.json',
-          caption: `『 📄 』 *RESPUESTA DE API (COMPLETA)*\n\n> El resultado supera los 3,500 caracteres, enviado como archivo JSON 😄`
+          caption: `『 📄 』 *RESPUESTA DE API (COMPLETA)*\n\n> El resultado supera los 3,500 caracteres, enviado como archivo JSON`
         }, { quoted: ctx.rawMsg });
       }
 

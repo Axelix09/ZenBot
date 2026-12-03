@@ -22,7 +22,7 @@ export default new ZenCommand('minero')
 
       if (!entries.length) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *COLECCIÓN VACÍA*\n\n> Sal a picar tu primer bloque con *${ZenConfig.prefix}minar*! 😄`);
+        return ctx.reply(`『 ⚠️ 』 *COLECCIÓN VACÍA*\n\n> Sal a picar tu primer bloque con *${ZenConfig.prefix}minar*!`);
       }
 
       const rarityOrder = ['legendario', 'mistico', 'raro', 'poco_comun', 'comun', 'basico'];
@@ -48,7 +48,7 @@ export default new ZenCommand('minero')
 
       return ctx.reply(
         `『 🏆 』 *COLECCIÓN DE MINERALES*\n\n` +
-        `> Has extraído *${list.length}* especies distintas 😉\n\n` +
+        `> Has extraído *${list.length}* especies distintas\n\n` +
         lines.join('\n\n') +
         `\n\n> _Usa ${ZenConfig.prefix}minar para seguir excavando._`
       );

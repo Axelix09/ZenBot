@@ -64,13 +64,13 @@ export default new ZenCommand('math')
     if (!difKey) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *DIFICULTAD INVÁLIDA*\n\n> Creo que te faltó algo 🤔\n> Usá: *facil | medio | dificil | imposible*`
+        `『 ⚠️ 』 *DIFICULTAD INVÁLIDA*\n\n> Creo que te faltó algo\n> Usá: *facil | medio | dificil | imposible*`
       );
     }
 
     if (partidas.has(chatId)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *YA HAY UNA PREGUNTA ACTIVA*\n\n> Respondé o esperá que expire 😅`);
+      return ctx.reply(`『 ⚠️ 』 *YA HAY UNA PREGUNTA ACTIVA*\n\n> Respondé o esperá que expire`);
     }
 
     const cfg = DIFICULTADES[difKey];
@@ -81,7 +81,7 @@ export default new ZenCommand('math')
       const p = partidas.get(chatId);
       partidas.delete(chatId);
       await ctx.reply(
-        `『 ⏰ 』 *TIEMPO AGOTADO*\n\n> La respuesta era *${p.respuesta}* 🫠`
+        `『 ⏰ 』 *TIEMPO AGOTADO*\n\n> La respuesta era *${p.respuesta}*`
       );
     }, cfg.tiempo * 1000);
 
@@ -89,7 +89,7 @@ export default new ZenCommand('math')
 
     await ctx.react('🧮');
     return ctx.reply(
-      `『 🧮 』 *MATH — ${cfg.nombre}*\n\n> ¿Cuánto es *${expr}*? 😌\n\n> ⏱️ Tenés *${cfg.tiempo}s* para responder sin prefijo.\n> 💰 Premio: *${cfg.premio}* ${ZenConfig.currencies.zencoins.emoji}`
+      `『 🧮 』 *MATH — ${cfg.nombre}*\n\n> ¿Cuánto es *${expr}*?\n\n> ⏱️ Tenés *${cfg.tiempo}s* para responder sin prefijo.\n> 💰 Premio: *${cfg.premio}* ${ZenConfig.currencies.zencoins.emoji}`
     );
   });
 
@@ -131,7 +131,7 @@ export const mathListener = {
     } else {
       await ctx.react('❌');
       return ctx.reply(
-        `『 ❌ 』 *INCORRECTO*\n\n> Seguí intentando 🤔`
+        `『 ❌ 』 *INCORRECTO*\n\n> Seguí intentando`
       );
     }
   }

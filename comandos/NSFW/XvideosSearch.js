@@ -45,7 +45,7 @@ export default new ZenCommand('xvideossearch')
       );
     }
     
-    await ctx.reply(`『 ⏳ 』 *Buscando en XVideos...*\n\n> Dame un toque que busco 😌`);
+    await ctx.reply(`『 ⏳ 』 *Buscando en XVideos...*\n\n> Dame un toque que busco`);
     
     try {
       const results = await nsfwSearch('xvideos', queryText);

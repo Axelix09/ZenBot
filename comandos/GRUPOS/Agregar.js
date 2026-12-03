@@ -31,8 +31,8 @@ export default new ZenCommand('add')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *NÚMERO REQUERIDO*\n\n` +
-          `> Eso no me cierra 😵‍💫\n> Escribí el número con código de país o menciona a un usuario:\n` +
-          `> *${ZenConfig.prefix}${ctx.commandName} 5491122334455* 🧐`
+          `> Eso no me cierra\n> Escribí el número con código de país o menciona a un usuario:\n` +
+          `> *${ZenConfig.prefix}${ctx.commandName} 5491122334455*`
         );
       }
 
@@ -110,7 +110,7 @@ export default new ZenCommand('add')
           await ctx.react('🪂');
           return ctx.reply(
             `『 🪂 』 *USUARIO AGREGADO*\n\n` +
-            `> @${targetDigits} fue incorporado al grupo por @${ctx.sender.split('@')[0]} 😌`,
+            `> @${targetDigits} fue incorporado al grupo por @${ctx.sender.split('@')[0]}`,
             { mentions: [canonicalJid, ctx.sender] }
           );
         }
@@ -130,7 +130,7 @@ export default new ZenCommand('add')
 
             return ctx.reply(
               `『 🔒 』 *PRIVACIDAD DEL USUARIO*\n\n` +
-              `> @${targetDigits} no permite que lo agreguen directamente a grupos 🙂\n` +
+              `> @${targetDigits} no permite que lo agreguen directamente a grupos\n` +
               `> Se le envió un enlace de invitación a su chat privado.`,
               { mentions: [canonicalJid] }
             );
@@ -138,20 +138,20 @@ export default new ZenCommand('add')
 
           return ctx.reply(
             `『 🔒 』 *PRIVACIDAD DEL USUARIO*\n\n` +
-            `> @${targetDigits} tiene la privacidad activada y no puede ser añadido directamente 🙂`,
+            `> @${targetDigits} tiene la privacidad activada y no puede ser añadido directamente`,
             { mentions: [canonicalJid] }
           );
         }
 
         if (status === '408') {
-          return ctx.reply(`『 ⚠️ 』 *SALIDA RECIENTE*\n\n> El usuario @${targetDigits} abandonó el grupo recientemente. Debe unirse por enlace 😉`);
+          return ctx.reply(`『 ⚠️ 』 *SALIDA RECIENTE*\n\n> El usuario @${targetDigits} abandonó el grupo recientemente. Debe unirse por enlace`);
         }
 
         if (status === '409') {
           return ctx.reply(`『 ℹ️ 』 *YA ES MIEMBRO*\n\n> El usuario ya pertenece al grupo 🤨`);
         }
 
-        return ctx.reply(`『 ⚠️ 』 *ESTADO DE AGREGADO*\n\n> WhatsApp devolvió el código: ${status} 😌`);
+        return ctx.reply(`『 ⚠️ 』 *ESTADO DE AGREGADO*\n\n> WhatsApp devolvió el código: ${status}`);
 
       } catch (err) {
         console.error('[add] Error al agregar:', err);
@@ -160,6 +160,6 @@ export default new ZenCommand('add')
 
     } catch (error) {
       console.error('[add] Error general:', error);
-      return ctx.reply(`『 ⚠️ 』 *ERROR INESPERADO*\n\n> Ocurrió un fallo al procesar la solicitud 🥱`);
+      return ctx.reply(`『 ⚠️ 』 *ERROR INESPERADO*\n\n> Ocurrió un fallo al procesar la solicitud`);
     }
   });

@@ -49,7 +49,7 @@ export default new ZenCommand('gdrive')
 
     if (!/drive\.google\.com/i.test(url)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Google Drive 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Google Drive`);
     }
 
     if (user.kogen < 1) {
@@ -78,14 +78,14 @@ export default new ZenCommand('gdrive')
       if (!file) {
         await ctx.react('⚠️');
         if (!info) {
-          return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> No pude leer el ID del archivo de Google Drive 🤔`);
+          return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> No pude leer el ID del archivo de Google Drive`);
         }
         const privado = /público|permisos/i.test(localError?.message || '');
         return ctx.reply(`『 ⚠️ 』 *ERROR DE SERVIDOR*\n\n> ${privado ? 'El archivo no es público o requiere permisos.' : 'No se pudo obtener el archivo de Google Drive.'} 😢`);
       }
 
       if (file.tooLarge) {
-        return ctx.reply(`『 ⚠️ 』 *ARCHIVO DEMASIADO GRANDE*\n\n> El archivo supera el límite de ${MAX_MB} MB (*${(file.size / (1024 * 1024)).toFixed(1)} MB*) 😄`);
+        return ctx.reply(`『 ⚠️ 』 *ARCHIVO DEMASIADO GRANDE*\n\n> El archivo supera el límite de ${MAX_MB} MB (*${(file.size / (1024 * 1024)).toFixed(1)} MB*)`);
       }
 
       const sizeBytes = file.size;
@@ -93,7 +93,7 @@ export default new ZenCommand('gdrive')
 
       const sizeMB = sizeBytes / (1024 * 1024);
       if (sizeMB > MAX_MB) {
-        return ctx.reply(`『 ⚠️ 』 *ARCHIVO DEMASIADO GRANDE*\n\n> El archivo supera el límite de ${MAX_MB} MB (*${sizeMB.toFixed(1)} MB*) 😄`);
+        return ctx.reply(`『 ⚠️ 』 *ARCHIVO DEMASIADO GRANDE*\n\n> El archivo supera el límite de ${MAX_MB} MB (*${sizeMB.toFixed(1)} MB*)`);
       }
 
       const contentType = (file.contentType || 'application/octet-stream').split(';')[0].trim();

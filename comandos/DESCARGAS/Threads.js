@@ -29,7 +29,7 @@ export default new ZenCommand('threads')
 
     if (!url.includes('threads.net') && !url.includes('threads.com')) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Threads 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Threads`);
     }
 
     if (user.kogen < 1) {

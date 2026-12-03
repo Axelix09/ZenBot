@@ -39,14 +39,14 @@ export default new ZenCommand('casino')
     if (now - lastUsed < COOLDOWN_MS) {
       const remaining = Math.ceil((COOLDOWN_MS - (now - lastUsed)) / 1000);
       await ctx.react('⏳');
-      return ctx.reply(`『 ⏳ 』 *MESA OCUPADA*\n\n> Esperá *${remaining}s* para jugar de nuevo 😴`);
+      return ctx.reply(`『 ⏳ 』 *MESA OCUPADA*\n\n> Esperá *${remaining}s* para jugar de nuevo`);
     }
 
     if (!betRaw) {
       await ctx.react('🃏');
       const texto =
         `『 🃏 』 *CASINO ZEN*\n\n` +
-        `✦ *Blackjack (21)*\n> El crupier reparte cartas. Ganás si tu mano es 21 o superior al crupier 😄\n> Si pasas de 21, pierdes.\n\n` +
+        `✦ *Blackjack (21)*\n> El crupier reparte cartas. Ganás si tu mano es 21 o superior al crupier\n> Si pasas de 21, pierdes.\n\n` +
         `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} [monto]\n✦ *Límites:* ${MIN_BET} - ${MAX_BET} ${ZenConfig.currencies.zencoins.emoji}\n> _Ejemplo: ${ZenConfig.prefix}${ctx.commandName} 1000_`;
       try {
         const card = await renderHtmlCard({
@@ -78,7 +78,7 @@ export default new ZenCommand('casino')
     const bet = parseInt(betRaw, 10);
     if (isNaN(bet) || bet < MIN_BET || bet > MAX_BET) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *APUESTA INVÁLIDA*\n\n> Tiene que ser entre *${MIN_BET}* y *${MAX_BET}* ${ZenConfig.currencies.zencoins.emoji} 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *APUESTA INVÁLIDA*\n\n> Tiene que ser entre *${MIN_BET}* y *${MAX_BET}* ${ZenConfig.currencies.zencoins.emoji}`);
     }
 
     if (user.zencoins < bet) {
@@ -184,7 +184,7 @@ export default new ZenCommand('casino')
       ];
 
       return ctx.reply(
-        `『 🎉 』 *VICTORIA EN EL CASINO*\n\n> ¡Eso estuvo bueno! 😄\n\n` +
+        `『 🎉 』 *VICTORIA EN EL CASINO*\n\n> ¡Eso estuvo bueno!\n\n` +
         `✦ *Tu mano:* ${playerHand}\n✦ *Tu puntaje:* ${playerTotal}\n✦ *Crupier:* ${dealerHand}\n✦ *Puntaje del crupier:* ${finalDealerTotal}\n\n` +
         `✦ *${result}*\n✦ *Apuesta:* ${bet} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Multiplicador:* x${multiplier}\n✦ *Ganancia:* +${winAmount} ${ZenConfig.currencies.zencoins.emoji}\n\n` +
         `📖 _${pickRandom(wins)}_`
@@ -203,7 +203,7 @@ export default new ZenCommand('casino')
       ];
 
       return ctx.reply(
-        `『 💀 』 *DERROTA EN EL CASINO*\n\n> Noo, falló 😵\n\n` +
+        `『 💀 』 *DERROTA EN EL CASINO*\n\n> Noo, falló\n\n` +
         `✦ *Tu mano:* ${playerHand}\n✦ *Tu puntaje:* ${playerTotal}\n✦ *Crupier:* ${dealerHand}\n✦ *Puntaje del crupier:* ${finalDealerTotal}\n\n` +
         `✦ *${result}*\n✦ *Pérdida:* -${loss} ${ZenConfig.currencies.zencoins.emoji}\n\n` +
         `📖 _${pickRandom(losses)}_`

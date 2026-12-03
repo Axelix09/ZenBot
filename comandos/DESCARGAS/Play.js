@@ -193,7 +193,7 @@ export const playDlHandler = new ZenCommand('playdl')
         await ctx.react('⚠️');
         return ctx.reply(
           `〖 ⚠️ 〗 *VIDEO MUY LARGO*\n\n` +
-          `> El video dura más de 15 minutos y no es práctico enviarlo por aquí 😅\n` +
+          `> El video dura más de 15 minutos y no es práctico enviarlo por aquí\n` +
           `> Probá con uno más corto. Para audios no hay límite 🎧`
         );
       }

@@ -57,7 +57,7 @@ export default new ZenCommand('duelo')
       await ctx.react('⏳');
       const m = Math.floor(remaining / 60000);
       const s = Math.floor((remaining % 60000) / 1000);
-      return ctx.reply(`『 ⏳ 』 *COOLDOWN DE DUELO*\n\n> Esperá *${m}m ${s}s* para ingresar a la arena 🥱`);
+      return ctx.reply(`『 ⏳ 』 *COOLDOWN DE DUELO*\n\n> Esperá *${m}m ${s}s* para ingresar a la arena`);
     }
 
     const rawTarget = ctx.mentions?.[0] || ctx.quotedParticipant;
@@ -73,7 +73,7 @@ export default new ZenCommand('duelo')
 
     if (await ctx.isSameUser(targetJid, ctx.sender)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *AUTO-DUELO*\n\n> No podés batirte en duelo con vos mismo 😉`);
+      return ctx.reply(`『 ⚠️ 』 *AUTO-DUELO*\n\n> No podés batirte en duelo con vos mismo`);
     }
 
     const opponent = await findRegisteredUser(ctx, targetJid);
@@ -81,13 +81,13 @@ export default new ZenCommand('duelo')
     if (!opponent || !opponent.registered) {
       await ctx.react('⚠️');
       const oppName = targetJid.split('@')[0];
-      return ctx.reply(`『 ⚠️ 』 *USUARIO NO REGISTRADO*\n\n> *${oppName}* todavía no se registró 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *USUARIO NO REGISTRADO*\n\n> *${oppName}* todavía no se registró`);
     }
 
     const activeDuel = await getGameSession(targetJid, 'duel');
     if (activeDuel) {
       await ctx.react('⏳');
-      return ctx.reply(`『 ⏳ 』 *DUELO PENDIENTE*\n\n> *${opponent.name}* ya tiene un duelo activo 😌`);
+      return ctx.reply(`『 ⏳ 』 *DUELO PENDIENTE*\n\n> *${opponent.name}* ya tiene un duelo activo`);
     }
 
     if (opponent.cooldowns && opponent.cooldowns.duelo) {
@@ -95,7 +95,7 @@ export default new ZenCommand('duelo')
       if (oppRemaining > 0) {
         const m = Math.floor(oppRemaining / 60000);
         await ctx.react('⏳');
-        return ctx.reply(`『 ⏳ 』 *OPONENTE EN COOLDOWN*\n\n> *${opponent.name}* espera *${m}m* para duelar 😴`);
+        return ctx.reply(`『 ⏳ 』 *OPONENTE EN COOLDOWN*\n\n> *${opponent.name}* espera *${m}m* para duelar`);
       }
     }
 
@@ -108,7 +108,7 @@ export default new ZenCommand('duelo')
       apuesta = parseInt(amountMatch[0], 10);
       if (apuesta < MIN_BET || apuesta > MAX_BET) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *APUESTA INVÁLIDA*\n\n> Debe estar entre *${MIN_BET}* y *${MAX_BET}* ${ZenConfig.currencies.zencoins.name} 🧐`);
+        return ctx.reply(`『 ⚠️ 』 *APUESTA INVÁLIDA*\n\n> Debe estar entre *${MIN_BET}* y *${MAX_BET}* ${ZenConfig.currencies.zencoins.name}`);
       }
     } else {
       apuesta = Math.floor(Math.random() * (MAX_BET - MIN_BET)) + MIN_BET;
@@ -117,12 +117,12 @@ export default new ZenCommand('duelo')
 
     if (user.zencoins < apuesta) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Necesitás ${apuesta} ${ZenConfig.currencies.zencoins.emoji} (Tenés: ${user.zencoins}) 🥺`);
+      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Necesitás ${apuesta} ${ZenConfig.currencies.zencoins.emoji} (Tenés: ${user.zencoins})`);
     }
 
     if (opponent.zencoins < apuesta) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *OPONENTE SIN FONDOS*\n\n> *${opponent.name}* tiene ${opponent.zencoins} ${ZenConfig.currencies.zencoins.emoji} 😬`);
+      return ctx.reply(`『 ⚠️ 』 *OPONENTE SIN FONDOS*\n\n> *${opponent.name}* tiene ${opponent.zencoins} ${ZenConfig.currencies.zencoins.emoji}`);
     }
 
     const duelRequest = {
@@ -156,7 +156,7 @@ export default new ZenCommand('duelo')
       const pending = await getGameSession(targetJid, 'duel');
       if (pending && !pending.accepted) {
         await deleteGameSession(targetJid, 'duel');
-        await ctx.reply(`『 ⏳ 』 *DUELO EXPIRADO*\n\n> *${opponent.name}* no respondió a tiempo 🫠`);
+        await ctx.reply(`『 ⏳ 』 *DUELO EXPIRADO*\n\n> *${opponent.name}* no respondió a tiempo`);
       }
     }, ACCEPT_TIMEOUT);
   });
@@ -182,18 +182,18 @@ export const acceptDuel = new ZenCommand('dueloaceptar')
 
     if (!pending) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SIN DUELO PENDIENTE*\n\n> No tenés ninguna solicitud activa 😕`);
+      return ctx.reply(`『 ⚠️ 』 *SIN DUELO PENDIENTE*\n\n> No tenés ninguna solicitud activa`);
     }
 
     if (pending.accepted) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *DUELO YA ACEPTADO*\n\n> Este duelo ya fue procesado 😅`);
+      return ctx.reply(`『 ⚠️ 』 *DUELO YA ACEPTADO*\n\n> Este duelo ya fue procesado`);
     }
 
     if (Date.now() > pending.timeout) {
       await deleteGameSession(ctx.sender, 'duel');
       await ctx.react('⏳');
-      return ctx.reply(`『 ⏳ 』 *DUELO EXPIRADO*\n\n> La solicitud ya no es válida 🫠`);
+      return ctx.reply(`『 ⏳ 』 *DUELO EXPIRADO*\n\n> La solicitud ya no es válida`);
     }
 
     pending.accepted = true;
@@ -204,7 +204,7 @@ export const acceptDuel = new ZenCommand('dueloaceptar')
 
     if (challenger.zencoins < pending.bet || opponent.zencoins < pending.bet) {
       await ctx.react('⚠️');
-      await ctx.reply(`『 ⚠️ 』 *DUELO CANCELADO*\n\n> Uno de los participantes ya no posee los fondos suficientes 😵`);
+      await ctx.reply(`『 ⚠️ 』 *DUELO CANCELADO*\n\n> Uno de los participantes ya no posee los fondos suficientes`);
       return;
     }
 
@@ -314,22 +314,22 @@ export const rejectDuel = new ZenCommand('duelorechazar')
 
     if (!pending) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SIN DUELO PENDIENTE*\n\n> No tenés ninguna solicitud activa 😕`);
+      return ctx.reply(`『 ⚠️ 』 *SIN DUELO PENDIENTE*\n\n> No tenés ninguna solicitud activa`);
     }
 
     if (pending.accepted) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *DUELO YA ACEPTADO*\n\n> Este duelo ya fue aceptado 😅`);
+      return ctx.reply(`『 ⚠️ 』 *DUELO YA ACEPTADO*\n\n> Este duelo ya fue aceptado`);
     }
 
     await deleteGameSession(ctx.sender, 'duel');
     await ctx.react('❌');
 
-    const rejectMsg = `『 ❌ 』 *DUELO RECHAZADO*\n\n> *${pending.opponentName}* rechazó el duelo de *${pending.challengerName}* 😵`;
+    const rejectMsg = `『 ❌ 』 *DUELO RECHAZADO*\n\n> *${pending.opponentName}* rechazó el duelo de *${pending.challengerName}*`;
 
     await ctx.reply(rejectMsg);
     await ctx.sock.sendMessage(pending.challenger, {
-      text: `『 ❌ 』 *DUELO RECHAZADO*\n\n> *${pending.opponentName}* rechazó tu solicitud 😵`,
+      text: `『 ❌ 』 *DUELO RECHAZADO*\n\n> *${pending.opponentName}* rechazó tu solicitud`,
       mentions: [pending.challenger]
     });
   });

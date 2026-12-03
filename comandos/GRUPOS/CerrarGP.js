@@ -15,7 +15,7 @@ export default new ZenCommand('cerrar')
     try {
       meta = await ctx.sock.groupMetadata(ctx.chat);
     } catch {
-      return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude cargar la información del grupo 😵`);
+      return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude cargar la información del grupo`);
     }
 
     const isAlreadyClosed = meta.announce === true;
@@ -24,7 +24,7 @@ export default new ZenCommand('cerrar')
       await ctx.react('ℹ️');
       return ctx.reply(
         `『 ℹ️ 』 *GRUPO YA CERRADO*\n\n` +
-        `> El grupo ya se encuentra en modo cerrado 😅\n` +
+        `> El grupo ya se encuentra en modo cerrado\n` +
         `> Solo los administradores pueden enviar mensajes.\n\n` +
         `> Para abrirlo: *${ZenConfig.prefix}abrir*`
       );
@@ -33,7 +33,7 @@ export default new ZenCommand('cerrar')
     await ctx.sock.groups.onlyAdminsTalk(ctx.chat);
     return ctx.reply(
       `『 🔒 』 *GRUPO CERRADO*\n\n` +
-      `> Solo los administradores pueden enviar mensajes 🙂\n\n` +
+      `> Solo los administradores pueden enviar mensajes\n\n` +
       `> Para abrirlo: *${ZenConfig.prefix}abrir*`
     );
   });

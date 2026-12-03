@@ -34,7 +34,7 @@ export default new ZenCommand('autoadmin')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR EN AUTOADMIN*\n\n` +
-        `> ${error.message || 'No se pudo completar la promoción. Revisa los permisos del bot.'} 😭`
+        `> ${error.message || 'No se pudo completar la promoción. Revisa los permisos del bot.'}`
       );
     }
   });

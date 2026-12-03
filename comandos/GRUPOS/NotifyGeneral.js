@@ -36,7 +36,7 @@ export default new ZenCommand('adminnotif')
       await ctx.react('✅');
       return ctx.reply(
         `『 ✅ 』 *NOTIFICACIONES ACTIVADAS*\n\n` +
-        `> Los administradores recibirán alertas cuando se realicen cambios importantes en el grupo 😄`
+        `> Los administradores recibirán alertas cuando se realicen cambios importantes en el grupo`
       );
     }
 
@@ -45,13 +45,13 @@ export default new ZenCommand('adminnotif')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *NOTIFICACIONES DESACTIVADAS*\n\n` +
-        `> Los administradores ya no recibirán notificaciones de cambios en el grupo 😉`
+        `> Los administradores ya no recibirán notificaciones de cambios en el grupo`
       );
     }
 
     await ctx.react('⚠️');
     return ctx.reply(
       `『 ⚠️ 』 *OPCIÓN INVÁLIDA*\n\n` +
-      `> Eso no me cierra 😵‍💫\n> Usá: *${prefix}adminnotif on* o *${prefix}adminnotif off*`
+      `> Eso no me cierra\n> Usá: *${prefix}adminnotif on* o *${prefix}adminnotif off*`
     );
   });

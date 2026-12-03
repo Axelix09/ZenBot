@@ -71,18 +71,18 @@ async function sendNsfwReaction(ctx, { list, caption, needsTarget = true }) {
 }
 
 const FRASES = [
-  `『 🔥 』 *PENETRADO COMO UNA PUTA*\n\n> Le metió la verga hasta el fondo a {name2}, lo dejó temblando y con el culo ardiendo 😄`,
-  `『 💦 』 *PENETRADO SIN PIEDAD*\n\n> {name2} fue abierto de patas, follado duro y usado como un juguete hasta gemir sin control 🤔`,
-  `『 🥵 』 *PENETRADO HASTA EL FONDO*\n\n> {name2} terminó exhausto, con la verga dentro hasta el último centímetro y pidiendo más 🙂`,
-  `『 🔥 』 *PENETRADO COMO UN JUGUETE SEXUAL*\n\n> {name2} recibió cada embestida brutal hasta quedar roto y lleno de semen 😄`,
-  `『 💦 』 *PENETRADO BRUTALMENTE*\n\n> Entre sudor, gemidos y cachetadas, {name2} fue follado hasta perder la voz y las fuerzas 😌`,
-  `『 🥵 』 *PENETRADO A LO BESTIA*\n\n> {name2} fue usado como carne barata, sin descanso, sin condón y sin compasión alguna 🙂`,
-  `『 💦 』 *PENETRADO HASTA ROMPERLO*\n\n> {name2} quedó hecho mierda, sudando, temblando y con el agujero dilatado al máximo 😉`,
+  `『 🔥 』 *PENETRADO COMO UNA PUTA*\n\n> Le metió la verga hasta el fondo a {name2}, lo dejó temblando y con el culo ardiendo`,
+  `『 💦 』 *PENETRADO SIN PIEDAD*\n\n> {name2} fue abierto de patas, follado duro y usado como un juguete hasta gemir sin control`,
+  `『 🥵 』 *PENETRADO HASTA EL FONDO*\n\n> {name2} terminó exhausto, con la verga dentro hasta el último centímetro y pidiendo más`,
+  `『 🔥 』 *PENETRADO COMO UN JUGUETE SEXUAL*\n\n> {name2} recibió cada embestida brutal hasta quedar roto y lleno de semen`,
+  `『 💦 』 *PENETRADO BRUTALMENTE*\n\n> Entre sudor, gemidos y cachetadas, {name2} fue follado hasta perder la voz y las fuerzas`,
+  `『 🥵 』 *PENETRADO A LO BESTIA*\n\n> {name2} fue usado como carne barata, sin descanso, sin condón y sin compasión alguna`,
+  `『 💦 』 *PENETRADO HASTA ROMPERLO*\n\n> {name2} quedó hecho mierda, sudando, temblando y con el agujero dilatado al máximo`,
   `『 🔥 』 *PENETRADO SIN CONTROL*\n\n> {name2} fue follado como animal, con embestidas salvajes hasta llenarlo todo 🫤`,
-  `『 💦 』 *PENETRADO HASTA LLORAR*\n\n> {name2} terminó con lágrimas de placer, el culo rojo y pidiendo clemencia... pero no la tuvo 😉`,
-  `『 🔥 』 *PENETRADO EN CADA ORIFICIO*\n\n> Le metieron por delante y por detrás a {name2}, lo dejaron exhausto y babeando 😄`,
-  `『 💦 』 *PENETRADO SALVAJEMENTE*\n\n> Entre gritos y gemidos, {name2} fue destrozado hasta no poder caminar derecho 🙂`,
-  `『 🥵 』 *PENETRADO HASTA EL LÍMITE*\n\n> {name2} sintió cada centímetro, cada embestida, hasta quedar con el culo en llamas 😉`
+  `『 💦 』 *PENETRADO HASTA LLORAR*\n\n> {name2} terminó con lágrimas de placer, el culo rojo y pidiendo clemencia... pero no la tuvo`,
+  `『 🔥 』 *PENETRADO EN CADA ORIFICIO*\n\n> Le metieron por delante y por detrás a {name2}, lo dejaron exhausto y babeando`,
+  `『 💦 』 *PENETRADO SALVAJEMENTE*\n\n> Entre gritos y gemidos, {name2} fue destrozado hasta no poder caminar derecho`,
+  `『 🥵 』 *PENETRADO HASTA EL LÍMITE*\n\n> {name2} sintió cada centímetro, cada embestida, hasta quedar con el culo en llamas`
 ];
 
 const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];

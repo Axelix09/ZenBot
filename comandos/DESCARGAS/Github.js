@@ -50,7 +50,7 @@ export default new ZenCommand('gitclone')
 
     if (!GIT_REGEX.test(url)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de GitHub válido 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de GitHub válido`);
     }
 
     if (user.kogen < 1) {
@@ -68,7 +68,7 @@ export default new ZenCommand('gitclone')
 
       if (!data || data.private) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *REPO NO ENCONTRADO*\n\n> El repositorio no existe o no es público 😕`);
+        return ctx.reply(`『 ⚠️ 』 *REPO NO ENCONTRADO*\n\n> El repositorio no existe o no es público`);
       }
 
       const branch = data.default_branch || 'main';
@@ -77,7 +77,7 @@ export default new ZenCommand('gitclone')
       try {
         const { size } = await fs.promises.stat(zipPath);
         if (size / (1024 * 1024) > MAX_REPO) {
-          return ctx.reply(`『 ⚠️ 』 *REPO DEMASIADO GRANDE*\n\n> El repo supera el límite de ${MAX_REPO} MB 😌`);
+          return ctx.reply(`『 ⚠️ 』 *REPO DEMASIADO GRANDE*\n\n> El repo supera el límite de ${MAX_REPO} MB`);
         }
 
         const sizeMB = (size / (1024 * 1024)).toFixed(1);

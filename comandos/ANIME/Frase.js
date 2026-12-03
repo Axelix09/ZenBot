@@ -45,7 +45,7 @@ export default new ZenCommand('animefrase')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR AL OBTENER FRASE*\n\n` +
-        `> No pude obtener la frase de anime en este momento 😤`
+        `> No pude obtener la frase de anime en este momento`
       );
     }
   });

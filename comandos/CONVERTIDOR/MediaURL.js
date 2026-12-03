@@ -177,7 +177,7 @@ export default new ZenCommand('tourl')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *MEDIA REQUERIDA*\n\n` +
-        `> Enviá una imagen, video, audio o sticker con el comando 😵‍💫\n` +
+        `> Enviá una imagen, video, audio o sticker con el comando\n` +
         `> O responde a un mensaje con media.\n\n` +
         `> _Ejemplos:_\n` +
         `  • ${ZenConfig.prefix}tourl [imagen]\n` +
@@ -209,8 +209,8 @@ export default new ZenCommand('tourl')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR DE SUBIDA*\n\n` +
-        `> No pude subir el archivo 😭\n` +
-        `> _${error.message || 'Probá de nuevo más tarde 😅'}_`
+        `> No pude subir el archivo\n` +
+        `> _${error.message || 'Probá de nuevo más tarde'}_`
       );
     }
   });

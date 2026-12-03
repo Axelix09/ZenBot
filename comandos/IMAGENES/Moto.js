@@ -66,7 +66,7 @@ export default new ZenCommand('moto')
         ctx.chat,
         {
           image,
-          caption: `『 🏍️ 』 *MOTOS*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 😌`,
+          caption: `『 🏍️ 』 *MOTOS*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }

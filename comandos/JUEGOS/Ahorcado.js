@@ -37,7 +37,7 @@ function calcularPremio(vidasRestantes, bonus = false) {
 function dibujarEstado(p) {
   const progreso = p.palabra.split('').map(l => l === ' ' ? '  ' : (p.descubiertas.has(l) ? l : '_')).join(' ');
   const letrasUsadas = [...p.usadas].sort().join(' ') || '—';
-  const vidasEmoji = '❤️'.repeat(p.vidas) + '🖤'.repeat(VIDAS_MAX - p.vidas);
+  const vidasEmoji = ''.repeat(p.vidas) + '🖤'.repeat(VIDAS_MAX - p.vidas);
   return `\`\`\`\n${HORCA[VIDAS_MAX - p.vidas]}\`\`\`\n> ${vidasEmoji}\n> \`${progreso}\`\n> Letras usadas: \`${letrasUsadas}\``;
 }
 
@@ -59,7 +59,7 @@ export default new ZenCommand('ahorcado')
       const p = partidas.get(chatId);
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *PARTIDA ACTIVA*\n\n> Ya hay una partida en marcha 😅\n> Jugador: @${nombreCorto(p.jugador)}\n> Enviá una letra sin prefijo 🤨\n> *${prefix}adivinar <palabra>*\n> *${prefix}pista* | *${prefix}rendirme*\n\n${dibujarEstado(p)}`
+        `『 ⚠️ 』 *PARTIDA ACTIVA*\n\n> Ya hay una partida en marcha\n> Jugador: @${nombreCorto(p.jugador)}\n> Enviá una letra sin prefijo 🤨\n> *${prefix}adivinar <palabra>*\n> *${prefix}pista* | *${prefix}rendirme*\n\n${dibujarEstado(p)}`
       );
     }
 
@@ -85,7 +85,7 @@ export default new ZenCommand('ahorcado')
     msg += `✦ *Premio máximo:* ${premioMax} ${ZenConfig.currencies.zencoins.emoji}\n`;
     msg += `✦ *${prefix}pista* para revelar una letra (−1 vida)\n\n`;
     msg += `${dibujarEstado(p)}\n\n`;
-    msg += `> Enviá una letra sin prefijo 😄\n> *${prefix}adivinar <palabra>* | *${prefix}rendirme*`;
+    msg += `> Enviá una letra sin prefijo\n> *${prefix}adivinar <palabra>* | *${prefix}rendirme*`;
 
     return ctx.reply(msg);
   });
@@ -100,7 +100,7 @@ export const cmdPista = new ZenCommand('pista')
 
     if (!partidas.has(chatId)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SIN PARTIDA*\n\n> Iniciá con *${ZenConfig.prefix}ahorcado* 😕`);
+      return ctx.reply(`『 ⚠️ 』 *SIN PARTIDA*\n\n> Iniciá con *${ZenConfig.prefix}ahorcado*`);
     }
 
     const p = partidas.get(chatId);
@@ -142,7 +142,7 @@ export const cmdPista = new ZenCommand('pista')
     partidas.set(chatId, p);
     await ctx.react('💡');
     return ctx.reply(
-      `『 💡 』 *PISTA: ${letraRevelada.toUpperCase()}* (−1 vida)\n\n${dibujarEstado(p)}\n\n> Enviá una letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme* 🙂`
+      `『 💡 』 *PISTA: ${letraRevelada.toUpperCase()}* (−1 vida)\n\n${dibujarEstado(p)}\n\n> Enviá una letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme*`
     );
   });
 
@@ -159,7 +159,7 @@ export const cmdAdivinar = new ZenCommand('adivinar')
 
     if (!partidas.has(chatId)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SIN PARTIDA*\n\n> Iniciá con *${ZenConfig.prefix}ahorcado* 😕`);
+      return ctx.reply(`『 ⚠️ 』 *SIN PARTIDA*\n\n> Iniciá con *${ZenConfig.prefix}ahorcado*`);
     }
 
     const p = partidas.get(chatId);
@@ -170,7 +170,7 @@ export const cmdAdivinar = new ZenCommand('adivinar')
 
     if (!palabra) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *USO*\n\n> *${ZenConfig.prefix}adivinar <palabra>* 😌`);
+      return ctx.reply(`『 ⚠️ 』 *USO*\n\n> *${ZenConfig.prefix}adivinar <palabra>*`);
     }
 
     const intento = palabra.toLowerCase().trim();
@@ -195,14 +195,14 @@ export const cmdAdivinar = new ZenCommand('adivinar')
       partidas.delete(chatId);
       await ctx.react('💀');
       return ctx.reply(
-        `『 💀 』 *INCORRECTO Y SIN VIDAS*\n\n> Creo que te faltó algo 🤔\n> La palabra era: *${p.palabra.toUpperCase()}*\n\n${dibujarEstado(p)}`
+        `『 💀 』 *INCORRECTO Y SIN VIDAS*\n\n> Creo que te faltó algo\n> La palabra era: *${p.palabra.toUpperCase()}*\n\n${dibujarEstado(p)}`
       );
     }
 
     partidas.set(chatId, p);
     await ctx.react('❌');
     return ctx.reply(
-      `『 ❌ 』 *INCORRECTO. −2 vidas*\n\n${dibujarEstado(p)}\n\n> Enviá una letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme* 😵‍💫`
+      `『 ❌ 』 *INCORRECTO. −2 vidas*\n\n${dibujarEstado(p)}\n\n> Enviá una letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme*`
     );
   });
 
@@ -254,7 +254,7 @@ export const ahorcadoListener = {
 
     if (p.usadas.has(letra)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *LETRA YA USADA*\n\n> Ya enviaste la letra *${letra.toUpperCase()}* 😅`);
+      return ctx.reply(`『 ⚠️ 』 *LETRA YA USADA*\n\n> Ya enviaste la letra *${letra.toUpperCase()}*`);
     }
 
     p.usadas.add(letra);
@@ -278,7 +278,7 @@ export const ahorcadoListener = {
       partidas.set(chatId, p);
       await ctx.react('✅');
       return ctx.reply(
-        `『 ✅ 』 *${letra.toUpperCase()}* está en la palabra\n\n${dibujarEstado(p)}\n\n> Enviá otra letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme* 🙂`
+        `『 ✅ 』 *${letra.toUpperCase()}* está en la palabra\n\n${dibujarEstado(p)}\n\n> Enviá otra letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme*`
       );
     } else {
       p.vidas--;
@@ -294,7 +294,7 @@ export const ahorcadoListener = {
       partidas.set(chatId, p);
       await ctx.react('❌');
       return ctx.reply(
-        `『 ❌ 』 *${letra.toUpperCase()}* no está en la palabra\n\n${dibujarEstado(p)}\n\n> Enviá otra letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme* 🙂`
+        `『 ❌ 』 *${letra.toUpperCase()}* no está en la palabra\n\n${dibujarEstado(p)}\n\n> Enviá otra letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme*`
       );
     }
   }

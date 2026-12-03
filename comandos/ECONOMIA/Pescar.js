@@ -43,7 +43,7 @@ export default new ZenCommand('pescar')
       await ctx.react('⚠️');
       const instructions = 
         `『 ⚠️ 』 *SIN PESCA ACTIVA*\n\n` +
-        `> Hmm, eso no aparece 🤔\n> Para jugar una partida de pesca:\n\n` +
+        `> Hmm, eso no aparece\n> Para jugar una partida de pesca:\n\n` +
         `✦ *1.* Compra carnada: *${ZenConfig.prefix}pescartienda comprar cebo lombriz 5*\n✦ *2.* Lanza el anzuelo: *${ZenConfig.prefix}lanzar lombriz superficie*\n✦ *3.* Cansa al pez con acciones:\n  • *${ZenConfig.prefix}pescar tirar* (Reduce HP)\n  • *${ZenConfig.prefix}pescar aflojar* (Reduce tensión)\n  • *${ZenConfig.prefix}pescar mantener* (Cansa establemente)`;
       try {
         const card = await renderHtmlCard({
@@ -75,14 +75,14 @@ export default new ZenCommand('pescar')
 
     if (!actionInput) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ACCIÓN REQUERIDA*\n\n> Eso no me cierra 😵‍💫\n> Acciones: *tirar*, *aflojar*, *mantener* o *huir*.\n> _Ejemplo: ${ZenConfig.prefix}pescar tirar_`);
+      return ctx.reply(`『 ⚠️ 』 *ACCIÓN REQUERIDA*\n\n> Eso no me cierra\n> Acciones: *tirar*, *aflojar*, *mantener* o *huir*.\n> _Ejemplo: ${ZenConfig.prefix}pescar tirar_`);
     }
 
     const action = actionInput.toLowerCase();
 
     if (!['tirar', 'aflojar', 'mantener', 'huir'].includes(action)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ACCIÓN INVÁLIDA*\n\n> Eso no me cierra 😵‍💫\n> Seleccioná: *tirar*, *aflojar*, *mantener* o *huir*.`);
+      return ctx.reply(`『 ⚠️ 』 *ACCIÓN INVÁLIDA*\n\n> Eso no me cierra\n> Seleccioná: *tirar*, *aflojar*, *mantener* o *huir*.`);
     }
 
     if (action === 'huir') {
@@ -90,7 +90,7 @@ export default new ZenCommand('pescar')
       user.fishingStats.failedCatches += 1;
       await user.save();
       await ctx.react('💨');
-      return ctx.reply(`『 💨 』 *HUIDA*\n\n> Soltaste el sedal y dejaste escapar al pez. Perdiste tu cebo 🙂`);
+      return ctx.reply(`『 💨 』 *HUIDA*\n\n> Soltaste el sedal y dejaste escapar al pez. Perdiste tu cebo`);
     }
 
     const activeRod = user.currentRod || 'cana_madera';
@@ -108,7 +108,7 @@ export default new ZenCommand('pescar')
       user.fishingStats.failedCatches += 1;
       await user.save();
       await ctx.react('💨');
-      return ctx.reply(`『 ⚠️ 』 *CEBO DESHECHO*\n\n> El pez forcejeó demasiado y el cebo se disolvió 🥳`);
+      return ctx.reply(`『 ⚠️ 』 *CEBO DESHECHO*\n\n> El pez forcejeó demasiado y el cebo se disolvió`);
     }
 
     const fSpeed = battle.fish.stats.speed;
@@ -166,7 +166,7 @@ export default new ZenCommand('pescar')
       user.fishingStats.failedCatches += 1;
       await user.save();
       await ctx.react('💨');
-      return ctx.reply(`『 💨 』 *LÍNEA AFLOJADA*\n\n> El anzuelo se resbaló de la boca del *${battle.fish.name}*. El pez escapó 😌`);
+      return ctx.reply(`『 💨 』 *LÍNEA AFLOJADA*\n\n> El anzuelo se resbaló de la boca del *${battle.fish.name}*. El pez escapó`);
     }
 
     if (battle.tension >= battle.maxTension) {
@@ -174,7 +174,7 @@ export default new ZenCommand('pescar')
       user.fishingStats.failedCatches += 1;
       await user.save();
       await ctx.react('💥');
-      return ctx.reply(`『 💥 』 *SEDAL ROTO*\n\n> La tensión superó el límite de tu *${lineName}*. El *${battle.fish.name}* escapó 😭`);
+      return ctx.reply(`『 💥 』 *SEDAL ROTO*\n\n> La tensión superó el límite de tu *${lineName}*. El *${battle.fish.name}* escapó`);
     }
 
     if (battle.stamina <= 0) {
@@ -250,7 +250,7 @@ export default new ZenCommand('pescar')
       const rLabels = { basico: 'Básico', comun: 'Común', poco_comun: 'Poco Común', raro: 'Raro', mistico: 'Místico ✦', legendario: 'Legendario 👑' };
       const recordText = isNewRecord ? `\n👑 *¡NUEVO RÉCORD PERSONAL!* Es tu captura más pesada.` : '';
       const victoryText = 
-        `『 🏆 』 *CAPTURA EXITOSA*\n\n> ¡Qué crack! 🥳\n\n` +
+        `『 🏆 』 *CAPTURA EXITOSA*\n\n> ¡Qué crack!\n\n` +
         `✦ *Pescador:* ${user.name}\n✦ *Pez:* ${battle.fish.name} (${battle.fish.scientificName})\n✦ *Peso:* ${rolledWeight} Kg\n✦ *Rareza:* ${rLabels[battle.fish.rarity]}\n✦ *Hábitat:* ${battle.fish.habitat}\n\n` +
         `✦ *Recompensas:*\n  +${coinsGained} ${ZenConfig.currencies.zencoins.emoji}\n  +${xpGained} XP de Pesca` +
         (luxGained > 0 ? `\n  +${luxGained} ${ZenConfig.currencies.lux.emoji}` : '') +

@@ -58,7 +58,7 @@ export default new ZenCommand('pinterest')
     }
 
     await ctx.react('⏳');
-    await ctx.reply(`『 ⏳ 』 *Buscando...*\n\n> Buscando en Pinterest 😎`);
+    await ctx.reply(`『 ⏳ 』 *Buscando...*\n\n> Buscando en Pinterest`);
 
     try {
       const items = await getPinsSinRepetir(text, ctx.sender);

@@ -52,7 +52,7 @@ export default new ZenCommand('tiktokstalk')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *PERFIL NO ENCONTRADO*\n\n` +
-        `> No pude obtener la información de *${username}* 🤔`
+        `> No pude obtener la información de *${username}*`
       );
     }
   });

@@ -194,7 +194,7 @@ async function sendLinkSelector(ctx, group, commandName = ctx.commandName, notic
   const text = [
     notice ? `『 🔗 』 *${notice}*` : '',
     list,
-    '> Elegí qué filtro querés activar o desactivar. Cada opción explica qué enlaces detecta 😄',
+    '> Elegí qué filtro querés activar o desactivar. Cada opción explica qué enlaces detecta',
     '> También podés pulsar *✅ Activar todo*.'
   ].filter(Boolean).join('\n\n');
 
@@ -348,7 +348,7 @@ export const antiLinkListener = {
     try {
       await sock.sendMessage(ctx.chat, { delete: ctx.rawMsg.key });
       await sock.sendMessage(ctx.chat, {
-        text: `『 🔗 』 *ENLACE PROHIBIDO*\n\n> @${senderNum} envió un enlace de *${linkConfig.emoji} ${linkConfig.name}* 😬\n> Este tipo de enlace no está permitido en el grupo.`,
+        text: `『 🔗 』 *ENLACE PROHIBIDO*\n\n> @${senderNum} envió un enlace de *${linkConfig.emoji} ${linkConfig.name}*\n> Este tipo de enlace no está permitido en el grupo.`,
         mentions: [ctx.sender]
       });
       await sock.groups.kick(ctx.chat, [ctx.sender]);

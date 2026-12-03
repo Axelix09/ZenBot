@@ -29,10 +29,10 @@ export default new ZenCommand('coleccion')
 
     if (items.length === 0) {
       await ctx.react('📦');
-      return ctx.reply(`『 📦 』 *COLECCIÓN VACÍA*\n\n> Usá *${ZenConfig.prefix}regatear* para conseguir objetos 😉`);
+      return ctx.reply(`『 📦 』 *COLECCIÓN VACÍA*\n\n> Usá *${ZenConfig.prefix}regatear* para conseguir objetos`);
     }
 
-    const lines = [`『 📦 』 *MI COLECCIÓN*\n`, `> Tenés *${items.length}/${MAX_ITEMS}* objetos 🤗\n`];
+    const lines = [`『 📦 』 *MI COLECCIÓN*\n`, `> Tenés *${items.length}/${MAX_ITEMS}* objetos\n`];
 
     items.forEach(([id, data], index) => {
       let status = '🔒 Sin tasar';

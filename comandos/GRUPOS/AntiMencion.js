@@ -25,7 +25,7 @@ export default new ZenCommand('antimenciongp')
     if (!modo || !['on', 'activar', 'off', 'desactivar'].includes(modo.toLowerCase())) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *MODO INVÁLIDO*\n\n> Revisá cómo lo escribiste 🧐\n\n` +
+        `『 ⚠️ 』 *MODO INVÁLIDO*\n\n> Revisá cómo lo escribiste\n\n` +
         `✦ *Opciones:*\n` +
         `  • ${ZenConfig.prefix}${ctx.commandName} on / activar\n` +
         `  • ${ZenConfig.prefix}${ctx.commandName} off / desactivar`
@@ -39,7 +39,7 @@ export default new ZenCommand('antimenciongp')
     await ctx.react('📢');
     return ctx.reply(
       `『 📢 』 *ANTI-MENCIÓN DE ESTADO ${activar ? 'ACTIVADO' : 'DESACTIVADO'}*\n\n` +
-      `> Se expulsará a cualquier miembro no-administrador que etiquete este grupo en sus estados públicos 😄`
+      `> Se expulsará a cualquier miembro no-administrador que etiquete este grupo en sus estados públicos`
     );
   });
 
@@ -80,7 +80,7 @@ export const antiMencionListener = {
     try {
       await sock.groups.kick(ctx.chat, [ctx.sender]);
       await sock.sendMessage(ctx.chat, {
-        text: `『 📢 』 *SISTEMA DE SEGURIDAD*\n\n> @${senderNum} fue expulsado por etiquetar este grupo en su estado de WhatsApp 🙂`,
+        text: `『 📢 』 *SISTEMA DE SEGURIDAD*\n\n> @${senderNum} fue expulsado por etiquetar este grupo en su estado de WhatsApp`,
         mentions: [ctx.sender]
       });
     } catch {}

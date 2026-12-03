@@ -55,7 +55,7 @@ export default new ZenCommand('pescador')
       const entries = Object.entries(captured).filter(([_, qty]) => qty > 0);
 
       if (!entries.length) {
-        return ctx.reply(`『 ⚠️ 』 *RED VACÍA*\n\n> Lanza tu primer anzuelo con *${ZenConfig.prefix}lanzar*! 😄`);
+        return ctx.reply(`『 ⚠️ 』 *RED VACÍA*\n\n> Lanza tu primer anzuelo con *${ZenConfig.prefix}lanzar*!`);
       }
 
       const rarityOrder = ['legendario', 'mistico', 'raro', 'poco_comun', 'comun', 'basico'];
@@ -77,7 +77,7 @@ export default new ZenCommand('pescador')
 
       return ctx.reply(
         `『 🏆 』 *RED DE CAPTURAS*\n\n` +
-        `> Pescaste *${list.length}* especies distintas 😄\n\n` +
+        `> Pescaste *${list.length}* especies distintas\n\n` +
         lines.join('\n\n') +
         `\n\n> _Usa ${ZenConfig.prefix}lanzar para seguir capturando._`
       );

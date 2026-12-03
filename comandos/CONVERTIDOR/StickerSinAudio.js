@@ -18,7 +18,7 @@ export default new ZenCommand('ssin')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』*STICKER REQUERIDO*\n\n` +
-        `> Respondé a un sticker para mandarlo limpio, sin el sonido 🤫`
+        `> Respondé a un sticker para mandarlo limpio, sin el sonido`
       );
     }
 
@@ -42,7 +42,7 @@ export default new ZenCommand('ssin')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』*ERROR*\n\n` +
-        `> No pude procesar ese sticker 😵‍💫 Probá con otro.`
+        `> No pude procesar ese sticker 😵 Probá con otro.`
       );
     }
   });

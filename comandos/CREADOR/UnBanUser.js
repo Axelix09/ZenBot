@@ -16,7 +16,7 @@ export default new ZenCommand('unblockuser')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *USO CORRECTO*\n\n` +
-        `> ${ZenConfig.prefix}unblockuser @usuario 😉\n` +
+        `> ${ZenConfig.prefix}unblockuser @usuario\n` +
         `> _Ejemplo: ${ZenConfig.prefix}unblockuser @axeldev09_`
       );
     }
@@ -29,7 +29,7 @@ export default new ZenCommand('unblockuser')
 
     if (!user.loans?.isBlocked && !user.loans?.blockedPermanently) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *CUENTA NO BLOQUEADA*\n\n> ${user.name} no tiene bloqueos activos 😬`);
+      return ctx.reply(`『 ⚠️ 』 *CUENTA NO BLOQUEADA*\n\n> ${user.name} no tiene bloqueos activos`);
     }
 
     user.loans.isBlocked = false;

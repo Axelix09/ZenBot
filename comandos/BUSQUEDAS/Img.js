@@ -21,7 +21,7 @@ export default new ZenCommand('imagen')
     }
 
     await ctx.react('⏳');
-    await ctx.reply(`『 ⏳ 』 *Buscando...*\n\n> Buscando tus imágenes 🧐`);
+    await ctx.reply(`『 ⏳ 』 *Buscando...*\n\n> Buscando tus imágenes`);
 
     try {
       const res = await imageSearch(text);

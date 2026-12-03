@@ -57,7 +57,7 @@ export default new ZenCommand('fotog')
       await ctx.react('✅');
       return ctx.reply(
         `『 ✅ 』 *FOTO ACTUALIZADA*\n\n` +
-        `> La foto de perfil del grupo fue cambiada 😉`
+        `> La foto de perfil del grupo fue cambiada`
       );
     } catch {
       await ctx.react('❌');

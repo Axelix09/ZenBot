@@ -71,7 +71,7 @@ export default new ZenCommand('todoc')
         document: readFileSync(filePath),
         mimetype: mimeType,
         fileName: fileName,
-        caption: `『 📄 』 *DOCUMENTO CREADO*\n\n> ¡Bien ahí! 😎\n\n> 📁 *Archivo:* ${fileName}\n> 📦 *Tamaño:* ${(buffer.length / 1024).toFixed(1)} KB`
+        caption: `『 📄 』 *DOCUMENTO CREADO*\n\n> ¡Bien ahí!\n\n> 📁 *Archivo:* ${fileName}\n> 📦 *Tamaño:* ${(buffer.length / 1024).toFixed(1)} KB`
       }, { quoted: ctx.rawMsg });
 
       rmSync(filePath, { force: true });

@@ -29,7 +29,7 @@ export default new ZenCommand('nsfw')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *MODO INVÁLIDO*\n\n` +
-        `> Creo que te faltó algo 🤔\n> Usá: *${prefix}nsfw on* o *${prefix}nsfw off*`
+        `> Creo que te faltó algo\n> Usá: *${prefix}nsfw on* o *${prefix}nsfw off*`
       );
     }
 
@@ -39,7 +39,7 @@ export default new ZenCommand('nsfw')
     if (group.nsfw === isEnable) {
       await ctx.react('ℹ️');
       return ctx.reply(
-        `『 ℹ️ 』 *YA ${isEnable ? 'ACTIVADO' : 'DESACTIVADO'}*\n\n> ¡Bien ahí! 😎\n\n` +
+        `『 ℹ️ 』 *YA ${isEnable ? 'ACTIVADO' : 'DESACTIVADO'}*\n\n> ¡Bien ahí!\n\n` +
         `> El contenido adulto ya está ${isEnable ? '✅ *activado*' : '❌ *desactivado*'} en este grupo.`
       );
     }
@@ -50,6 +50,6 @@ export default new ZenCommand('nsfw')
     await ctx.react('✅');
     return ctx.reply(
       `『 🔞 』 *NSFW ${isEnable ? 'ACTIVADO ✅' : 'DESACTIVADO ❌'}*\n\n` +
-      `> El contenido para adultos ${isEnable ? '*está permitido* en este grupo.' : '*NO está permitido* en este grupo.'} 😄`
+      `> El contenido para adultos ${isEnable ? '*está permitido* en este grupo.' : '*NO está permitido* en este grupo.'}`
     );
   });

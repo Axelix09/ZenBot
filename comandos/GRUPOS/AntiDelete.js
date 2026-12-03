@@ -53,7 +53,7 @@ export default new ZenCommand('antidelete')
     await ctx.react('🗑️');
     return ctx.reply(
       `『 🗑️ 』 *ANTI-DELETE ${activar ? 'ACTIVADO' : 'DESACTIVADO'}*\n\n` +
-      `> Los mensajes eliminados serán ${activar ? 'recuperados y mostrados' : 'ignorados'} en este grupo 🥳`
+      `> Los mensajes eliminados serán ${activar ? 'recuperados y mostrados' : 'ignorados'} en este grupo`
     );
   });
 

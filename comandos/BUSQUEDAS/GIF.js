@@ -20,7 +20,7 @@ export default new ZenCommand('gif')
     }
 
     await ctx.react('⏳');
-    await ctx.reply(`『 ⏳ 』 *Buscando...*\n\n> Buscando GIFs bien buenos 😄`);
+    await ctx.reply(`『 ⏳ 』 *Buscando...*\n\n> Buscando GIFs bien buenos`);
 
     try {
       const res = await fetch(`https://g.tenor.com/v1/search?q=${encodeURIComponent(text)}&key=LIVDSRZULELA&limit=6`);
@@ -45,6 +45,6 @@ export default new ZenCommand('gif')
       }));
     } catch {
       await ctx.react('❌');
-      await ctx.reply(`『 ❌ 』 *ERROR*\n\n> La búsqueda de GIFs falló 😵‍💫 Probá de nuevo.`);
+      await ctx.reply(`『 ❌ 』 *ERROR*\n\n> La búsqueda de GIFs falló 😵 Probá de nuevo.`);
     }
   });

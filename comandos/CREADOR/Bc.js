@@ -43,7 +43,7 @@ export default new ZenCommand('broadcast')
 
       await ctx.react('✅');
       return ctx.reply(
-        `『 ✅ 』 *BROADCAST COMPLETADO*\n\n> ¡Eso estuvo bueno! 😄\n\n` +
+        `『 ✅ 』 *BROADCAST COMPLETADO*\n\n> ¡Eso estuvo bueno!\n\n` +
         `✦ *Enviados:* ${sent}\n` +
         `✦ *Fallidos:* ${failed}\n` +
         `✦ *Total:* ${sent + failed}`
@@ -51,6 +51,6 @@ export default new ZenCommand('broadcast')
     } catch (error) {
       console.error('[broadcast] Error:', error);
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR*\n\n> ${error.message || 'No pude enviar el mensaje 😵‍💫'}`);
+      return ctx.reply(`『 ❌ 』 *ERROR*\n\n> ${error.message || 'No pude enviar el mensaje'}`);
     }
   });

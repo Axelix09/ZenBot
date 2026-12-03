@@ -76,11 +76,11 @@ export const cmdMatchReportar = new ZenCommand('matchreportar')
     const user = await ctx.getUser();
     const [targetRef] = ctx.args;
 
-    if (!targetRef) return ctx.reply(`『 ⚠️ 』 Decime el ID del perfil que querés reportar 🤔`);
+    if (!targetRef) return ctx.reply(`『 ⚠️ 』 Decime el ID del perfil que querés reportar`);
 
     const targetJid = await resolveTargetJid(ctx, targetRef);
     const targetUser = await findRegisteredUser(ctx, targetJid);
-    if (!targetUser || !targetUser.zenmatch) return ctx.reply(`『 ⚠️ 』 No encontré ese perfil 😕`);
+    if (!targetUser || !targetUser.zenmatch) return ctx.reply(`『 ⚠️ 』 No encontré ese perfil`);
 
     await pushUniqueJid(ctx, user.zenmatch.passed, targetUser.id);
 

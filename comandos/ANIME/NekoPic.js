@@ -65,7 +65,7 @@ export default new ZenCommand('nekopic')
         ctx.chat,
         {
           image,
-          caption: `『 🐱 』 *NEKO*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 😄`,
+          caption: `『 🐱 』 *NEKO*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }

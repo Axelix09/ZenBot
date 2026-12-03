@@ -41,7 +41,7 @@ export default new ZenCommand('xnxxsearch')
       return ctx.reply(`『 🔞 』 *XNXX SEARCH*\n\n✦ *Uso:* ${prefix}xnxxsearch <búsqueda>\n\n> _Ejemplo: ${prefix}xnxxsearch amateur_`);
     }
     
-    await ctx.reply(`『 ⏳ 』 *Buscando en XNXX...*\n\n> Revisando todo 🧐`);
+    await ctx.reply(`『 ⏳ 』 *Buscando en XNXX...*\n\n> Revisando todo`);
     
     try {
       const results = await nsfwSearch('xnxx', queryText);
@@ -62,6 +62,6 @@ export default new ZenCommand('xnxxsearch')
     } catch (e) {
       console.error('[xnxxsearch]', e);
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR*\n\n> La búsqueda falló 😵‍💫 Probá de nuevo.`);
+      return ctx.reply(`『 ❌ 』 *ERROR*\n\n> La búsqueda falló 😵 Probá de nuevo.`);
     }
   });

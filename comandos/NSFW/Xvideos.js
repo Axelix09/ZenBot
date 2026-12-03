@@ -163,12 +163,12 @@ export default new ZenCommand('xvideos')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *${ZenConfig.currencies.kogen.name.toUpperCase()} INSUFICIENTE*\n\n` +
-        `> Necesitás *${COST} ${ZenConfig.currencies.kogen.name}* para descargar 😅\n` +
+        `> Necesitás *${COST} ${ZenConfig.currencies.kogen.name}* para descargar\n` +
         `> Usá *${prefix}kbuy <cantidad>* o *${prefix}kbuy all*.`
       );
     }
 
-    await ctx.reply(`『 ⏳ 』 *Descargando video, esto puede tardar...*\n\n> Dame un toque que ya viene 🙂`);
+    await ctx.reply(`『 ⏳ 』 *Descargando video, esto puede tardar...*\n\n> Dame un toque que ya viene`);
 
     let filePath = null;
     try {

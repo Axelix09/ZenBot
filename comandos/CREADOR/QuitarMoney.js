@@ -52,7 +52,7 @@ export default new ZenCommand('removeuser')
 
     if (!user) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *USUARIO NO REGISTRADO*\n\n> El usuario objetivo no está registrado 😕`);
+      return ctx.reply(`『 ⚠️ 』 *USUARIO NO REGISTRADO*\n\n> El usuario objetivo no está registrado`);
     }
 
     const typeLower = type.toLowerCase();
@@ -79,8 +79,8 @@ export default new ZenCommand('removeuser')
     } else {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *TIPO INVÁLIDO*\n\n> Revisá cómo lo escribiste 🧐\n\n` +
-        `> Revisá cómo lo escribiste 🧐\n> Opciones válidas: *zen*, *kogen*, *lux*`
+        `『 ⚠️ 』 *TIPO INVÁLIDO*\n\n> Revisá cómo lo escribiste\n\n` +
+        `> Revisá cómo lo escribiste\n> Opciones válidas: *zen*, *kogen*, *lux*`
       );
     }
 
@@ -93,7 +93,7 @@ export default new ZenCommand('removeuser')
       amount = parseInt(amountRaw, 10);
       if (isNaN(amount) || amount <= 0) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Indicá un monto positivo o usa *all* para quitar todo 😵‍💫`);
+        return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Indicá un monto positivo o usa *all* para quitar todo`);
       }
     }
 

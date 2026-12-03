@@ -21,7 +21,7 @@ export default new ZenCommand('brat')
         `✦ *Uso (estático):* ${prefix}brat [texto]\n` +
         `✦ *Uso (animado):* ${prefix}bratvid [texto]\n` +
         `✦ *Ejemplo:* ${prefix}brat Hola\n\n` +
-        `> _Genera sticker con estilo BRAT 😵‍💫_`
+        `> _Genera sticker con estilo BRAT 😵_`
       );
     }
 
@@ -73,8 +73,8 @@ export default new ZenCommand('brat')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR AL GENERAR*\n\n` +
-        `> No pude generar tu sticker BRAT 😭\n` +
-        `> Probá con otro texto o en un rato 🥺`
+        `> No pude generar tu sticker BRAT\n` +
+        `> Probá con otro texto o en un rato`
       );
     }
   });

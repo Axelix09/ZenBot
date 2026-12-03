@@ -15,7 +15,7 @@ export const cmdMatchCrear = new ZenCommand('matchcrear')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *FORMATO INCORRECTO*\n\n` +
-        `> Eso no me cierra 😵‍💫\n> Usá: *${ZenConfig.prefix}matchcrear Edad, Género, Busco, Nombre*\n` +
+        `> Eso no me cierra\n> Usá: *${ZenConfig.prefix}matchcrear Edad, Género, Busco, Nombre*\n` +
         `> _Ejemplo: ${ZenConfig.prefix}matchcrear 21, M, F, Lucas_`
       );
     }
@@ -23,7 +23,7 @@ export const cmdMatchCrear = new ZenCommand('matchcrear')
     const parts = rawInput.split(',').map(p => p.trim());
     if (parts.length < 4) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *FALTAN DATOS*\n\n> Eso no me cierra 😵‍💫\n> Tenés que proporcionar: Edad, Género (M/F/O), Busco (M/F/BOTH), Nombre.`);
+      return ctx.reply(`『 ⚠️ 』 *FALTAN DATOS*\n\n> Eso no me cierra\n> Tenés que proporcionar: Edad, Género (M/F/O), Busco (M/F/BOTH), Nombre.`);
     }
 
     const age = parseInt(parts[0], 10);
@@ -33,7 +33,7 @@ export const cmdMatchCrear = new ZenCommand('matchcrear')
 
     if (isNaN(age) || age < 18 || age > 99) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *EDAD INVÁLIDA*\n\n> Tenés que tener al menos 18 años para usar ZenMatch 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *EDAD INVÁLIDA*\n\n> Tenés que tener al menos 18 años para usar ZenMatch`);
     }
 
     if (!['M', 'F', 'O'].includes(gender)) {
@@ -43,7 +43,7 @@ export const cmdMatchCrear = new ZenCommand('matchcrear')
 
     if (!['M', 'F', 'BOTH'].includes(seeking)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *BÚSQUEDA INVÁLIDA*\n\n> Creo que te faltó algo 🤔\n> Opciones: M (Hombres), F (Mujeres), BOTH (Ambos).`);
+      return ctx.reply(`『 ⚠️ 』 *BÚSQUEDA INVÁLIDA*\n\n> Creo que te faltó algo\n> Opciones: M (Hombres), F (Mujeres), BOTH (Ambos).`);
     }
 
     if (!user.zenmatch) user.zenmatch = {};
@@ -69,9 +69,9 @@ export const cmdMatchCrear = new ZenCommand('matchcrear')
 
     await ctx.react('✨');
     return ctx.reply(
-      `『 ✨ 』 *PERFIL CREADO EN ZENMATCH*\n\n> ¡Qué crack! 🥳\n\n` +
+      `『 ✨ 』 *PERFIL CREADO EN ZENMATCH*\n\n> ¡Qué crack!\n\n` +
       `✦ *Nombre:* ${name}\n✦ *Edad:* ${age} años\n✦ *Género:* ${GENDERS[gender]}\n✦ *Buscas:* ${SEEKING_OPTIONS[seeking]}\n✦ *Rango de edad por defecto:* ${defaultRange.min} - ${defaultRange.max} años\n\n` +
-      `> Usá *${ZenConfig.prefix}matchperfil foto <URL_Directa>* para subir tu foto 😄\n` +
+      `> Usá *${ZenConfig.prefix}matchperfil foto <URL_Directa>* para subir tu foto\n` +
       `> Usá *${ZenConfig.prefix}zenmatch* para ir a tu panel.`
     );
   });
@@ -86,7 +86,7 @@ export const cmdMatchPerfil = new ZenCommand('matchperfil')
 
     if (!zm.active) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SIN CUENTA*\n\n> Primero crea tu cuenta con *${prefix}matchcrear* 😕`);
+      return ctx.reply(`『 ⚠️ 』 *SIN CUENTA*\n\n> Primero crea tu cuenta con *${prefix}matchcrear*`);
     }
 
     const [action, ...args] = ctx.args;
@@ -107,12 +107,12 @@ export const cmdMatchPerfil = new ZenCommand('matchperfil')
     const sub = action.toLowerCase();
 
     if (sub === 'bio') {
-      if (!value) return ctx.reply(`『 ⚠️ 』 Contame tu nueva biografía 😄`);
+      if (!value) return ctx.reply(`『 ⚠️ 』 Contame tu nueva biografía`);
       zm.bio = value.substring(0, 150);
       if (typeof user.markModified === 'function') user.markModified('zenmatch');
       await user.save();
       await ctx.react('✅');
-      return ctx.reply(`『 ✅ 』 *BIOGRAFÍA ACTUALIZADA*\n\n> ¡Listo! 🤩\n\n> _"${zm.bio}"_`);
+      return ctx.reply(`『 ✅ 』 *BIOGRAFÍA ACTUALIZADA*\n\n> ¡Listo!\n\n> _"${zm.bio}"_`);
     }
 
     if (sub === 'foto') {
@@ -127,7 +127,7 @@ export const cmdMatchPerfil = new ZenCommand('matchperfil')
         await ctx.react('🔞');
         return ctx.reply(
           `『 🔞 』 *IMAGEN RECHAZADA POR SEGURIDAD*\n\n` +
-          `> Nuestro sistema de IA detectó contenido inapropiado (*${nsfwResult.label}* - ${nsfwResult.confidence}%) 😤\n` +
+          `> Nuestro sistema de IA detectó contenido inapropiado (*${nsfwResult.label}* - ${nsfwResult.confidence}%)\n` +
           `> Para mantener ZenMatch seguro, solo se permiten imágenes aptas para todo público.`
         );
       }
@@ -140,7 +140,7 @@ export const cmdMatchPerfil = new ZenCommand('matchperfil')
     }
 
     if (sub === 'pais' || sub === 'nacionalidad') {
-      if (!value) return ctx.reply(`『 ⚠️ 』 Decime de qué país sos 😄`);
+      if (!value) return ctx.reply(`『 ⚠️ 』 Decime de qué país sos`);
       zm.nationality = value;
       if (typeof user.markModified === 'function') user.markModified('zenmatch');
       await user.save();
@@ -149,7 +149,7 @@ export const cmdMatchPerfil = new ZenCommand('matchperfil')
     }
 
     if (sub === 'hobbies') {
-      if (!value) return ctx.reply(`『 ⚠️ 』 Contame tus pasatiempos 😎`);
+      if (!value) return ctx.reply(`『 ⚠️ 』 Contame tus pasatiempos`);
       zm.hobbies = value;
       if (typeof user.markModified === 'function') user.markModified('zenmatch');
       await user.save();
@@ -170,7 +170,7 @@ export const cmdMatchPerfil = new ZenCommand('matchperfil')
       const validTags = inputTags.filter(t => PREDEFINED_TAGS.includes(t.toLowerCase()));
 
       if (validTags.length === 0) {
-        return ctx.reply(`『 ⚠️ 』 Ninguna etiqueta de la lista era válida 😵‍💫`);
+        return ctx.reply(`『 ⚠️ 』 Ninguna etiqueta de la lista era válida`);
       }
 
       zm.tags = [...new Set(validTags)].slice(0, 5);

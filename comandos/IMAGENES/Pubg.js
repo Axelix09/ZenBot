@@ -65,7 +65,7 @@ export default new ZenCommand('pubg')
         ctx.chat,
         {
           image,
-          caption: `『 🔫 』 *PUBG*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 😉`,
+          caption: `『 🔫 』 *PUBG*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }

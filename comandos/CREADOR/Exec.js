@@ -17,7 +17,7 @@ export default new ZenCommand('exec')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *COMANDO REQUERIDO*\n\n` +
-        `> Creo que te faltó algo 🤔\n> Ejemplo: ${ZenConfig.prefix}exec ls -la`
+        `> Creo que te faltó algo\n> Ejemplo: ${ZenConfig.prefix}exec ls -la`
       );
     }
 

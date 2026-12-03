@@ -41,7 +41,7 @@ export default new ZenCommand('especular')
 
       return ctx.reply(
         `『 📈 』 *ESPECULACIÓN*\n\n` +
-        `> Apostá a si una empresa sube o baja. Si leés bien las noticias, tenés ventaja 😏\n\n` +
+        `> Apostá a si una empresa sube o baja. Si leés bien las noticias, tenés ventaja\n\n` +
         `✦ *Empresas ahora:*\n${list}\n\n` +
         `✦ *Mercado cambia en:* ${timeLeft(market.endsAt - now)} ⏳\n` +
         `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} [empresa] [sube/baja] [monto]\n` +
@@ -53,7 +53,7 @@ export default new ZenCommand('especular')
     const base = findCompany(companyId);
     if (!base) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *EMPRESA NO ENCONTRADA*\n\n> No lo encuentro 😕\n> Opciones: ${Object.keys(COMPANIES).join(', ')}`);
+      return ctx.reply(`『 ⚠️ 』 *EMPRESA NO ENCONTRADA*\n\n> No lo encuentro\n> Opciones: ${Object.keys(COMPANIES).join(', ')}`);
     }
 
     const dir = direction.toLowerCase();
@@ -65,12 +65,12 @@ export default new ZenCommand('especular')
     const amount = parseInt(amountRaw, 10);
     if (isNaN(amount) || amount < MIN_BET || amount > MAX_BET) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Tiene que ser entre *${MIN_BET}* y *${MAX_BET}* ${coin} 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Tiene que ser entre *${MIN_BET}* y *${MAX_BET}* ${coin}`);
     }
 
     if (user.zencoins < amount) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${coin} 🥺`);
+      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${coin}`);
     }
 
     if (!user.cooldowns) user.cooldowns = {};
@@ -78,7 +78,7 @@ export default new ZenCommand('especular')
     if (now - lastUsed < COOLDOWN_MS) {
       const remaining = Math.ceil((COOLDOWN_MS - (now - lastUsed)) / 1000);
       await ctx.react('⏳');
-      return ctx.reply(`『 ⏳ 』 *MERCADO EN ANÁLISIS*\n\n> Esperá *${remaining}s* 😴`);
+      return ctx.reply(`『 ⏳ 』 *MERCADO EN ANÁLISIS*\n\n> Esperá *${remaining}s*`);
     }
 
     const company = market.companies[base.id];
@@ -128,7 +128,7 @@ export default new ZenCommand('especular')
         `Tu análisis de ${company.name} dio resultado.`
       ];
       return ctx.reply(
-        `『 📈 』 *ESPECULACIÓN GANADA*\n\n> ¡Bien ahí! 😎\n\n` +
+        `『 📈 』 *ESPECULACIÓN GANADA*\n\n> ¡Bien ahí!\n\n` +
         header + `✦ *Ganancia:* +${result.profit} ${coin}\n\n📖 _${pickRandom(messages)}_`
       );
     }
@@ -139,7 +139,7 @@ export default new ZenCommand('especular')
       `${company.name} hizo lo opuesto a lo que esperabas.`
     ];
     return ctx.reply(
-      `『 📉 』 *ESPECULACIÓN PERDIDA*\n\n> Uy, salió mal 😭\n\n` +
+      `『 📉 』 *ESPECULACIÓN PERDIDA*\n\n> Uy, salió mal\n\n` +
       header + `✦ *Pérdida:* -${result.loss} ${coin}\n\n📖 _${pickRandom(messages)}_`
     );
   });

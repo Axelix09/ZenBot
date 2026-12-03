@@ -70,7 +70,7 @@ export default new ZenCommand('parejapp')
       await sendAlbum(ctx, [
         async () => ({
           image: male,
-          caption: `『 💞 』 *PAREJA PP*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu pareja de fotos 😄\n✦ 👦 Chico  ·  👧 Chica`,
+          caption: `『 💞 』 *PAREJA PP*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu pareja de fotos\n✦ 👦 Chico  ·  👧 Chica`,
           mentions: [ctx.sender]
         }),
         async () => ({ image: female })

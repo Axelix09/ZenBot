@@ -56,7 +56,7 @@ export default new ZenCommand('pack')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 📦 』 *PACK DE STICKERS*\n\n` +
-        `> Mandá una imagen, video o sticker con el comando, o respondé a un álbum 😄\n` +
+        `> Mandá una imagen, video o sticker con el comando, o respondé a un álbum\n` +
         `> *Ejemplo:* respondé a un álbum con *pack Mi pack | Mi nombre*\n` +
         `> *Nombre y autor son opcionales*`
       );
@@ -84,7 +84,7 @@ export default new ZenCommand('pack')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *NO PUDE ARMAR EL PACK*\n\n` +
-        `> No se pudo convertir ninguno de los archivos 😭\n` +
+        `> No se pudo convertir ninguno de los archivos\n` +
         `> Para videos necesito *ffmpeg* instalado en el servidor.`
       );
     }
@@ -117,7 +117,7 @@ export default new ZenCommand('pack')
       await ctx.react('⚠️');
       await ctx.reply(
         `『 ⚠️ 』 *PACK INCOMPLETO*\n\n` +
-        `> No pude subir ${error?.parte || 'el pack'} a WhatsApp 😭\n` +
+        `> No pude subir ${error?.parte || 'el pack'} a WhatsApp\n` +
         `> Te mando los ${stickers.length} sticker(s) sueltos igual 👇`
       );
       await enviarSueltos(ctx, stickers);

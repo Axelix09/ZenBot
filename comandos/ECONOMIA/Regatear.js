@@ -12,7 +12,7 @@ const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 const SELLER_MESSAGES = [
   'El vendedor sonríe y te da la mano 🤝',
-  'Cerraron el trato sin mirar atrás 😏',
+  'Cerraron el trato sin mirar atrás',
   'Te llevás el objeto, ¡a ver qué tal sale! 🤞',
   'El vendedor se despide rápido, qué raro 🤨'
 ];
@@ -56,7 +56,7 @@ export default new ZenCommand('regatear')
     if (now - lastUsed < COOLDOWN_MS) {
       const remaining = Math.ceil((COOLDOWN_MS - (now - lastUsed)) / 1000);
       await ctx.react('⏳');
-      return ctx.reply(`『 ⏳ 』 *MERCADO CERRADO*\n\n> Esperá *${remaining}s* para volver 😉`);
+      return ctx.reply(`『 ⏳ 』 *MERCADO CERRADO*\n\n> Esperá *${remaining}s* para volver`);
     }
 
     const market = ensureMarket(user);
@@ -68,7 +68,7 @@ export default new ZenCommand('regatear')
       const best = market.bestFind;
       return ctx.reply(
         `『 🛍️ 』 *MERCADO DE PULGAS*\n\n` +
-        `> Comprá objetos a ciegas, tasalos y vendelos con ganancia 😏\n\n` +
+        `> Comprá objetos a ciegas, tasalos y vendelos con ganancia\n\n` +
         `✦ *Reputación:* ${repLevel.color} ${repLevel.name} (${market.reputation || 0} pts)\n` +
         `✦ *Descuento:* ${Math.round((repLevel.discount || 0) * 100)}%\n` +
         `✦ *Especialización:* ${spec.id ? `${spec.spec.name} · Nivel ${spec.level}` : 'Ninguna'}\n` +
@@ -87,17 +87,17 @@ export default new ZenCommand('regatear')
     const bid = parseInt(betRaw, 10);
     if (isNaN(bid) || bid < MIN_BID || bid > MAX_BID) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *OFERTA INVÁLIDA*\n\n> Tiene que ser entre *${MIN_BID}* y *${MAX_BID}* ${coin} 😵‍💫`);
+      return ctx.reply(`『 ⚠️ 』 *OFERTA INVÁLIDA*\n\n> Tiene que ser entre *${MIN_BID}* y *${MAX_BID}* ${coin}`);
     }
 
     if (user.zencoins < bid) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${coin} 😔`);
+      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${coin}`);
     }
 
     if (Object.keys(market.collection).length >= MAX_ITEMS) {
       await ctx.react('📦');
-      return ctx.reply(`『 📦 』 *COLECCIÓN LLENA*\n\n> Ya tenés *${MAX_ITEMS}* objetos y no entra ninguno más 😅\n> Vendé algo con *${ZenConfig.prefix}vender [n]* o *${ZenConfig.prefix}vender todo*`);
+      return ctx.reply(`『 📦 』 *COLECCIÓN LLENA*\n\n> Ya tenés *${MAX_ITEMS}* objetos y no entra ninguno más\n> Vendé algo con *${ZenConfig.prefix}vender [n]* o *${ZenConfig.prefix}vender todo*`);
     }
 
     if (!user.stats) user.stats = {};
@@ -132,9 +132,9 @@ export default new ZenCommand('regatear')
         await user.save();
         await ctx.react('💻');
         return ctx.reply(
-          `『 💻 』 *RÉPLICA ESQUIVADA*\n\n> ¡Qué ojo! 😎\n\n` +
+          `『 💻 』 *RÉPLICA ESQUIVADA*\n\n> ¡Qué ojo!\n\n` +
           `✦ *Objeto:* ${item.name}\n` +
-          `> Tu especialización en Tecnología (${bonusPercent(spec.bonus)}%) detectó que era una réplica y cancelaste la compra. No pagaste nada 🙌\n\n` +
+          `> Tu especialización en Tecnología (${bonusPercent(spec.bonus)}%) detectó que era una réplica y cancelaste la compra. No pagaste nada\n\n` +
           repLine(market)
         );
       }
@@ -171,7 +171,7 @@ export default new ZenCommand('regatear')
       const position = positionOf(market.collection, itemId);
 
       return ctx.reply(
-        `『 🛍️ 』 *TRANSACCIÓN COMPLETADA*\n\n> ¡Listo! 🤩\n\n` +
+        `『 🛍️ 』 *TRANSACCIÓN COMPLETADA*\n\n> ¡Listo!\n\n` +
         `✦ *Objeto:* #${position} ${item.name}\n✦ *Pagaste:* ${paid} ${coin}\n✦ *Valor:* ❓ Sin tasar\n\n` +
         `📖 _${pickRandom(SELLER_MESSAGES)}_\n` +
         `> _Usá *${ZenConfig.prefix}valorar ${position}* para saber si fue buen negocio 🧐_\n\n` +
@@ -193,7 +193,7 @@ export default new ZenCommand('regatear')
     await ctx.react('💀');
 
     return ctx.reply(
-      `『 💀 』 *NEGOCIACIÓN FALLIDA*\n\n> Uy, salió mal 😭\n\n` +
+      `『 💀 』 *NEGOCIACIÓN FALLIDA*\n\n> Uy, salió mal\n\n` +
       `✦ *Objeto:* ${item.name}\n✦ *Oferta:* ${effectiveBid} ${coin}\n✦ *Multa:* ${paid} ${coin}\n\n` +
       `📖 _${pickRandom(REJECTIONS)}_\n\n` +
       repLine(market)

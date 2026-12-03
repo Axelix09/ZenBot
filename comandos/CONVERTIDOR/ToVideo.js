@@ -26,7 +26,7 @@ export default new ZenCommand('tovideo')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *MEDIA REQUERIDA*\n\n` +
-        `> Respondé a un audio o video para procesarlo 🤔`
+        `> Respondé a un audio o video para procesarlo`
       );
     }
 
@@ -39,7 +39,7 @@ export default new ZenCommand('tovideo')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *AUDIO REQUERIDO*\n\n` +
-          `> Respondé a un audio para convertirlo a video 😵‍💫`
+          `> Respondé a un audio para convertirlo a video`
         );
       }
 
@@ -56,7 +56,7 @@ export default new ZenCommand('tovideo')
         await ctx.react('❌');
         return ctx.reply(
           `『 ❌ 』 *ERROR AL CONVERTIR*\n\n` +
-          `> No pude convertir el audio a video 😵‍💫 Probá de nuevo.`
+          `> No pude convertir el audio a video 😵 Probá de nuevo.`
         );
       } finally { await clean(i, o); }
     }
@@ -65,7 +65,7 @@ export default new ZenCommand('tovideo')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *VIDEO REQUERIDO*\n\n` +
-        `> Respondé a un video para procesarlo 🤔`
+        `> Respondé a un video para procesarlo`
       );
     }
 
@@ -82,8 +82,8 @@ export default new ZenCommand('tovideo')
         if (!VELOCIDADES.includes(speed)) {
           await ctx.react('⚠️');
           return ctx.reply(
-            `『 ⚠️ 』 *VELOCIDAD INVÁLIDA*\n\n> Revisá cómo lo escribiste 🧐\n\n` +
-            `> Revisá cómo lo escribiste 🧐\n> Opciones: *0.25 · 0.5 · 1.5 · 2 · 3*\n` +
+            `『 ⚠️ 』 *VELOCIDAD INVÁLIDA*\n\n> Revisá cómo lo escribiste\n\n` +
+            `> Revisá cómo lo escribiste\n> Opciones: *0.25 · 0.5 · 1.5 · 2 · 3*\n` +
             `> _Ejemplo: ${prefix}speedvid 2_`
           );
         }

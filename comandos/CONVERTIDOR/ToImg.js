@@ -19,8 +19,8 @@ export default new ZenCommand('toimg')
     if (!quoted) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *MEDIA REQUERIDA*\n\n> Revisá cómo lo escribiste 🧐\n\n` +
-        `> Respondé a un sticker o video para convertirlo 🧐`
+        `『 ⚠️ 』 *MEDIA REQUERIDA*\n\n> Revisá cómo lo escribiste\n\n` +
+        `> Respondé a un sticker o video para convertirlo`
       );
     }
 
@@ -32,8 +32,8 @@ export default new ZenCommand('toimg')
       if (!/webp/i.test(mime)) {
         await ctx.react('⚠️');
         return ctx.reply(
-          `『 ⚠️ 』 *STICKER REQUERIDO*\n\n> Creo que te faltó algo 🤔\n\n` +
-          `> Respondé a un sticker para convertirlo a imagen 🧐`
+          `『 ⚠️ 』 *STICKER REQUERIDO*\n\n> Creo que te faltó algo\n\n` +
+          `> Respondé a un sticker para convertirlo a imagen`
         );
       }
 
@@ -71,7 +71,7 @@ export default new ZenCommand('toimg')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *ARCHIVO MUY LARGO*\n\n` +
-          `> El video debe durar menos de 15 segundos 😄`
+          `> El video debe durar menos de 15 segundos`
         );
       }
 

@@ -10,7 +10,7 @@ import {
 import { isRunning, isMainOwner, requesterNumber } from '../../lib/services/subbots.js';
 
 const usage = (prefix) =>
-  `『 ⚙️ 』 *USO*\n\n> ${prefix}setprimary main 🙂\n> ${prefix}setprimary <número-del-sub-bot>\n> ${prefix}setprimary reset\n> También podés responder o mencionar al bot objetivo.`;
+  `『 ⚙️ 』 *USO*\n\n> ${prefix}setprimary main\n> ${prefix}setprimary <número-del-sub-bot>\n> ${prefix}setprimary reset\n> También podés responder o mencionar al bot objetivo.`;
 
 const sameJid = (first, second) => String(first || '').toLowerCase().replace(/:\d+(?=@)/, '')
   === String(second || '').toLowerCase().replace(/:\d+(?=@)/, '');
@@ -82,7 +82,7 @@ export default new ZenCommand('setprimary')
       invalidateAllSubBotGroupPolicies(ctx.chat);
       return ctx.reply(
         `『 🔄 』 *PRIMARIO ELIMINADO*\n\n` +
-        `> Este cambio solo afecta a este grupo 😌\n` +
+        `> Este cambio solo afecta a este grupo\n` +
         `> ${main ? 'El bot principal volverá a responder si está presente.' : 'Se elegirá un sub-bot activo.'}`
       );
     }
@@ -98,7 +98,7 @@ export default new ZenCommand('setprimary')
     const label = target === main ? 'bot principal' : `sub-bot +${target}`;
     return ctx.reply(
       `『 ⭐ 』 *PRIMARIO ASIGNADO*\n\n` +
-      `> ${label} será el único que responderá en este grupo 🙂\n` +
+      `> ${label} será el único que responderá en este grupo\n` +
       `> Los demás bots permanecerán silenciosos.\n` +
       `> _Los otros grupos no cambian._`
     );

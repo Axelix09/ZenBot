@@ -40,14 +40,14 @@ export default new ZenCommand('casar')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *MENCIÓN REQUERIDA*\n\n` +
-        `> Mencioná a alguien para proponerle matrimonio 🤔\n` +
+        `> Mencioná a alguien para proponerle matrimonio\n` +
         `> _Ejemplo: ${prefix}casar @usuario_`
       );
     }
 
     if (await ctx.isSameUser(mentioned, ctx.sender)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *AUTO-PROCESO*\n\n> No podés casarte con vos mismo 😌`);
+      return ctx.reply(`『 ⚠️ 』 *AUTO-PROCESO*\n\n> No podés casarte con vos mismo`);
     }
 
     const user = await ctx.getUser();
@@ -67,7 +67,7 @@ export default new ZenCommand('casar')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *YA CASADO*\n\n` +
-        `> Ya estás casada/o con *${myPartnerName}* 😅\n` +
+        `> Ya estás casada/o con *${myPartnerName}*\n` +
         `> Primero divorciate: *${prefix}divorciar*`
       );
     }
@@ -77,13 +77,13 @@ export default new ZenCommand('casar')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *YA COMPROMETIDO*\n\n` +
-        `> *${targetName}* ya está casada/o con *${targetPartnerName}* 😏`
+        `> *${targetName}* ya está casada/o con *${targetPartnerName}*`
       );
     }
 
     if (target.proposal?.from && Date.now() - target.proposal.at < PROPOSAL_TIMEOUT_MS) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *PROPUESTA PENDIENTE*\n\n> *${targetName}* ya tiene una propuesta pendiente 😌`);
+      return ctx.reply(`『 ⚠️ 』 *PROPUESTA PENDIENTE*\n\n> *${targetName}* ya tiene una propuesta pendiente`);
     }
 
     target.proposal = { from: user.id, name: user.name, at: Date.now() };
@@ -95,7 +95,7 @@ export default new ZenCommand('casar')
 
     const proposalText =
       `『 💍 』 *PROPUESTA DE MATRIMONIO*\n\n` +
-      `> ¡*${user.name}* le ha propuesto matrimonio a *${targetName}*! 🙂\n\n` +
+      `> ¡*${user.name}* le ha propuesto matrimonio a *${targetName}*!\n\n` +
       `✦ *${targetName}*, tienes 5 minutos para responder.`;
 
     const buttons = [
@@ -126,14 +126,14 @@ export const cmdAceptarCasar = new ZenCommand('aceptarcasar')
 
     if (user.marriedWith) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *YA CASADO*\n\n> Ya estás casado con otra persona 😅`);
+      return ctx.reply(`『 ⚠️ 』 *YA CASADO*\n\n> Ya estás casado con otra persona`);
     }
 
     if (Date.now() - user.proposal.at > PROPOSAL_TIMEOUT_MS) {
       user.proposal = { from: null, name: null, at: null };
       await user.save();
       await ctx.react('⏳');
-      return ctx.reply(`『 ⏳ 』 *PROPUESTA EXPIRADA*\n\n> Ya pasaron los 5 minutos 😴`);
+      return ctx.reply(`『 ⏳ 』 *PROPUESTA EXPIRADA*\n\n> Ya pasaron los 5 minutos`);
     }
 
     const proposerJid = user.proposal.from;
@@ -151,7 +151,7 @@ export const cmdAceptarCasar = new ZenCommand('aceptarcasar')
       user.proposal = { from: null, name: null, at: null };
       await user.save();
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *PROPUESTA ANULADA*\n\n> *${proposerName}* ya contrajo matrimonio con otra persona 😅`);
+      return ctx.reply(`『 ⚠️ 』 *PROPUESTA ANULADA*\n\n> *${proposerName}* ya contrajo matrimonio con otra persona`);
     }
 
     const originalProposerMarriedWith = proposer.marriedWith;
@@ -164,7 +164,7 @@ export const cmdAceptarCasar = new ZenCommand('aceptarcasar')
       await proposer.save();
     } catch (err) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ERROR DE SISTEMA*\n\n> No pude procesar el enlace matrimonial 😤`);
+      return ctx.reply(`『 ⚠️ 』 *ERROR DE SISTEMA*\n\n> No pude procesar el enlace matrimonial`);
     }
 
     user.marriedWith = proposer.id;
@@ -179,13 +179,13 @@ export const cmdAceptarCasar = new ZenCommand('aceptarcasar')
       await proposer.save().catch(() => {});
 
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ERROR DE SISTEMA*\n\n> La operación fue revertida 😤`);
+      return ctx.reply(`『 ⚠️ 』 *ERROR DE SISTEMA*\n\n> La operación fue revertida`);
     }
 
     await ctx.react('💍');
     return ctx.reply(
-      `『 💍 』 *¡UNIÓN SELLADA!* 🎉\n\n` +
-      `> *${proposerName}* y *${user.name}* han unido sus caminos 😉\n` +
+      `『 💍 』 *¡UNIÓN SELLADA!*\n\n` +
+      `> *${proposerName}* y *${user.name}* han unido sus caminos\n` +
       `> ¡Que viva el amor! ✨`,
       { mentions: [proposer.id, user.id] }
     );
@@ -239,7 +239,7 @@ export const cmdDivorciar = new ZenCommand('divorciar')
       ];
 
       return ctx.sock.sendButtons(ctx.chat, {
-        text: `『 ⚠️ 』 *CONFIRMAR DIVORCIO*\n\n> ¿Segura/o que querés divorciarte de *${currentPartnerName}*? 😌`,
+        text: `『 ⚠️ 』 *CONFIRMAR DIVORCIO*\n\n> ¿Segura/o que querés divorciarte de *${currentPartnerName}*?`,
         footer: ZenConfig.botName,
         buttons
       });
@@ -281,11 +281,11 @@ export const cmdDivorciar = new ZenCommand('divorciar')
         await partner.save().catch(() => {});
       }
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ERROR DE SISTEMA*\n\n> La operación fue anulada 😤`);
+      return ctx.reply(`『 ⚠️ 』 *ERROR DE SISTEMA*\n\n> La operación fue anulada`);
     }
 
     await ctx.react('💔');
-    return ctx.reply(`『 💔 』 *DIVORCIO CONFIRMADO*\n\n> *${userName}* y *${partnerName}* han terminado su relación 😉`);
+    return ctx.reply(`『 💔 』 *DIVORCIO CONFIRMADO*\n\n> *${userName}* y *${partnerName}* han terminado su relación`);
   });
 
 export const cmdPareja = new ZenCommand('pareja')
@@ -305,7 +305,7 @@ export const cmdPareja = new ZenCommand('pareja')
 
     if (!partner || !partner.registered) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *PAREJA NO ENCONTRADA*\n\n> Tu pareja ya no está en el sistema 😕`);
+      return ctx.reply(`『 ⚠️ 』 *PAREJA NO ENCONTRADA*\n\n> Tu pareja ya no está en el sistema`);
     }
 
     await ctx.react('💍');
@@ -366,7 +366,7 @@ export const cmdBesar = new ZenCommand('besar')
     await ctx.react('💖');
     return ctx.reply(
       `『 💖 』 *DEMOSTRACIÓN DE CARIÑO*\n\n` +
-      `> *${user.name}* le envió un fuerte beso y abrazo a *${partner.name}* 😌\n\n` +
+      `> *${user.name}* le envió un fuerte beso y abrazo a *${partner.name}*\n\n` +
       `✦ *Bono de Amor:* +${bonus} ${ZenConfig.currencies.zencoins.emoji} para cada uno.`,
       { mentions: [user.marriedWith] }
     );

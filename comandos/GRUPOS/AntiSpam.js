@@ -129,7 +129,7 @@ export default new ZenCommand('antispam')
       await ctx.react('✅');
       return ctx.reply(
         `『 ✅ 』 *ANTI-SPAM ACTIVADO*\n\n` +
-        `> El sistema de protección contra spam está activo 🤩\n` +
+        `> El sistema de protección contra spam está activo\n` +
         `> Los usuarios que excedan el límite serán advertidos y silenciados.`
       );
     }
@@ -140,7 +140,7 @@ export default new ZenCommand('antispam')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ANTI-SPAM DESACTIVADO*\n\n` +
-        `> El sistema de protección contra spam fue desactivado 🥳`
+        `> El sistema de protección contra spam fue desactivado`
       );
     }
 
@@ -151,7 +151,7 @@ export default new ZenCommand('antispam')
       await ctx.react('♻️');
       return ctx.reply(
         `『 ♻️ 』 *ADVERTENCIAS REINICIADAS*\n\n` +
-        `> @${targetJid.split('@')[0]} fue restablecido 😄\n` +
+        `> @${targetJid.split('@')[0]} fue restablecido\n` +
         `> Todas sus advertencias y silencios fueron eliminados.`,
         { mentions: [targetJid] }
       );
@@ -162,7 +162,7 @@ export default new ZenCommand('antispam')
       if (!targetJid) {
         return ctx.reply(
           `『 ⚠️ 』 *USUARIO REQUERIDO*\n\n` +
-          `> Mencioná al usuario que deseas des-silenciar 🤔\n` +
+          `> Mencioná al usuario que deseas des-silenciar\n` +
           `> Ejemplo: *${ZenConfig.prefix}${ctx.commandName} unmute @usuario*`
         );
       }
@@ -172,7 +172,7 @@ export default new ZenCommand('antispam')
       await ctx.react('🔊');
       return ctx.reply(
         `『 🔊 』 *USUARIO DES-SILENCIADO*\n\n` +
-        `> @${targetJid.split('@')[0]} ya puede enviar mensajes nuevamente 😄`,
+        `> @${targetJid.split('@')[0]} ya puede enviar mensajes nuevamente`,
         { mentions: [targetJid] }
       );
     }
@@ -183,7 +183,7 @@ export default new ZenCommand('antispam')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *ACCESO DENEGADO*\n\n` +
-          `> Para hacer esto necesitás ser admin 😬`
+          `> Para hacer esto necesitás ser admin`
         );
       }
 
@@ -217,7 +217,7 @@ export default new ZenCommand('antispam')
 
       const config = group.antispam_config;
       return ctx.reply(
-        `『 ⚙️ 』 *CONFIGURACIÓN ACTUALIZADA*\n\n> ¡Qué crack! 🥳\n\n` +
+        `『 ⚙️ 』 *CONFIGURACIÓN ACTUALIZADA*\n\n> ¡Qué crack!\n\n` +
         `✦ *Mensajes máximos:* ${config.maxMessages}\n` +
         `✦ *Ventana de tiempo:* ${config.timeWindow / 1000}s\n` +
         `✦ *Límite de advertencias:* ${config.warnLimit}\n` +
@@ -226,7 +226,7 @@ export default new ZenCommand('antispam')
     }
 
     return ctx.reply(
-      `『 ⚠️ 』 *SUBCOMANDO INVÁLIDO*\n\n> Creo que te faltó algo 🤔\n\n` +
+      `『 ⚠️ 』 *SUBCOMANDO INVÁLIDO*\n\n> Creo que te faltó algo\n\n` +
       `✦ *Opciones:*\n` +
       `  • ${ZenConfig.prefix}${ctx.commandName} on ➜ Activar\n` +
       `  • ${ZenConfig.prefix}${ctx.commandName} off ➜ Desactivar\n` +
@@ -277,7 +277,7 @@ export const antiSpamListener = {
         try {
           await sock.sendMessage(ctx.chat, {
             text: `『 🚫 』 *USUARIO SILENCIADO POR SPAM*\n\n` +
-                  `> @${ctx.sender.split('@')[0]} fue silenciado automáticamente 😌\n` +
+                  `> @${ctx.sender.split('@')[0]} fue silenciado automáticamente\n` +
                   `> *Motivo:* Exceso de mensajes (${warnLimit} advertencias)\n` +
                   `> *Duración:* ${timeText}\n\n` +
                   `> _Para des-silenciar manualmente: ${ZenConfig.prefix}${ctx.commandName} unmute @usuario_`,
@@ -289,7 +289,7 @@ export const antiSpamListener = {
         try {
           await sock.sendMessage(ctx.chat, {
             text: `『 ⚠️ 』 *SPAM DETECTADO*\n\n` +
-                  `> @${ctx.sender.split('@')[0]}, enviaste demasiados mensajes 😌\n` +
+                  `> @${ctx.sender.split('@')[0]}, enviaste demasiados mensajes\n` +
                   `> *Advertencia:* ${warnCount} / ${warnLimit}\n` +
                   `> *Restantes antes del silencio:* ${remaining}\n\n` +
                   `> _Por favor, reduce la frecuencia de tus mensajes._`,

@@ -7,7 +7,7 @@ export default new ZenCommand('meme')
   .setCategory('Busquedas')
   .onExecute(async (ctx) => {
     await ctx.react('⏳');
-    await ctx.reply(`『 ⏳ 』 *Buscando memes...*\n\n> Preparando algo para reírnos 😂`);
+    await ctx.reply(`『 ⏳ 』 *Buscando memes...*\n\n> Preparando algo para reírnos`);
 
     try {
       const res = await fetch(`https://meme-api.com/gimme/memesenespanol`);

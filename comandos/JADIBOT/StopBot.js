@@ -17,7 +17,7 @@ export default new ZenCommand('stopbot')
       if (sender !== numero && !owner) {
         return ctx.reply(V.perm.owner(numero, 'pausar este sub-bot'));
       }
-      await ctx.reply(`『 ⏸️ 』 *PAUSADO*\n\n> Sesión desconectada temporalmente 😄\n> Para reactivarla, usá *${prefix}serbot* en el bot principal.`);
+      await ctx.reply(`『 ⏸️ 』 *PAUSADO*\n\n> Sesión desconectada temporalmente\n> Para reactivarla, usá *${prefix}serbot* en el bot principal.`);
       return pauseSubBot(numero);
     }
 
@@ -25,10 +25,10 @@ export default new ZenCommand('stopbot')
     const numero = owner && requested ? requested : sender;
 
     if (!isRunning(numero)) {
-      return ctx.reply(`『 ❌ 』 *ERROR*\n\n> No tenés ninguna sesión activa en este momento 😤`);
+      return ctx.reply(`『 ❌ 』 *ERROR*\n\n> No tenés ninguna sesión activa en este momento`);
     }
 
     await pauseSubBot(numero);
-    return ctx.reply(`『 ⏸️ 』 *PAUSADO*\n\n> El sub-bot (+${numero}) fue apagado 😄\n> _Tus datos siguen guardados. Usá ${prefix}serbot para reactivarlo._`);
+    return ctx.reply(`『 ⏸️ 』 *PAUSADO*\n\n> El sub-bot (+${numero}) fue apagado\n> _Tus datos siguen guardados. Usá ${prefix}serbot para reactivarlo._`);
   });
   

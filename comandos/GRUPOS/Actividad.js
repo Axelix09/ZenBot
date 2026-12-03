@@ -65,7 +65,7 @@ export default new ZenCommand('actividad')
     const command = ctx.commandName.toLowerCase();
 
     const data = await getActivityData(ctx);
-    if (!data) return ctx.reply(`『 ⚠️ 』 *ERROR DE CARGA*\n\n> No pude cargar los datos del grupo 😵`);
+    if (!data) return ctx.reply(`『 ⚠️ 』 *ERROR DE CARGA*\n\n> No pude cargar los datos del grupo`);
     
     const { participants, activityMap, botJid } = data;
 
@@ -80,7 +80,7 @@ export default new ZenCommand('actividad')
       await UserModel.updateMany({}, { $unset: { [keyField]: '' } });
 
       await ctx.react('♻️');
-      return ctx.reply(`『 ♻️ 』 *CONTADOR RESTABLECIDO*\n\n> El registro de actividad del grupo fue reiniciado 😉`);
+      return ctx.reply(`『 ♻️ 』 *CONTADOR RESTABLECIDO*\n\n> El registro de actividad del grupo fue reiniciado`);
     }
 
     if (command === 'activos' || command === 'activity' || command === 'rank') {
@@ -89,7 +89,7 @@ export default new ZenCommand('actividad')
       if (!activityList.length) {
         return ctx.reply(
           `『 📊 』 *SIN ACTIVIDAD*\n\n` +
-          `> No hay actividad registrada en este grupo aún 😕`
+          `> No hay actividad registrada en este grupo aún`
         );
       }
 
@@ -144,7 +144,7 @@ export default new ZenCommand('actividad')
       if (!inactivos.length) {
         return ctx.reply(
           `『 ✅ 』 *SIN INACTIVOS*\n\n` +
-          `> No encontré miembros con menos de *${threshold}* mensajes 🤔`
+          `> No encontré miembros con menos de *${threshold}* mensajes`
         );
       }
 
@@ -168,7 +168,7 @@ export default new ZenCommand('actividad')
     if (!activityList.length) {
       return ctx.reply(
         `『 📊 』 *SIN ACTIVIDAD*\n\n` +
-        `> No hay actividad registrada en este grupo aún 😕`
+        `> No hay actividad registrada en este grupo aún`
       );
     }
 

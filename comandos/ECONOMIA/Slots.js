@@ -59,7 +59,7 @@ export default new ZenCommand('slots')
       if (now < expirationTime) {
         const timeLeftSec = Math.ceil((expirationTime - now) / 1000);
         await ctx.react('⏳');
-        return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${timeLeftSec}s* para jugar de nuevo 🥱`);
+        return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${timeLeftSec}s* para jugar de nuevo`);
       }
     }
 
@@ -78,7 +78,7 @@ export default new ZenCommand('slots')
 
     if (user.zencoins < apuesta) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji} 😅`);
+      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji}`);
     }
 
     user.zencoins -= apuesta;

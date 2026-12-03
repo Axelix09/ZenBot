@@ -66,13 +66,13 @@ export default new ZenCommand('aesthetic')
         ctx.chat,
         {
           image,
-          caption: `『 🌸 』 *AESTHETIC*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 😌`,
+          caption: `『 🌸 』 *AESTHETIC*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }
       );
     } catch {
       await ctx.react('❌');
-      await ctx.reply(`『 ❌ 』 *ERROR*\n\n> No encontré fotos aesthetic ahora 😵‍💫 Probá de nuevo en un ratito.`);
+      await ctx.reply(`『 ❌ 』 *ERROR*\n\n> No encontré fotos aesthetic ahora 😵 Probá de nuevo en un ratito.`);
     }
   });

@@ -18,7 +18,7 @@ export default new ZenCommand('ranking')
       .sort((a, b) => b.zencoins - a.zencoins);
 
     if (!sortedUsers.length) {
-      return ctx.reply(`『 ⚠️ 』 *SIN USUARIOS*\n\n> No hay usuarios registrados en el sistema 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *SIN USUARIOS*\n\n> No hay usuarios registrados en el sistema`);
     }
 
     const accountUser = await ctx.getUser();

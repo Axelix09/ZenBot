@@ -43,7 +43,7 @@ export default new ZenCommand('acertijo')
       const faltan = Math.ceil((cooldowns.get(sender) - Date.now()) / 1000);
       await ctx.react('⏳');
       return ctx.reply(
-        `『 ⏳ 』 *ESPERA UN MOMENTO*\n\n> Esperá *${faltan}s* para jugar de nuevo 🙃`
+        `『 ⏳ 』 *ESPERA UN MOMENTO*\n\n> Esperá *${faltan}s* para jugar de nuevo`
       );
     }
 
@@ -75,7 +75,7 @@ export default new ZenCommand('acertijo')
       user.acRacha = 0;
       await user.save();
       await ctx.reply(
-        `『 ⏱️ 』 *TIEMPO AGOTADO*\n\n> Se pasó el tiempo 😴\n> La respuesta era: *${item.respuesta.toUpperCase()}*\n> Racha reiniciada 😴`
+        `『 ⏱️ 』 *TIEMPO AGOTADO*\n\n> Se pasó el tiempo\n> La respuesta era: *${item.respuesta.toUpperCase()}*\n> Racha reiniciada`
       );
     }, TIEMPO_MAX);
 
@@ -122,7 +122,7 @@ export const cmdPasarAcertijo = new ZenCommand('pasaracertijo')
 
     await ctx.react('🏳️');
     return ctx.reply(
-      `『 🏳️ 』 *PASASTE*\n\n> La respuesta era: *${p.respuesta.toUpperCase()}*\n> Racha reiniciada 😄`
+      `『 🏳️ 』 *PASASTE*\n\n> La respuesta era: *${p.respuesta.toUpperCase()}*\n> Racha reiniciada`
     );
   });
 
@@ -165,7 +165,7 @@ export const cmdAcRanking = new ZenCommand('acranking')
     }).sort({ acWins: -1, acMaxRacha: -1 }).limit(10);
 
     if (!todos.length) {
-      return ctx.reply(`『 📋 』 *RANKING ACERTIJOS*\n\n> Nadie jugó aún 😉`);
+      return ctx.reply(`『 📋 』 *RANKING ACERTIJOS*\n\n> Nadie jugó aún`);
     }
 
     const MEDALS = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'];

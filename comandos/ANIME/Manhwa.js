@@ -27,7 +27,7 @@ export default new ZenCommand('manhwa')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *TÍTULO REQUERIDO*\n\n` +
-        `> Indicá el título de la obra que deseas buscar 😵‍💫\n` +
+        `> Indicá el título de la obra que deseas buscar\n` +
         `> _Ejemplo: ${prefix}manhwa Solo Leveling_`
       );
     }
@@ -94,7 +94,7 @@ export default new ZenCommand('manhwa')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR DE CARGA*\n\n` +
-        `> Ocurrió un error al cargar los detalles de la obra 😵`
+        `> Ocurrió un error al cargar los detalles de la obra`
       );
     }
   });

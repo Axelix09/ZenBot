@@ -18,7 +18,7 @@ export default new ZenCommand('getpp')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *USUARIO REQUERIDO*\n\n` +
-        `> Mencioná a alguien, responde a su mensaje o escribe su número 😵‍💫\n` +
+        `> Mencioná a alguien, responde a su mensaje o escribe su número\n` +
         `> _Ejemplos:_\n` +
         `  • ${prefix}getpp @usuario\n` +
         `  • ${prefix}getpp 54911...`
@@ -33,7 +33,7 @@ export default new ZenCommand('getpp')
       await ctx.react('📸');
       return ctx.sock.sendMessage(ctx.chat, {
         image: await prepareOutboundMedia(pp),
-        caption: `『 📸 』 *FOTO DE PERFIL*\n\n> Aquí tenés la foto de ${name} 😌`,
+        caption: `『 📸 』 *FOTO DE PERFIL*\n\n> Aquí tenés la foto de ${name}`,
         mentions: [user]
       }, { quoted: ctx.rawMsg });
 
@@ -43,14 +43,14 @@ export default new ZenCommand('getpp')
         await ctx.react('📸');
         return ctx.sock.sendMessage(ctx.chat, {
           image: await prepareOutboundMedia(ppPreview),
-          caption: `『 📸 』 *FOTO MINIATURA*\n\n> No pude obtener la imagen original por privacidad 😄\n> Aquí tenés la de miniatura para ${name}`,
+          caption: `『 📸 』 *FOTO MINIATURA*\n\n> No pude obtener la imagen original por privacidad\n> Aquí tenés la de miniatura para ${name}`,
           mentions: [user]
         }, { quoted: ctx.rawMsg });
       } catch {
         await ctx.react('❌');
         return ctx.reply(
           `『 ❌ 』 *SIN ACCESO*\n\n` +
-          `> No pude obtener ninguna foto 🤔\n` +
+          `> No pude obtener ninguna foto\n` +
           `> El usuario no tiene foto de perfil o tiene la privacidad máxima.`
         );
       }

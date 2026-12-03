@@ -33,7 +33,7 @@ const handleMediaCommand = async (ctx) => {
   await ctx.react(conf.emoji);
   return ctx.reply(
     `『 ${conf.emoji} 』 *${conf.name} ${activar ? 'ACTIVADO' : 'DESACTIVADO'}*\n\n` +
-    `> ${conf.msg} ${activar ? 'no están permitidos' : 'están permitidos'} en este grupo 🤩`
+    `> ${conf.msg} ${activar ? 'no están permitidos' : 'están permitidos'} en este grupo`
   );
 };
 
@@ -92,7 +92,7 @@ export const antiMediaListener = {
 
       try { await sock.sendMessage(ctx.chat, { delete: msg.key }); } catch {}
       await sock.sendMessage(ctx.chat, {
-        text: `『 ${conf.emoji} 』 *RESTRICCIÓN ACTIVADA*\n\n> @${ctx.sender.split('@')[0]}, ${conf.msg} no están permitidos en este grupo. Tu mensaje fue removido 😎`,
+        text: `『 ${conf.emoji} 』 *RESTRICCIÓN ACTIVADA*\n\n> @${ctx.sender.split('@')[0]}, ${conf.msg} no están permitidos en este grupo. Tu mensaje fue removido`,
         mentions: [ctx.sender]
       });
       break;

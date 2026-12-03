@@ -182,7 +182,7 @@ export default new ZenCommand('mediafire')
       const data = await resolveMediafire(url);
 
       if (!data?.download) {
-        return ctx.reply(`『 ⚠️ 』 *SIN ENLACE*\n\n> No encontré nada válido en ese link 😕`);
+        return ctx.reply(`『 ⚠️ 』 *SIN ENLACE*\n\n> No encontré nada válido en ese link`);
       }
 
       const rawExt = data.name?.includes('.') ? data.name.split('.').pop().toLowerCase() : '';
@@ -196,7 +196,7 @@ export default new ZenCommand('mediafire')
       const sizeMB = (size / 1024 / 1024).toFixed(2);
 
       if (size / (1024 * 1024) > MAX_MB) {
-        return ctx.reply(`『 ⚠️ 』 *ARCHIVO DEMASIADO GRANDE*\n\n> Supera el límite de *${MAX_MB} MB* (${sizeMB} MB) 😉`);
+        return ctx.reply(`『 ⚠️ 』 *ARCHIVO DEMASIADO GRANDE*\n\n> Supera el límite de *${MAX_MB} MB* (${sizeMB} MB)`);
       }
 
       await ctx.sock.sendMessage(chatId, {
@@ -219,10 +219,10 @@ export default new ZenCommand('mediafire')
 
       if (e.message?.startsWith('LIMITE:')) {
         const mb = e.message.split(':')[1];
-        return ctx.reply(`『 ⚠️ 』 *ARCHIVO MUY GRANDE*\n\n> El archivo pesa *${mb} MB* y supera el límite de *${MAX_MB} MB* 😄`);
+        return ctx.reply(`『 ⚠️ 』 *ARCHIVO MUY GRANDE*\n\n> El archivo pesa *${mb} MB* y supera el límite de *${MAX_MB} MB*`);
       }
       if (e.message?.includes('Cloudflare')) {
-        return ctx.reply(`『 ❌ 』 *BLOQUEO DE SERVIDOR*\n\n> La IP del VPS está bloqueada. Probá más tarde 🙂`);
+        return ctx.reply(`『 ❌ 』 *BLOQUEO DE SERVIDOR*\n\n> La IP del VPS está bloqueada. Probá más tarde`);
       }
       return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${e.message || 'No pude descargar de MediaFire 😖'}`);
     } finally {

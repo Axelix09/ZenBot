@@ -66,7 +66,7 @@ export default new ZenCommand('fotoperfil')
         ctx.chat,
         {
           image,
-          caption: `『 🖼️ 』 *FOTO DE PERFIL*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 😌`,
+          caption: `『 🖼️ 』 *FOTO DE PERFIL*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }

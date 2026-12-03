@@ -42,7 +42,7 @@ export default new ZenCommand('ruleta')
         const s = Math.floor(timeLeftSec % 60);
         const timeStr = m > 0 ? `${m}m ${s}s` : `${s}s`;
         await ctx.react('⏳');
-        return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${timeStr}* para girar la ruleta 🥱`);
+        return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${timeStr}* para girar la ruleta`);
       }
     }
 
@@ -55,7 +55,7 @@ export default new ZenCommand('ruleta')
 
     if (user.dailyStats.rouletteCount >= MAX_DAILY_ROULETTE) {
       await ctx.react('🚫');
-      return ctx.reply(`『 🚫 』 *LÍMITE DIARIO*\n\n> ${MAX_DAILY_ROULETTE}/${MAX_DAILY_ROULETTE} jugadas hoy. Probá mañana 🙂`);
+      return ctx.reply(`『 🚫 』 *LÍMITE DIARIO*\n\n> ${MAX_DAILY_ROULETTE}/${MAX_DAILY_ROULETTE} jugadas hoy. Probá mañana`);
     }
 
     const [optRaw, amountRaw] = ctx.args;
@@ -75,7 +75,7 @@ export default new ZenCommand('ruleta')
 
     if (!['rojo', 'negro', 'verde'].includes(eleccion)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *OPCIÓN INVÁLIDA*\n\n> Creo que te faltó algo 🤔\n> Elegí: rojo, negro o verde.`);
+      return ctx.reply(`『 ⚠️ 』 *OPCIÓN INVÁLIDA*\n\n> Creo que te faltó algo\n> Elegí: rojo, negro o verde.`);
     }
 
     if (isNaN(monto) || monto < 100 || monto > 10000) {

@@ -50,7 +50,7 @@ async function deliver(ctx, list, caption, mentions) {
 }
 
 function sendNsfwRandom(ctx, list, title) {
-  const caption = `『 🔞 』 *${title.toUpperCase()}*\n\n> @${ctx.sender.split('@')[0]} solicitó contenido +18 😉`;
+  const caption = `『 🔞 』 *${title.toUpperCase()}*\n\n> @${ctx.sender.split('@')[0]} solicitó contenido +18`;
   return deliver(ctx, list, caption, [ctx.sender]);
 }
 

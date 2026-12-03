@@ -38,13 +38,13 @@ export default new ZenCommand('titulo')
     if (sub === 'equipar' || sub === 'set' || sub === 'usar') {
       if (!target) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *ID REQUERIDA*\n\n> Eso no me cierra 😵‍💫\n> Ejemplo: *${ZenConfig.prefix}${ctx.commandName} equipar cazador_experto*`);
+        return ctx.reply(`『 ⚠️ 』 *ID REQUERIDA*\n\n> Eso no me cierra\n> Ejemplo: *${ZenConfig.prefix}${ctx.commandName} equipar cazador_experto*`);
       }
 
       const title = getTitleById(target.toLowerCase());
       if (!title) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *TÍTULO NO ENCONTRADO*\n\n> Hmm, eso no aparece 🤔\n> ID: *${target}*\n> Usá *${ZenConfig.prefix}${ctx.commandName} list* para ver disponibles 🥲`);
+        return ctx.reply(`『 ⚠️ 』 *TÍTULO NO ENCONTRADO*\n\n> Hmm, eso no aparece\n> ID: *${target}*\n> Usá *${ZenConfig.prefix}${ctx.commandName} list* para ver disponibles 🥲`);
       }
 
       const titles = user.titles || [];
@@ -104,7 +104,7 @@ export default new ZenCommand('titulo')
       user.activeTitle = null;
       await user.save();
       await ctx.react('✨');
-      return ctx.reply(`『 ✨ 』 *TÍTULO REMOVIDO*\n\n> Removiste ${oldTitle ? oldTitle.emoji : ''} de tu perfil 🙂`);
+      return ctx.reply(`『 ✨ 』 *TÍTULO REMOVIDO*\n\n> Removiste ${oldTitle ? oldTitle.emoji : ''} de tu perfil`);
     }
 
     await ctx.react('⚠️');

@@ -15,7 +15,7 @@ export default new ZenCommand('abrir')
     try {
       meta = await ctx.sock.groupMetadata(ctx.chat);
     } catch {
-      return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude cargar la información del grupo 😤`);
+      return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude cargar la información del grupo`);
     }
 
     const isAlreadyOpen = meta.announce === false || meta.announce === undefined;
@@ -33,7 +33,7 @@ export default new ZenCommand('abrir')
     await ctx.sock.groups.everyoneTalks(ctx.chat);
     return ctx.reply(
       `『 🔓 』 *GRUPO ABIERTO*\n\n` +
-      `> Todos los miembros pueden enviar mensajes libremente 😌\n\n` +
+      `> Todos los miembros pueden enviar mensajes libremente\n\n` +
       `> Para cerrarlo: *${ZenConfig.prefix}cerrar*`
     );
   });

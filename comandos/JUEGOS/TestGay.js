@@ -7,7 +7,7 @@ const diagnosticos = [
   { min: 0, max: 5, text: '💪 *100% Heterosexual.* Macho alfa. Tu sangre es a base de asado, fútbol y herramientas. Estás a salvo. 🛡️🍺' },
   { min: 6, max: 15, text: '🧢 *Heterosexual Premium.* Estás seguro de tu sexualidad, te cuidás y no tenés masculinidad frágil. 🧢🧴' },
   { min: 16, max: 30, text: '🍷 *Heteroflexible.* En público sos re macho, pero a solas cantás pop. Con unos tragos, la barrera se rompe. 👀🍷' },
-  { min: 31, max: 50, text: '⚖️ *Bisexual en pánico.* 50/50. Te hacés el que "no le ponés etiquetas", pero sabés lo que querés. Disfrutá. ⚖️🔥' },
+  { min: 31, max: 50, text: '⚖️ *Bisexual en pánico.* 50/50. Te hacés el que "no le ponés etiquetas", pero sabés lo que querés. Disfrutá. ⚖️' },
   { min: 51, max: 70, text: '💅 *Clóset de cristal.* Todos se dan cuenta menos vos. Vivís para el chisme, la estética y el drama. Asumilo. 💅🚪' },
   { min: 71, max: 90, text: '🏳️‍🌈 *Oficialmente del bando.* De hétero solo te queda el DNI. Ya cruzaste la línea y respirás purpurina. ✨' },
   { min: 91, max: 98, text: '🦄 *Ícono Pop Inalcanzable.* Diva máxima. Caminás rápido, juzgás en silencio. Sos la madrina del grupo. 💃' },
@@ -88,7 +88,7 @@ export default new ZenCommand('testgay')
 
     if (partidas.has(sender)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *TEST EN CURSO*\n\n> Ya tenés un test activo. Respondé o escribí *cancelar* 😄`);
+      return ctx.reply(`『 ⚠️ 』 *TEST EN CURSO*\n\n> Ya tenés un test activo. Respondé o escribí *cancelar*`);
     }
 
     const preguntasAleatorias = getRandomQuestions(22);
@@ -109,7 +109,7 @@ export default new ZenCommand('testgay')
       `『 🏳️‍🌈 』 *TEST DE ORIENTACIÓN GAY*\n\n` +
       `> Serán *${preguntasAleatorias.length} preguntas aleatorias* para determinar tu nivel de 🌈.\n` +
       `> Cada vez que hagas el test, las preguntas cambiarán.\n\n` +
-      `✦ *[ 1 ]* Sí, iniciar el test 🔥\n` +
+      `✦ *[ 1 ]* Sí, iniciar el test\n` +
       `✦ *[ 2 ]* No (Cancelar) 🏃‍♂️\n\n` +
       `> _Respondé con 1 o 2 sin prefijo._`
     );
@@ -134,7 +134,7 @@ export const gayListener = {
       clearTimeout(sesion.timer);
       partidas.delete(sender);
       await ctx.react('🛑');
-      return ctx.reply(`『 🛑 』 *TEST CANCELADO*\n\n> Huiste de la verdad 😭`);
+      return ctx.reply(`『 🛑 』 *TEST CANCELADO*\n\n> Huiste de la verdad`);
     }
 
     const num = parseInt(txt);

@@ -36,7 +36,7 @@ export default new ZenCommand('analizar')
 
       return ctx.reply(
         `『 📊 』 *ANÁLISIS DE EMPRESAS*\n\n` +
-        `> Mirá cómo viene cada empresa antes de invertir 🧐\n\n` +
+        `> Mirá cómo viene cada empresa antes de invertir\n\n` +
         `✦ *Empresas disponibles:*\n${list}\n\n` +
         `✦ *Próxima actualización:* ${timeLeft(market.endsAt - now)} ⏳\n` +
         `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} [id]\n` +
@@ -78,7 +78,7 @@ export default new ZenCommand('analizar')
 
     return ctx.reply(
       `『 📊 』 *ANÁLISIS DE ${company.name.toUpperCase()}*\n\n` +
-      `> Esto es lo que veo ahora mismo 😎\n\n` +
+      `> Esto es lo que veo ahora mismo\n\n` +
       `✦ *Sector:* ${company.sector}\n✦ *Actividad:* ${company.about}\n` +
       `✦ *Riesgo:* ${riskEmoji} ${riskLevel} (${Math.round(company.risk * 100)}%)\n` +
       `✦ *Retorno base:* ${company.returns[0]}x - ${company.returns[1]}x\n` +

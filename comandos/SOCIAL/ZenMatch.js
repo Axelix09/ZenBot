@@ -17,7 +17,7 @@ export default new ZenCommand('zenmatch')
       await ctx.react('❤️');
       return ctx.reply(
         `『 ❤️ 』 *BIENVENIDO A ZENMATCH*\n\n` +
-        `> ¡Conecta con personas afines directamente en WhatsApp! 😌\n\n` +
+        `> ¡Conecta con personas afines directamente en WhatsApp!\n\n` +
         `✦ *Uso para registrarte:*\n` +
         `  • *${prefix}matchcrear <Edad>, <M/F/O>, <Busco M/F/BOTH>, <Nombre>*\n\n` +
         `> _Ejemplo: ${prefix}matchcrear 21, M, F, Alex_`

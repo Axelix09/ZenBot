@@ -66,7 +66,7 @@ export default new ZenCommand('blackpink')
         ctx.chat,
         {
           image,
-          caption: `『 🖤 』 *BLACKPINK*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 🙂`,
+          caption: `『 🖤 』 *BLACKPINK*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }

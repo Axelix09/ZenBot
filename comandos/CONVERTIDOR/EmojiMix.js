@@ -111,7 +111,7 @@ export default new ZenCommand('emojimix')
           await ctx.react('⚠️');
           return ctx.reply(
             `『 ⚠️ 』 *EMOJI REQUERIDO*\n\n` +
-            `> Indicá un emoji para convertirlo a sticker 😵‍💫\n` +
+            `> Indicá un emoji para convertirlo a sticker\n` +
             `> _Ejemplo: ${prefix}emojisticker 😊_`
           );
         }
@@ -134,8 +134,8 @@ export default new ZenCommand('emojimix')
       if (!e1 || !e2) {
         await ctx.react('⚠️');
         return ctx.reply(
-          `『 ⚠️ 』 *DOS EMOJIS REQUERIDOS*\n\n> Revisá cómo lo escribiste 🧐\n\n` +
-          `> Separa los emojis con *+* 🧐`
+          `『 ⚠️ 』 *DOS EMOJIS REQUERIDOS*\n\n> Revisá cómo lo escribiste\n\n` +
+          `> Separa los emojis con *+*`
         );
       }
 
@@ -161,13 +161,13 @@ export default new ZenCommand('emojimix')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *SIN ANIMACIÓN*\n\n` +
-          `> No encontré animación para ese emoji 😕`
+          `> No encontré animación para ese emoji`
         );
       }
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR AL PROCESAR*\n\n` +
-        `> No pude mezclar esos emojis 😵‍💫 Probá con otros.`
+        `> No pude mezclar esos emojis 😵 Probá con otros.`
       );
     }
   });

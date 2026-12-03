@@ -66,7 +66,7 @@ export default new ZenCommand('ulzzangboy')
         ctx.chat,
         {
           image,
-          caption: `『 🧑 』 *ULZZANG BOY*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 🙂`,
+          caption: `『 🧑 』 *ULZZANG BOY*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }

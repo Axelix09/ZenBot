@@ -71,7 +71,7 @@ export default new ZenCommand('ytmp4')
 
       if (!videoId) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *FORMATO INVÁLIDO*\n\n> Eso no me cierra 😵‍💫\n> Usá: ${prefix}ytmp4dl norm <id>`);
+        return ctx.reply(`『 ⚠️ 』 *FORMATO INVÁLIDO*\n\n> Eso no me cierra\n> Usá: ${prefix}ytmp4dl norm <id>`);
       }
 
       await ctx.react('⏳');

@@ -28,7 +28,7 @@ export default new ZenCommand('ppt')
 
     if (partidas.has(chatId)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *PARTIDA ACTIVA*\n\n> Ya hay una partida de PPT en curso 😏`);
+      return ctx.reply(`『 ⚠️ 』 *PARTIDA ACTIVA*\n\n> Ya hay una partida de PPT en curso`);
     }
 
     if (!args.length) {
@@ -44,7 +44,7 @@ export default new ZenCommand('ppt')
       partidas.set(chatId, { vsIA: true, jugador1: sender, apuesta: 0, esperando: false });
       await ctx.react('✊');
       return ctx.reply(
-        `『 ✊ 』 *PPT VS IA*\n\n> Elegí tu jugada sin usar prefijo:\n> *piedra* | *papel* | *tijera* 🙂`
+        `『 ✊ 』 *PPT VS IA*\n\n> Elegí tu jugada sin usar prefijo:\n> *piedra* | *papel* | *tijera*`
       );
     }
 
@@ -52,13 +52,13 @@ export default new ZenCommand('ppt')
     if (!rival) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *USO CORRECTO*\n\n> ${prefix}ppt ia — vs IA 😌\n> ${prefix}ppt @usuario [apuesta] — vs jugador`
+        `『 ⚠️ 』 *USO CORRECTO*\n\n> ${prefix}ppt ia — vs IA\n> ${prefix}ppt @usuario [apuesta] — vs jugador`
       );
     }
 
     if (rival === sender) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *AUTO-PARTIDA*\n\n> No podés jugar contra vos mismo 🙂`);
+      return ctx.reply(`『 ⚠️ 』 *AUTO-PARTIDA*\n\n> No podés jugar contra vos mismo`);
     }
 
     const betArg = args.find(a => /^\d+$/.test(a));
@@ -115,13 +115,13 @@ export default new ZenCommand('ppt')
 
       const devTxt = p.apuesta > 0 ? `\n> Se devolvieron *${p.apuesta}* ${ZenConfig.currencies.zencoins.emoji} a @${p.jugador1.split('@')[0]}` : '';
       await ctx.reply(
-        `『 ⏱️ 』 *TIEMPO AGOTADO*\n\n> @${rival.split('@')[0]} no respondió el reto de @${sender.split('@')[0]}.${devTxt} 😴`
+        `『 ⏱️ 』 *TIEMPO AGOTADO*\n\n> @${rival.split('@')[0]} no respondió el reto de @${sender.split('@')[0]}.${devTxt}`
       );
     }, 30000);
 
     partidas.get(chatId).timer = timer;
 
-    let txt = `『 ✊ 』 *RETO DE PPT*\n\n> @${sender.split('@')[0]} retó a @${rival.split('@')[0]} 🙂`;
+    let txt = `『 ✊ 』 *RETO DE PPT*\n\n> @${sender.split('@')[0]} retó a @${rival.split('@')[0]}`;
     if (apuesta > 0) txt += `\n> Apuesta: *${apuesta}* ${ZenConfig.currencies.zencoins.emoji} c/u — el ganador se lleva *${apuesta * 2}*`;
     txt += `\n\n> @${rival.split('@')[0]}, escribí *+aceptarppt* o *+rechazarppt*.\n> ⏱️ *30s* para aceptar.`;
 
@@ -178,7 +178,7 @@ export const cmdAceptarPPT = new ZenCommand('aceptarppt')
 
     await ctx.react('✅');
     return ctx.reply(
-      `『 ✅ 』 *PARTIDA INICIADA*\n\n> @${p.jugador1.split('@')[0]} vs @${sender.split('@')[0]} 😌\n> Envíen su elección sin prefijo:\n> *piedra* | *papel* | *tijera*\n` +
+      `『 ✅ 』 *PARTIDA INICIADA*\n\n> @${p.jugador1.split('@')[0]} vs @${sender.split('@')[0]}\n> Envíen su elección sin prefijo:\n> *piedra* | *papel* | *tijera*\n` +
       (p.apuesta > 0 ? `> Apuesta: *${p.apuesta}* ${ZenConfig.currencies.zencoins.emoji} c/u` : '')
     );
   });
@@ -243,10 +243,10 @@ export const pptListener = {
       partidas.delete(chatId);
 
       let icon, txt;
-      if (res === 'empate') { icon = '🤝'; txt = '¡Empate! 🤝'; } else if (res === 'a') { icon = '🏆'; txt = '¡Ganaste! 🏆'; } else { icon = '❌'; txt = 'Perdiste 😞'; }
+      if (res === 'empate') { icon = '🤝'; txt = '¡Empate! 🤝'; } else if (res === 'a') { icon = '🏆'; txt = '¡Ganaste! 🏆'; } else { icon = '❌'; txt = 'Perdiste'; }
 
       return ctx.reply(
-        `『 ${icon} 』 *PPT — VS IA*\n\n> Vos: *${EMOJIS[mov]}*\n> IA: *${EMOJIS[iaMove]}*\n> ${txt} 😉`
+        `『 ${icon} 』 *PPT — VS IA*\n\n> Vos: *${EMOJIS[mov]}*\n> IA: *${EMOJIS[iaMove]}*\n> ${txt}`
       );
     }
 
@@ -258,7 +258,7 @@ export const pptListener = {
       if (sender === p.jugador1 && !p.eleccion1) {
         p.eleccion1 = mov;
         partidas.set(chatId, p);
-        await ctx.reply(`『 ✅ 』 *ELECCIÓN REGISTRADA*\n\n> Esperando al rival 😄`);
+        await ctx.reply(`『 ✅ 』 *ELECCIÓN REGISTRADA*\n\n> Esperando al rival`);
         if (p.eleccion2) await resolverPvP(ctx, p, chatId);
         return;
       }
@@ -266,7 +266,7 @@ export const pptListener = {
       if (sender === p.jugador2 && !p.eleccion2) {
         p.eleccion2 = mov;
         partidas.set(chatId, p);
-        await ctx.reply(`『 ✅ 』 *ELECCIÓN REGISTRADA*\n\n> Esperando al rival 😄`);
+        await ctx.reply(`『 ✅ 』 *ELECCIÓN REGISTRADA*\n\n> Esperando al rival`);
         if (p.eleccion1) await resolverPvP(ctx, p, chatId);
         return;
       }
@@ -309,6 +309,6 @@ async function resolverPvP(ctx, p, partidaChatId) {
   }
 
   await ctx.reply(
-    `『 ${icon} 』 *RESULTADO PPT*\n\n> @${j1n}: *${EMOJIS[p.eleccion1]}* 😉\n> @${j2n}: *${EMOJIS[p.eleccion2]}*\n> ${txtRes}${extra}`
+    `『 ${icon} 』 *RESULTADO PPT*\n\n> @${j1n}: *${EMOJIS[p.eleccion1]}*\n> @${j2n}: *${EMOJIS[p.eleccion2]}*\n> ${txtRes}${extra}`
   );
 }

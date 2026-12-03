@@ -65,7 +65,7 @@ export default new ZenCommand('kpop')
         ctx.chat,
         {
           image,
-          caption: `『 🎤 』 *K-POP*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 😌`,
+          caption: `『 🎤 』 *K-POP*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }

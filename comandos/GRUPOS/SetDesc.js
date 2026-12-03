@@ -14,7 +14,7 @@ export default new ZenCommand('desc')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *TEXTO REQUERIDO*\n\n> Uy, algo no cuadra 🤨\n\n` +
-        `> Indicá la nueva descripción del grupo 🧐`
+        `> Indicá la nueva descripción del grupo`
       );
     }
 
@@ -22,6 +22,6 @@ export default new ZenCommand('desc')
     await ctx.react('✅');
     return ctx.reply(
       `『 ✅ 』 *DESCRIPCIÓN ACTUALIZADA*\n\n` +
-      `> La descripción del grupo fue cambiada 😄`
+      `> La descripción del grupo fue cambiada`
     );
   });

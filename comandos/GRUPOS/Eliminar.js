@@ -24,7 +24,7 @@ export default new ZenCommand('ban')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *USUARIO REQUERIDO*\n\n` +
-          `> Mencioná a un usuario (@usuario) o responde a su mensaje para expulsarlo 🤔`
+          `> Mencioná a un usuario (@usuario) o responde a su mensaje para expulsarlo`
         );
       }
 
@@ -32,7 +32,7 @@ export default new ZenCommand('ban')
       try {
         meta = await ctx.sock.groupMetadata(ctx.chat);
       } catch {
-        return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude obtener la lista de miembros del grupo 😵`);
+        return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude obtener la lista de miembros del grupo`);
       }
 
       const participants = meta?.participants || [];
@@ -72,7 +72,7 @@ export default new ZenCommand('ban')
 
       if (isBot) {
         await ctx.react('🤖');
-        return ctx.reply(`『 ⚠️ 』 *AUTO-EXPULSIÓN*\n\n> No puedo expulsarme a mí mismo 🙂`);
+        return ctx.reply(`『 ⚠️ 』 *AUTO-EXPULSIÓN*\n\n> No puedo expulsarme a mí mismo`);
       }
 
       const ownerNumbers = (ZenConfig.ownerNumbers || []).map(extractDigits);
@@ -86,13 +86,13 @@ export default new ZenCommand('ban')
       ].filter(Boolean);
       if (knownPhoneDigits.some((digits) => ownerNumbers.includes(digits))) {
         await ctx.react('👑');
-        return ctx.reply(`『 ⚠️ 』 *PROPIETARIO PROTEGIDO*\n\n> No puedo expulsar al desarrollador/dueño 😄`);
+        return ctx.reply(`『 ⚠️ 』 *PROPIETARIO PROTEGIDO*\n\n> No puedo expulsar al desarrollador/dueño`);
       }
 
       const isTargetAdmin = participant.admin === 'admin' || participant.admin === 'superadmin';
       if (isTargetAdmin) {
         await ctx.react('🛡️');
-        return ctx.reply(`『 ⚠️ 』 *ADMINISTRADOR PROTEGIDO*\n\n> No puedo expulsar a otro administrador 😌`);
+        return ctx.reply(`『 ⚠️ 』 *ADMINISTRADOR PROTEGIDO*\n\n> No puedo expulsar a otro administrador`);
       }
 
       const botIsAdmin = await ctx.isBotAdmin();
@@ -121,7 +121,7 @@ export default new ZenCommand('ban')
           if (errorMsg.includes('not-authorized') || errorMsg.includes('403')) {
             return ctx.reply(`『 ⚠️ 』 *PERMISOS INSUFICIENTES*\n\n> No tengo permisos suficientes para expulsar a este usuario 🫣`);
           }
-          return ctx.reply(`『 ❌ 』 *ERROR AL EXPULSAR*\n\n> WhatsApp rechazó la solicitud de expulsión 😤`);
+          return ctx.reply(`『 ❌ 』 *ERROR AL EXPULSAR*\n\n> WhatsApp rechazó la solicitud de expulsión`);
         }
       }
 
@@ -131,13 +131,13 @@ export default new ZenCommand('ban')
 
       return ctx.reply(
         `『 🥾 』 *USUARIO EXPULSADO*\n\n` +
-        `> @${displayUser} fue eliminado del grupo 🙂\n` +
+        `> @${displayUser} fue eliminado del grupo\n` +
         `> Acción ejecutada por @${ctx.sender.split('@')[0]}.`,
         { mentions: [canonicalJid, targetJid, rawTarget, ctx.sender].filter(Boolean) }
       );
 
     } catch (error) {
       console.error('[ban] Error general:', error);
-      return ctx.reply(`『 ⚠️ 』 *ERROR INESPERADO*\n\n> Probá de nuevo en unos momentos 🙃`);
+      return ctx.reply(`『 ⚠️ 』 *ERROR INESPERADO*\n\n> Probá de nuevo en unos momentos`);
     }
   });

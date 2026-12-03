@@ -30,24 +30,24 @@ export default new ZenCommand('silenciar')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *USUARIO REQUERIDO*\n\n` +
-        `> Mencioná al usuario o responde a su mensaje 🤔`
+        `> Mencioná al usuario o responde a su mensaje`
       );
     }
 
     const ownerJids = ZenConfig.ownerNumbers.map(n => n.replace(/[^0-9]/g, '') + '@s.whatsapp.net');
     if (ownerJids.includes(targetJid)) {
       await ctx.react('👑');
-      return ctx.reply(`『 ⚠️ 』 *PROPIETARIO PROTEGIDO*\n\n> No puedo silenciar al propietario 😉`);
+      return ctx.reply(`『 ⚠️ 』 *PROPIETARIO PROTEGIDO*\n\n> No puedo silenciar al propietario`);
     }
 
     let meta;
-    try { meta = await ctx.sock.groupMetadata(ctx.chat); } catch { return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude cargar el registro del grupo 😵`); }
+    try { meta = await ctx.sock.groupMetadata(ctx.chat); } catch { return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude cargar el registro del grupo`); }
     const participants = meta.participants || [];
     const pTarget = participants.find(p => p.id === targetJid);
 
     if (pTarget?.admin) {
       await ctx.react('🛡️');
-      return ctx.reply(`『 ⚠️ 』 *ADMINISTRADOR PROTEGIDO*\n\n> No puedo silenciar a administradores 😄`);
+      return ctx.reply(`『 ⚠️ 』 *ADMINISTRADOR PROTEGIDO*\n\n> No puedo silenciar a administradores`);
     }
 
     const group = await ctx.getGroup();
@@ -61,7 +61,7 @@ export default new ZenCommand('silenciar')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *NO ESTÁ SILENCIADO*\n\n` +
-          `> @${targetJid.split('@')[0]} no está silenciado 😕`,
+          `> @${targetJid.split('@')[0]} no está silenciado`,
           { mentions: [targetJid] }
         );
       }
@@ -75,7 +75,7 @@ export default new ZenCommand('silenciar')
       await ctx.react('🔊');
       return ctx.reply(
         `『 🔊 』 *USUARIO DES-SILENCIADO*\n\n` +
-        `> @${targetJid.split('@')[0]} puede enviar mensajes nuevamente 😉`,
+        `> @${targetJid.split('@')[0]} puede enviar mensajes nuevamente`,
         { mentions: [targetJid] }
       );
     } else {
@@ -83,7 +83,7 @@ export default new ZenCommand('silenciar')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *YA ESTÁ SILENCIADO*\n\n` +
-          `> @${targetJid.split('@')[0]} ya está silenciado 😏`,
+          `> @${targetJid.split('@')[0]} ya está silenciado`,
           { mentions: [targetJid] }
         );
       }
@@ -97,7 +97,7 @@ export default new ZenCommand('silenciar')
       await ctx.react('🤐');
       return ctx.reply(
         `『 🤐 』 *USUARIO SILENCIADO*\n\n` +
-        `> Todo lo que @${targetJid.split('@')[0]} envíe será eliminado 😄`,
+        `> Todo lo que @${targetJid.split('@')[0]} envíe será eliminado`,
         { mentions: [targetJid] }
       );
     }
@@ -123,7 +123,7 @@ export const silenceListener = {
         warnedMutedUsers.set(warnKey, Date.now());
         try {
           await sock.sendMessage(ctx.chat, {
-            text: `『 🤐 』 *SISTEMA DE CONTROL*\n\n> @${ctx.sender.split('@')[0]}, estás silenciado. Todo lo que envíes será eliminado 😄`,
+            text: `『 🤐 』 *SISTEMA DE CONTROL*\n\n> @${ctx.sender.split('@')[0]}, estás silenciado. Todo lo que envíes será eliminado`,
             mentions: [ctx.sender]
           });
         } catch {}

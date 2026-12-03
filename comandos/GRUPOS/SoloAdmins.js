@@ -23,7 +23,7 @@ export default new ZenCommand('onlyadmin')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *MODO INVÁLIDO*\n\n` +
-        `> Creo que te faltó algo 🤔\n> Usá: *${ZenConfig.prefix}${ctx.commandName} on* o *${ZenConfig.prefix}${ctx.commandName} off*.`
+        `> Creo que te faltó algo\n> Usá: *${ZenConfig.prefix}${ctx.commandName} on* o *${ZenConfig.prefix}${ctx.commandName} off*.`
       );
     }
 
@@ -34,12 +34,12 @@ export default new ZenCommand('onlyadmin')
     if (nuevoEstado) {
       return ctx.reply(
         `『 🔒 』 *MODO SOLO ADMINS ACTIVADO*\n\n` +
-        `> El bot ignorará comandos de usuarios regulares 😉`
+        `> El bot ignorará comandos de usuarios regulares`
       );
     } else {
       return ctx.reply(
         `『 🔓 』 *MODO SOLO ADMINS DESACTIVADO*\n\n` +
-        `> El bot opera con normalidad para todos 🥳`
+        `> El bot opera con normalidad para todos`
       );
     }
   });

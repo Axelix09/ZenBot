@@ -112,7 +112,7 @@ export default new ZenCommand('tienda')
     if (sub === 'comprar' || sub === 'buy') {
       if (!target) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *ID REQUERIDA*\n\n> Indicá el ID del artículo 😵‍💫`);
+        return ctx.reply(`『 ⚠️ 』 *ID REQUERIDA*\n\n> Indicá el ID del artículo`);
       }
 
       const index = parseInt(target, 10) - 1;
@@ -128,12 +128,12 @@ export default new ZenCommand('tienda')
       const currentCount = user.dailyStats[`buy_${item.cat}`] || 0;
       if (currentCount >= item.lim) {
         await ctx.react('🚫');
-        return ctx.reply(`『 🚫 』 *LÍMITE ALCANZADO*\n\n> ${item.lim}/${item.lim} compras diarias 😉`);
+        return ctx.reply(`『 🚫 』 *LÍMITE ALCANZADO*\n\n> ${item.lim}/${item.lim} compras diarias`);
       }
 
       if (user.zencoins < item.v) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Uf, así no se puede 😬\n> Costo: ${item.v} ${ZenConfig.currencies.zencoins.emoji} (Tenés: ${user.zencoins})`);
+        return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Uf, así no se puede\n> Costo: ${item.v} ${ZenConfig.currencies.zencoins.emoji} (Tenés: ${user.zencoins})`);
       }
 
       if (['suit', 'mask'].includes(item.id) && user.inventory[item.id]) {

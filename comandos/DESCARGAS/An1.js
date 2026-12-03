@@ -95,7 +95,7 @@ export default new ZenCommand('an1')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar esa app de An1 😵‍💫 Probá de nuevo.`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar esa app de An1 😵 Probá de nuevo.`);
     } finally {
       await rm(tmpPath, { force: true }).catch(() => {});
     }

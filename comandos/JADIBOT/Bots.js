@@ -11,7 +11,7 @@ export default new ZenCommand('bots')
     const running = listRunning();
 
     if (!running.length) {
-      return ctx.reply(`『 ℹ️ 』 *VACÍO*\n\n> No hay ningún sub-bot activo en este momento 🙂\n> _Usá ${prefix}serbot para alojar el tuyo._`);
+      return ctx.reply(`『 ℹ️ 』 *VACÍO*\n\n> No hay ningún sub-bot activo en este momento\n> _Usá ${prefix}serbot para alojar el tuyo._`);
     }
 
     const lines = running.map((numero, index) => `> *${index + 1}.* wa.me/${numero}`).join('\n');

@@ -119,7 +119,7 @@ export default new ZenCommand('encriptar')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *USO CORRECTO*\n\n` +
-          `> ${prefix}encriptar <tipo>: <texto> 😌\n` +
+          `> ${prefix}encriptar <tipo>: <texto>\n` +
           `> *Tipos:* base64 · hex · rot13 · url · binario · unicode · md5 · morse`
         );
       }
@@ -129,7 +129,7 @@ export default new ZenCommand('encriptar')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *FORMATO INCORRECTO*\n\n` +
-          `> Eso no me cierra 😵‍💫\n> Usá: *${prefix}encriptar base64: hola mundo*`
+          `> Eso no me cierra\n> Usá: *${prefix}encriptar base64: hola mundo*`
         );
       }
 
@@ -156,7 +156,7 @@ export default new ZenCommand('encriptar')
         await ctx.react('❌');
         return ctx.reply(
           `『 ❌ 』 *ERROR AL ENCRIPTAR*\n\n` +
-          `> Ocurrió un error al procesar el texto 😵`
+          `> Ocurrió un error al procesar el texto`
         );
       }
     }
@@ -166,7 +166,7 @@ export default new ZenCommand('encriptar')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *USO CORRECTO*\n\n` +
-          `> ${prefix}desencriptar <texto codificado> 😌\n` +
+          `> ${prefix}desencriptar <texto codificado>\n` +
           `> Detecta automáticamente: base64, hex, binario, url, unicode, rot13, morse`
         );
       }
@@ -177,7 +177,7 @@ export default new ZenCommand('encriptar')
           await ctx.react('⚠️');
           return ctx.reply(
             `『 ⚠️ 』 *NO DETECTADO*\n\n` +
-            `> No pude identificar el formato del texto 😌`
+            `> No pude identificar el formato del texto`
           );
         }
 
@@ -191,7 +191,7 @@ export default new ZenCommand('encriptar')
         await ctx.react('❌');
         return ctx.reply(
           `『 ❌ 』 *ERROR AL DESENCRIPTAR*\n\n` +
-          `> Ocurrió un error al procesar el texto 😤`
+          `> Ocurrió un error al procesar el texto`
         );
       }
     }

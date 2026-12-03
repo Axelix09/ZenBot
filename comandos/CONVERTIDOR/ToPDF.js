@@ -54,7 +54,7 @@ export default new ZenCommand('topdf')
         await ctx.react('❌');
         return ctx.reply(
           `『 ❌ 』 *ERROR AL CREAR PDF*\n\n` +
-          `> No pude crear el documento 😤`
+          `> No pude crear el documento`
         );
       } finally { await clean(o); }
     }
@@ -63,7 +63,7 @@ export default new ZenCommand('topdf')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *IMAGEN REQUERIDA*\n\n` +
-        `> Respondé a una imagen para convertirla a PDF 😵‍💫`
+        `> Respondé a una imagen para convertirla a PDF`
       );
     }
 
@@ -75,7 +75,7 @@ export default new ZenCommand('topdf')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *IMAGEN REQUERIDA*\n\n` +
-        `> Solo se soportan imágenes para convertir a PDF 😵‍💫`
+        `> Solo se soportan imágenes para convertir a PDF`
       );
     }
 

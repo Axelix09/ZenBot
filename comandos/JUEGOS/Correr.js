@@ -114,7 +114,7 @@ function generarNarrativa(obstaculo, path, exito, ronda, esUltima) {
   
   if (exito) {
     const narrativas = [
-      `『 ${pathEmoji} 』 *${rondaLabel} - Camino ${pathNombre}*\n\n> Te adentras y te encuentras con 🙂\n${emoji} *${nombre}*\n\n📖 "${desc}"\n\n💡 "${pista}"\n\n${variante}\n\n✅ *¡OBSTÁCULO SUPERADO!*`,
+      `『 ${pathEmoji} 』 *${rondaLabel} - Camino ${pathNombre}*\n\n> Te adentras y te encuentras con\n${emoji} *${nombre}*\n\n📖 "${desc}"\n\n💡 "${pista}"\n\n${variante}\n\n✅ *¡OBSTÁCULO SUPERADO!*`,
       `『 ${pathEmoji} 』 *${rondaLabel} - Camino ${pathNombre}*\n\n${desc}\n\n${variante}\n\n✨ *¡SIGUES EN LA CARRERA!*`
     ];
     return pickRandom(narrativas);
@@ -188,13 +188,13 @@ export default new ZenCommand('correr')
     if (now - lastRun < COOLDOWN_MS) {
       const remaining = Math.ceil((COOLDOWN_MS - (now - lastRun)) / 1000);
       await ctx.react('⏳');
-      return ctx.reply(`『 ⏳ 』 *DESCANSANDO*\n\n> Esperá *${remaining}s* para correr de nuevo 😉`);
+      return ctx.reply(`『 ⏳ 』 *DESCANSANDO*\n\n> Esperá *${remaining}s* para correr de nuevo`);
     }
     
     if (global.carrerasActivas.has(ctx.sender)) {
       await ctx.react('🏃');
       return ctx.reply(
-        `『 🏃 』 *CARRERA ACTIVA*\n\n> Ya hay una carrera en marcha 😅\n\n` +
+        `『 🏃 』 *CARRERA ACTIVA*\n\n> Ya hay una carrera en marcha\n\n` +
         `> *${ZenConfig.prefix}abandonar* ➜ Rendirte (pierdes la apuesta)\n` +
         `> *${ZenConfig.prefix}cashout* ➜ Retirarte y conservar lo ganado`
       );
@@ -204,7 +204,7 @@ export default new ZenCommand('correr')
       await ctx.react('🏃');
       return ctx.reply(
         `『 🏃 』 *CARRERA DE OBSTÁCULOS*\n\n` +
-        `> Supera *${RONDAS_TOTALES}* rondas eligiendo el camino correcto 🙂\n\n` +
+        `> Supera *${RONDAS_TOTALES}* rondas eligiendo el camino correcto\n\n` +
         `✦ *Apuesta:* ${MIN_BET} - ${MAX_BET} ${ZenConfig.currencies.zencoins.emoji}\n` +
         `✦ *Premio:* Apuesta × 2.5\n` +
         `✦ *Riesgo:* Pierdes tu apuesta\n\n` +
@@ -223,12 +223,12 @@ export default new ZenCommand('correr')
     const bet = parseInt(betRaw, 10);
     if (isNaN(bet) || bet < MIN_BET || bet > MAX_BET) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *APUESTA INVÁLIDA*\n\n> Tiene que ser entre *${MIN_BET}* y *${MAX_BET}* ${ZenConfig.currencies.zencoins.emoji} 😵‍💫`);
+      return ctx.reply(`『 ⚠️ 』 *APUESTA INVÁLIDA*\n\n> Tiene que ser entre *${MIN_BET}* y *${MAX_BET}* ${ZenConfig.currencies.zencoins.emoji}`);
     }
     
     if (user.zencoins < bet) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji} 😬`);
+      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji}`);
     }
     
     if (!user.carreraStats) {
@@ -287,7 +287,7 @@ export default new ZenCommand('correr')
       const partidaActual = global.carrerasActivas.get(ctx.sender);
       if (partidaActual && partidaActual.rondaActual === 0) {
         global.carrerasActivas.delete(ctx.sender);
-        await ctx.reply(`『 ⏳ 』 *TIEMPO AGOTADO*\n\n> No elegiste un camino a tiempo. La carrera fue cancelada 😴`);
+        await ctx.reply(`『 ⏳ 』 *TIEMPO AGOTADO*\n\n> No elegiste un camino a tiempo. La carrera fue cancelada`);
       }
     }, 20000);
   });
@@ -299,30 +299,30 @@ function handlePathChoice(path) {
     
     if (!partida) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SIN CARRERA ACTIVA*\n\n> Usá *${ZenConfig.prefix}correr [apuesta]* para empezar 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *SIN CARRERA ACTIVA*\n\n> Usá *${ZenConfig.prefix}correr [apuesta]* para empezar`);
     }
     
     if (partida.retirado) {
       global.carrerasActivas.delete(ctx.sender);
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *YA RETIRADO*\n\n> Usá *${ZenConfig.prefix}correr* para empezar otra 😏`);
+      return ctx.reply(`『 ⚠️ 』 *YA RETIRADO*\n\n> Usá *${ZenConfig.prefix}correr* para empezar otra`);
     }
     
     if (partida.abandonado) {
       global.carrerasActivas.delete(ctx.sender);
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *CARRERA ABANDONADA*\n\n> Usá *${ZenConfig.prefix}correr* para empezar otra 🙂`);
+      return ctx.reply(`『 ⚠️ 』 *CARRERA ABANDONADA*\n\n> Usá *${ZenConfig.prefix}correr* para empezar otra`);
     }
     
     if (partida.rondaActual >= RONDAS_TOTALES) {
       global.carrerasActivas.delete(ctx.sender);
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *CARRERA COMPLETADA*\n\n> Usá *${ZenConfig.prefix}correr* para empezar otra 🤩`);
+      return ctx.reply(`『 ⚠️ 』 *CARRERA COMPLETADA*\n\n> Usá *${ZenConfig.prefix}correr* para empezar otra`);
     }
     
     if (partida.caminoElegido) {
       await ctx.react('⏳');
-      return ctx.reply(`『 ⏳ 』 *CAMINO ELEGIDO*\n\n> Esperá a que se procese 🙂`);
+      return ctx.reply(`『 ⏳ 』 *CAMINO ELEGIDO*\n\n> Esperá a que se procese`);
     }
     
     partida.caminoElegido = path;
@@ -441,7 +441,7 @@ function handlePathChoice(path) {
       await ctx.react('🎉');
       return ctx.reply(
         `『 🎉 』 *¡CARRERA COMPLETADA!*\n\n` +
-        `> ${narrativa.split('\n')[0]} 😉\n\n` +
+        `> ${narrativa.split('\n')[0]}\n\n` +
         `✦ *Apuesta:* ${partida.apuesta} ${ZenConfig.currencies.zencoins.emoji}\n` +
         `✦ *Premio:* ${premio} ${ZenConfig.currencies.zencoins.emoji}\n` +
         `✦ *Ganancia:* +${premio - partida.apuesta} ${ZenConfig.currencies.zencoins.emoji}\n` +
@@ -471,7 +471,7 @@ function handlePathChoice(path) {
       const partidaActual = global.carrerasActivas.get(ctx.sender);
       if (partidaActual && partidaActual.rondaActual === ronda) {
         global.carrerasActivas.delete(ctx.sender);
-        await ctx.reply(`『 ⏳ 』 *TIEMPO AGOTADO*\n\n> No elegiste un camino a tiempo. La carrera fue cancelada 😴`);
+        await ctx.reply(`『 ⏳ 』 *TIEMPO AGOTADO*\n\n> No elegiste un camino a tiempo. La carrera fue cancelada`);
       }
     }, 20000);
   };
@@ -509,12 +509,12 @@ export const cmdRetirarse = new ZenCommand('cashout')
     
     if (!partida) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SIN CARRERA ACTIVA*\n\n> No tenés una carrera activa 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *SIN CARRERA ACTIVA*\n\n> No tenés una carrera activa`);
     }
     
     if (partida.retirado) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *YA RETIRADO*\n\n> Ya te retiraste de esta carrera 😏`);
+      return ctx.reply(`『 ⚠️ 』 *YA RETIRADO*\n\n> Ya te retiraste de esta carrera`);
     }
     
     if (partida.rondasSuperadas === 0) {
@@ -551,7 +551,7 @@ export const cmdRetirarse = new ZenCommand('cashout')
     await ctx.react('💰');
     return ctx.reply(
       `『 💰 』 *TE HAS RETIRADO*\n\n` +
-      `> Decidiste retirarte con lo ganado 😌\n\n` +
+      `> Decidiste retirarte con lo ganado\n\n` +
       `✦ *Apuesta inicial:* ${partida.apuesta} ${ZenConfig.currencies.zencoins.emoji}\n` +
       `✦ *Premio retirado:* ${premio} ${ZenConfig.currencies.zencoins.emoji}\n` +
       `✦ *Ganancia:* +${premio - partida.apuesta} ${ZenConfig.currencies.zencoins.emoji}\n` +
@@ -571,12 +571,12 @@ export const cmdAbandonar = new ZenCommand('abandonar')
     
     if (!partida) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SIN CARRERA ACTIVA*\n\n> No tenés una carrera activa 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *SIN CARRERA ACTIVA*\n\n> No tenés una carrera activa`);
     }
     
     if (partida.abandonado) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *YA ABANDONADA*\n\n> Ya abandonaste esta carrera 😅`);
+      return ctx.reply(`『 ⚠️ 』 *YA ABANDONADA*\n\n> Ya abandonaste esta carrera`);
     }
     
     const stats = user.carreraStats;
@@ -595,7 +595,7 @@ export const cmdAbandonar = new ZenCommand('abandonar')
     await ctx.react('❌');
     return ctx.reply(
       `『 ❌ 』 *HAS ABANDONADO*\n\n` +
-      `> Decidiste rendirte 😉\n\n` +
+      `> Decidiste rendirte\n\n` +
       `💸 *Pérdida:* ${partida.apuesta} ${ZenConfig.currencies.zencoins.emoji}\n` +
       `📊 *Rondas superadas:* ${partida.rondasSuperadas}/${RONDAS_TOTALES}\n\n` +
       `> _¿Intentarlo de nuevo? ${ZenConfig.prefix}correr [apuesta]_`

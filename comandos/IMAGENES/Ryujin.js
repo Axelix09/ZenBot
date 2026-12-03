@@ -65,7 +65,7 @@ export default new ZenCommand('ryujin')
         ctx.chat,
         {
           image,
-          caption: `『 💫 』 *RYUJIN*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 😌`,
+          caption: `『 💫 』 *RYUJIN*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }

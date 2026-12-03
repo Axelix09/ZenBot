@@ -17,7 +17,7 @@ export default new ZenCommand('banuser')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *USO CORRECTO*\n\n` +
-        `> ${ZenConfig.prefix}banuser @usuario [razón] 😉\n` +
+        `> ${ZenConfig.prefix}banuser @usuario [razón]\n` +
         `> _Ejemplo: ${ZenConfig.prefix}banuser @axeldev09 Abuso del sistema_\n\n` +
         `> *El usuario quedará bloqueado permanentemente sin importar si tiene préstamo o no.*`
       );
@@ -26,7 +26,7 @@ export default new ZenCommand('banuser')
     const user = await findRegisteredUser(ctx, targetJid);
     if (!user) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *USUARIO NO REGISTRADO*\n\n> El usuario mencionado no está registrado 😕`);
+      return ctx.reply(`『 ⚠️ 』 *USUARIO NO REGISTRADO*\n\n> El usuario mencionado no está registrado`);
     }
 
     const reason = args.replace(/@\S+/g, '').trim() || 'Sin razón especificada';

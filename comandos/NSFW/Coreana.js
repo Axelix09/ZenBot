@@ -18,7 +18,7 @@ export default new ZenCommand('coreana')
 
       await ctx.sock.sendMessage(ctx.chat, {
         image: Buffer.from(imgRes.data),
-        caption: `『 🔞 』 *COREANA*\n\n> @${ctx.sender.split('@')[0]} solicitó contenido +18 😄`,
+        caption: `『 🔞 』 *COREANA*\n\n> @${ctx.sender.split('@')[0]} solicitó contenido +18`,
         mentions: [ctx.sender]
       }, { quoted: ctx.rawMsg });
     } catch {

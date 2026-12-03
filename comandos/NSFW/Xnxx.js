@@ -112,10 +112,10 @@ export default new ZenCommand('xnxx')
     }
     if (user.kogen < COST) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *${ZenConfig.currencies.kogen.name.toUpperCase()} INSUFICIENTE*\n\n> Necesitás *${COST} ${ZenConfig.currencies.kogen.name}* para descargar 😬\n> Usá *${prefix}kbuy <cantidad>* o *${prefix}kbuy all*.`);
+      return ctx.reply(`『 ⚠️ 』 *${ZenConfig.currencies.kogen.name.toUpperCase()} INSUFICIENTE*\n\n> Necesitás *${COST} ${ZenConfig.currencies.kogen.name}* para descargar\n> Usá *${prefix}kbuy <cantidad>* o *${prefix}kbuy all*.`);
     }
 
-    await ctx.reply(`『 ⏳ 』 *Descargando video, esto puede tardar...*\n\n> Ya lo estoy bajando 😌`);
+    await ctx.reply(`『 ⏳ 』 *Descargando video, esto puede tardar...*\n\n> Ya lo estoy bajando`);
     let filePath = null;
     try {
       const result = await obtainVideo(link);

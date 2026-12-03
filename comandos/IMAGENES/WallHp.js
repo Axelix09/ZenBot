@@ -66,7 +66,7 @@ export default new ZenCommand('wallhp')
         ctx.chat,
         {
           image,
-          caption: `『 📱 』 *WALLPAPER HP*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 😉`,
+          caption: `『 📱 』 *WALLPAPER HP*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }

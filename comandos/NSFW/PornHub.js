@@ -152,7 +152,7 @@ export default new ZenCommand('ph')
       );
     }
 
-    await ctx.reply(`『 ⏳ 』 *Descargando video, esto puede tardar...*\n\n> Aguantame que ya casi 😬`);
+    await ctx.reply(`『 ⏳ 』 *Descargando video, esto puede tardar...*\n\n> Aguantame que ya casi`);
 
     let filePath = null;
     try {
@@ -187,7 +187,7 @@ export default new ZenCommand('ph')
     } catch (e) {
       console.error('[ph]', e);
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR*\n\n> ${e.message || 'Ese video me ganó 😵‍💫 Probá con otro enlace.'}`);
+      return ctx.reply(`『 ❌ 』 *ERROR*\n\n> ${e.message || 'Ese video me ganó 😵 Probá con otro enlace.'}`);
     } finally {
       if (filePath) await removeRuntimeFile(filePath);
     }

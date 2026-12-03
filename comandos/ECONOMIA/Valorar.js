@@ -37,7 +37,7 @@ export default new ZenCommand('valorar')
 
     if (!arg) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *NÚMERO REQUERIDO*\n\n> Decime qué objeto querés tasar 🤔\n> Mirá los números con *${ZenConfig.prefix}coleccion*`);
+      return ctx.reply(`『 ⚠️ 』 *NÚMERO REQUERIDO*\n\n> Decime qué objeto querés tasar\n> Mirá los números con *${ZenConfig.prefix}coleccion*`);
     }
 
     const market = ensureMarket(user);
@@ -59,7 +59,7 @@ export default new ZenCommand('valorar')
     if (item.appraised) {
       await ctx.react('🔍');
       return ctx.reply(
-        `『 🔍 』 *YA ESTÁ TASADO*\n\n> Este ya lo tasaste, no hace falta pagar de nuevo 😉\n\n` +
+        `『 🔍 』 *YA ESTÁ TASADO*\n\n> Este ya lo tasaste, no hace falta pagar de nuevo\n\n` +
         `✦ *Objeto:* #${position} ${item.name}\n✦ *Pagaste:* ${item.paid} ${coin}\n✦ *Valor estimado:* ~${item.estimated} ${coin}\n${demandLine}✦ *Veredicto:* ${verdict(item, item.estimated, item.detectedFake, itemDemand, antiqueBonus)}`
       );
     }
@@ -67,7 +67,7 @@ export default new ZenCommand('valorar')
     const fee = appraisalFee(item);
     if (user.zencoins < fee) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Tasar este objeto cuesta *${fee}* ${coin} y tenés ${user.zencoins} ${coin} 🥺`);
+      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Tasar este objeto cuesta *${fee}* ${coin} y tenés ${user.zencoins} ${coin}`);
     }
 
     const spec = getSpec(user);
@@ -92,7 +92,7 @@ export default new ZenCommand('valorar')
     await ctx.react('🔍');
 
     return ctx.reply(
-      `『 🔍 』 *VALORACIÓN*\n\n> Listo, ya lo tasé 😎\n\n` +
+      `『 🔍 』 *VALORACIÓN*\n\n> Listo, ya lo tasé\n\n` +
       `✦ *Objeto:* #${position} ${item.name}\n✦ *Pagaste:* ${item.paid} ${coin}\n✦ *Costo de tasación:* ${fee} ${coin}\n` +
       `✦ *Valor estimado:* ~${estimated} ${coin} (±${Math.round(band * 100)}%)\n${demandLine}✦ *Veredicto:* ${verdict(item, estimated, detected, itemDemand, antiqueBonus)}\n\n` +
       `> _Usá *${ZenConfig.prefix}vender ${position}* cuando quieras venderlo 😉_`

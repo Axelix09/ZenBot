@@ -114,7 +114,7 @@ export default new ZenCommand('twitter')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar ese tuit 😵‍💫 Probá de nuevo.`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar ese tuit 😵 Probá de nuevo.`);
     }
   });
 
@@ -127,7 +127,7 @@ export const twitterAudioHandler = new ZenCommand('twitteraudio')
 
     if (!tweetId || !/^\d{10,}$/.test(tweetId)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *FORMATO INVÁLIDO*\n\n> Creo que te faltó algo 🤔\n> Usá: ${ZenConfig.prefix}twitteraudio <id>`);
+      return ctx.reply(`『 ⚠️ 』 *FORMATO INVÁLIDO*\n\n> Creo que te faltó algo\n> Usá: ${ZenConfig.prefix}twitteraudio <id>`);
     }
 
     await ctx.react('⏳');
@@ -137,7 +137,7 @@ export const twitterAudioHandler = new ZenCommand('twitteraudio')
 
       if (!res || !res.audio) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> Ese tuit no tiene audio 😕`);
+        return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> Ese tuit no tiene audio`);
       }
 
       const files = createRuntimeFiles();

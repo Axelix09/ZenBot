@@ -38,17 +38,17 @@ export default new ZenCommand('arpon')
     
     if (battle.tension >= battle.maxTension) {
       await deleteGameSession(ctx.sender, 'fishing');
-      return ctx.reply(`『 💥 』 *SEDAL ROTO*\n\n> El impacto del arpón rompió tu línea 😵\n> El *${battle.fish.name}* escapó.`);
+      return ctx.reply(`『 💥 』 *SEDAL ROTO*\n\n> El impacto del arpón rompió tu línea\n> El *${battle.fish.name}* escapó.`);
     }
     
     if (battle.stamina <= 0) {
       await deleteGameSession(ctx.sender, 'fishing');
-      return ctx.reply(`『 🏆 』 *CAPTURA EXITOSA*\n\n> ¡El arpón fulminó al pez! 😉\n> Capturaste un *${battle.fish.name}*.\n> Usá *${ZenConfig.prefix}pescar* para ver recompensas.`);
+      return ctx.reply(`『 🏆 』 *CAPTURA EXITOSA*\n\n> ¡El arpón fulminó al pez!\n> Capturaste un *${battle.fish.name}*.\n> Usá *${ZenConfig.prefix}pescar* para ver recompensas.`);
     }
 
     await saveGameSession(ctx.sender, 'fishing', battle);
     
-    const txt = `『 🎣 』 *BATALLA DE TENSIÓN*\n\n> *¡DISPARO DE ARPÓN!* Impacto crítico de -${userDmg} HP 😉\n\n✦ *Pez:* ${battle.fish.name}\n✦ *Stamina:* ${battle.stamina}/${battle.maxStamina} HP\n✦ *Tensión:* ${drawTensionBar(battle.tension, battle.maxTension)}`;
+    const txt = `『 🎣 』 *BATALLA DE TENSIÓN*\n\n> *¡DISPARO DE ARPÓN!* Impacto crítico de -${userDmg} HP\n\n✦ *Pez:* ${battle.fish.name}\n✦ *Stamina:* ${battle.stamina}/${battle.maxStamina} HP\n✦ *Tensión:* ${drawTensionBar(battle.tension, battle.maxTension)}`;
     return ctx.sock.sendButtons(ctx.chat, { 
       text: txt, 
       footer: ZenConfig.botName, 

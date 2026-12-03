@@ -9,7 +9,7 @@ const diagnosticos = [
   { min: 16, max: 30, text: '👀 *Flexibilidad activada.* Mayormente te gusta un género, pero hubo excepciones. 🍷' },
   { min: 31, max: 50, text: '⚖️ *El Bi-Cycle te tiene de hijo.* Una semana sos 100% hétero y al siguiente te replanteás todo. 🚴' },
   { min: 51, max: 70, text: '💜 *Oficialmente de los dos bandos.* Hacés pistolitas con las manos. 💙' },
-  { min: 71, max: 90, text: '👑 *Bisexual Empoderado.* Te enamorás de la persona, del alma y del físico. 🔥' },
+  { min: 71, max: 90, text: '👑 *Bisexual Empoderado.* Te enamorás de la persona, del alma y del físico.' },
   { min: 91, max: 98, text: '🌈 *Bisexual Supremo.* Amante del caos. Tu orientación es una montaña rusa. 🎢' },
   { min: 99, max: 100, text: '👑 *100% BISEXUAL SUPREMO.* CEO del Bi-Panic. El caos te define. 👑🔥🌈' }
 ];
@@ -113,7 +113,7 @@ export default new ZenCommand('testbisexual')
 
     if (partidas.has(sender)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *TEST EN CURSO*\n\n> Ya tenés un test activo. Respondé o escribí *cancelar* 🙂`);
+      return ctx.reply(`『 ⚠️ 』 *TEST EN CURSO*\n\n> Ya tenés un test activo. Respondé o escribí *cancelar*`);
     }
 
     partidas.set(sender, {
@@ -130,7 +130,7 @@ export default new ZenCommand('testbisexual')
     await ctx.react('💜');
     return ctx.reply(
       `『 💜 』 *TEST DE BISEXUALIDAD*\n\n` +
-      `> Serán *22 preguntas aleatorias* adaptadas a tu género 😄\n` +
+      `> Serán *22 preguntas aleatorias* adaptadas a tu género\n` +
       `> Cada vez que hagas el test, las preguntas cambiarán.\n\n` +
       `> Antes de empezar, decime tu género:\n\n` +
       `✦ *[ 1 ]* Soy Varón 👨\n` +
@@ -158,7 +158,7 @@ export const bisexualListener = {
       clearTimeout(sesion.timer);
       partidas.delete(sender);
       await ctx.react('🛑');
-      return ctx.reply(`『 🛑 』 *TEST CANCELADO*\n\n> Huiste de la verdad 😵`);
+      return ctx.reply(`『 🛑 』 *TEST CANCELADO*\n\n> Huiste de la verdad`);
     }
 
     const num = parseInt(txt);

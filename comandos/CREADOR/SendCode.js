@@ -14,7 +14,7 @@ export default new ZenCommand('sendcode')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *JSON REQUERIDO*\n\n` +
-        `> Respondé a un mensaje con código JSON para enviarlo 🤔`
+        `> Respondé a un mensaje con código JSON para enviarlo`
       );
     }
 
@@ -56,7 +56,7 @@ export default new ZenCommand('sendcode')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR AL EJECUTAR JSON*\n\n` +
-        `> ${error.message || 'JSON inválido'} 😤`
+        `> ${error.message || 'JSON inválido'}`
       );
     }
   });

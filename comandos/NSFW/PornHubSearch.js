@@ -57,7 +57,7 @@ export default new ZenCommand('phsearch')
       return ctx.reply(`『 🔞 』 *PORNHUB SEARCH*\n\n✦ *Uso:* ${prefix}phsearch <búsqueda>\n\n> _Ejemplo: ${prefix}phsearch amateur_`);
     }
     
-    await ctx.reply(`『 ⏳ 』 *Buscando en Pornhub...*\n\n> Ya busco, aguantame 🙂`);
+    await ctx.reply(`『 ⏳ 』 *Buscando en Pornhub...*\n\n> Ya busco, aguantame`);
     
     try {
       const results = await nsfwSearch('pornhub', queryText);

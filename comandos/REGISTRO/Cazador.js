@@ -22,7 +22,7 @@ export default new ZenCommand('cazador')
 
       if (!entries.length) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *COLECCIÓN VACÍA*\n\n> Sal a cazar tu primer animal con *${ZenConfig.prefix}cazar*! 😉`);
+        return ctx.reply(`『 ⚠️ 』 *COLECCIÓN VACÍA*\n\n> Sal a cazar tu primer animal con *${ZenConfig.prefix}cazar*!`);
       }
 
       const rarityOrder = ['legendario', 'mistico', 'raro', 'poco_comun', 'comun', 'basico'];
@@ -48,7 +48,7 @@ export default new ZenCommand('cazador')
 
       return ctx.reply(
         `『 🏆 』 *COLECCIÓN DE CAZA*\n\n` +
-        `> Capturaste *${list.length}* especies distintas 🙂\n\n` +
+        `> Capturaste *${list.length}* especies distintas\n\n` +
         lines.join('\n\n') +
         `\n\n> _Usa ${ZenConfig.prefix}cazar para seguir explorando._`
       );

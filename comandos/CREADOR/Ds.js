@@ -15,8 +15,8 @@ export default new ZenCommand('cleansession')
     if (!force) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *CONFIRMACIÓN REQUERIDA*\n\n> Creo que te faltó algo 🤔\n\n` +
-        `> Esta acción eliminará sesiones antiguas 🧐\n` +
+        `『 ⚠️ 』 *CONFIRMACIÓN REQUERIDA*\n\n> Creo que te faltó algo\n\n` +
+        `> Esta acción eliminará sesiones antiguas\n` +
         `> Usá: ${ZenConfig.prefix}cleansession --force`
       );
     }

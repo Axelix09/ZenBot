@@ -44,7 +44,7 @@ async function duelo(ctx, user, apuesta) {
 
   await ctx.react(emoji);
   return ctx.reply(
-    `『 🎲 』 *DADO*\n\n✦ *Vos:* ${tuyo}\n✦ *Yo:* ${mio}\n\n> ${veredicto}${apuesta ? '' : `\n> _Sumá una apuesta: ${prefix}dado 100_`} 😉`
+    `『 🎲 』 *DADO*\n\n✦ *Vos:* ${tuyo}\n✦ *Yo:* ${mio}\n\n> ${veredicto}${apuesta ? '' : `\n> _Sumá una apuesta: ${prefix}dado 100_`}`
   );
 }
 
@@ -68,7 +68,7 @@ export default new ZenCommand('dado')
       }
       if (user.zencoins < apuesta) {
         await ctx.react('❌');
-        return ctx.reply(`『 ❌ 』 *SALDO INSUFICIENTE*\n\n> Tenés *${user.zencoins}* ${moneda} 😬`);
+        return ctx.reply(`『 ❌ 』 *SALDO INSUFICIENTE*\n\n> Tenés *${user.zencoins}* ${moneda}`);
       }
     }
 

@@ -69,7 +69,7 @@ export default new ZenCommand('hd')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *IMAGEN REQUERIDA*\n\n` +
-        `> Respondé a una imagen para mejorarla 😵‍💫\n` +
+        `> Respondé a una imagen para mejorarla\n` +
         `> _Ejemplo: Respondé a una imagen con ${ZenConfig.prefix}${ctx.commandName}_`
       );
     }
@@ -81,8 +81,8 @@ export default new ZenCommand('hd')
     if (!mime.startsWith('image/')) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *FORMATO INVÁLIDO*\n\n> Creo que te faltó algo 🤔\n\n` +
-        `> El archivo debe ser una imagen 🧐`
+        `『 ⚠️ 』 *FORMATO INVÁLIDO*\n\n> Creo que te faltó algo\n\n` +
+        `> El archivo debe ser una imagen`
       );
     }
 
@@ -96,20 +96,20 @@ export default new ZenCommand('hd')
       if (!result.ok) {
         return ctx.reply(
           `『 ❌ 』 *ERROR AL MEJORAR*\n\n` +
-          `> No pude mejorar la imagen. (${result.error || 'error interno'}) 😵`
+          `> No pude mejorar la imagen. (${result.error || 'error interno'})`
         );
       }
 
       await ctx.react('✅');
       return ctx.sock.sendMessage(ctx.chat, {
         image: result.buffer,
-        caption: `『 ✨ 』 *IMAGEN MEJORADA*\n\n> La imagen fue mejorada con IA 🤩`
+        caption: `『 ✨ 』 *IMAGEN MEJORADA*\n\n> La imagen fue mejorada con IA`
       }, { quoted: ctx.rawMsg });
     } catch {
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR AL MEJORAR*\n\n` +
-        `> No pude completar el proceso 😵`
+        `> No pude completar el proceso`
       );
     }
   });

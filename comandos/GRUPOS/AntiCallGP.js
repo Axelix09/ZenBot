@@ -31,12 +31,12 @@ export default new ZenCommand('anticallgp')
     if (activar) {
       return ctx.reply(
         `『 📞 』 *ANTI-LLAMADA GRUPAL ACTIVADO*\n\n` +
-        `> Se expulsará automáticamente a cualquier miembro no-administrador que inicie una llamada o videollamada en este grupo 😄`
+        `> Se expulsará automáticamente a cualquier miembro no-administrador que inicie una llamada o videollamada en este grupo`
       );
     } else {
       return ctx.reply(
         `『 📞 』 *ANTI-LLAMADA GRUPAL DESACTIVADO*\n\n` +
-        `> Los miembros del grupo pueden iniciar llamadas y videollamadas con normalidad 😄`
+        `> Los miembros del grupo pueden iniciar llamadas y videollamadas con normalidad`
       );
     }
   });

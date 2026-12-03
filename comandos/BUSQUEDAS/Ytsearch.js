@@ -133,6 +133,6 @@ export default new ZenCommand('ytsearch')
 
     } catch (error) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR EN BÚSQUEDA*\n\n> Ocurrió un error al consultar el servidor 😭`);
+      return ctx.reply(`『 ❌ 』 *ERROR EN BÚSQUEDA*\n\n> Ocurrió un error al consultar el servidor`);
     }
   });

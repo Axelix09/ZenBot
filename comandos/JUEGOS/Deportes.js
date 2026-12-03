@@ -87,7 +87,7 @@ async function jugar(ctx, cfg, silencioso) {
   if (faltan > 0) {
     if (silencioso) return ctx.react('😡');
     await ctx.react('⏳');
-    return ctx.reply(`『 ⏳ 』 *CALMA*\n\n> Podés volver a tirar en *${faltan}s* 😌`);
+    return ctx.reply(`『 ⏳ 』 *CALMA*\n\n> Podés volver a tirar en *${faltan}s*`);
   }
 
   ultimoTiro.set(ctx.sender, ahora);
@@ -101,9 +101,9 @@ async function jugar(ctx, cfg, silencioso) {
   }
 
   await enviarSticker(ctx, cfg.carpeta, resultado.sticker);
-  await ctx.react(resultado.premio > 0 ? '🎉' : cfg.emoji);
+  await ctx.react(resultado.premio > 0 ? '' : cfg.emoji);
   return ctx.reply(
-    `『 ${cfg.emoji} 』 *${cfg.titulo}*\n\n> ${resultado.texto} 😄\n> 💰 ${resultado.premio > 0 ? `+${resultado.premio} ${moneda}` : 'Sin premio'}`
+    `『 ${cfg.emoji} 』 *${cfg.titulo}*\n\n> ${resultado.texto}\n> 💰 ${resultado.premio > 0 ? `+${resultado.premio} ${moneda}` : 'Sin premio'}`
   );
 }
 

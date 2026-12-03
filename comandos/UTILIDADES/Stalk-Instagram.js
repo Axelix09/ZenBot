@@ -16,7 +16,7 @@ export default new ZenCommand('igstalk')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *USUARIO REQUERIDO*\n\n` +
-        `> Indicá el nombre de usuario de Instagram 🤔\n` +
+        `> Indicá el nombre de usuario de Instagram\n` +
         `> _Ejemplo: ${prefix}igstalk cristiano_`
       );
     }

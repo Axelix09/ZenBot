@@ -96,7 +96,7 @@ export default new ZenCommand('attp')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR AL GENERAR*\n\n` +
-        `> No pude generar el sticker animado 😵‍💫\n` +
+        `> No pude generar el sticker animado\n` +
         `> Probá con otro texto o más tarde 🙏`
       );
     }

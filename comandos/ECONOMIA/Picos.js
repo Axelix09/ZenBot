@@ -70,14 +70,14 @@ export default new ZenCommand('picos')
 
       if (missing <= 0) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *ESTADO ÓPTIMO*\n\n> Tu *${active.name}* ya está al 100% 😄`);
+        return ctx.reply(`『 ⚠️ 』 *ESTADO ÓPTIMO*\n\n> Tu *${active.name}* ya está al 100%`);
       }
 
       if (active.id === 'pico_madera') {
         user.pickaxeDurability = maxD;
         await user.save();
         await ctx.react('✨');
-        return ctx.reply(`『 ✨ 』 *REEMPLAZO GRATUITO*\n\n> Tu Pico de Madera fue renovado 🙂`);
+        return ctx.reply(`『 ✨ 』 *REEMPLAZO GRATUITO*\n\n> Tu Pico de Madera fue renovado`);
       }
 
       const costZen = missing * (user.pickaxeLevel || 1) * 3;
@@ -86,7 +86,7 @@ export default new ZenCommand('picos')
       if (user.zencoins < costZen || user.lux < costLux) {
         await ctx.react('⚠️');
         return ctx.reply(
-          `『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede 😬\n\n` +
+          `『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede\n\n` +
           `✦ *Costo:* ${costZen} ${ZenConfig.currencies.zencoins.emoji} + ${costLux} ${ZenConfig.currencies.lux.emoji}\n✦ *Disponible:* ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji}  |  ${user.lux} ${ZenConfig.currencies.lux.emoji}`
         );
       }
@@ -98,13 +98,13 @@ export default new ZenCommand('picos')
       await user.save();
       await ctx.react('✨');
 
-      return ctx.reply(`『 ✨ 』 *REPARACIÓN EXITOSA*\n\n> ¡Eso estuvo bueno! 😄\n\n> *${active.name}* restaurado al 100% (${maxD}/${maxD} ⚙️).`);
+      return ctx.reply(`『 ✨ 』 *REPARACIÓN EXITOSA*\n\n> ¡Eso estuvo bueno!\n\n> *${active.name}* restaurado al 100% (${maxD}/${maxD} ⚙️).`);
     }
 
     if (sub === 'comprar') {
       if (!target) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *ID REQUERIDA*\n\n> Revisá cómo lo escribiste 🧐\n\n> Revisá cómo lo escribiste 🧐\n> Ejemplo: *${ZenConfig.prefix}${ctx.commandName} comprar pico_hierro*`);
+        return ctx.reply(`『 ⚠️ 』 *ID REQUERIDA*\n\n> Revisá cómo lo escribiste\n\n> Revisá cómo lo escribiste\n> Ejemplo: *${ZenConfig.prefix}${ctx.commandName} comprar pico_hierro*`);
       }
 
       const id = target.toLowerCase();
@@ -112,22 +112,22 @@ export default new ZenCommand('picos')
 
       if (!pick) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *ID INVÁLIDA*\n\n> Revisá cómo lo escribiste 🧐\n\n> Revisá cómo lo escribiste 🧐\n> No existe: *${target}*`);
+        return ctx.reply(`『 ⚠️ 』 *ID INVÁLIDA*\n\n> Revisá cómo lo escribiste\n\n> Revisá cómo lo escribiste\n> No existe: *${target}*`);
       }
 
       if (user.currentPickaxe === id) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *YA EQUIPADO*\n\n> Ya tenés ese pico 😅`);
+        return ctx.reply(`『 ⚠️ 』 *YA EQUIPADO*\n\n> Ya tenés ese pico`);
       }
 
       if ((user.minerLevel || 1) < pick.reqLevel) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *NIVEL BAJO*\n\n> Requiere Nvl ${pick.reqLevel} de Minero 😄`);
+        return ctx.reply(`『 ⚠️ 』 *NIVEL BAJO*\n\n> Requiere Nvl ${pick.reqLevel} de Minero`);
       }
 
       if ((user.zencoins || 0) < pick.costZen || (user.lux || 0) < pick.costLux) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede 😬\n> Costo: ${pick.costZen} ${ZenConfig.currencies.zencoins.emoji} + ${pick.costLux} ${ZenConfig.currencies.lux.emoji}`);
+        return ctx.reply(`『 ⚠️ 』 *FONDOS INSUFICIENTES*\n\n> Uf, así no se puede\n> Costo: ${pick.costZen} ${ZenConfig.currencies.zencoins.emoji} + ${pick.costLux} ${ZenConfig.currencies.lux.emoji}`);
       }
 
       user.zencoins -= pick.costZen;
@@ -145,7 +145,7 @@ export default new ZenCommand('picos')
       const maxRarLabel = labels[pick.maxRarity] || 'Básico';
 
       const successText = 
-        `『 ⚒️ 』 *PICO ADQUIRIDO*\n\n> ¡Bien ahí! 😎\n\n` +
+        `『 ⚒️ 』 *PICO ADQUIRIDO*\n\n> ¡Bien ahí!\n\n` +
         `✦ *Nombre:* ${pick.name} [Nvl 1]\n✦ *Eficiencia:* ${pick.baseEfficiency} EFC\n✦ *Suerte:* ${pick.baseLuck} LCK\n✦ *Durabilidad:* ${pick.maxDurability} ⚙️\n✦ *Capacidad:* ${maxRarLabel}${benefitText}`;
 
       if (img) {
@@ -164,7 +164,7 @@ export default new ZenCommand('picos')
 
       if ((user.pickaxeLevel || 1) >= 10) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *NIVEL MÁXIMO*\n\n> Tu *${active.name}* ya está al máximo (10) 🙂`);
+        return ctx.reply(`『 ⚠️ 』 *NIVEL MÁXIMO*\n\n> Tu *${active.name}* ya está al máximo (10)`);
       }
 
       const currentLvl = user.pickaxeLevel || 1;
@@ -172,7 +172,7 @@ export default new ZenCommand('picos')
 
       if ((user.lux || 0) < upgradeCost) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *${ZenConfig.currencies.lux.name.toUpperCase()} INSUFICIENTE*\n\n> Uf, así no se puede 😬\n> Costo: ${upgradeCost} ${ZenConfig.currencies.lux.emoji} (Tenés: ${user.lux || 0})`);
+        return ctx.reply(`『 ⚠️ 』 *${ZenConfig.currencies.lux.name.toUpperCase()} INSUFICIENTE*\n\n> Uf, así no se puede\n> Costo: ${upgradeCost} ${ZenConfig.currencies.lux.emoji} (Tenés: ${user.lux || 0})`);
       }
 
       user.lux -= upgradeCost;
@@ -180,9 +180,9 @@ export default new ZenCommand('picos')
 
       await user.save();
       await ctx.react('✨');
-      return ctx.reply(`『 ✨ 』 *MEJORA EXITOSA*\n\n> *${active.name}* subió a Nivel *${user.pickaxeLevel}* 😎\n✦ *Nuevos atributos:* ${active.baseEfficiency + (user.pickaxeLevel * 6)} EFC  |  ${active.baseLuck + (user.pickaxeLevel * 4)} LCK`);
+      return ctx.reply(`『 ✨ 』 *MEJORA EXITOSA*\n\n> *${active.name}* subió a Nivel *${user.pickaxeLevel}*\n✦ *Nuevos atributos:* ${active.baseEfficiency + (user.pickaxeLevel * 6)} EFC  |  ${active.baseLuck + (user.pickaxeLevel * 4)} LCK`);
     }
 
     await ctx.react('⚠️');
-    return ctx.reply(`『 ⚠️ 』 *ACCIÓN INVÁLIDA*\n\n> Revisá cómo lo escribiste 🧐\n\n> Revisá cómo lo escribiste 🧐\n> Usá: *${ZenConfig.prefix}${ctx.commandName} comprar [id]*, *${ZenConfig.prefix}${ctx.commandName} mejorar* o *${ZenConfig.prefix}${ctx.commandName} reparar*.`);
+    return ctx.reply(`『 ⚠️ 』 *ACCIÓN INVÁLIDA*\n\n> Revisá cómo lo escribiste\n\n> Revisá cómo lo escribiste\n> Usá: *${ZenConfig.prefix}${ctx.commandName} comprar [id]*, *${ZenConfig.prefix}${ctx.commandName} mejorar* o *${ZenConfig.prefix}${ctx.commandName} reparar*.`);
   });

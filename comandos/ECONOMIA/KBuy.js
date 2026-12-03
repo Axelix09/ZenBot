@@ -87,7 +87,7 @@ export default new ZenCommand('kbuy')
 
       if (maxAffordableQty <= 0) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> No alcanza para ni 1 ${ZenConfig.currencies.kogen.name} 😔`);
+        return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> No alcanza para ni 1 ${ZenConfig.currencies.kogen.name}`);
       }
 
       qty = maxAffordableQty;
@@ -125,7 +125,7 @@ export default new ZenCommand('kbuy')
     if (user.zencoins < totalCost) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Uy, no te alcanza 😅\n\n` +
+        `『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Uy, no te alcanza\n\n` +
         `✦ *Cantidad:* ${qty} ${ZenConfig.currencies.kogen.emoji}\n✦ *Costo base:* ${baseCost} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Comisión (${commissionPercent * 100}%):* ${commission} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Total:* ${totalCost} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Disponible:* ${user.zencoins}`
       );
     }
@@ -142,7 +142,7 @@ export default new ZenCommand('kbuy')
     await ctx.react('✨');
 
     return ctx.reply(
-      `『 ✨ 』 *COMPRA EXITOSA*\n\n> ¡Bien ahí! 😎\n\n` +
+      `『 ✨ 』 *COMPRA EXITOSA*\n\n> ¡Bien ahí!\n\n` +
       `✦ *Adquiriste:* ${qty} ${ZenConfig.currencies.kogen.emoji}\n✦ *Costo base:* ${baseCost} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Comisión:* ${commission} ${ZenConfig.currencies.zencoins.emoji} (${commissionPercent * 100}%)\n✦ *Total:* ${totalCost} ${ZenConfig.currencies.zencoins.emoji}\n\n` +
       `✦ *Nuevo saldo ${ZenConfig.currencies.kogen.name}:* ${user.kogen} ${ZenConfig.currencies.kogen.emoji}\n✦ *${ZenConfig.currencies.zencoins.name} restantes:* ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Disponible hoy:* ${DAILY_LIMIT - user.cooldowns.dailyKbuy.count} ${ZenConfig.currencies.kogen.emoji}`
     );

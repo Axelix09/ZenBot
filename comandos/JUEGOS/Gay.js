@@ -3,10 +3,10 @@ import { ZenConfig } from '../../zen.config.js';
 
 const GAY_MESSAGES = [
   (name, percent) => `『 🌈 』 *MEDIDOR GAY*\n\n> *${name}* es ${percent}% gay 🏳️‍🌈\n\n> _No hay cura para esto. Aceptalo._`,
-  (name, percent) => `『 🌈 』 *MEDIDOR GAY*\n\n> *${name}* tiene ${percent}% de homosexualidad confirmada 😄\n\n> _El armario es de cristal._`,
-  (name, percent) => `『 🌈 』 *MEDIDOR GAY*\n\n> *${name}* es ${percent}% gay 😄\n\n> _La comunidad te acepta. 🌈_`,
-  (name, percent) => `『 🌈 』 *MEDIDOR GAY*\n\n> *${name}* dio positivo con ${percent}% de gay 😄\n\n> _No hay vuelta atrás._`,
-  (name, percent) => `『 🌈 』 *MEDIDOR GAY*\n\n> *${name}* es ${percent}% gay 😄\n\n> _🏳️‍🌈 Orgullo._`
+  (name, percent) => `『 🌈 』 *MEDIDOR GAY*\n\n> *${name}* tiene ${percent}% de homosexualidad confirmada\n\n> _El armario es de cristal._`,
+  (name, percent) => `『 🌈 』 *MEDIDOR GAY*\n\n> *${name}* es ${percent}% gay\n\n> _La comunidad te acepta. 🌈_`,
+  (name, percent) => `『 🌈 』 *MEDIDOR GAY*\n\n> *${name}* dio positivo con ${percent}% de gay\n\n> _No hay vuelta atrás._`,
+  (name, percent) => `『 🌈 』 *MEDIDOR GAY*\n\n> *${name}* es ${percent}% gay\n\n> _🏳️‍🌈 Orgullo._`
 ];
 
 const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];

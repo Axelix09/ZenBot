@@ -61,7 +61,7 @@ export default new ZenCommand('deezer')
         const trackId = trackLink?.[1] || subcmd.match(/^\d+$/)?.[0];
         if (!trackId) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *ID INVÁLIDO*\n\n> Usá un link de Deezer o el ID numérico de la canción 🤔`);
+          return ctx.reply(`『 ⚠️ 』 *ID INVÁLIDO*\n\n> Usá un link de Deezer o el ID numérico de la canción`);
         }
 
         const meta = await dzApi(`track/${trackId}`);
@@ -106,7 +106,7 @@ export default new ZenCommand('deezer')
       if (['dzalbum', 'deezeralbum'].includes(command)) {
         await ctx.react('🔎');
         const res = await dzApi(`search/album?q=${encodeURIComponent(query)}&limit=6`);
-        if (!res.data || !res.data.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré álbumes 😕`);
+        if (!res.data || !res.data.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré álbumes`);
 
         const lines = res.data.map((a, i) =>
           `⌬ *${i + 1}.* ${a.title} — _${a.artist.name}_\n  🎵 ${a.nb_tracks} tracks\n  🆔 \`${a.id}\``
@@ -136,7 +136,7 @@ export default new ZenCommand('deezer')
       }
 
       if (['dztracks', 'deezertracks'].includes(command)) {
-        if (isNaN(query)) return ctx.reply(`『 ⚠️ 』 *ID REQUERIDO*\n\n> Falta el ID del álbum 😵‍💫`);
+        if (isNaN(query)) return ctx.reply(`『 ⚠️ 』 *ID REQUERIDO*\n\n> Falta el ID del álbum`);
         await ctx.react('🔎');
         const album = await dzApi(`album/${query}`);
         const lines = album.tracks.data.map((tr, i) => `⌬ *${i + 1}.* ${tr.title} _(${formatDuration(tr.duration)})_`).join('\n');
@@ -149,7 +149,7 @@ export default new ZenCommand('deezer')
       }
 
       if (['dztop', 'deezertop'].includes(command)) {
-        if (isNaN(query)) return ctx.reply(`『 ⚠️ 』 *ID REQUERIDO*\n\n> Falta el ID del artista 😵‍💫`);
+        if (isNaN(query)) return ctx.reply(`『 ⚠️ 』 *ID REQUERIDO*\n\n> Falta el ID del artista`);
         await ctx.react('🔎');
         const artist = await dzApi(`artist/${query}`);
         const top = await dzApi(`artist/${query}/top?limit=10`);
@@ -184,7 +184,7 @@ export default new ZenCommand('deezer')
       }];
 
       await ctx.sock.sendButtons(ctx.chat, {
-        text: `『 🎵 』 *DEEZER SEARCH*\n\n✦ *Búsqueda:* ${query}\n✦ *Resultados:* ${results.length}\n\n> Seleccioná una canción de la lista 😉`,
+        text: `『 🎵 』 *DEEZER SEARCH*\n\n✦ *Búsqueda:* ${query}\n✦ *Resultados:* ${results.length}\n\n> Seleccioná una canción de la lista`,
         footer: ZenConfig.botName,
         buttons: buttons
       });

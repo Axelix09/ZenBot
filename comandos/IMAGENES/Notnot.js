@@ -65,7 +65,7 @@ export default new ZenCommand('notnot')
         ctx.chat,
         {
           image,
-          caption: `『 ✨ 』 *NOTNOT*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 😉`,
+          caption: `『 ✨ 』 *NOTNOT*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }

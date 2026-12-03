@@ -18,7 +18,7 @@ export default new ZenCommand('getcode')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *MENSAJE REQUERIDO*\n\n` +
-        `> Respondé a un mensaje para obtener su código 😵‍💫`
+        `> Respondé a un mensaje para obtener su código`
       );
     }
 

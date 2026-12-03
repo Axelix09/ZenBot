@@ -89,7 +89,7 @@ export default new ZenCommand('analyzer')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR EN ANÁLISIS*\n\n` +
-        `> ${error.message || 'Ocurrió un error.'} 🙃`
+        `> ${error.message || 'Ocurrió un error.'}`
       );
     }
   });

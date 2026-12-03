@@ -102,7 +102,7 @@ export default new ZenCommand('fbdl')
     } catch (e) {
       console.error('[FACEBOOK ERROR]', e);
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${e.message || 'No pude bajar ese video de Facebook 😩'}`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${e.message || 'No pude bajar ese video de Facebook'}`);
     } finally {
       if (filePath) await removeRuntimeFile(filePath);
     }

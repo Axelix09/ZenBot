@@ -47,7 +47,7 @@ export default new ZenCommand('antitoxic')
     if (!modo || !['on', 'activar', 'off', 'desactivar'].includes(modo.toLowerCase())) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *MODO INVÁLIDO*\n\n> Eso no me cierra 😵‍💫\n\n` +
+        `『 ⚠️ 』 *MODO INVÁLIDO*\n\n> Eso no me cierra\n\n` +
         `✦ *Opciones:*\n` +
         `  • ${ZenConfig.prefix}${ctx.commandName} on / activar\n` +
         `  • ${ZenConfig.prefix}${ctx.commandName} off / desactivar`
@@ -61,7 +61,7 @@ export default new ZenCommand('antitoxic')
     await ctx.react('🚫');
     return ctx.reply(
       `『 🚫 』 *ANTI-TOXIC ${activar ? 'ACTIVADO' : 'DESACTIVADO'}*\n\n` +
-      `> El lenguaje tóxico será ${activar ? 'detectado y sancionado' : 'permitido'} en este grupo 😎`
+      `> El lenguaje tóxico será ${activar ? 'detectado y sancionado' : 'permitido'} en este grupo`
     );
   });
 
@@ -99,7 +99,7 @@ export const antiToxicListener = {
 
       try { await sock.groups.kick(ctx.chat, [ctx.sender]); } catch {}
       await sock.sendMessage(ctx.chat, {
-        text: `『 🚫 』 *BANEADO POR TOXICIDAD*\n\n> @${senderNum} fue expulsado tras acumular *${MAX_WARNS} advertencias* por lenguaje vulgar en este grupo 🙂`,
+        text: `『 🚫 』 *BANEADO POR TOXICIDAD*\n\n> @${senderNum} fue expulsado tras acumular *${MAX_WARNS} advertencias* por lenguaje vulgar en este grupo`,
         mentions: [ctx.sender]
       });
     } else {
@@ -108,7 +108,7 @@ export const antiToxicListener = {
       await userDb.save();
 
       await sock.sendMessage(ctx.chat, {
-        text: `『 ⚠️ 』 *LENGUAJE TÓXICO DETECTADO*\n\n> @${senderNum}, he eliminado tu mensaje 😉\n> *Advertencias en este grupo:* ${currentWarns} / ${MAX_WARNS}`,
+        text: `『 ⚠️ 』 *LENGUAJE TÓXICO DETECTADO*\n\n> @${senderNum}, he eliminado tu mensaje\n> *Advertencias en este grupo:* ${currentWarns} / ${MAX_WARNS}`,
         mentions: [ctx.sender]
       });
     }

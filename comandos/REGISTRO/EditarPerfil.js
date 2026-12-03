@@ -97,20 +97,20 @@ export default new ZenCommand('editarperfil')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *CAMPO INVÁLIDO*\n\n` +
-          `> *${campoKey || '?'}* no es un campo válido 😵‍💫\n` +
+          `> *${campoKey || '?'}* no es un campo válido\n` +
           `> Usá *${ZenConfig.prefix}${ctx.commandName}* para ver las opciones.`
         );
       }
 
       if (!campo.quitarOk) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *CAMPO OBLIGATORIO*\n\n> No podés borrar *${campo.label}*, es obligatorio 😉`);
+        return ctx.reply(`『 ⚠️ 』 *CAMPO OBLIGATORIO*\n\n> No podés borrar *${campo.label}*, es obligatorio`);
       }
 
       user[campo.key] = DEFAULTS[campo.key] ?? null;
       await user.save();
       await ctx.react('✨');
-      return ctx.reply(`『 ✨ 』 *CAMPO ELIMINADO*\n\n> *${campo.label}* eliminado de tu perfil 🙂`);
+      return ctx.reply(`『 ✨ 』 *CAMPO ELIMINADO*\n\n> *${campo.label}* eliminado de tu perfil`);
     }
 
     const campoKey = subcmd.toLowerCase();
@@ -120,7 +120,7 @@ export default new ZenCommand('editarperfil')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *CAMPO INVÁLIDO*\n\n` +
-        `> *${campoKey}* no es un campo válido 😵‍💫\n` +
+        `> *${campoKey}* no es un campo válido\n` +
         `> Usá *${ZenConfig.prefix}${ctx.commandName}* para ver las opciones.`
       );
     }
@@ -157,7 +157,7 @@ export default new ZenCommand('editarperfil')
 
       if (nameExists) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *NOMBRE EN USO*\n\n> Ese nombre ya está registrado por otra persona. Elegí uno diferente 😉`);
+        return ctx.reply(`『 ⚠️ 』 *NOMBRE EN USO*\n\n> Ese nombre ya está registrado por otra persona. Elegí uno diferente`);
       }
     }
 
@@ -165,40 +165,40 @@ export default new ZenCommand('editarperfil')
       const edad = Number(valor);
       if (!Number.isInteger(edad) || edad < 8 || edad > 99) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *EDAD INVÁLIDA*\n\n> Tiene que ser un número entre 8 y 99 😵‍💫`);
+        return ctx.reply(`『 ⚠️ 』 *EDAD INVÁLIDA*\n\n> Tiene que ser un número entre 8 y 99`);
       }
       user.age = edad;
       await user.save();
       await ctx.react('✨');
-      return ctx.reply(`『 ✨ 』 *${campo.label} ACTUALIZADO*\n\n> ${edad} 😄`);
+      return ctx.reply(`『 ✨ 』 *${campo.label} ACTUALIZADO*\n\n> ${edad}`);
     }
 
     if (campoKey === 'genero') {
       const g = valor.toUpperCase();
       if (!GENEROS[g]) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *GÉNERO INVÁLIDO*\n\n> Revisá cómo lo escribiste 🧐\n\n> Tiene que ser H, M u O 🧐`);
+        return ctx.reply(`『 ⚠️ 』 *GÉNERO INVÁLIDO*\n\n> Revisá cómo lo escribiste\n\n> Tiene que ser H, M u O`);
       }
       user.gender = g;
       await user.save();
       await ctx.react('✨');
-      return ctx.reply(`『 ✨ 』 *${campo.label} ACTUALIZADO*\n\n> ${GENEROS[g]} 😄`);
+      return ctx.reply(`『 ✨ 』 *${campo.label} ACTUALIZADO*\n\n> ${GENEROS[g]}`);
     }
 
     const limite = LIMITES[campo.key];
     if (limite) {
       if (valor.length < limite.min) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *${campo.label.toUpperCase()} CORTO*\n\n> Debe tener al menos ${limite.min} caracteres 😉`);
+        return ctx.reply(`『 ⚠️ 』 *${campo.label.toUpperCase()} CORTO*\n\n> Debe tener al menos ${limite.min} caracteres`);
       }
       if (valor.length > limite.max) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *${campo.label.toUpperCase()} LARGO*\n\n> No puede superar los ${limite.max} caracteres 😉`);
+        return ctx.reply(`『 ⚠️ 』 *${campo.label.toUpperCase()} LARGO*\n\n> No puede superar los ${limite.max} caracteres`);
       }
     }
 
     user[campo.key] = valor;
     await user.save();
     await ctx.react('✨');
-    return ctx.reply(`『 ✨ 』 *${campo.label} ACTUALIZADO*\n\n> ${valor} 😄`);
+    return ctx.reply(`『 ✨ 』 *${campo.label} ACTUALIZADO*\n\n> ${valor}`);
   });

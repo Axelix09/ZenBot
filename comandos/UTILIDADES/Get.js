@@ -177,7 +177,7 @@ export default new ZenCommand('get')
       return ctx.reply(
         `『 ⚠️ 』 *URL REQUERIDA*\n\n` +
         `> Uy, algo no cuadra 🤨\n\n` +
-        `> Indicá la URL del archivo a descargar 🧐\n` +
+        `> Indicá la URL del archivo a descargar\n` +
         `> _Ejemplo: ${prefix}get https://example.com/image.jpg_`
       );
     }

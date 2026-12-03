@@ -26,7 +26,7 @@ export default new ZenCommand('transferir')
 
     if (await ctx.isSameUser(targetJid, ctx.sender)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *AUTO-TRANSFERENCIA*\n\n> No podés transferirte a ti mismo 🤩`);
+      return ctx.reply(`『 ⚠️ 』 *AUTO-TRANSFERENCIA*\n\n> No podés transferirte a ti mismo`);
     }
 
     const user = await ctx.getUser();
@@ -74,12 +74,12 @@ export default new ZenCommand('transferir')
     if (type === 'kogen') {
       if (user.level < 30) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *NIVEL INSUFICIENTE*\n\n> Necesitás nivel *30* para transferir ${ZenConfig.currencies.kogen.name} 😔`);
+        return ctx.reply(`『 ⚠️ 』 *NIVEL INSUFICIENTE*\n\n> Necesitás nivel *30* para transferir ${ZenConfig.currencies.kogen.name}`);
       }
 
       if (user.kogen < amount) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *${ZenConfig.currencies.kogen.name.toUpperCase()} INSUFICIENTE*\n\n> Solo tenés ${user.kogen} ${ZenConfig.currencies.kogen.emoji} disponibles 😅`);
+        return ctx.reply(`『 ⚠️ 』 *${ZenConfig.currencies.kogen.name.toUpperCase()} INSUFICIENTE*\n\n> Solo tenés ${user.kogen} ${ZenConfig.currencies.kogen.emoji} disponibles`);
       }
 
       user.kogen -= amount;
@@ -90,14 +90,14 @@ export default new ZenCommand('transferir')
 
       await ctx.react('✨');
       return ctx.reply(
-        `『 ✨ 』 *TRANSFERENCIA EXITOSA*\n\n> ¡Eso estuvo bueno! 😄\n\n` +
+        `『 ✨ 』 *TRANSFERENCIA EXITOSA*\n\n> ¡Eso estuvo bueno!\n\n` +
         `✦ *Destinatario:* ${targetName}\n✦ *Monto:* ${amount} ${ZenConfig.currencies.kogen.emoji}`,
         { mentions: [targetJid] }
       );
     } else {
       if (user.zencoins < amount) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji} 🥺`);
+        return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji}`);
       }
 
       user.zencoins -= amount;
@@ -137,7 +137,7 @@ export default new ZenCommand('transferir')
 
         await ctx.react('✨');
         return ctx.reply(
-          `『 ✨ 』 *TRANSFERENCIA + PAGO DE DEUDA*\n\n> ¡Bien ahí! 😎\n\n` +
+          `『 ✨ 』 *TRANSFERENCIA + PAGO DE DEUDA*\n\n> ¡Bien ahí!\n\n` +
           `✦ *Destinatario:* ${targetName}\n✦ *Monto transferido:* ${amount} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Aplicado a deuda:* ${payment} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Sobrante en mano:* ${remainder} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Deuda restante:* ${target.loans.totalDebt} ${ZenConfig.currencies.zencoins.emoji}\n${target.loans.totalDebt <= 0 ? '\n✅ *¡DEUDA LIQUIDADA!*' : ''}`,
           { mentions: [targetJid] }
         );
@@ -156,7 +156,7 @@ export default new ZenCommand('transferir')
 
       await ctx.react('✨');
       return ctx.reply(
-        `『 ✨ 』 *TRANSFERENCIA EXITOSA*\n\n> ¡Eso estuvo bueno! 😄\n\n` +
+        `『 ✨ 』 *TRANSFERENCIA EXITOSA*\n\n> ¡Eso estuvo bueno!\n\n` +
         `✦ *Destinatario:* ${targetName}\n✦ *Monto:* ${amount} ${ZenConfig.currencies.zencoins.emoji}`,
         { mentions: [targetJid] }
       );

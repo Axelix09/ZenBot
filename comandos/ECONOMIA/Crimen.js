@@ -97,7 +97,7 @@ export default new ZenCommand('crimen')
         const s = Math.floor(timeLeftSec % 60);
         const timeStr = m > 0 ? `${m}m ${s}s` : `${s}s`;
         await ctx.react('⏳');
-        return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${timeStr}* para planear otro delito 😅`);
+        return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${timeStr}* para planear otro delito`);
       }
     }
 

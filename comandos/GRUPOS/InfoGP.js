@@ -10,7 +10,7 @@ export default new ZenCommand('infogrupo')
   .onExecute(async (ctx) => {
     await ctx.react('📋');
     let meta;
-    try { meta = await ctx.sock.groupMetadata(ctx.chat); } catch { return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude cargar el registro del grupo 😵`); }
+    try { meta = await ctx.sock.groupMetadata(ctx.chat); } catch { return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude cargar el registro del grupo`); }
 
     const botJid = ctx.sock.user.id.split('@')[0].split(':')[0] + '@s.whatsapp.net';
     const participants = meta.participants || [];

@@ -12,6 +12,6 @@ export default new ZenCommand('link')
     const code = await ctx.sock.groups.inviteCode(ctx.chat);
     return ctx.reply(
       `『 🔗 』 *ENLACE DE INVITACIÓN*\n\n` +
-      `> https://chat.whatsapp.com/${code} 🙂`
+      `> https://chat.whatsapp.com/${code}`
     );
   });

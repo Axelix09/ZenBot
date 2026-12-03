@@ -20,7 +20,7 @@ export default new ZenCommand('serbot')
       const main = mainNumber();
       return ctx.reply(
         `『 ⚠️ 』 *SOLO BOT PRINCIPAL*\n\n` +
-        `> Este comando solo se puede usar en el bot principal 😉` +
+        `> Este comando solo se puede usar en el bot principal` +
         (main ? `\n> 👉 Escribí aquí: wa.me/${main}?text=${prefix}serbot` : '')
       );
     }
@@ -34,20 +34,20 @@ export default new ZenCommand('serbot')
       if (unresolved) {
         return ctx.reply(
           `『 ⚠️ 』 *NÚMERO NO DETECTADO*\n\n` +
-          `> WhatsApp no me permitió leer tu número automáticamente 🙂\n` +
+          `> WhatsApp no me permitió leer tu número automáticamente\n` +
           `> Escribilo manualmente con código de país, sin + ni espacios:\n` +
           `> *${prefix}serbot 5491112345678*`
         );
       }
-      return ctx.reply(`『 ⚠️ 』 *NÚMERO NO VÁLIDO*\n\n> No pude leer tu número de WhatsApp. Probá de nuevo desde un chat privado con el bot 😌`);
+      return ctx.reply(`『 ⚠️ 』 *NÚMERO NO VÁLIDO*\n\n> No pude leer tu número de WhatsApp. Probá de nuevo desde un chat privado con el bot`);
     }
 
     if (isRunning(numero)) {
-      return ctx.reply(`『 ⚠️ 』 *SESIÓN ACTIVA*\n\n> Ya tenés un sub-bot funcionando 😅\n> Usá *${prefix}stopbot* para pausarlo.`);
+      return ctx.reply(`『 ⚠️ 』 *SESIÓN ACTIVA*\n\n> Ya tenés un sub-bot funcionando\n> Usá *${prefix}stopbot* para pausarlo.`);
     }
 
     if (countRunning() >= getLimit()) {
-      return ctx.reply(`『 ❌ 』 *LÍMITE ALCANZADO*\n\n> No se pueden conectar más de ${getLimit()} sub-bots en este servidor 😌`);
+      return ctx.reply(`『 ❌ 』 *LÍMITE ALCANZADO*\n\n> No se pueden conectar más de ${getLimit()} sub-bots en este servidor`);
     }
 
     const reconnecting = hasSession(numero);
@@ -67,23 +67,23 @@ export default new ZenCommand('serbot')
       },
       onOpen: () => ctx.reply(
         reconnecting
-          ? `『 ✅ 』 *SUB-BOT ACTIVO*\n\n> Tu sub-bot ya está operando 😅`
-          : `『 ✅ 』 *CONEXIÓN EXITOSA*\n\n> Tu sub-bot ya está activo. Te envié un mensaje a tu chat personal 😎`
+          ? `『 ✅ 』 *SUB-BOT ACTIVO*\n\n> Tu sub-bot ya está operando`
+          : `『 ✅ 』 *CONEXIÓN EXITOSA*\n\n> Tu sub-bot ya está activo. Te envié un mensaje a tu chat personal`
       ),
-      onExpire: () => ctx.reply(`『 ⏳ 』 *TIEMPO AGOTADO*\n\n> No pusiste el código a tiempo. Volvé a usar *${prefix}serbot* 🫠`),
-      onClosed: (reason) => ctx.reply(`『 ⚠️ 』 *SESIÓN CERRADA*\n\n> No pude mantener la sesión del sub-bot (+${numero}) 😄\n> Motivo: ${reason}`)
+      onExpire: () => ctx.reply(`『 ⏳ 』 *TIEMPO AGOTADO*\n\n> No pusiste el código a tiempo. Volvé a usar *${prefix}serbot*`),
+      onClosed: (reason) => ctx.reply(`『 ⚠️ 』 *SESIÓN CERRADA*\n\n> No pude mantener la sesión del sub-bot (+${numero})\n> Motivo: ${reason}`)
     });
 
     if (!entry) {
       return ctx.reply(
         `『 ⚠️ 』 *NO DISPONIBLE*\n\n` +
-        `> El servidor no tiene recursos de memoria suficientes en este momento para alojar otro sub-bot. Probá más tarde 🥺`
+        `> El servidor no tiene recursos de memoria suficientes en este momento para alojar otro sub-bot. Probá más tarde`
       );
     }
 
     return ctx.reply(
       reconnecting
-        ? `『 ♻️ 』 *RECONECTANDO*\n\n> Levantando tu sesión guardada, aguardá un momento 😌`
-        : `『 ⏳ 』 *PROCESANDO*\n\n> Generando un código de vinculación para +${numero} 😄`
+        ? `『 ♻️ 』 *RECONECTANDO*\n\n> Levantando tu sesión guardada, aguardá un momento`
+        : `『 ⏳ 』 *PROCESANDO*\n\n> Generando un código de vinculación para +${numero}`
     );
   });

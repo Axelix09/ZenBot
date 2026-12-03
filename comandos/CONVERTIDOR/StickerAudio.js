@@ -22,7 +22,7 @@ export default new ZenCommand('sa')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *SOPORTE FALTANTE*\n\n` +
-        `> Tu Baileys no tiene el campo de audio en los stickers 😕\n` +
+        `> Tu Baileys no tiene el campo de audio en los stickers\n` +
         `> Ejecutá *node tools/parche-sticker-audio.mjs* y reiniciá el bot.`
       );
     }
@@ -57,7 +57,7 @@ export default new ZenCommand('sa')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *FALTA EL STICKER*\n\n` +
-        `> Respondé a un sticker o imagen con un audio 😅`
+        `> Respondé a un sticker o imagen con un audio`
       );
     }
 
@@ -74,7 +74,7 @@ export default new ZenCommand('sa')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *VIDEO MUY LARGO*\n\n` +
-        `> El video no puede superar los ${DURACION_MAXIMA} segundos 😄`
+        `> El video no puede superar los ${DURACION_MAXIMA} segundos`
       );
     }
 
@@ -154,10 +154,10 @@ export default new ZenCommand('sa')
       return ctx.reply(
         `『 ❌ 』 *${sinFFmpeg ? 'FFMPEG FALTANTE' : sinAudio ? 'SIN AUDIO' : 'ERROR AL CREAR'}*\n\n` +
         `> ${sinFFmpeg
-          ? 'Necesito ffmpeg instalado para sacar el audio 😭'
+          ? 'Necesito ffmpeg instalado para sacar el audio'
           : sinAudio
             ? 'Ese archivo no tiene pista de audio 😕 Probá con un video con sonido o usá *!s*.'
-            : 'No pude armar el sticker con sonido 😭'}\n` +
+            : 'No pude armar el sticker con sonido'}\n` +
         (sinFFmpeg || sinAudio ? '' : `> Probá con otro archivo o usá *!s* para el sticker normal.`)
       );
     }

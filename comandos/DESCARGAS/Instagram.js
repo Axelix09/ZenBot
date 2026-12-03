@@ -28,7 +28,7 @@ export default new ZenCommand('igdl')
 
     if (!url.includes('instagram.com')) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Instagram 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Instagram`);
     }
 
     if (user.kogen < 1) {
@@ -43,13 +43,13 @@ export default new ZenCommand('igdl')
       const result = await instagramDownload(url).catch(() => null);
 
       if (!result || !result.items || result.items.length === 0) {
-        return ctx.reply(`『 ⚠️ 』 *SIN CONTENIDO*\n\n> No encontré media en ese enlace o es un perfil privado 🤔`);
+        return ctx.reply(`『 ⚠️ 』 *SIN CONTENIDO*\n\n> No encontré media en ese enlace o es un perfil privado`);
       }
 
       const mediaItems = result.items.filter(i => i.type === 'video' || i.type === 'image');
 
       if (mediaItems.length === 0) {
-        return ctx.reply(`『 ⚠️ 』 *SIN CONTENIDO COMPATIBLE*\n\n> No encontré media compatible en ese enlace 🤔`);
+        return ctx.reply(`『 ⚠️ 』 *SIN CONTENIDO COMPATIBLE*\n\n> No encontré media compatible en ese enlace`);
       }
 
       const tipos = { reel: 'Reel', post: 'Publicación', story: 'Historia', video: 'Video' };

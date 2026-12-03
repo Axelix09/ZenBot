@@ -157,7 +157,7 @@ export default new ZenCommand('fakedoc')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *FORMATO NO SOPORTADO*\n\n` +
-        `> Creo que te faltó algo 🤔\n> Solo se soportan: imágenes, videos, audios, stickers y documentos.`
+        `> Creo que te faltó algo\n> Solo se soportan: imágenes, videos, audios, stickers y documentos.`
       );
     }
 

@@ -47,7 +47,7 @@ export default new ZenCommand('terminal')
     } catch (error) {
       await ctx.react('❌');
       return ctx.reply(
-        `『 ❌ 』 *ERROR EN TERMINAL*\n\n> Noo, falló 😵\n\n` +
+        `『 ❌ 』 *ERROR EN TERMINAL*\n\n> Noo, falló\n\n` +
         `> 📝 *${command}*\n\n` +
         `\`\`\`\n${error.message || 'Comando falló'}\n\`\`\``
       );

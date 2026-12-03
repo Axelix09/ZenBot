@@ -13,7 +13,7 @@ import {
 } from '../../lib/services/subbots.js';
 
 const usage = (prefix) =>
-  `『 ⚙️ 』 *USO*\n\n> ${prefix}bot on — encender tu sub-bot 😌\n> ${prefix}bot off — apagar tu sub-bot`;
+  `『 ⚙️ 』 *USO*\n\n> ${prefix}bot on — encender tu sub-bot\n> ${prefix}bot off — apagar tu sub-bot`;
 
 export default new ZenCommand('bot')
   .addAlias('botonoff')
@@ -33,7 +33,7 @@ export default new ZenCommand('bot')
         return ctx.reply(V.perm.mainOwner('apagar todos los sub-bots'));
       }
       const total = await pauseAllSubBots();
-      return ctx.reply(`『 ⏸️ 』 *SUB-BOTS APAGADOS*\n\n> Se pausaron *${total}* sub-bot(s) 😄\n> El bot principal continúa activo.`);
+      return ctx.reply(`『 ⏸️ 』 *SUB-BOTS APAGADOS*\n\n> Se pausaron *${total}* sub-bot(s)\n> El bot principal continúa activo.`);
     }
 
     if (ctx.sock.isSubBot) {
@@ -42,9 +42,9 @@ export default new ZenCommand('bot')
         return ctx.reply(V.perm.owner(numero, 'usar este control'));
       }
       if (action === 'on') {
-        return ctx.reply(`『 ✅ 』 *BOT ACTIVO*\n\n> Este sub-bot (+${numero}) ya está encendido 😅`);
+        return ctx.reply(`『 ✅ 』 *BOT ACTIVO*\n\n> Este sub-bot (+${numero}) ya está encendido`);
       }
-      await ctx.reply(`『 ⏸️ 』 *BOT OFF*\n\n> Tu sub-bot (+${numero}) fue pausado solo para esta sesión 🙂\n> Encendelo desde el bot principal con *${prefix}bot on*.`);
+      await ctx.reply(`『 ⏸️ 』 *BOT OFF*\n\n> Tu sub-bot (+${numero}) fue pausado solo para esta sesión\n> Encendelo desde el bot principal con *${prefix}bot on*.`);
       return pauseSubBot(numero);
     }
 
@@ -54,23 +54,23 @@ export default new ZenCommand('bot')
 
     if (action === 'off') {
       if (!isRunning(numero)) {
-        return ctx.reply(`『 ℹ️ 』 *BOT OFF*\n\n> El sub-bot (+${numero}) ya estaba apagado 🙂`);
+        return ctx.reply(`『 ℹ️ 』 *BOT OFF*\n\n> El sub-bot (+${numero}) ya estaba apagado`);
       }
       await pauseSubBot(numero);
-      return ctx.reply(`『 ⏸️ 』 *BOT OFF*\n\n> Se pausó únicamente el sub-bot (+${numero}) 🙂\n> Los demás sub-bots no fueron afectados.`);
+      return ctx.reply(`『 ⏸️ 』 *BOT OFF*\n\n> Se pausó únicamente el sub-bot (+${numero})\n> Los demás sub-bots no fueron afectados.`);
     }
 
     if (!hasSession(numero)) {
-      return ctx.reply(`『 ⚠️ 』 *SIN SESIÓN*\n\n> No existe una sesión guardada para +${numero}. Usá *${prefix}serbot* para vincularlo 😕`);
+      return ctx.reply(`『 ⚠️ 』 *SIN SESIÓN*\n\n> No existe una sesión guardada para +${numero}. Usá *${prefix}serbot* para vincularlo`);
     }
     if (isRunning(numero)) {
-      return ctx.reply(`『 ✅ 』 *BOT ON*\n\n> El sub-bot (+${numero}) ya está activo 😌`);
+      return ctx.reply(`『 ✅ 』 *BOT ON*\n\n> El sub-bot (+${numero}) ya está activo`);
     }
 
     const started = startSubBot(numero);
     if (!started) {
-      return ctx.reply(`『 ⚠️ 』 *ERROR DE INICIO*\n\n> No se pudo iniciar el sub-bot (+${numero}) por límite de instancias o falta de memoria RAM en el servidor 🥺`);
+      return ctx.reply(`『 ⚠️ 』 *ERROR DE INICIO*\n\n> No se pudo iniciar el sub-bot (+${numero}) por límite de instancias o falta de memoria RAM en el servidor`);
     }
 
-    return ctx.reply(`『 ▶️ 』 *BOT ON*\n\n> Se inició únicamente el sub-bot (+${numero}) 😌`);
+    return ctx.reply(`『 ▶️ 』 *BOT ON*\n\n> Se inició únicamente el sub-bot (+${numero})`);
   });

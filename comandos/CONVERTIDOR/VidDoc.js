@@ -14,7 +14,7 @@ export default new ZenCommand('todocvid')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *VIDEO REQUERIDO*\n\n` +
-        `> Respondé a un video para convertirlo a documento 😵‍💫\n` +
+        `> Respondé a un video para convertirlo a documento\n` +
         `> _Ejemplo: ${ZenConfig.prefix}docvid mi_video_`
       );
     }
@@ -26,7 +26,7 @@ export default new ZenCommand('todocvid')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *VIDEO REQUERIDO*\n\n` +
-        `> Solo se soportan videos 😵‍💫`
+        `> Solo se soportan videos`
       );
     }
 

@@ -13,7 +13,7 @@ export default new ZenCommand('promesa')
 
     if (!user.loans?.active || user.loans.totalDebt <= 0) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SIN DEUDA*\n\n> No tenés préstamos activos 😉`);
+      return ctx.reply(`『 ⚠️ 』 *SIN DEUDA*\n\n> No tenés préstamos activos`);
     }
 
     if (user.loans.blockedPermanently) {
@@ -67,7 +67,7 @@ export default new ZenCommand('promesa')
     const days = parseInt(daysRaw, 10);
     if (isNaN(days) || days < 1 || days > 7) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *DÍAS INVÁLIDOS*\n\n> Uy, algo no cuadra 🤨\n\n> Tiene que ser entre 1 y 7 días 🧐`);
+      return ctx.reply(`『 ⚠️ 』 *DÍAS INVÁLIDOS*\n\n> Uy, algo no cuadra 🤨\n\n> Tiene que ser entre 1 y 7 días`);
     }
 
     const promiseDate = Date.now() + (days * 86400000);
@@ -89,7 +89,7 @@ export default new ZenCommand('promesa')
       `✦ *Fecha límite:* ${new Date(promiseDate).toLocaleDateString('es-ES')}\n\n` +
       `✅ *COMANDOS REACTIVADOS*\n\n` +
       `⚠️ *SI NO PAGAS EN LA FECHA ACORDADA:*\n` +
-      `> Tu cuenta quedará bloqueada PERMANENTEMENTE 😄\n` +
+      `> Tu cuenta quedará bloqueada PERMANENTEMENTE\n` +
       `> Sin posibilidad de recuperación\n\n` +
       `> _Paga a tiempo con: ${ZenConfig.prefix}prestamo pagar all_`
     );

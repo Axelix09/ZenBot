@@ -39,7 +39,7 @@ export default new ZenCommand('loteria')
     if (now - lastUsed < COOLDOWN_MS) {
       const remaining = Math.ceil((COOLDOWN_MS - (now - lastUsed)) / 60000);
       await ctx.react('⏳');
-      return ctx.reply(`『 ⏳ 』 *SORTEO CADA HORA*\n\n> Esperá *${remaining} min* para el próximo sorteo 🙂`);
+      return ctx.reply(`『 ⏳ 』 *SORTEO CADA HORA*\n\n> Esperá *${remaining} min* para el próximo sorteo`);
     }
 
     if (!qtyRaw) {
@@ -74,7 +74,7 @@ export default new ZenCommand('loteria')
     let winMultiplier = 0;
     let prizeName = '';
     let message = '';
-    let emoji = '';
+    let emoji = '😊';
 
     if (diff === 0) {
       winMultiplier = 50;

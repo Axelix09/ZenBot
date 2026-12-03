@@ -41,7 +41,7 @@ export default new ZenCommand('especializar')
 
       return ctx.reply(
         `『 🎯 』 *ESPECIALIZACIONES*\n\n` +
-        `> Elegí en qué sos bueno y tus negocios en el mercado de pulgas mejoran 😎\n\n` +
+        `> Elegí en qué sos bueno y tus negocios en el mercado de pulgas mejoran\n\n` +
         `✦ *Actual:* ${current.id ? `${current.spec.name} · Nivel ${current.level}/${MAX_LEVEL}` : 'Ninguna'}\n` +
         (current.id ? `✦ *Efecto:* ${current.spec.text(bonusPercent(current.bonus))}\n` : '') +
         `\n✦ *Disponibles:*\n${list}\n\n` +
@@ -64,7 +64,7 @@ export default new ZenCommand('especializar')
     if (isLevelUp) {
       if (current.level >= MAX_LEVEL) {
         await ctx.react('🏆');
-        return ctx.reply(`『 🏆 』 *NIVEL MÁXIMO*\n\n> Ya sos experto en ${spec.name} (nivel ${MAX_LEVEL}/${MAX_LEVEL}) 😎`);
+        return ctx.reply(`『 🏆 』 *NIVEL MÁXIMO*\n\n> Ya sos experto en ${spec.name} (nivel ${MAX_LEVEL}/${MAX_LEVEL})`);
       }
       cost = levelUpCost(current.level);
       newLevel = current.level + 1;
@@ -75,7 +75,7 @@ export default new ZenCommand('especializar')
 
     if (user.zencoins < cost) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Necesitás *${cost}* ${coin} y solo tenés ${user.zencoins} ${coin} 🥺`);
+      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Necesitás *${cost}* ${coin} y solo tenés ${user.zencoins} ${coin}`);
     }
 
     const market = ensureMarket(user);
@@ -91,11 +91,11 @@ export default new ZenCommand('especializar')
     await ctx.react('🎯');
 
     const lostLevel = !isLevelUp && current.id
-      ? `\n> Perdiste tu nivel ${current.level} de ${current.spec.name} 😬`
+      ? `\n> Perdiste tu nivel ${current.level} de ${current.spec.name}`
       : '';
 
     return ctx.reply(
-      `『 🎯 』 *${isLevelUp ? 'NIVEL SUBIDO' : 'ESPECIALIZACIÓN ELEGIDA'}*\n\n> ${isLevelUp ? '¡Qué crack! 🥳' : '¡Listo! 🤩'}${lostLevel}\n\n` +
+      `『 🎯 』 *${isLevelUp ? 'NIVEL SUBIDO' : 'ESPECIALIZACIÓN ELEGIDA'}*\n\n> ${isLevelUp ? '¡Qué crack!' : '¡Listo!'}${lostLevel}\n\n` +
       `✦ *Especialización:* ${spec.name}\n✦ *Nivel:* ${newLevel}/${MAX_LEVEL}\n✦ *Efecto:* ${spec.text(bonusPercent(spec.perLevel * newLevel))}\n✦ *Costo:* ${cost} ${coin}`
     );
   });

@@ -46,7 +46,7 @@ async function deliver(ctx, list, caption, mentions) {
     await ctx.sock.sendMessage(ctx.chat, content, { quoted: ctx.rawMsg });
   } catch {
     await ctx.react('❌');
-    await ctx.reply(`『 ❌ 』 *ERROR*\n\n> Se me trabó la carga 😵‍💫 Probá de nuevo en un rato.`);
+    await ctx.reply(`『 ❌ 』 *ERROR*\n\n> Se me trabó la carga 😵 Probá de nuevo en un rato.`);
   }
 }
 
@@ -56,8 +56,8 @@ async function sendNsfwReaction(ctx, { list, caption, needsTarget = true }) {
   if (!target && needsTarget) {
     await ctx.react('⚠️');
     return ctx.reply(
-      `『 ⚠️ 』 *USUARIO REQUERIDO*\n\n> Revisá cómo lo escribiste 🧐\n\n` +
-      `> Mencioná o respondé a alguien primero 🧐\n` +
+      `『 ⚠️ 』 *USUARIO REQUERIDO*\n\n> Revisá cómo lo escribiste\n\n` +
+      `> Mencioná o respondé a alguien primero\n` +
       `> *Ejemplo:* ${ZenConfig.prefix}${ctx.commandName.toLowerCase()} @usuario`
     );
   }

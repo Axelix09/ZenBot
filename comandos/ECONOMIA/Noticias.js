@@ -29,7 +29,7 @@ export default new ZenCommand('noticias')
     const rising = companies.filter((c) => c.trend === 'alcista');
     const falling = companies.filter((c) => c.trend === 'bajista');
 
-    const lines = ['『 📰 』 *NOTICIAS DEL MERCADO*\n', '> Esto es lo que mueve la bolsa ahora mismo 🧐\n'];
+    const lines = ['『 📰 』 *NOTICIAS DEL MERCADO*\n', '> Esto es lo que mueve la bolsa ahora mismo\n'];
 
     for (const news of market.news) {
       lines.push(`✦ *${news.event}*\n  ${describeImpacts(news)}\n`);

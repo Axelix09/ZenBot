@@ -37,7 +37,7 @@ export default new ZenCommand('balance')
 
     if (!user || !user.registered) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *USUARIO NO REGISTRADO*\n\n> *${pushName}* todavía no se registró 😕`);
+      return ctx.reply(`『 ⚠️ 』 *USUARIO NO REGISTRADO*\n\n> *${pushName}* todavía no se registró`);
     }
 
     const isSelf = await ctx.isSameUser(targetJid, ctx.sender);

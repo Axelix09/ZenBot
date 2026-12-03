@@ -50,7 +50,7 @@ export default new ZenCommand('autolevelup')
       await ctx.react('✅');
       return ctx.reply(
         `『 ✅ 』 *NOTIFICACIONES ACTIVADAS*\n\n` +
-        `> Recibirás mensajes cuando subas de nivel 😎`
+        `> Recibirás mensajes cuando subas de nivel`
       );
     }
 
@@ -61,7 +61,7 @@ export default new ZenCommand('autolevelup')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *NOTIFICACIONES DESACTIVADAS*\n\n` +
-        `> Ya no recibirás mensajes al subir de nivel 😉\n` +
+        `> Ya no recibirás mensajes al subir de nivel\n` +
         `> Para volver a activarlas: *${prefix}autolevelup on*`
       );
     }
@@ -69,6 +69,6 @@ export default new ZenCommand('autolevelup')
     await ctx.react('⚠️');
     return ctx.reply(
       `『 ⚠️ 』 *OPCIÓN INVÁLIDA*\n\n` +
-      `> Eso no me cierra 😵‍💫\n> Usá: *${prefix}autolevelup on* o *${prefix}autolevelup off*`
+      `> Eso no me cierra\n> Usá: *${prefix}autolevelup on* o *${prefix}autolevelup off*`
     );
   });

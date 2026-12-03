@@ -65,13 +65,13 @@ export default new ZenCommand('animerandom')
         ctx.chat,
         {
           image,
-          caption: `『 🎌 』 *ANIME ALEATORIO*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 😌`,
+          caption: `『 🎌 』 *ANIME ALEATORIO*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }
       );
     } catch {
       await ctx.react('❌');
-      await ctx.reply(`『 ❌ 』 *ERROR*\n\n> No pude traer un anime al azar 😵‍💫 Probá de nuevo.`);
+      await ctx.reply(`『 ❌ 』 *ERROR*\n\n> No pude traer un anime al azar 😵 Probá de nuevo.`);
     }
   });

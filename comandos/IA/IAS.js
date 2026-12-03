@@ -67,7 +67,7 @@ function crearComandoTexto(nombre, aliases, motores, label, icon) {
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *PREGUNTA REQUERIDA*\n\n` +
-          `> Escribí tu pregunta 🤔\n` +
+          `> Escribí tu pregunta\n` +
           `> _Ejemplo: ${ZenConfig.prefix}${nombre} ¿Qué es la IA?_`
         );
       }
@@ -75,7 +75,7 @@ function crearComandoTexto(nombre, aliases, motores, label, icon) {
       if (mime.startsWith('image/')) {
         await ctx.react('⚠️');
         return ctx.reply(
-          `『 ⚠️ 』 *NO DISPONIBLE*\n\n> Este motor no puede analizar imágenes, solo texto 🤔`
+          `『 ⚠️ 』 *NO DISPONIBLE*\n\n> Este motor no puede analizar imágenes, solo texto`
         );
       }
 
@@ -92,7 +92,7 @@ function crearComandoTexto(nombre, aliases, motores, label, icon) {
       if (!answer) {
         await ctx.react('❌');
         return ctx.reply(
-          `『 ❌ 』 *ERROR DE IA*\n\n> No pude obtener respuesta. Probá de nuevo 😭`
+          `『 ❌ 』 *ERROR DE IA*\n\n> No pude obtener respuesta. Probá de nuevo`
         );
       }
 
@@ -115,8 +115,8 @@ function crearComandoImagen(nombre, aliases, motores, label) {
       if (!query) {
         await ctx.react('⚠️');
         return ctx.reply(
-          `『 ⚠️ 』 *DESCRIPCIÓN REQUERIDA*\n\n> Eso no me cierra 😵‍💫\n\n` +
-          `> Indicá una descripción para generar la imagen 🧐\n` +
+          `『 ⚠️ 』 *DESCRIPCIÓN REQUERIDA*\n\n> Eso no me cierra\n\n` +
+          `> Indicá una descripción para generar la imagen\n` +
           `> _Ejemplo: ${ZenConfig.prefix}${nombre} un gato astronauta_\n` +
           `> *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}`
         );
@@ -156,7 +156,7 @@ function crearComandoImagen(nombre, aliases, motores, label) {
         await ctx.react('❌');
         return ctx.reply(
           `『 ❌ 』 *ERROR AL GENERAR IMAGEN*\n\n` +
-          `> El motor de imágenes está saturado. Probá de nuevo más tarde 😤\n` +
+          `> El motor de imágenes está saturado. Probá de nuevo más tarde\n` +
           `> No se cobró ${ZenConfig.currencies.kogen.name}.`
         );
       }
@@ -212,7 +212,7 @@ export const cmdRemovebg = new ZenCommand('removebg')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *IMAGEN REQUERIDA*\n\n` +
-        `> Enviá una imagen con el comando de caption, o responde a una imagen 😵‍💫\n` +
+        `> Enviá una imagen con el comando de caption, o responde a una imagen\n` +
         `> *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}`
       );
     }
@@ -244,7 +244,7 @@ export const cmdRemovebg = new ZenCommand('removebg')
       await ctx.react('✅');
       await ctx.sock.sendMessage(ctx.chat, {
         image: Buffer.from(res.data),
-        caption: `『 ✂️ 』 *FONDO ELIMINADO*\n\n> Se eliminó el fondo de la imagen 😉`
+        caption: `『 ✂️ 』 *FONDO ELIMINADO*\n\n> Se eliminó el fondo de la imagen`
       }, { quoted: ctx.rawMsg });
 
       return ctx.reply(V.kogen.spent(1));
@@ -252,7 +252,7 @@ export const cmdRemovebg = new ZenCommand('removebg')
     } catch {
       await ctx.react('❌');
       return ctx.reply(
-        `『 ❌ 』 *ERROR AL ELIMINAR FONDO*\n\n> No pude quitar el fondo. No se cobró ${ZenConfig.currencies.kogen.name} 😭`
+        `『 ❌ 』 *ERROR AL ELIMINAR FONDO*\n\n> No pude quitar el fondo. No se cobró ${ZenConfig.currencies.kogen.name}`
       );
     }
   });
@@ -297,7 +297,7 @@ export const cmdVoz = new ZenCommand('voz')
     } catch {
       await ctx.react('❌');
       return ctx.reply(
-        `『 ❌ 』 *ERROR AL GENERAR VOZ*\n\n> No pude generar el audio. Asegúrate de tener FFmpeg instalado 😵`
+        `『 ❌ 』 *ERROR AL GENERAR VOZ*\n\n> No pude generar el audio. Asegúrate de tener FFmpeg instalado`
       );
     } finally {
       const input = join('./tmp', `input_${id}.mp3`);

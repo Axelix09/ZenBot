@@ -152,7 +152,7 @@ export default new ZenCommand('banco')
         `> Eso no se puede 😳\n> Razón: ${user.loans?.blockedReason || 'Deuda impaga'}\n` +
         `> Deuda: ${debt} ${ZenConfig.currencies.zencoins.emoji}\n` +
         `> Días vencidos: ${daysOverdue}\n\n` +
-        `> *Opciones:* 😬\n` +
+        `> *Opciones:*\n` +
         `  • Pagar: *${ZenConfig.prefix}prestamo pagar [monto/all]*\n` +
         `  • Promesa: *${ZenConfig.prefix}promesa [días]* - Reactiva comandos\n\n` +
         `> *Comandos disponibles:*\n` +
@@ -241,7 +241,7 @@ export default new ZenCommand('banco')
     if (action === 'promesa') {
       if (!user.loans?.active || user.loans.totalDebt <= 0) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *SIN DEUDA*\n\n> No tenés préstamos activos 😌`);
+        return ctx.reply(`『 ⚠️ 』 *SIN DEUDA*\n\n> No tenés préstamos activos`);
       }
 
       if (user.loans.blockedPermanently) {
@@ -264,7 +264,7 @@ export default new ZenCommand('banco')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *CUENTA NO BLOQUEADA*\n\n` +
-          `> No necesitás hacer una promesa 😬\n` +
+          `> No necesitás hacer una promesa\n` +
           `> Tu cuenta está activa.\n` +
           `> Usá *${ZenConfig.prefix}prestamo pagar* para pagar tu deuda.`
         );
@@ -274,7 +274,7 @@ export default new ZenCommand('banco')
       const days = parseInt(daysRaw, 10);
       if (isNaN(days) || days < 1 || days > 7) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *DÍAS INVÁLIDOS*\n\n> Eso no me cierra 😵‍💫\n\n> Tiene que ser entre 1 y 7 días 🧐\n> Usá: *${ZenConfig.prefix}promesa [días]*`);
+        return ctx.reply(`『 ⚠️ 』 *DÍAS INVÁLIDOS*\n\n> Eso no me cierra\n\n> Tiene que ser entre 1 y 7 días\n> Usá: *${ZenConfig.prefix}promesa [días]*`);
       }
 
       const promiseDate = Date.now() + (days * 86400000);
@@ -294,7 +294,7 @@ export default new ZenCommand('banco')
         `✦ *Deuda:* ${user.loans.totalDebt} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Plazo:* ${days} días\n✦ *Fecha límite:* ${new Date(promiseDate).toLocaleDateString('es-ES')}\n\n` +
         `✅ *COMANDOS REACTIVADOS*\n\n` +
         `⚠️ *SI NO PAGAS EN LA FECHA ACORDADA:*\n` +
-        `> Tu cuenta quedará bloqueada PERMANENTEMENTE 🙂\n` +
+        `> Tu cuenta quedará bloqueada PERMANENTEMENTE\n` +
         `> Sin posibilidad de recuperación\n\n` +
         `> _Paga a tiempo con: ${ZenConfig.prefix}prestamo pagar all_`
       );
@@ -335,8 +335,8 @@ export default new ZenCommand('banco')
           await ctx.react('⚠️');
           return ctx.reply(
             `『 ⚠️ 』 *MONTO REQUERIDO*\n\n` +
-            `> Revisá cómo lo escribiste 🧐\n> Usá: *${ZenConfig.prefix}prestamo pagar [monto/all]*\n` +
-            `> Para pagar con transferencia: *${ZenConfig.prefix}prestamo pagar [monto] @usuario* 😵‍💫\n` +
+            `> Revisá cómo lo escribiste\n> Usá: *${ZenConfig.prefix}prestamo pagar [monto/all]*\n` +
+            `> Para pagar con transferencia: *${ZenConfig.prefix}prestamo pagar [monto] @usuario*\n` +
             `> _Ejemplo: ${ZenConfig.prefix}prestamo pagar all @amigo_`
           );
         }
@@ -352,7 +352,7 @@ export default new ZenCommand('banco')
 
         if (!user.loans?.active || user.loans.totalDebt <= 0) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *SIN DEUDA*\n\n> No tenés préstamos activos 😌`);
+          return ctx.reply(`『 ⚠️ 』 *SIN DEUDA*\n\n> No tenés préstamos activos`);
         }
 
         const debtAmount = user.loans.totalDebt;
@@ -366,7 +366,7 @@ export default new ZenCommand('banco')
 
         if (isNaN(amount) || amount <= 0) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Indicá una cantidad positiva 🤔`);
+          return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Indicá una cantidad positiva`);
         }
 
         if (amount > debtAmount) {
@@ -384,7 +384,7 @@ export default new ZenCommand('banco')
             if (thirdParty && thirdParty.registered) {
               if (thirdParty.zencoins < amount) {
                 await ctx.react('⚠️');
-                return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> *${thirdParty.name}* tiene ${thirdParty.zencoins} ${ZenConfig.currencies.zencoins.emoji} 🥺`);
+                return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> *${thirdParty.name}* tiene ${thirdParty.zencoins} ${ZenConfig.currencies.zencoins.emoji}`);
               }
               payerUser = thirdParty;
               isThirdParty = true;
@@ -395,7 +395,7 @@ export default new ZenCommand('banco')
         if (!isThirdParty) {
           if (user.zencoins < amount) {
             await ctx.react('⚠️');
-            return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji} 🥺`);
+            return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji}`);
           }
         }
 
@@ -446,7 +446,7 @@ export default new ZenCommand('banco')
         const thirdPartyText = isThirdParty ? `\n✦ *Pagado por:* ${payerUser.name}` : '';
 
         return ctx.reply(
-          `『 ✨ 』 *PAGO REALIZADO*\n\n> ¡Bien ahí! 😎\n\n` +
+          `『 ✨ 』 *PAGO REALIZADO*\n\n> ¡Bien ahí!\n\n` +
           `✦ *Abonado:* ${amount} ${ZenConfig.currencies.zencoins.emoji}\n` +
           `✦ *Deuda restante:* ${user.loans.totalDebt} ${ZenConfig.currencies.zencoins.emoji}\n` +
           `✦ *Confianza actualizada:* ${trustScore}%\n` +
@@ -461,18 +461,18 @@ export default new ZenCommand('banco')
       const amount = parseInt(subAction, 10);
       if (isNaN(amount) || amount <= 0) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Indicá un monto positivo 🤔`);
+        return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Indicá un monto positivo`);
       }
 
       if (user.loans?.active) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *PRÉSTAMO ACTIVO*\n\n> Ya tenés un préstamo activo. Pagá tu deuda actual antes de solicitar otro 😏\n> Deuda: ${user.loans.totalDebt} ${ZenConfig.currencies.zencoins.emoji}`);
+        return ctx.reply(`『 ⚠️ 』 *PRÉSTAMO ACTIVO*\n\n> Ya tenés un préstamo activo. Pagá tu deuda actual antes de solicitar otro\n> Deuda: ${user.loans.totalDebt} ${ZenConfig.currencies.zencoins.emoji}`);
       }
 
       const creditLimit = calculateCreditLimit(user);
       if (amount > creditLimit) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *CRÉDITO EXCEDIDO*\n\n> Tu límite es ${creditLimit} ${ZenConfig.currencies.zencoins.emoji} 🙂`);
+        return ctx.reply(`『 ⚠️ 』 *CRÉDITO EXCEDIDO*\n\n> Tu límite es ${creditLimit} ${ZenConfig.currencies.zencoins.emoji}`);
       }
 
       const interest = Math.round(amount * INTEREST_RATE);
@@ -527,7 +527,7 @@ export default new ZenCommand('banco')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 🏦 』 *MODO DEPÓSITO*\n\n` +
-          `> ¡Eso estuvo bueno! 😄\n> Uso: *${ZenConfig.prefix}${ctx.commandName} [monto / all] [kogen]*\n` +
+          `> ¡Eso estuvo bueno!\n> Uso: *${ZenConfig.prefix}${ctx.commandName} [monto / all] [kogen]*\n` +
           `> Costo: 1 ${ZenConfig.currencies.kogen.name} por 30 min de protección.\n\n` +
           `> _Ejemplo: ${ZenConfig.prefix}${ctx.commandName} all 4 (Protege por 120 min)_`
         );
@@ -541,7 +541,7 @@ export default new ZenCommand('banco')
       const kogen = parseInt(kogenRaw, 10);
       if (isNaN(kogen) || kogen <= 0) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *${ZenConfig.currencies.kogen.name.toUpperCase()} INVÁLIDO*\n\n> Indicá una cantidad positiva de ${ZenConfig.currencies.kogen.name} 😵‍💫`);
+        return ctx.reply(`『 ⚠️ 』 *${ZenConfig.currencies.kogen.name.toUpperCase()} INVÁLIDO*\n\n> Indicá una cantidad positiva de ${ZenConfig.currencies.kogen.name}`);
       }
 
       let amount = 0;
@@ -553,19 +553,19 @@ export default new ZenCommand('banco')
 
       if (isNaN(amount) || amount <= 0) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Indicá un monto numérico positivo 🤔`);
+        return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Indicá un monto numérico positivo`);
       }
 
       if (user.zencoins < amount) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji} 🥺`);
+        return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji}`);
       }
 
       if (user.kogen < kogen) {
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *${ZenConfig.currencies.kogen.name.toUpperCase()} INSUFICIENTE*\n\n` +
-          `> Necesitás ${kogen} ${ZenConfig.currencies.kogen.emoji} y tenés ${user.kogen} 🥺`
+          `> Necesitás ${kogen} ${ZenConfig.currencies.kogen.emoji} y tenés ${user.kogen}`
         );
       }
 
@@ -588,7 +588,7 @@ export default new ZenCommand('banco')
       const minutosProtegidos = kogen * 30;
 
       return ctx.reply(
-        `『 ✨ 』 *DEPÓSITO EXITOSO*\n\n> ¡Bien ahí! 😎\n\n` +
+        `『 ✨ 』 *DEPÓSITO EXITOSO*\n\n> ¡Bien ahí!\n\n` +
         `✦ *Monto:* ${amount} ${ZenConfig.currencies.zencoins.emoji}\n` +
         `✦ *Seguro:* ${kogen} ${ZenConfig.currencies.kogen.emoji}\n` +
         `✦ *Protección:* ${minutosProtegidos} minutos\n` +
@@ -599,7 +599,7 @@ export default new ZenCommand('banco')
     if (action === 'retirar') {
       if (!qtyRaw) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *MONTO REQUERIDO*\n\n> Indicá un monto o usa *all* / *todo* 😵‍💫`);
+        return ctx.reply(`『 ⚠️ 』 *MONTO REQUERIDO*\n\n> Indicá un monto o usa *all* / *todo*`);
       }
 
       if (user.loans?.isBlocked || user.loans?.blockedPermanently) {
@@ -616,7 +616,7 @@ export default new ZenCommand('banco')
 
       if (isNaN(amount) || amount <= 0) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Indicá un monto numérico positivo 🤔`);
+        return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Indicá un monto numérico positivo`);
       }
 
       if (user.bankBalance < amount) {
@@ -632,7 +632,7 @@ export default new ZenCommand('banco')
 
       return ctx.reply(
         `『 ✨ 』 *RETIRO EXITOSO*\n\n` +
-        `> Retiraste *${amount}* ${ZenConfig.currencies.zencoins.name} a tu billetera 😄`
+        `> Retiraste *${amount}* ${ZenConfig.currencies.zencoins.name} a tu billetera`
       );
     }
   });

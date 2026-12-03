@@ -15,7 +15,7 @@ export default new ZenCommand('qrcode')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *TEXTO REQUERIDO*\n\n` +
-        `> Indicá el texto o link para generar el código QR 🤔\n` +
+        `> Indicá el texto o link para generar el código QR\n` +
         `> _Ejemplo: ${prefix}qr https://github.com_`
       );
     }

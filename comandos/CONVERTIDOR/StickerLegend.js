@@ -88,7 +88,7 @@ export default new ZenCommand('stickerlegend')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR AL GENERAR*\n\n` +
-        `> No pude hacer el sticker con texto 😵\n` +
+        `> No pude hacer el sticker con texto\n` +
         `> Probá con otra imagen u otro texto 🙏`
       );
     }

@@ -123,7 +123,7 @@ export default new ZenCommand('bandera')
     if (sub === 'stop' || sub === 'cancelar') {
       const session = activeSessions.get(chatId);
       if (!session) {
-        return ctx.reply(`No hay ninguna partida de banderas activa 😕`);
+        return ctx.reply(`No hay ninguna partida de banderas activa`);
       }
       if (session.timer) clearTimeout(session.timer);
       activeSessions.delete(chatId);
@@ -142,7 +142,7 @@ export default new ZenCommand('bandera')
     const pool = allData[diffKey] || [];
 
     if (!pool.length) {
-      return ctx.reply(`No encontré la base de datos de banderas 😵`);
+      return ctx.reply(`No encontré la base de datos de banderas`);
     }
 
     const pickedCountries = pickRandomCountries(pool, 5);
@@ -164,7 +164,7 @@ export default new ZenCommand('bandera')
     await ctx.react('🌍');
 
     if (ctx.isGroup) {
-      await ctx.reply(`💡 *Tip:* Jugá en el *chat privado* del bot, así va más rápido 😉`);
+      await ctx.reply(`💡 *Tip:* Jugá en el *chat privado* del bot, así va más rápido`);
     }
 
     return sendRoundMessage(ctx.sock, session);

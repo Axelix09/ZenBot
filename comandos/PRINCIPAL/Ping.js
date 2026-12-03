@@ -51,7 +51,7 @@ function generatePingDashboard(latency, mem, uptime, totalUsers, totalGroups, to
       { label: 'Plataforma', value: `${sys.platform} ${sys.arch}` },
       { label: 'Desarrollador', value: ZenConfig.ownerName }
     ],
-    caption: `Usá ${ZenConfig.prefix}menu para ver los comandos 😉`
+    caption: `Usá ${ZenConfig.prefix}menu para ver los comandos`
   });
 }
 

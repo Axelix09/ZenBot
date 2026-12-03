@@ -65,7 +65,7 @@ export default new ZenCommand('cosplay')
         ctx.chat,
         {
           image,
-          caption: `『 🎭 』 *COSPLAY*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 😄`,
+          caption: `『 🎭 』 *COSPLAY*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }

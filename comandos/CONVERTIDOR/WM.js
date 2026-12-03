@@ -23,8 +23,8 @@ export default new ZenCommand('wm')
     if (!sticker) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `〖 ⚠️ 〗 *STICKER REQUERIDO*\n\n> Eso no me cierra 😵‍💫\n\n` +
-        `> Respondé a un sticker para editarle el nombre 🧐\n` +
+        `〖 ⚠️ 〗 *STICKER REQUERIDO*\n\n> Eso no me cierra\n\n` +
+        `> Respondé a un sticker para editarle el nombre\n` +
         `> _Ejemplo: ${prefix}wm MiPack | MiAutor_`
       );
     }
@@ -72,7 +72,7 @@ export default new ZenCommand('wm')
       await ctx.react('❌');
       return ctx.reply(
         `〖 ❌ 〗 *ERROR AL EDITAR*\n\n` +
-        `> No pude editar el sticker 😵`
+        `> No pude editar el sticker`
       );
     }
   });

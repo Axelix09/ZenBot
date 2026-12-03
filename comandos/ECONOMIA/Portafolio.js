@@ -32,7 +32,7 @@ export default new ZenCommand('portafolio')
     if (Object.keys(portfolio).length === 0 && speculations.length === 0) {
       return ctx.reply(
         `『 📊 』 *PORTAFOLIO VACÍO*\n\n` +
-        `> Todavía no hiciste ninguna operación 🙂\n` +
+        `> Todavía no hiciste ninguna operación\n` +
         `> Usá *${ZenConfig.prefix}invertir [empresa] [monto]* para comenzar.`
       );
     }
@@ -45,7 +45,7 @@ export default new ZenCommand('portafolio')
     const lines = [
       `『 📊 』 *MI PORTAFOLIO DE INVERSIONES*`,
       ``,
-      `> Así te viene yendo en la bolsa 🧐`,
+      `> Así te viene yendo en la bolsa`,
       ``,
       `✦ *Invertido en total:* ${totalInvested} ${coin}`,
       `✦ *Recibido en total:* ${totalReturned} ${coin}`,

@@ -13,7 +13,7 @@ export default new ZenCommand('del')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *RESPONDE AL MENSAJE*\n\n` +
-        `> Respondé al mensaje que deseas eliminar 🙂`
+        `> Respondé al mensaje que deseas eliminar`
       );
     }
 
@@ -28,6 +28,6 @@ export default new ZenCommand('del')
       });
     } catch {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR AL ELIMINAR*\n\n> No pude eliminar el mensaje 😭`);
+      return ctx.reply(`『 ❌ 』 *ERROR AL ELIMINAR*\n\n> No pude eliminar el mensaje`);
     }
   });

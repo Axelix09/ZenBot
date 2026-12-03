@@ -64,12 +64,12 @@ export default new ZenCommand('plugin')
         case 'info': {
           const pluginName = args[0];
           if (!pluginName) {
-            return ctx.reply(`『 ⚠️ 』 *NOMBRE REQUERIDO*\n\n> Indicá el nombre del plugin 🤔`);
+            return ctx.reply(`『 ⚠️ 』 *NOMBRE REQUERIDO*\n\n> Indicá el nombre del plugin`);
           }
 
           const result = findPlugin(pluginName);
           if (!result) {
-            return ctx.reply(`『 ⚠️ 』 *PLUGIN NO ENCONTRADO*\n\n> No existe un plugin con ese nombre 🤔`);
+            return ctx.reply(`『 ⚠️ 』 *PLUGIN NO ENCONTRADO*\n\n> No existe un plugin con ese nombre`);
           }
 
           const { file, path: foundPath, category } = result;
@@ -97,12 +97,12 @@ export default new ZenCommand('plugin')
         case 'get': {
           const pluginName = args[0];
           if (!pluginName) {
-            return ctx.reply(`『 ⚠️ 』 *NOMBRE REQUERIDO*\n\n> Indicá el nombre del plugin 🤔`);
+            return ctx.reply(`『 ⚠️ 』 *NOMBRE REQUERIDO*\n\n> Indicá el nombre del plugin`);
           }
 
           const result = findPlugin(pluginName);
           if (!result) {
-            return ctx.reply(`『 ⚠️ 』 *PLUGIN NO ENCONTRADO*\n\n> No existe un plugin con ese nombre 🤔`);
+            return ctx.reply(`『 ⚠️ 』 *PLUGIN NO ENCONTRADO*\n\n> No existe un plugin con ese nombre`);
           }
 
           const content = fs.readFileSync(result.path, 'utf8');
@@ -117,12 +117,12 @@ export default new ZenCommand('plugin')
         case 'send': {
           const pluginName = args[0];
           if (!pluginName) {
-            return ctx.reply(`『 ⚠️ 』 *NOMBRE REQUERIDO*\n\n> Indicá el nombre del plugin 🤔`);
+            return ctx.reply(`『 ⚠️ 』 *NOMBRE REQUERIDO*\n\n> Indicá el nombre del plugin`);
           }
 
           const result = findPlugin(pluginName);
           if (!result) {
-            return ctx.reply(`『 ⚠️ 』 *PLUGIN NO ENCONTRADO*\n\n> No existe un plugin con ese nombre 🤔`);
+            return ctx.reply(`『 ⚠️ 』 *PLUGIN NO ENCONTRADO*\n\n> No existe un plugin con ese nombre`);
           }
 
           const content = fs.readFileSync(result.path, 'utf8');
@@ -132,7 +132,7 @@ export default new ZenCommand('plugin')
             document: buffer,
             mimetype: 'application/javascript',
             fileName: result.file,
-            caption: `『 📤 』 *PLUGIN ENVIADO*\n\n> ¡Bien ahí! 😎\n\n✦ *Archivo:* ${result.file}\n✦ *Categoría:* ${result.category}\n✦ *Tamaño:* ${(buffer.length / 1024).toFixed(2)} KB`
+            caption: `『 📤 』 *PLUGIN ENVIADO*\n\n> ¡Bien ahí!\n\n✦ *Archivo:* ${result.file}\n✦ *Categoría:* ${result.category}\n✦ *Tamaño:* ${(buffer.length / 1024).toFixed(2)} KB`
           }, { quoted: ctx.rawMsg });
 
           await ctx.react('✅');
@@ -143,8 +143,8 @@ export default new ZenCommand('plugin')
           const target = args[0];
           if (!target) {
             return ctx.reply(
-              `『 ⚠️ 』 *OBJETIVO REQUERIDO*\n\n> Eso no me cierra 😵‍💫\n\n` +
-              `> ${prefix}plugin reload <nombre|all> 🧐\n` +
+              `『 ⚠️ 』 *OBJETIVO REQUERIDO*\n\n> Eso no me cierra\n\n` +
+              `> ${prefix}plugin reload <nombre|all>\n` +
               `> _Ejemplo: ${prefix}plugin reload menu_\n` +
               `> _Ejemplo: ${prefix}plugin reload all_`
             );
@@ -170,7 +170,7 @@ export default new ZenCommand('plugin')
 
           const result = findPlugin(target);
           if (!result) {
-            return ctx.reply(`『 ⚠️ 』 *PLUGIN NO ENCONTRADO*\n\n> No existe un plugin con ese nombre 🤔`);
+            return ctx.reply(`『 ⚠️ 』 *PLUGIN NO ENCONTRADO*\n\n> No existe un plugin con ese nombre`);
           }
 
           const { file, path: foundPath } = result;
@@ -214,7 +214,7 @@ export default new ZenCommand('plugin')
           } catch (error) {
             await ctx.react('❌');
             return ctx.reply(
-              `『 ❌ 』 *ERROR AL RECARGAR*\n\n> Noo, falló 😵\n\n` +
+              `『 ❌ 』 *ERROR AL RECARGAR*\n\n> Noo, falló\n\n` +
               `✦ *Plugin:* ${file}\n` +
               `✦ *Error:* ${error.message || 'Error desconocido'}`
             );
@@ -227,7 +227,7 @@ export default new ZenCommand('plugin')
           if (!category || !name) {
             return ctx.reply(
               `『 ⚠️ 』 *DATOS REQUERIDOS*\n\n` +
-              `> ${prefix}plugin create <categoria> <nombre> 😵‍💫\n` +
+              `> ${prefix}plugin create <categoria> <nombre>\n` +
               `> _Ejemplo: ${prefix}plugin create ECONOMIA miplugin_`
             );
           }
@@ -239,10 +239,10 @@ export default new ZenCommand('plugin')
 
           const pluginPath = path.join(catPath, `${name}.js`);
           if (fs.existsSync(pluginPath)) {
-            return ctx.reply(`『 ⚠️ 』 *PLUGIN YA EXISTE*\n\n> ${name}.js ya existe en ${category} 😅`);
+            return ctx.reply(`『 ⚠️ 』 *PLUGIN YA EXISTE*\n\n> ${name}.js ya existe en ${category}`);
           }
 
-          const template = `import { ZenCommand } from '../../lib/core/factory.js';\nimport { ZenConfig } from '../../zen.config.js';\n\nexport default new ZenCommand('${name}')\n  .addAlias('${name}2')\n  .setCooldown(3)\n  .setCategory('${category.toUpperCase()}')\n  .requireRegistration()\n  .setUsage('<texto>')\n  .onExecute(async (ctx) => {\n    const [text] = ctx.args;\n    const prefix = ZenConfig.prefix;\n\n    if (!text) {\n      await ctx.react('⚠️');\n      return ctx.reply(\n        \`『 ⚠️ 』 *TEXTO REQUERIDO*\\n\\n\` +\n        \`> Eso no me cierra 😵‍💫\n> Usá: *\${prefix}${name} [texto]*\\n\` +\n        \`> _Ejemplo: \${prefix}${name} Hola_\`\n      );\n    }\n\n    await ctx.react('✅');\n    return ctx.reply(\`『 ✅ 』 *${name.toUpperCase()}*\\n\\n> Tu texto: \${text}\`);\n  });\n`;
+          const template = `import { ZenCommand } from '../../lib/core/factory.js';\nimport { ZenConfig } from '../../zen.config.js';\n\nexport default new ZenCommand('${name}')\n  .addAlias('${name}2')\n  .setCooldown(3)\n  .setCategory('${category.toUpperCase()}')\n  .requireRegistration()\n  .setUsage('<texto>')\n  .onExecute(async (ctx) => {\n    const [text] = ctx.args;\n    const prefix = ZenConfig.prefix;\n\n    if (!text) {\n      await ctx.react('⚠️');\n      return ctx.reply(\n        \`『 ⚠️ 』 *TEXTO REQUERIDO*\\n\\n\` +\n        \`> Eso no me cierra\n> Usá: *\${prefix}${name} [texto]*\\n\` +\n        \`> _Ejemplo: \${prefix}${name} Hola_\`\n      );\n    }\n\n    await ctx.react('✅');\n    return ctx.reply(\`『 ✅ 』 *${name.toUpperCase()}*\\n\\n> Tu texto: \${text}\`);\n  });\n`;
 
           fs.writeFileSync(pluginPath, template, 'utf8');
           await ctx.react('✅');
@@ -258,18 +258,18 @@ export default new ZenCommand('plugin')
         case 'delete': {
           const pluginName = args[0];
           if (!pluginName) {
-            return ctx.reply(`『 ⚠️ 』 *NOMBRE REQUERIDO*\n\n> Indicá el nombre del plugin a eliminar 🤔`);
+            return ctx.reply(`『 ⚠️ 』 *NOMBRE REQUERIDO*\n\n> Indicá el nombre del plugin a eliminar`);
           }
 
           const result = findPlugin(pluginName);
           if (!result) {
-            return ctx.reply(`『 ⚠️ 』 *PLUGIN NO ENCONTRADO*\n\n> No existe un plugin con ese nombre 🤔`);
+            return ctx.reply(`『 ⚠️ 』 *PLUGIN NO ENCONTRADO*\n\n> No existe un plugin con ese nombre`);
           }
 
           fs.unlinkSync(result.path);
           await ctx.react('🗑️');
           return ctx.reply(
-            `『 🗑️ 』 *PLUGIN ELIMINADO*\n\n> ¡Listo! 🤩\n\n` +
+            `『 🗑️ 』 *PLUGIN ELIMINADO*\n\n> ¡Listo!\n\n` +
             `✦ *Nombre:* ${result.file}\n` +
             `✦ *Ubicación:* ${result.category}`
           );
@@ -278,7 +278,7 @@ export default new ZenCommand('plugin')
         default: {
           return ctx.reply(
             `『 ⚠️ 』 *ACCIÓN INVÁLIDA*\n\n` +
-            `> Eso no me cierra 😵‍💫\n> Opciones: list, info, create, delete, get, send, reload, rename, move`
+            `> Eso no me cierra\n> Opciones: list, info, create, delete, get, send, reload, rename, move`
           );
         }
       }

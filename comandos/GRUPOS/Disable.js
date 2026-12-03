@@ -64,7 +64,7 @@ export default new ZenCommand('disable')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *COMANDO PROTEGIDO*\n\n` +
-        `> No podés deshabilitar comandos del núcleo del bot 😌`
+        `> No podés deshabilitar comandos del núcleo del bot`
       );
     }
 
@@ -95,6 +95,6 @@ export default new ZenCommand('disable')
     await ctx.react('✅');
     return ctx.reply(
       `『 ✅ 』 *${target.toUpperCase()} ${isEnable ? 'HABILITADO' : 'DESHABILITADO'}*\n\n` +
-      `> El elemento fue ${isEnable ? 'habilitado' : 'deshabilitado'} para este grupo 🙂`
+      `> El elemento fue ${isEnable ? 'habilitado' : 'deshabilitado'} para este grupo`
     );
   });

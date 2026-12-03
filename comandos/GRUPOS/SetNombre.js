@@ -14,7 +14,7 @@ export default new ZenCommand('nombre')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *NOMBRE REQUERIDO*\n\n> Uy, algo no cuadra 🤨\n\n` +
-        `> Indicá el nuevo nombre del grupo 🧐`
+        `> Indicá el nuevo nombre del grupo`
       );
     }
 
@@ -22,6 +22,6 @@ export default new ZenCommand('nombre')
     await ctx.react('✅');
     return ctx.reply(
       `『 ✅ 』 *NOMBRE ACTUALIZADO*\n\n` +
-      `> El nombre del grupo fue cambiado a: ${text} 🙂`
+      `> El nombre del grupo fue cambiado a: ${text}`
     );
   });

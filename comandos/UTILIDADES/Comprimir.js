@@ -29,7 +29,7 @@ export default new ZenCommand('comprimir')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *IMAGEN REQUERIDA*\n\n` +
-        `> Respondé a una imagen o envía un link directo 🤔`
+        `> Respondé a una imagen o envía un link directo`
       );
     }
 
@@ -45,13 +45,13 @@ export default new ZenCommand('comprimir')
       await ctx.react('✅');
       return ctx.sock.sendMessage(ctx.chat, {
         image: compressed,
-        caption: `『 🎯 』 *IMAGEN COMPRIMIDA*\n\n> La imagen fue comprimida exitosamente 😄`
+        caption: `『 🎯 』 *IMAGEN COMPRIMIDA*\n\n> La imagen fue comprimida exitosamente`
       }, { quoted: ctx.rawMsg });
     } catch {
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR AL COMPRIMIR*\n\n` +
-        `> No pude completar la compresión 😭`
+        `> No pude completar la compresión`
       );
     }
   });

@@ -11,7 +11,7 @@ export const cmdMatchLike = new ZenCommand('matchlike')
     const user = await ctx.getUser();
     if (!user.zenmatch?.active) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 Primero debés crear tu perfil con *${ZenConfig.prefix}matchcrear* 😉`);
+      return ctx.reply(`『 ⚠️ 』 Primero debés crear tu perfil con *${ZenConfig.prefix}matchcrear*`);
     }
 
     const [targetRef] = ctx.args;
@@ -53,15 +53,15 @@ export const cmdMatchLike = new ZenCommand('matchlike')
 
       await ctx.react('🔥');
       await ctx.reply(
-        `『 🔥 』 *¡ES UN MATCH!* 🎉\n\n` +
-        `> ¡Tú y *${tzm.name}* se han gustado mutuamente! 😄\n\n` +
+        `『 🔥 』 *¡ES UN MATCH!*\n\n` +
+        `> ¡Tú y *${tzm.name}* se han gustado mutuamente!\n\n` +
         (targetNumber ? `📲 *Inicia la conversación directamente en WhatsApp:*\nhttps://wa.me/${targetNumber}` : `> Abrí el chat desde el perfil de WhatsApp.`)
       );
 
       await ctx.sock.sendMessage(targetId, {
         text:
-          `『 🔥 』 *¡NUEVO MATCH EN ZENMATCH!* 🎉\n\n` +
-          `> ¡A *${zm.name}* también le gustas! 😌\n\n` +
+          `『 🔥 』 *¡NUEVO MATCH EN ZENMATCH!*\n\n` +
+          `> ¡A *${zm.name}* también le gustas!\n\n` +
           (myNumber ? `📲 *Empiecen a chatear aquí:*\nhttps://wa.me/${myNumber}` : `📲 Abre el chat desde el perfil de WhatsApp.`)
       });
 
@@ -83,7 +83,7 @@ export const cmdMatchLike = new ZenCommand('matchlike')
       await ctx.sock.sendMessage(targetId, {
         text:
           `『 ❤️ 』 *¡NUEVO ME GUSTA EN ZENMATCH!*\n\n` +
-          `> Alguien reaccionó a tu perfil 😉\n` +
+          `> Alguien reaccionó a tu perfil\n` +
           `> Usá *${ZenConfig.prefix}match solicitudes* para revisar.`
       });
     } catch (_) {}
@@ -124,14 +124,14 @@ export const cmdMatchSolicitudes = new ZenCommand('matchsolicitudes')
 
     if (!zm.active) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 Primero debés crear tu perfil con *${ZenConfig.prefix}matchcrear* 😉`);
+      return ctx.reply(`『 ⚠️ 』 Primero debés crear tu perfil con *${ZenConfig.prefix}matchcrear*`);
     }
 
     const requests = zm.chatRequests || [];
 
     if (requests.length === 0) {
       await ctx.react('📩');
-      return ctx.reply(`『 📩 』 *SIN SOLICITUDES*\n\n> No tenés solicitudes de chat pendientes por ahora 😕`);
+      return ctx.reply(`『 📩 』 *SIN SOLICITUDES*\n\n> No tenés solicitudes de chat pendientes por ahora`);
     }
 
     const prefix = ZenConfig.prefix;
@@ -160,17 +160,17 @@ export const cmdMatchAceptar = new ZenCommand('matchaceptar')
     const user = await ctx.getUser();
     if (!user.zenmatch?.active) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 Primero debés crear tu perfil con *${ZenConfig.prefix}matchcrear* 😉`);
+      return ctx.reply(`『 ⚠️ 』 Primero debés crear tu perfil con *${ZenConfig.prefix}matchcrear*`);
     }
 
     const [targetRef] = ctx.args;
-    if (!targetRef) return ctx.reply(`『 ⚠️ 』 Decime el ID del perfil que querés aceptar 🤔`);
+    if (!targetRef) return ctx.reply(`『 ⚠️ 』 Decime el ID del perfil que querés aceptar`);
 
     const targetJid = await resolveTargetJid(ctx, targetRef);
     const targetUser = await findRegisteredUser(ctx, targetJid);
 
     if (!targetUser || !targetUser.zenmatch?.active) {
-      return ctx.reply(`『 ⚠️ 』 Ese perfil no existe o ya no está disponible 😕`);
+      return ctx.reply(`『 ⚠️ 』 Ese perfil no existe o ya no está disponible`);
     }
 
     const zm = user.zenmatch;
@@ -192,14 +192,14 @@ export const cmdMatchAceptar = new ZenCommand('matchaceptar')
     await ctx.react('🔥');
     await ctx.reply(
       `『 🔥 』 *¡SOLICITUD ACEPTADA!*\n\n` +
-      `> Conectaste con *${tzm.name}* 🙂\n\n` +
+      `> Conectaste con *${tzm.name}*\n\n` +
       `📲 *Chatea en privado:*\n${targetId.endsWith('@s.whatsapp.net') ? `https://wa.me/${targetId.split('@')[0]}` : 'Abre el chat desde el perfil de WhatsApp.'}`
     );
 
     await ctx.sock.sendMessage(targetId, {
       text:
         `『 🔥 』 *¡SOLICITUD ACEPTADA EN ZENMATCH!*\n\n` +
-        `> *${zm.name}* aceptó tu solicitud de chat 😄\n\n` +
+        `> *${zm.name}* aceptó tu solicitud de chat\n\n` +
         `📲 *Haz clic para chatear:*\n${ctx.resolveTargetJid(user.id)?.endsWith('@s.whatsapp.net') ? `https://wa.me/${ctx.resolveTargetJid(user.id).split('@')[0]}` : 'Abre el chat desde el perfil de WhatsApp.'}`
     });
   });

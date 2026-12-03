@@ -39,7 +39,7 @@ export default new ZenCommand('vender')
       targets = sortedCollection(market.collection);
       if (targets.length === 0) {
         await ctx.react('📦');
-        return ctx.reply(`『 📦 』 *COLECCIÓN VACÍA*\n\n> No tenés nada para vender 😅\n> Conseguí objetos con *${ZenConfig.prefix}regatear*`);
+        return ctx.reply(`『 📦 』 *COLECCIÓN VACÍA*\n\n> No tenés nada para vender\n> Conseguí objetos con *${ZenConfig.prefix}regatear*`);
       }
     } else {
       const found = resolveItem(market.collection, arg);
@@ -92,13 +92,13 @@ export default new ZenCommand('vender')
     if (sales.length === 1) {
       const { item, price, profit } = sales[0];
       return ctx.reply(
-        `『 💰 』 *VENTA REALIZADA*\n\n> ${profit > 0 ? '¡Eso estuvo bueno! 😄' : 'Se vendió, aunque no fue el mejor negocio 😅'}\n\n` +
+        `『 💰 』 *VENTA REALIZADA*\n\n> ${profit > 0 ? '¡Eso estuvo bueno!' : 'Se vendió, aunque no fue el mejor negocio'}\n\n` +
         `✦ *Objeto:* ${item.name}\n✦ *Demanda:* ${demandEmoji(demand[item.type] || 1)} x${(demand[item.type] || 1).toFixed(2)}\n✦ *Pagaste:* ${item.paid} ${coin}\n✦ *Vendiste por:* ${price} ${coin}\n✦ *Ganancia:* ${profit >= 0 ? '📈' : '📉'} ${profit > 0 ? '+' : ''}${profit} ${coin}${bonusLine}`
       );
     }
 
     return ctx.reply(
-      `『 💰 』 *VENTA MASIVA*\n\n> ${net >= 0 ? '¡Liquidaste todo con ganancia! 🥳' : 'Liquidaste todo, aunque con pérdida 😬'}\n\n` +
+      `『 💰 』 *VENTA MASIVA*\n\n> ${net >= 0 ? '¡Liquidaste todo con ganancia!' : 'Liquidaste todo, aunque con pérdida'}\n\n` +
       `✦ *Objetos vendidos:* ${sales.length}\n✦ *Pagaste en total:* ${totalPaid} ${coin}\n✦ *Recibiste:* ${totalReceived} ${coin}\n✦ *Resultado:* ${emoji} ${net > 0 ? '+' : ''}${net} ${coin}${bonusLine}`
     );
   });

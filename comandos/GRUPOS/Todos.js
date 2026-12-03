@@ -26,12 +26,12 @@ export default new ZenCommand('tagall')
     try {
       meta = await ctx.sock.groupMetadata(ctx.chat);
     } catch {
-      return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude obtener la información del grupo 😤`);
+      return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude obtener la información del grupo`);
     }
 
     const participants = meta?.participants || [];
     if (!participants.length) {
-      return ctx.reply(`『 ⚠️ 』 No encontré miembros en el grupo 😕`);
+      return ctx.reply(`『 ⚠️ 』 No encontré miembros en el grupo`);
     }
 
     const botJid = ctx.sock.user.id.split('@')[0].split(':')[0] + '@s.whatsapp.net';

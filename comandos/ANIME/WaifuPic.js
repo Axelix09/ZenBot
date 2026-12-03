@@ -65,7 +65,7 @@ export default new ZenCommand('waifupic')
         ctx.chat,
         {
           image,
-          caption: `『 💖 』 *WAIFU*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 😉`,
+          caption: `『 💖 』 *WAIFU*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }

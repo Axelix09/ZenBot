@@ -65,7 +65,7 @@ export default new ZenCommand('husbu')
         ctx.chat,
         {
           image,
-          caption: `『 💙 』 *HUSBU*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen 😌`,
+          caption: `『 💙 』 *HUSBU*\n\n> @${ctx.sender.split('@')[0]} acá tenés tu imagen`,
           mentions: [ctx.sender]
         },
         { quoted: ctx.rawMsg }

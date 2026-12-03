@@ -41,7 +41,7 @@ export default new ZenCommand('mega')
 
     if (!url.includes('mega.nz')) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Creo que te faltó algo 🤔\n\n> Asegurate de que sea un enlace de Mega 🧐`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Creo que te faltó algo\n\n> Asegurate de que sea un enlace de Mega`);
     }
 
     if (user.kogen < 1) {
@@ -60,7 +60,7 @@ export default new ZenCommand('mega')
       const mimeType = mime.lookup(file.name.split('.').pop()) || 'application/octet-stream';
       const sizeMB = Math.round(file.size / (1024 * 1024));
       if (sizeMB > MAX_MB) {
-        return ctx.reply(`『 ⚠️ 』 *ARCHIVO DEMASIADO GRANDE*\n\n> Supera el límite de ${MAX_MB} MB (*${sizeMB} MB*) 🙂`);
+        return ctx.reply(`『 ⚠️ 』 *ARCHIVO DEMASIADO GRANDE*\n\n> Supera el límite de ${MAX_MB} MB (*${sizeMB} MB*)`);
       }
 
       tmpPath = join(process.cwd(), 'tmp', `${randomUUID()}.tmp`);
@@ -80,7 +80,7 @@ export default new ZenCommand('mega')
 
     } catch (error) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${error.message} 😭`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${error.message}`);
     } finally {
       if (tmpPath) {
         await rm(tmpPath, { force: true }).catch(() => {});

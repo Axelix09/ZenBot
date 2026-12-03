@@ -43,7 +43,7 @@ export default new ZenCommand('suerte')
     if (now - lastUsed < COOLDOWN_MS) {
       const remaining = Math.ceil((COOLDOWN_MS - (now - lastUsed)) / 1000);
       await ctx.react('⏳');
-      return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${remaining}s* para jugar de nuevo 🥱`);
+      return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${remaining}s* para jugar de nuevo`);
     }
 
     if (!betRaw) {
@@ -58,12 +58,12 @@ export default new ZenCommand('suerte')
     const bet = parseInt(betRaw, 10);
     if (isNaN(bet) || bet < MIN_BET || bet > MAX_BET) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *APUESTA INVÁLIDA*\n\n> Tiene que ser entre *${MIN_BET}* y *${MAX_BET}* ${ZenConfig.currencies.zencoins.emoji} 😵‍💫`);
+      return ctx.reply(`『 ⚠️ 』 *APUESTA INVÁLIDA*\n\n> Tiene que ser entre *${MIN_BET}* y *${MAX_BET}* ${ZenConfig.currencies.zencoins.emoji}`);
     }
 
     if (user.zencoins < bet) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji} 😔`);
+      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji}`);
     }
 
     const diceRoll = Math.floor(Math.random() * 6) + 1;
@@ -114,7 +114,7 @@ export default new ZenCommand('suerte')
       ];
 
       return ctx.reply(
-        `『 🎉 』 *VICTORIA*\n\n> ¡Listo! 🤩\n\n` +
+        `『 🎉 』 *VICTORIA*\n\n> ¡Listo!\n\n` +
         `✦ *Juego:* ${gameType}\n✦ *Resultado:* ${resultText}\n✦ *Apuesta:* ${bet} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Multiplicador:* x${multiplier}\n✦ *Ganancia:* +${winAmount} ${ZenConfig.currencies.zencoins.emoji}\n\n` +
         `📖 _${pickRandom(reactions)}_`
       );

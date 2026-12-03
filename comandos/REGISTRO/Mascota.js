@@ -50,15 +50,15 @@ export default new ZenCommand('mascota')
     const streak = user.streak || 0;
 
     if (action === 'activar' || action === 'activar-rachas') {
-      if (pet.activated) return ctx.reply(`『 🐺 』 *MASCOTA YA ACTIVADA*\n\n> Tu *${PET_NAME}* ya está vinculada a tu racha 😄`);
+      if (pet.activated) return ctx.reply(`『 🐺 』 *MASCOTA YA ACTIVADA*\n\n> Tu *${PET_NAME}* ya está vinculada a tu racha`);
       if (streak < STREAK_ACTIVATION_DAYS) {
-        return ctx.reply(`『 🔒 』 *RACHA INSUFICIENTE*\n\n> Mantené ${STREAK_ACTIVATION_DAYS} días seguidos para activar a tu mascota 😬\n> Progreso: ${streak}/${STREAK_ACTIVATION_DAYS}`);
+        return ctx.reply(`『 🔒 』 *RACHA INSUFICIENTE*\n\n> Mantené ${STREAK_ACTIVATION_DAYS} días seguidos para activar a tu mascota\n> Progreso: ${streak}/${STREAK_ACTIVATION_DAYS}`);
       }
       pet.activated = true;
       pet.stage = 'egg';
       await user.save();
       await ctx.react('🥚');
-      return sendPet(ctx, `『 🐺 』 *MASCOTA ACTIVADA*\n\n> Vinculaste un huevo de *${PET_NAME}* a tu racha 🥳\n> Sigue hasta el día ${HATCH_DAYS} y usa *${ctx.commandName} eclosionar* para despertarlo.\n> Racha actual: ${streak} días`, streak, {
+      return sendPet(ctx, `『 🐺 』 *MASCOTA ACTIVADA*\n\n> Vinculaste un huevo de *${PET_NAME}* a tu racha\n> Sigue hasta el día ${HATCH_DAYS} y usa *${ctx.commandName} eclosionar* para despertarlo.\n> Racha actual: ${streak} días`, streak, {
         title: 'Mascota activada',
         subtitle: `Huevo de ${PET_NAME} vinculado a tu racha`,
         stats: [{ label: 'Estado', value: 'Huevo', note: 'activado' }, { label: 'Eclosión', value: `Día ${HATCH_DAYS}`, note: 'de racha' }],
@@ -67,15 +67,15 @@ export default new ZenCommand('mascota')
     }
 
     if (action === 'eclosionar' || action === 'eclosiona' || action === 'hatch') {
-      if (!pet.activated) return ctx.reply(`『 🔒 』 *MASCOTA NO ACTIVADA*\n\n> Usá *${ctx.commandName} activar* cuando tu racha llegue a ${STREAK_ACTIVATION_DAYS} días 😉`);
-      if (pet.hatched) return ctx.reply(`『 🐺 』 *MASCOTA YA ECLOSIONADA*\n\n> Tu mascota ya salió del huevo 😄\n> Etapa actual: *${getStreakPetStage(streak)}*.`);
-      if (streak < HATCH_DAYS) return ctx.reply(`『 🥚 』 *AÚN NO PUEDE ECLOSIONAR*\n\n> Necesitás ${HATCH_DAYS} días de racha. Progreso: ${streak}/${HATCH_DAYS} 😌`);
+      if (!pet.activated) return ctx.reply(`『 🔒 』 *MASCOTA NO ACTIVADA*\n\n> Usá *${ctx.commandName} activar* cuando tu racha llegue a ${STREAK_ACTIVATION_DAYS} días`);
+      if (pet.hatched) return ctx.reply(`『 🐺 』 *MASCOTA YA ECLOSIONADA*\n\n> Tu mascota ya salió del huevo\n> Etapa actual: *${getStreakPetStage(streak)}*.`);
+      if (streak < HATCH_DAYS) return ctx.reply(`『 🥚 』 *AÚN NO PUEDE ECLOSIONAR*\n\n> Necesitás ${HATCH_DAYS} días de racha. Progreso: ${streak}/${HATCH_DAYS}`);
       pet.hatched = true;
       pet.stage = 'baby';
       pet.hatchedAt = Date.now();
       await user.save();
       await ctx.react('🐺');
-      return sendPet(ctx, `『 🐺 』 *¡ECLOSIÓN COMPLETADA!*\n\n> Nació tu *${PET_NAME}* 🤩\n> Etapa: *Lobo niño*\n> Las siguientes evoluciones se desbloquean al mantener tu racha.`, streak, {
+      return sendPet(ctx, `『 🐺 』 *¡ECLOSIÓN COMPLETADA!*\n\n> Nació tu *${PET_NAME}*\n> Etapa: *Lobo niño*\n> Las siguientes evoluciones se desbloquean al mantener tu racha.`, streak, {
         title: '¡Eclosión completada!',
         subtitle: `Nació tu ${PET_NAME}`,
         stats: [{ label: 'Etapa', value: 'Lobo niño', note: 'recién nacido' }, { label: 'Próxima', value: '14 días', note: 'de racha' }],
@@ -84,7 +84,7 @@ export default new ZenCommand('mascota')
     }
 
     if (!pet.activated) {
-      return sendPet(ctx, `『 🥚 』 *MASCOTA DE RACHA*\n\n> Estado: *Inactiva*\n> Mantené ${STREAK_ACTIVATION_DAYS} días y usa *${ctx.commandName} activar* 😌\n> Racha actual: ${streak} días`, streak, {
+      return sendPet(ctx, `『 🥚 』 *MASCOTA DE RACHA*\n\n> Estado: *Inactiva*\n> Mantené ${STREAK_ACTIVATION_DAYS} días y usa *${ctx.commandName} activar*\n> Racha actual: ${streak} días`, streak, {
         title: 'Mascota de racha',
         subtitle: 'Todavía no tienes una mascota activa',
         stats: [{ label: 'Estado', value: 'Inactiva', note: 'sin huevo' }, { label: 'Requisito', value: `${STREAK_ACTIVATION_DAYS} días`, note: 'de racha' }],
@@ -93,7 +93,7 @@ export default new ZenCommand('mascota')
     }
 
     const state = pet.hatched ? getStreakPetStage(streak) : 'Huevo activado · espera la eclosión';
-    return sendPet(ctx, `『 🐺 』 *${PET_NAME.toUpperCase()}*\n\n> Estado: *${state}*\n> Racha: ${streak} días\n> ${pet.hatched ? 'Tu lobo evoluciona al conservar tu racha.' : `Usa *${ctx.commandName} eclosionar* desde el día ${HATCH_DAYS}.`} 😄`, streak, {
+    return sendPet(ctx, `『 🐺 』 *${PET_NAME.toUpperCase()}*\n\n> Estado: *${state}*\n> Racha: ${streak} días\n> ${pet.hatched ? 'Tu lobo evoluciona al conservar tu racha.' : `Usa *${ctx.commandName} eclosionar* desde el día ${HATCH_DAYS}.`}`, streak, {
       title: PET_NAME,
       subtitle: state,
       stats: [{ label: 'Estado', value: pet.hatched ? 'Eclosionada' : 'Huevo', note: 'activa' }],

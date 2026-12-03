@@ -16,7 +16,7 @@ export default new ZenCommand('github')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *USUARIO REQUERIDO*\n\n` +
-        `> Indicá el nombre de usuario de GitHub 🤔\n` +
+        `> Indicá el nombre de usuario de GitHub\n` +
         `> _Ejemplo: ${prefix}github octocat_`
       );
     }
@@ -48,7 +48,7 @@ export default new ZenCommand('github')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *USUARIO NO ENCONTRADO*\n\n` +
-        `> No pude encontrar el usuario *${username}* en GitHub 😕`
+        `> No pude encontrar el usuario *${username}* en GitHub`
       );
     }
   });

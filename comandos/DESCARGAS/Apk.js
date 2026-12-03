@@ -63,7 +63,7 @@ export default new ZenCommand('apk2')
 
     try {
       const results = await apkSearch(query, 1).catch(() => []);
-      if (!results?.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré ninguna APK con ese nombre 🥺`);
+      if (!results?.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré ninguna APK con ese nombre`);
 
       const app = results[0];
       const [info, iconRes] = await Promise.allSettled([

@@ -39,7 +39,7 @@ export default new ZenCommand('sticker')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *MEDIA REQUERIDA*\n\n` +
-        `> Enviá una imagen o video con el comando, o responde a uno 🤔\n` +
+        `> Enviá una imagen o video con el comando, o responde a uno\n` +
         `> *Ejemplo:* responde a una foto con *${ctx.commandName}*`
       );
     }
@@ -50,7 +50,7 @@ export default new ZenCommand('sticker')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *FORMATO NO SOPORTADO*\n\n` +
-        `> Solo se soportan imágenes y videos 😵‍💫`
+        `> Solo se soportan imágenes y videos`
       );
     }
 
@@ -63,7 +63,7 @@ export default new ZenCommand('sticker')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *YA ES UN STICKER*\n\n` +
-        `> Ese archivo ya es un sticker. Respondé a una imagen o video 😅`
+        `> Ese archivo ya es un sticker. Respondé a una imagen o video`
       );
     }
 
@@ -89,7 +89,7 @@ export default new ZenCommand('sticker')
           await ctx.react('⚠️');
           return ctx.reply(
             `『 ⚠️ 』 *VIDEO MUY LARGO*\n\n` +
-            `> El video no puede superar los ${MAX_STICKER_DURATION_SECONDS} segundos 😄`
+            `> El video no puede superar los ${MAX_STICKER_DURATION_SECONDS} segundos`
           );
         }
         await sendVideoAsSticker(ctx.sock, ctx.chat, buffer, ctx.rawMsg, { userName, contextInfo });
@@ -103,7 +103,7 @@ export default new ZenCommand('sticker')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR AL CREAR STICKER*\n\n` +
-        `> No pude crear el sticker 😭\n` +
+        `> No pude crear el sticker\n` +
         `> Verificá que el archivo sea una imagen o video válido.`
       );
     }

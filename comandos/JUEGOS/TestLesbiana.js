@@ -7,7 +7,7 @@ const diagnosticos = [
   { min: 0, max: 5, text: '🛡️ *100% Heterosexual.* Reina de los varones. No hay rastros de tijeras en tu ADN. Estás a salvo. 👨' },
   { min: 6, max: 15, text: '💅 *Heterosexual Premium.* Admirás la belleza femenina, pero a la hora de la verdad, buscás un hombre. ✨' },
   { min: 16, max: 30, text: '👀 *Bi-curiosa en negación.* A veces te cruzás con una chica de pelo corto y te olvidás de cómo respirar. 🍷' },
-  { min: 31, max: 50, text: '⚖️ *Bisexual en crisis.* Te gustan los chicos pero las mujeres te intimidan y te dejan sin palabras. 🔥' },
+  { min: 31, max: 50, text: '⚖️ *Bisexual en crisis.* Te gustan los chicos pero las mujeres te intimidan y te dejan sin palabras.' },
   { min: 51, max: 70, text: '🚪 *Clóset de cristal.* Todos tus amigos ya lo saben. Escuchás a Girl in Red y vestís oversize. Salí de ahí. ✂️' },
   { min: 71, max: 90, text: '🏳️‍🌈 *Oficialmente del bando.* Sos torta, leñadora, dueña de 3 gatos y tu ex es tu mejor amiga. 🐾' },
   { min: 91, max: 98, text: '🚚 *Leyenda Sáfica Inalcanzable.* Tenés un mosquetón en las llaves y te mudás a las dos semanas con tu novia. 💍' },
@@ -86,7 +86,7 @@ export default new ZenCommand('testlesbiana')
 
     if (partidas.has(sender)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *TEST EN CURSO*\n\n> Ya tenés un test activo. Respondé o escribí *cancelar* 😄`);
+      return ctx.reply(`『 ⚠️ 』 *TEST EN CURSO*\n\n> Ya tenés un test activo. Respondé o escribí *cancelar*`);
     }
 
     const preguntasAleatorias = getRandomQuestions(22);
@@ -107,7 +107,7 @@ export default new ZenCommand('testlesbiana')
       `『 👩‍❤️‍💋‍👩 』 *TEST DE ORIENTACIÓN LESBIANA*\n\n` +
       `> Serán *${preguntasAleatorias.length} preguntas aleatorias* para determinar tu nivel de ✂️.\n` +
       `> Cada vez que hagas el test, las preguntas cambiarán.\n\n` +
-      `✦ *[ 1 ]* Sí, iniciar el test 🔥\n` +
+      `✦ *[ 1 ]* Sí, iniciar el test\n` +
       `✦ *[ 2 ]* No (Cancelar) 🏃‍♀️\n\n` +
       `> _Respondé con 1 o 2 sin prefijo._`
     );

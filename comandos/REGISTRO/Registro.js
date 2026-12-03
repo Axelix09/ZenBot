@@ -172,7 +172,7 @@ export default new ZenCommand('registro')
       if (user.registered) {
         return ctx.reply(
           `『 ✨ 』 *CUENTA YA ACTIVA*\n\n` +
-          `> Ya estás registrado/a como *${user.name}* 😅\n` +
+          `> Ya estás registrado/a como *${user.name}*\n` +
           `> Tu ID público es: *${user.userId}*\n` +
           `> Usá *${ZenConfig.prefix}perfil* para ver tus estadísticas.`
         );
@@ -190,7 +190,7 @@ export default new ZenCommand('registro')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *¿ELIMINAR CUENTA DE ${user.name.toUpperCase()}?*\n\n` +
-        `> *Se perderán todos los datos irreversiblemente:* 🙂\n` +
+        `> *Se perderán todos los datos irreversiblemente:*\n` +
         `  • Nivel actual: ${user.level}\n` +
         `  • Rango: ${user.role}\n` +
         `  • Monedas: ${ZenConfig.currencies.zencoins.emoji} ${user.zencoins} | ${ZenConfig.currencies.kogen.emoji} ${user.kogen}\n` +
@@ -220,14 +220,14 @@ export default new ZenCommand('registro')
 
       await user.save();
       await ctx.react('✨');
-      return ctx.reply(`『 ✨ 』 *CUENTA ELIMINADA*\n\n> Tu perfil fue reseteado desde cero 😉`);
+      return ctx.reply(`『 ✨ 』 *CUENTA ELIMINADA*\n\n> Tu perfil fue reseteado desde cero`);
     }
 
     if (user.registered) {
       await ctx.react('👤');
       return ctx.reply(
         `『 ✨ 』 *CUENTA YA ACTIVA*\n\n` +
-        `> Ya te encuentras registrado/a como *${user.name}* 😅\n` +
+        `> Ya te encuentras registrado/a como *${user.name}*\n` +
         `> Tu ID público es: *${user.userId}*`
       );
     }
@@ -243,7 +243,7 @@ export default new ZenCommand('registro')
 
     if (!name || name.length < 2 || name.length > 30) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *NOMBRE INVÁLIDO*\n\n> Debe contener entre 2 y 30 letras 🤔`);
+      return ctx.reply(`『 ⚠️ 』 *NOMBRE INVÁLIDO*\n\n> Debe contener entre 2 y 30 letras`);
     }
 
     if (containsInsult(name)) {
@@ -255,18 +255,18 @@ export default new ZenCommand('registro')
 
     if (nameExists) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *NOMBRE EN USO*\n\n> Ya existe un usuario registrado con ese nombre 🙂`);
+      return ctx.reply(`『 ⚠️ 』 *NOMBRE EN USO*\n\n> Ya existe un usuario registrado con ese nombre`);
     }
 
     if (!Number.isInteger(age) || age < 8 || age > 99) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *EDAD INVÁLIDA*\n\n> Ingresá una edad válida entre 8 y 99 😵‍💫`);
+      return ctx.reply(`『 ⚠️ 』 *EDAD INVÁLIDA*\n\n> Ingresá una edad válida entre 8 y 99`);
     }
 
     const genderKey = parsed.gender;
     if (!GENEROS[genderKey]) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *GÉNERO INVÁLIDO*\n\n> Revisá cómo lo escribiste 🧐\n\n> Revisá cómo lo escribiste 🧐\n> Usá: *H* (Hombre), *M* (Mujer) u *O* (Otro).`);
+      return ctx.reply(`『 ⚠️ 』 *GÉNERO INVÁLIDO*\n\n> Revisá cómo lo escribiste\n\n> Revisá cómo lo escribiste\n> Usá: *H* (Hombre), *M* (Mujer) u *O* (Otro).`);
     }
 
     const isPrimera = !user.hadRegistered;

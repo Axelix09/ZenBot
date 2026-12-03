@@ -51,7 +51,7 @@ export default new ZenCommand('apostar')
     if (now - lastUsed < COOLDOWN_MS) {
       const remaining = Math.ceil((COOLDOWN_MS - (now - lastUsed)) / 1000);
       await ctx.react('⏳');
-      return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${remaining}s* para realizar otra apuesta 🙃`);
+      return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${remaining}s* para realizar otra apuesta`);
     }
     if (!betRaw) {
       await ctx.react('🎲');
@@ -61,18 +61,18 @@ export default new ZenCommand('apostar')
     const bet = parseInt(betRaw, 10);
     if (isNaN(bet) || bet < MIN_BET || bet > MAX_BET) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Uy, algo no cuadra 🤨\n\n> La apuesta debe estar entre *${MIN_BET}* y *${MAX_BET}* ${zc.emoji} 🧐`);
+      return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Uy, algo no cuadra 🤨\n\n> La apuesta debe estar entre *${MIN_BET}* y *${MAX_BET}* ${zc.emoji}`);
     }
     if (user.zencoins < bet) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${zc.emoji} 😅`);
+      return ctx.reply(`『 ⚠️ 』 *SALDO INSUFICIENTE*\n\n> Solo tenés ${user.zencoins} ${zc.emoji}`);
     }
     const event = pickRandom(EVENTS);
     const chosenParticipant = event.participants.find(p => p.toLowerCase().includes(participantName.toLowerCase()));
     if (!chosenParticipant) {
       await ctx.react('⚠️');
       const available = event.participants.map(p => `"${p}"`).join(', ');
-      return ctx.reply(`『 ⚠️ 』 *PARTICIPANTE NO ENCONTRADO*\n\n> Hmm, eso no aparece 🤔\n> En *${event.name}* compiten:\n${available}`);
+      return ctx.reply(`『 ⚠️ 』 *PARTICIPANTE NO ENCONTRADO*\n\n> Hmm, eso no aparece\n> En *${event.name}* compiten:\n${available}`);
     }
     const chosenIndex = event.participants.indexOf(chosenParticipant);
     const odds = event.odds[chosenIndex];
@@ -85,11 +85,11 @@ export default new ZenCommand('apostar')
       user.zencoins += winAmount;
       await user.save();
       await ctx.react('🎉');
-      return ctx.reply(`『 🎉 』 *APUESTA GANADA*\n\n> ¡Bien ahí! 😎\n> *Evento:* ${event.name}\n> *Elección:* ${chosenParticipant} (x${odds})\n\n✦ *Ganancia:* +${winAmount} ${zc.emoji}\n✦ *Inversión:* ${bet} ${zc.emoji}\n\n📖 _${chosenParticipant} arrasó con la competencia._`);
+      return ctx.reply(`『 🎉 』 *APUESTA GANADA*\n\n> ¡Bien ahí!\n> *Evento:* ${event.name}\n> *Elección:* ${chosenParticipant} (x${odds})\n\n✦ *Ganancia:* +${winAmount} ${zc.emoji}\n✦ *Inversión:* ${bet} ${zc.emoji}\n\n📖 _${chosenParticipant} arrasó con la competencia._`);
     } else {
       user.zencoins -= bet;
       await user.save();
       await ctx.react('💀');
-      return ctx.reply(`『 💀 』 *APUESTA PERDIDA*\n\n> Uy, salió mal 😭\n> *Evento:* ${event.name}\n> *Elección:* ${chosenParticipant} (x${odds})\n> *Ganador:* ${winner}\n\n✦ *Pérdida:* -${bet} ${zc.emoji}\n\n📖 _La suerte no estuvo de tu lado hoy._`);
+      return ctx.reply(`『 💀 』 *APUESTA PERDIDA*\n\n> Uy, salió mal\n> *Evento:* ${event.name}\n> *Elección:* ${chosenParticipant} (x${odds})\n> *Ganador:* ${winner}\n\n✦ *Pérdida:* -${bet} ${zc.emoji}\n\n📖 _La suerte no estuvo de tu lado hoy._`);
     }
   });

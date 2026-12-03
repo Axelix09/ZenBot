@@ -83,7 +83,7 @@ export default new ZenCommand('ver')
       await ctx.react('⚠️');
       return ctx.reply(
         `〖 👁️ 〗 *SIN CONTENIDO EFÍMERO*\n\n` +
-        `> Respondé a un mensaje de imagen, video, audio o texto de *una sola vez* para revelarlo 🤔`
+        `> Respondé a un mensaje de imagen, video, audio o texto de *una sola vez* para revelarlo`
       );
     }
 
@@ -92,7 +92,7 @@ export default new ZenCommand('ver')
       await ctx.react('🔒');
       return ctx.reply(
         `〖 🔒 〗 *ACCESO DENEGADO*\n\n` +
-        `> No se permite revelar contenido efímero del propietario del bot 😏`
+        `> No se permite revelar contenido efímero del propietario del bot`
       );
     }
 
@@ -113,7 +113,7 @@ export default new ZenCommand('ver')
         await ctx.react('⚠️');
         return ctx.reply(
           `〖 👁️ 〗 *TIPO NO SOPORTADO*\n\n` +
-          `> Ese contenido efímero no lo sé revelar todavía 🤔`
+          `> Ese contenido efímero no lo sé revelar todavía`
         );
       } else {
         const buffer = Buffer.from(await ctx.sock.downloadMedia(payload, mediaType));
@@ -121,12 +121,12 @@ export default new ZenCommand('ver')
         if (type === 'imageMessage') {
           await ctx.sock.sendMessage(ctx.chat, {
             image: buffer,
-            caption: `〖 👁️ 〗 *CONTENIDO REVELADO*\n\n> Esta imagen era de una sola vista 🙂`
+            caption: `〖 👁️ 〗 *CONTENIDO REVELADO*\n\n> Esta imagen era de una sola vista`
           }, { quoted: ctx.rawMsg });
         } else if (type === 'videoMessage' || type === 'ptvMessage') {
           await ctx.sock.sendMessage(ctx.chat, {
             video: buffer,
-            caption: `〖 👁️ 〗 *CONTENIDO REVELADO*\n\n> Este video era de una sola vista 🙂`
+            caption: `〖 👁️ 〗 *CONTENIDO REVELADO*\n\n> Este video era de una sola vista`
           }, { quoted: ctx.rawMsg });
         } else if (type === 'audioMessage') {
           await ctx.sock.sendMessage(ctx.chat, {
@@ -146,7 +146,7 @@ export default new ZenCommand('ver')
           await ctx.react('⚠️');
           return ctx.reply(
             `〖 👁️ 〗 *TIPO NO SOPORTADO*\n\n` +
-            `> Ese contenido efímero no lo sé revelar todavía 🤔`
+            `> Ese contenido efímero no lo sé revelar todavía`
           );
         }
       }
@@ -157,7 +157,7 @@ export default new ZenCommand('ver')
       await ctx.react('❌');
       return ctx.reply(
         `〖 ❌ 〗 *ERROR AL RECUPERAR*\n\n` +
-        `> No pude recuperar el archivo de una sola vista 😭`
+        `> No pude recuperar el archivo de una sola vista`
       );
     }
   });

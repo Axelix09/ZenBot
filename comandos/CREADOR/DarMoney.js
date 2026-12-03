@@ -58,7 +58,7 @@ export default new ZenCommand('adduser')
     const amount = parseInt(amountRaw, 10);
     if (isNaN(amount) || amount <= 0) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Creo que te faltó algo 🤔\n\n> Indicá un monto positivo 🧐`);
+      return ctx.reply(`『 ⚠️ 』 *MONTO INVÁLIDO*\n\n> Creo que te faltó algo\n\n> Indicá un monto positivo`);
     }
 
     const typeLower = type.toLowerCase();
@@ -85,7 +85,7 @@ export default new ZenCommand('adduser')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *TIPO INVÁLIDO*\n\n` +
-        `> Creo que te faltó algo 🤔\n> Opciones válidas: *zen*, *kogen*, *lux*`
+        `> Creo que te faltó algo\n> Opciones válidas: *zen*, *kogen*, *lux*`
       );
     }
 

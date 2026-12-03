@@ -59,7 +59,7 @@ export default new ZenCommand('robar')
         const s = Math.floor(timeLeftSec % 60);
         const timeStr = m > 0 ? `${m}m ${s}s` : `${s}s`;
         await ctx.react('⏳');
-        return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${timeStr}* para asaltar de nuevo 🥱`);
+        return ctx.reply(`『 ⏳ 』 *ENFRIAMIENTO*\n\n> Esperá *${timeStr}* para asaltar de nuevo`);
       }
     }
 
@@ -77,7 +77,7 @@ export default new ZenCommand('robar')
 
     if (await ctx.isSameUser(targetJid, ctx.sender)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *AUTO-ASALTO*\n\n> No podés robarte a ti mismo 😄`);
+      return ctx.reply(`『 ⚠️ 』 *AUTO-ASALTO*\n\n> No podés robarte a ti mismo`);
     }
 
     const target = await findRegisteredUser(ctx, targetJid);
@@ -85,7 +85,7 @@ export default new ZenCommand('robar')
     if (!target || !target.registered) {
       await ctx.react('⚠️');
       const targetName = targetJid.split('@')[0];
-      return ctx.reply(`『 ⚠️ 』 *USUARIO NO REGISTRADO*\n\n> *${targetName}* todavía no se registró 😕`);
+      return ctx.reply(`『 ⚠️ 』 *USUARIO NO REGISTRADO*\n\n> *${targetName}* todavía no se registró`);
     }
 
     checkBank(user);
@@ -95,12 +95,12 @@ export default new ZenCommand('robar')
 
     if (user.marriedWith && await ctx.isSameUser(user.marriedWith, target.id)) {
       await ctx.react('💍');
-      return ctx.reply(`『 💍 』 *PAREJA PROTEGIDA*\n\n> No podés robarle a tu pareja 😄`);
+      return ctx.reply(`『 💍 』 *PAREJA PROTEGIDA*\n\n> No podés robarle a tu pareja`);
     }
 
     if (target.zencoins < MIN_TARGET_ZENCOINS) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *VÍCTIMA POBRE*\n\n> *${targetName}* no tiene suficientes fondos 🙂`);
+      return ctx.reply(`『 ⚠️ 』 *VÍCTIMA POBRE*\n\n> *${targetName}* no tiene suficientes fondos`);
     }
 
     if (target.protectionUntil && target.protectionUntil > Date.now()) {
@@ -158,7 +158,7 @@ export default new ZenCommand('robar')
       await target.save();
 
       return ctx.reply(
-        `『 🗡️ 』 *ASALTO EXITOSO*\n\n> ¡Qué crack! 🥳\n\n` +
+        `『 🗡️ 』 *ASALTO EXITOSO*\n\n> ¡Qué crack!\n\n` +
         `✦ *Autor:* ${user.name}\n✦ *Objetivo:* ${targetName}\n\n` +
         `✦ *Botín:* ${monto} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Víctima:* Protegida (30m)${shieldText}`,
         { mentions: [targetJid] }
@@ -181,7 +181,7 @@ export default new ZenCommand('robar')
       await target.save();
 
       return ctx.reply(
-        `『 🚨 』 *ASALTO FALLIDO*\n\n> Uy, salió mal 😭\n\n` +
+        `『 🚨 』 *ASALTO FALLIDO*\n\n> Uy, salió mal\n\n` +
         `✦ *Autor:* ${user.name}\n✦ *Objetivo:* ${targetName}\n\n` +
         `✦ *Resultado:* Interceptado por seguridad\n✦ *Multa:* -${multa} ${ZenConfig.currencies.zencoins.emoji}`,
         { mentions: [targetJid] }

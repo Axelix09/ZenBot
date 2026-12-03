@@ -22,7 +22,7 @@ export default new ZenCommand('htmlextract')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *URL REQUERIDA*\n\n` +
-        `> Indicá la URL para extraer el código HTML 😵‍💫\n` +
+        `> Indicá la URL para extraer el código HTML\n` +
         `> _Ejemplo: ${prefix}html https://example.com_`
       );
     }
@@ -31,7 +31,7 @@ export default new ZenCommand('htmlextract')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *URL INVÁLIDA*\n\n` +
-        `> La URL debe comenzar con *http://* o *https://* 🤔`
+        `> La URL debe comenzar con *http://* o *https://*`
       );
     }
 
@@ -59,7 +59,7 @@ export default new ZenCommand('htmlextract')
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR AL EXTRAER HTML*\n\n` +
-        `> No pude extraer el código HTML. Verificá que la URL sea válida 😵`
+        `> No pude extraer el código HTML. Verificá que la URL sea válida`
       );
     }
   });

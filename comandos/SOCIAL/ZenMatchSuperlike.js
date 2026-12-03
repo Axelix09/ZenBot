@@ -14,7 +14,7 @@ export default new ZenCommand('matchsuper')
 
     if (!user.zenmatch?.active) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 Primero debés crear tu perfil con *${ZenConfig.prefix}matchcrear* 😉`);
+      return ctx.reply(`『 ⚠️ 』 Primero debés crear tu perfil con *${ZenConfig.prefix}matchcrear*`);
     }
 
     const [targetRef, ...msgParts] = ctx.args;
@@ -24,7 +24,7 @@ export default new ZenCommand('matchsuper')
 
     if (user.kogen < 5) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *${ZenConfig.currencies.kogen.name.toUpperCase()} INSUFICIENTE*\n\n> Un Super Like cuesta *5 ${ZenConfig.currencies.kogen.name}* y todavía no te alcanzan 🥺`);
+      return ctx.reply(`『 ⚠️ 』 *${ZenConfig.currencies.kogen.name.toUpperCase()} INSUFICIENTE*\n\n> Un Super Like cuesta *5 ${ZenConfig.currencies.kogen.name}* y todavía no te alcanzan`);
     }
 
     const targetJid = await resolveTargetJid(ctx, targetRef);
@@ -58,7 +58,7 @@ export default new ZenCommand('matchsuper')
       await ctx.sock.sendMessage(targetUser.id, {
         text:
           `『 ⭐ 』 *¡RECIBISTE UN SUPER LIKE EN ZENMATCH!*\n\n` +
-          `> *${zm.name}* te envió un Super Like con atención especial.${noteText} 🙂\n\n` +
+          `> *${zm.name}* te envió un Super Like con atención especial.${noteText}\n\n` +
           `> Revisá tus solicitudes con *${ZenConfig.prefix}match solicitudes*.`
       });
     } catch (_) {}

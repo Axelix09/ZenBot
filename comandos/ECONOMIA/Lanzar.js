@@ -68,7 +68,7 @@ export default new ZenCommand('lanzar')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *SIN CEBOS*\n\n` +
-        `> No tenés ese cebo 🥲\n> Compralo con:\n> *${ZenConfig.prefix}pescartienda comprar cebo ${cleanBait} 5* 😕`
+        `> No tenés ese cebo 🥲\n> Compralo con:\n> *${ZenConfig.prefix}pescartienda comprar cebo ${cleanBait} 5*`
       );
     }
 
@@ -119,7 +119,7 @@ export default new ZenCommand('lanzar')
     await ctx.react('🎣');
 
     const txt = `『 🎣 』 *PIQUE EN LA LÍNEA*\n\n` +
-                `> ¡Un pez picó tu anzuelo! Clima: *${currentClima}* 😉\n\n` +
+                `> ¡Un pez picó tu anzuelo! Clima: *${currentClima}*\n\n` +
                 `✦ *Pez:* ${targetFish.name}\n✦ *Stamina:* ${battle.stamina} / ${battle.maxStamina} HP\n✦ *Tensión:* ${drawTensionBar(battle.tension, battle.maxTension)}`;
 
     const btns = [
