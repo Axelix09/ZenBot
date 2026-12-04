@@ -37,8 +37,8 @@ export default new ZenCommand('deezer')
     if (!subcmd) {
       await ctx.react('🎵');
       return ctx.reply(
-        `『 🎵 』 *DEEZER DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${prefix}deezer <canción|link>\n` +
+        `🎵 *DEEZER DOWNLOAD*\n\n` +
+        `‣ *Uso:* ${prefix}deezer <canción|link>\n` +
         `> _Ejemplos:_\n  • ${prefix}deezer shape of you\n  • ${prefix}deezer https://deezer.com/track/123\n  • ${prefix}dzalbum <álbum>`
       );
     }
@@ -53,7 +53,7 @@ export default new ZenCommand('deezer')
         const trackId = trackLink?.[1] || subcmd.match(/^\d+$/)?.[0];
         if (!trackId) {
           await ctx.react('⚠️');
-          return ctx.reply(`『 ⚠️ 』 *ID INVÁLIDO*\n\n> Usá un link de Deezer o el ID numérico de la canción`);
+          return ctx.reply(`⚠️ *ID INVÁLIDO*\n\n> Usá un link de Deezer o el ID numérico de la canción`);
         }
 
         const meta = await dzApi(`track/${trackId}`);
@@ -61,12 +61,11 @@ export default new ZenCommand('deezer')
 
         const title = meta.title;
         const artist = meta.artist?.name || 'Desconocido';
-        const captionText = `╔━᳀『 🎵 *${title}* 』═᳀\n` +
-          `⌬ *Artista:* ${artist}\n` +
-          `⌬ *Álbum:* ${meta.album?.title || 'Single'}\n` +
-          `⌬ *Duración:* ${formatDuration(meta.duration)}\n` +
-          (meta.release_date ? `⌬ *Lanzamiento:* ${meta.release_date}\n` : '') +
-          `╚═━═━═━═━═━═━═━═᳀`;
+        const captionText = `🎵 *${title}*\n` +
+          `‣ *Artista:* ${artist}\n` +
+          `‣ *Álbum:* ${meta.album?.title || 'Single'}\n` +
+          `‣ *Duración:* ${formatDuration(meta.duration)}\n` +
+          (meta.release_date ? `‣ *Lanzamiento:* ${meta.release_date}` : '')
 
         const cover = meta.album?.cover_xl || meta.album?.cover_big || meta.album?.cover_medium;
 
@@ -95,15 +94,15 @@ export default new ZenCommand('deezer')
       if (['dzalbum', 'deezeralbum'].includes(command)) {
         await ctx.react('🔎');
         const res = await dzApi(`search/album?q=${encodeURIComponent(query)}&limit=6`);
-        if (!res.data || !res.data.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré álbumes`);
+        if (!res.data || !res.data.length) return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré álbumes`);
 
         const lines = res.data.map((a, i) =>
-          `⌬ *${i + 1}.* ${a.title} — _${a.artist.name}_\n  🎵 ${a.nb_tracks} tracks\n  🆔 \`${a.id}\``
+          `‣ *${i + 1}.* ${a.title} — _${a.artist.name}_\n  🎵 ${a.nb_tracks} tracks\n  🆔 \`${a.id}\``
         ).join('\n\n');
 
         await ctx.sock.sendMessage(chatId, {
           image: await prepareOutboundMedia(res.data[0].cover_xl || res.data[0].cover_medium),
-          caption: `╔━᳀『 💿 *ÁLBUMES — "${query}"* 』═᳀\n${lines}\n╚═━═━═━═━═━═━═━═᳀`
+          caption: `💿 *ÁLBUMES — "${query}"*\n${lines}`
         }, { quoted: ctx.rawMsg });
         return;
       }
@@ -111,42 +110,42 @@ export default new ZenCommand('deezer')
       if (['dzartist', 'deezerartist'].includes(command)) {
         await ctx.react('🔎');
         const res = await dzApi(`search/artist?q=${encodeURIComponent(query)}&limit=6`);
-        if (!res.data || !res.data.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré artistas 😕 Revisá el nombre.`);
+        if (!res.data || !res.data.length) return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré artistas 😕 Revisá el nombre.`);
 
         const lines = res.data.map((a, i) =>
-          `⌬ *${i + 1}.* ${a.name}\n  👥 ${(a.nb_fan || 0).toLocaleString()} fans\n  🆔 \`${a.id}\``
+          `‣ *${i + 1}.* ${a.name}\n  👥 ${(a.nb_fan || 0).toLocaleString()} fans\n  🆔 \`${a.id}\``
         ).join('\n\n');
 
         await ctx.sock.sendMessage(chatId, {
           image: await prepareOutboundMedia(res.data[0].picture_xl || res.data[0].picture_medium),
-          caption: `╔━᳀『 👤 *ARTISTAS — "${query}"* 』═᳀\n${lines}\n╚═━═━═━═━═━═━═━═᳀`
+          caption: `👤 *ARTISTAS — "${query}"*\n${lines}`
         }, { quoted: ctx.rawMsg });
         return;
       }
 
       if (['dztracks', 'deezertracks'].includes(command)) {
-        if (isNaN(query)) return ctx.reply(`『 ⚠️ 』 *ID REQUERIDO*\n\n> Falta el ID del álbum`);
+        if (isNaN(query)) return ctx.reply(`⚠️ *ID REQUERIDO*\n\n> Falta el ID del álbum`);
         await ctx.react('🔎');
         const album = await dzApi(`album/${query}`);
-        const lines = album.tracks.data.map((tr, i) => `⌬ *${i + 1}.* ${tr.title} _(${formatDuration(tr.duration)})_`).join('\n');
+        const lines = album.tracks.data.map((tr, i) => `‣ *${i + 1}.* ${tr.title} _(${formatDuration(tr.duration)})_`).join('\n');
 
         await ctx.sock.sendMessage(chatId, {
           image: await prepareOutboundMedia(album.cover_xl || album.cover_medium),
-          caption: `╔━᳀『 💿 *${album.title}* 』═᳀\n⌬ _${album.artist.name}_\n${lines}\n╚═━═━═━═━═━═━═━═᳀`
+          caption: `💿 *${album.title}*\n‣ _${album.artist.name}_\n${lines}`
         }, { quoted: ctx.rawMsg });
         return;
       }
 
       if (['dztop', 'deezertop'].includes(command)) {
-        if (isNaN(query)) return ctx.reply(`『 ⚠️ 』 *ID REQUERIDO*\n\n> Falta el ID del artista`);
+        if (isNaN(query)) return ctx.reply(`⚠️ *ID REQUERIDO*\n\n> Falta el ID del artista`);
         await ctx.react('🔎');
         const artist = await dzApi(`artist/${query}`);
         const top = await dzApi(`artist/${query}/top?limit=10`);
-        const lines = top.data.map((tr, i) => `⌬ *${i + 1}.* ${tr.title} — (${formatDuration(tr.duration)})`).join('\n');
+        const lines = top.data.map((tr, i) => `‣ *${i + 1}.* ${tr.title} — (${formatDuration(tr.duration)})`).join('\n');
 
         await ctx.sock.sendMessage(chatId, {
           image: await prepareOutboundMedia(artist.picture_xl || artist.picture_medium),
-          caption: `╔━᳀『 🎤 *TOP — ${artist.name}* 』═᳀\n${lines}\n╚═━═━═━═━═━═━═━═᳀`
+          caption: `🎤 *TOP — ${artist.name}*\n${lines}`
         }, { quoted: ctx.rawMsg });
         return;
       }
@@ -154,7 +153,7 @@ export default new ZenCommand('deezer')
       await ctx.react('🔎');
       const results = await deezerSearch(query, 10);
 
-      if (!results.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré canciones para *${query}* 😢 Probá con otro nombre.`);
+      if (!results.length) return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré canciones para *${query}* 😢 Probá con otro nombre.`);
 
       const rows = results.map((r) => ({
         header: '',
@@ -173,7 +172,7 @@ export default new ZenCommand('deezer')
       }];
 
       await ctx.sock.sendButtons(ctx.chat, {
-        text: `『 🎵 』 *DEEZER SEARCH*\n\n✦ *Búsqueda:* ${query}\n✦ *Resultados:* ${results.length}\n\n> Seleccioná una canción de la lista`,
+        text: `🎵 *DEEZER SEARCH*\n\n‣ *Búsqueda:* ${query}\n‣ *Resultados:* ${results.length}\n\n> Seleccioná una canción de la lista`,
         footer: ZenConfig.botName,
         buttons: buttons
       });
@@ -181,6 +180,6 @@ export default new ZenCommand('deezer')
     } catch (e) {
       await ctx.react('❌');
       console.error('[DEEZER ERROR]', e);
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${e.message || 'Deezer se puso difícil 😤 Probá de nuevo.'}`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> ${e.message || 'Deezer se puso difícil 😤 Probá de nuevo.'}`);
     }
   });

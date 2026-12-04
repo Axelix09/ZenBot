@@ -109,8 +109,8 @@ export default new ZenCommand('aptoide')
     if (!query) {
       await ctx.react('📱');
       return ctx.reply(
-        `『 📱 』 *APTOIDE DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <nombre>\n` +
+        `📱 *APTOIDE DOWNLOAD*\n\n` +
+        `‣ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <nombre>\n` +
         `> _Ejemplo: ${ZenConfig.prefix}${ctx.commandName} whatsapp_`
       );
     }
@@ -124,20 +124,20 @@ export default new ZenCommand('aptoide')
 
       if (!info) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada en Aptoide para: *${query}* 🥲`);
+        return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré nada en Aptoide para: *${query}* 🥲`);
       }
 
       if (info.thumb) {
         await ctx.sock.sendMessage(chatId, {
           image: await prepareOutboundMedia(info.thumb),
-          caption: `╔━᳀『 📱 *${info.title}* 』═᳀\n` +
-            `⌬ *Versión:* ${info.version}\n` +
-            `⌬ *Tamaño:* ${info.size}\n` +
-            `⌬ *Rating:* ${info.rating}\n` +
-            `⌬ *Descargas:* ${info.downloads}\n` +
-            `⌬ *Android:* ${info.min_android}\n` +
-            `⌬ *Arquitectura:* ${info.arch}\n` +
-            `⌬ *Estado:* ${info.is_safe ? '✅ Trusted' : '⚠️ Unverified'}\n╚═━═━═━═━═━═━═━═᳀`
+          caption: `📱 *${info.title}*\n` +
+            `‣ *Versión:* ${info.version}\n` +
+            `‣ *Tamaño:* ${info.size}\n` +
+            `‣ *Rating:* ${info.rating}\n` +
+            `‣ *Descargas:* ${info.downloads}\n` +
+            `‣ *Android:* ${info.min_android}\n` +
+            `‣ *Arquitectura:* ${info.arch}\n` +
+            `‣ *Estado:* ${info.is_safe ? '✅ Trusted' : '⚠️ Unverified'}`
         }, { quoted: ctx.rawMsg });
       }
 
@@ -157,7 +157,7 @@ export default new ZenCommand('aptoide')
     } catch (err) {
       console.error('[APTOIDE ERROR]:', err);
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${err.message || 'No pude descargar de Aptoide 😖'}`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> ${err.message || 'No pude descargar de Aptoide 😖'}`);
     } finally {
       await rm(tmpPath, { force: true }).catch(() => {});
     }

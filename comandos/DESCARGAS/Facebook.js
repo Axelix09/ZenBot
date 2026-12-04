@@ -35,15 +35,15 @@ export default new ZenCommand('fbdl')
     if (!url) {
       await ctx.react('📘');
       return ctx.reply(
-        `『 📘 』 *FACEBOOK DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${prefix}fbdl <link>\n` +
+        `📘 *FACEBOOK DOWNLOAD*\n\n` +
+        `‣ *Uso:* ${prefix}fbdl <link>\n` +
         `> _Ejemplo: ${prefix}fbdl https://facebook.com/..._`
       );
     }
 
     if (!LINK_REGEX.test(url)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegúrate de que sea un enlace de Facebook 🤨`);
+      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegúrate de que sea un enlace de Facebook 🤨`);
     }
 
     const chatId = ctx.chat;
@@ -63,10 +63,9 @@ export default new ZenCommand('fbdl')
         headers: data.referer ? { 'User-Agent': UA, Referer: data.referer } : { 'User-Agent': UA }
       });
 
-      const caption = `╔━᳀『 📘 *FACEBOOK* 』═᳀\n` +
-        `⌬ *Título:* ${data.title}\n` +
-        `⌬ *Calidad:* ${bestQuality.quality}\n` +
-        `╚═━═━═━═━═━═━═━═᳀`;
+      const caption = `📘 *FACEBOOK*\n` +
+        `‣ *Título:* ${data.title}\n` +
+        `‣ *Calidad:* ${bestQuality.quality}`;
 
       if (isAudio) {
         await ctx.sock.sendMessage(chatId, {
@@ -87,7 +86,7 @@ export default new ZenCommand('fbdl')
     } catch (e) {
       console.error('[FACEBOOK ERROR]', e);
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${e.message || 'No pude bajar ese video de Facebook'}`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> ${e.message || 'No pude bajar ese video de Facebook'}`);
     } finally {
       if (filePath) await removeRuntimeFile(filePath);
     }

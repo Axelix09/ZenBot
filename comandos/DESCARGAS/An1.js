@@ -36,8 +36,8 @@ export default new ZenCommand('an1')
     if (!query) {
       await ctx.react('📱');
       return ctx.reply(
-        `『 📱 』 *AN1 DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <nombre>\n` +
+        `📱 *AN1 DOWNLOAD*\n\n` +
+        `‣ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <nombre>\n` +
         `> _Ejemplo: ${ZenConfig.prefix}${ctx.commandName} whatsapp_`
       );
     }
@@ -53,7 +53,7 @@ export default new ZenCommand('an1')
       const info = pageUrl ? await an1Download(pageUrl).catch(() => null) : null;
 
       if (!info?.download) {
-        return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada para: *${query}* 😕 Probá con otro nombre.`);
+        return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré nada para: *${query}* 😕 Probá con otro nombre.`);
       }
 
       const titleStr = info.title || query;
@@ -62,11 +62,11 @@ export default new ZenCommand('an1')
 
       await ctx.sock.sendMessage(chatId, {
         image: await prepareOutboundMedia(info.thumb || 'https://an1.com/templates/an1/images/logo.png'),
-        caption: `╔━᳀『 📱 *${titleStr}* 』═᳀\n` +
-          `⌬ *Versión:* ${versionStr}\n` +
-          (developer ? `⌬ *Desarrollador:* ${developer}\n` : '') +
-          `⌬ *Tamaño:* ${info.size || '-'}\n` +
-          `⌬ *Fuente:* AN1.com\n╚═━═━═━═━═━═━═━═᳀`
+        caption: `📱 *${titleStr}*\n` +
+          `‣ *Versión:* ${versionStr}\n` +
+          (developer ? `‣ *Desarrollador:* ${developer}\n` : '') +
+          `‣ *Tamaño:* ${info.size || '-'}\n` +
+          `‣ *Fuente:* AN1.com`
       }, { quoted: ctx.rawMsg });
 
       await downloadApk(info.download, tmpPath);
@@ -84,7 +84,7 @@ export default new ZenCommand('an1')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar esa app de An1 😵 Probá de nuevo.`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar esa app de An1 😵 Probá de nuevo.`);
     } finally {
       await rm(tmpPath, { force: true }).catch(() => {});
     }

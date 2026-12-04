@@ -20,15 +20,15 @@ export default new ZenCommand('pinvid')
     if (!url) {
       await ctx.react('📌');
       return ctx.reply(
-        `『 📌 』 *PINTEREST DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${prefix}pinvid <link>\n` +
+        `📌 *PINTEREST DOWNLOAD*\n\n` +
+        `‣ *Uso:* ${prefix}pinvid <link>\n` +
         `> _Ejemplo: ${prefix}pinvid https://pinterest.com/..._`
       );
     }
 
     if (!url.includes('pinterest.com') && !url.includes('pin.it')) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Pinterest 🤨`);
+      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Pinterest 🤨`);
     }
 
     const chatId = ctx.chat;
@@ -41,7 +41,7 @@ export default new ZenCommand('pinvid')
     try {
       const videos = await pinvid(url, 5);
       const videoUrl = videos.find((item) => item?.video)?.video;
-      if (!videoUrl) return ctx.reply(`『 ⚠️ 』 *SIN VIDEO*\n\n> No encontré un video en ese pin 🥲`);
+      if (!videoUrl) return ctx.reply(`⚠️ *SIN VIDEO*\n\n> No encontré un video en ese pin 🥲`);
 
       const mediaRes = await axios.get(videoUrl, { responseType: 'stream', timeout: 120000 });
       await pipeline(mediaRes.data, fs.createWriteStream(localFilePath));
@@ -59,7 +59,7 @@ export default new ZenCommand('pinvid')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar de Pinterest 😞 Probá de nuevo.`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar de Pinterest 😞 Probá de nuevo.`);
     } finally {
       if (fs.existsSync(localFilePath)) {
         await rm(localFilePath, { force: true }).catch(() => {});

@@ -49,6 +49,7 @@ export const ZenConfig = {
 
   nsfwEnabled: true,
   devMode: true,
+  season: 'off',
 
   currencies: {
     get zencoins() { return subCurrency('zencoins', { name: 'ZenCoins', emoji: '⌬' }); },

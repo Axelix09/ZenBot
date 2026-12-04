@@ -38,16 +38,16 @@ export default new ZenCommand('gitclone')
     if (!url) {
       await ctx.react('📂');
       return ctx.reply(
-        `『 📂 』 *GITHUB CLONE*\n\n` +
-        `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <link>\n` +
-        `✦ *Límite:* ${MAX_REPO} MB\n` +
+        `📂 *GITHUB CLONE*\n\n` +
+        `‣ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <link>\n` +
+        `‣ *Límite:* ${MAX_REPO} MB\n` +
         `> _Ejemplo: ${ZenConfig.prefix}${ctx.commandName} https://github.com/usuario/repo_`
       );
     }
 
     if (!GIT_REGEX.test(url)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de GitHub válido`);
+      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de GitHub válido`);
     }
 
     const chatId = ctx.chat;
@@ -60,7 +60,7 @@ export default new ZenCommand('gitclone')
 
       if (!data || data.private) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *REPO NO ENCONTRADO*\n\n> El repositorio no existe o no es público`);
+        return ctx.reply(`⚠️ *REPO NO ENCONTRADO*\n\n> El repositorio no existe o no es público`);
       }
 
       const branch = data.default_branch || 'main';
@@ -69,7 +69,7 @@ export default new ZenCommand('gitclone')
       try {
         const { size } = await fs.promises.stat(zipPath);
         if (size / (1024 * 1024) > MAX_REPO) {
-          return ctx.reply(`『 ⚠️ 』 *REPO DEMASIADO GRANDE*\n\n> El repo supera el límite de ${MAX_REPO} MB`);
+          return ctx.reply(`⚠️ *REPO DEMASIADO GRANDE*\n\n> El repo supera el límite de ${MAX_REPO} MB`);
         }
 
         const sizeMB = (size / (1024 * 1024)).toFixed(1);
@@ -81,17 +81,16 @@ export default new ZenCommand('gitclone')
           document: await prepareOutboundMedia(zipPath),
           mimetype: 'application/zip',
           fileName: `${data.name}.zip`,
-          caption: `╔━᳀『 📂 *${data.name}* 』═᳀\n` +
-            (description ? `⌬ *Descripción:* ${description}\n` : '') +
-            `⌬ *Autor:* ${data.owner?.login || ghUser}\n` +
-            `⌬ *Rama:* ${branch}\n` +
-            (data.language ? `⌬ *Lenguaje:* ${data.language}\n` : '') +
-            (license ? `⌬ *Licencia:* ${license}\n` : '') +
-            `⌬ *Estrellas:* ${data.stargazers_count ?? 0}\n` +
-            `⌬ *Forks:* ${data.forks_count ?? 0}\n` +
-            (updated ? `⌬ *Actualizado:* ${updated}\n` : '') +
-            `⌬ *Tamaño:* ${sizeMB} MB\n` +
-            `╚═━═━═━═━═━═━═━═᳀`
+          caption: `📂 *${data.name}*\n` +
+            (description ? `‣ *Descripción:* ${description}\n` : '') +
+            `‣ *Autor:* ${data.owner?.login || ghUser}\n` +
+            `‣ *Rama:* ${branch}\n` +
+            (data.language ? `‣ *Lenguaje:* ${data.language}\n` : '') +
+            (license ? `‣ *Licencia:* ${license}\n` : '') +
+            `‣ *Estrellas:* ${data.stargazers_count ?? 0}\n` +
+            `‣ *Forks:* ${data.forks_count ?? 0}\n` +
+            (updated ? `\n‣ *Actualizado:* ${updated}` : '') +
+            `\n‣ *Tamaño:* ${sizeMB} MB`
         }, { quoted: ctx.rawMsg });
       } finally {
         await removeRuntimeFile(zipPath);
@@ -101,6 +100,6 @@ export default new ZenCommand('gitclone')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar el repo 😵 Revisá que el link sea correcto.`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar el repo 😵 Revisá que el link sea correcto.`);
     }
   });

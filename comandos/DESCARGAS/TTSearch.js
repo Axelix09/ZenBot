@@ -22,8 +22,8 @@ export default new ZenCommand('ttsearch')
     if (!query) {
       await ctx.react('🔍');
       return ctx.reply(
-        `『 🔍 』 *TIKTOK SEARCH*\n\n` +
-        `✦ *Uso:* ${prefix}${ctx.commandName} <término>\n` +
+        `🔍 *TIKTOK SEARCH*\n\n` +
+        `‣ *Uso:* ${prefix}${ctx.commandName} <término>\n` +
         `> _Ejemplo: ${prefix}${ctx.commandName} sia snowman_`
       );
     }
@@ -47,10 +47,10 @@ export default new ZenCommand('ttsearch')
           });
 
           const caption =
-            `╔━᳀『 🎵 *TIKTOK RESULTADO* 』═᳀\n` +
-            `⌬ 📝 ${v.title.slice(0, 80)}\n` +
-            `⌬ 👤 *Autor:* ${v.author}\n` +
-            `⌬ ⏱️ *Duración:* ${v.duration}s  ·  👁️ *Vistas:* ${Number(v.plays).toLocaleString('es-AR')}\n╚═━═━═━═━═━═━═━═᳀`;
+            `🎵 *TIKTOK RESULTADO*\n` +
+            `‣ 📝 ${v.title.slice(0, 80)}\n` +
+            `‣ 👤 *Autor:* ${v.author}\n` +
+            `‣ ⏱️ *Duración:* ${v.duration}s  ·  👁️ *Vistas:* ${Number(v.plays).toLocaleString('es-AR')}`;
 
           await ctx.sock.sendMessage(chatId, {
             video: await prepareOutboundMedia(file),
@@ -74,7 +74,7 @@ export default new ZenCommand('ttsearch')
 
               return {
                 [isSlide ? 'image' : 'video']: await prepareOutboundMedia(file),
-                caption: i === 0 ? `╔━᳀『 🎵 *TIKTOK SEARCH: ${query.toUpperCase()}* 』═᳀\n${caption.split('\n').map(l => '⌬ ' + l).join('\n')}\n╚═━═━═━═━═━═━═━═᳀` : caption
+                caption: i === 0 ? `🎵 *TIKTOK SEARCH: ${query.toUpperCase()}*\n${caption.split('\n').map(l => '‣ ' + l).join('\n')}` : caption
               };
             } catch (e) {
               console.error('[TTSearch] Error al enviar elemento:', e.message);
@@ -90,6 +90,6 @@ export default new ZenCommand('ttsearch')
     } catch (err) {
       console.error('[TTSearch] Error general:', err.message);
       await ctx.react('❌');
-      return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré videos en TikTok para *${query}*`);
+      return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré videos en TikTok para *${query}*`);
     }
   });

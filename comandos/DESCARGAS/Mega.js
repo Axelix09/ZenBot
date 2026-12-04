@@ -29,16 +29,16 @@ export default new ZenCommand('mega')
     if (!url) {
       await ctx.react('📂');
       return ctx.reply(
-        `『 📂 』 *MEGA DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <link>\n` +
-        `✦ *Límite:* ${MAX_MB} MB\n` +
+        `📂 *MEGA DOWNLOAD*\n\n` +
+        `‣ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <link>\n` +
+        `‣ *Límite:* ${MAX_MB} MB\n` +
         `> _Ejemplo: ${ZenConfig.prefix}${ctx.commandName} https://mega.nz/..._`
       );
     }
 
     if (!url.includes('mega.nz')) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Creo que te faltó algo\n\n> Asegurate de que sea un enlace de Mega`);
+      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Creo que te faltó algo\n\n> Asegurate de que sea un enlace de Mega`);
     }
 
     const chatId = ctx.chat;
@@ -52,7 +52,7 @@ export default new ZenCommand('mega')
       const mimeType = mime.lookup(file.name.split('.').pop()) || 'application/octet-stream';
       const sizeMB = Math.round(file.size / (1024 * 1024));
       if (sizeMB > MAX_MB) {
-        return ctx.reply(`『 ⚠️ 』 *ARCHIVO DEMASIADO GRANDE*\n\n> Supera el límite de ${MAX_MB} MB (*${sizeMB} MB*)`);
+        return ctx.reply(`⚠️ *ARCHIVO DEMASIADO GRANDE*\n\n> Supera el límite de ${MAX_MB} MB (*${sizeMB} MB*)`);
       }
 
       tmpPath = join(process.cwd(), 'tmp', `${randomUUID()}.tmp`);
@@ -62,14 +62,14 @@ export default new ZenCommand('mega')
         document: await prepareOutboundMedia(tmpPath),
         fileName: file.name,
         mimetype: mimeType,
-        caption: `╔━᳀『 📂 *${file.name}* 』═᳀\n⌬ *Tamaño:* ${formatBytes(file.size)}\n╚═━═━═━═━═━═━═━═᳀`
+        caption: `📂 *${file.name}*\n‣ *Tamaño:* ${formatBytes(file.size)}`
       }, { quoted: ctx.rawMsg });
 
       await ctx.react('✅');
 
     } catch (error) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${error.message}`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> ${error.message}`);
     } finally {
       if (tmpPath) {
         await rm(tmpPath, { force: true }).catch(() => {});

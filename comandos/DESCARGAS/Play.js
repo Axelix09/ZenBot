@@ -124,8 +124,8 @@ export default new ZenCommand('play')
     if (!query) {
       await ctx.react('▶️');
       return ctx.reply(
-        `『 ▶️ 』 *YOUTUBE PLAY*\n\n` +
-        `✦ *Uso:* ${prefix}${ctx.commandName} <texto|link>\n` +
+        `▶️ *YOUTUBE PLAY*\n\n` +
+        `‣ *Uso:* ${prefix}${ctx.commandName} <texto|link>\n` +
         `> _Ejemplo: ${prefix}${ctx.commandName} sia snowman_`
       );
     }
@@ -137,7 +137,7 @@ export default new ZenCommand('play')
     } catch (error) {
       console.error('[play] Falló la búsqueda de YouTube:', error?.message || error);
       await ctx.react('❌');
-      return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada en YouTube 😢 Probá con otro título.`);
+      return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré nada en YouTube 😢 Probá con otro título.`);
     }
 
     const videoId = videoInfo.id;
@@ -147,7 +147,7 @@ export default new ZenCommand('play')
     ];
 
     await ctx.sock.sendButtons(ctx.chat, {
-      text: `╔━᳀『 ▶️ *YOUTUBE PLAY* 』═᳀\n⌬ *Título:* ${videoInfo.title}\n⌬ *Duración:* ${videoInfo.duration}\n⌬ Elige el formato para recibirlo en documento:\n╚═━═━═━═━═━═━═━═᳀`,
+      text: `▶️ *YOUTUBE PLAY*\n‣ *Título:* ${videoInfo.title}\n‣ *Duración:* ${videoInfo.duration}\n‣ Elegí el formato:`,
       footer: ZenConfig.botName,
       image: videoInfo.thumbnail,
       buttons
@@ -164,7 +164,7 @@ export const playDlHandler = new ZenCommand('playdl')
 
     if (!videoId || !['audio', 'video', 'mp3', 'mp4'].includes(type)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *FORMATO INVÁLIDO*\n\n> Usá: ${ZenConfig.prefix}playdl audio <id> o ${ZenConfig.prefix}playdl video <id>`);
+      return ctx.reply(`⚠️ *FORMATO INVÁLIDO*\n\n> Usá: ${ZenConfig.prefix}playdl audio <id> o ${ZenConfig.prefix}playdl video <id>`);
     }
 
     const isAudio = type === 'audio' || type === 'mp3';
@@ -258,9 +258,9 @@ export const playDlHandler = new ZenCommand('playdl')
       console.error(`[playdl] Falló la etapa ${stage}:`, error?.stack || error);
       await ctx.react(sent ? '⚠️' : '❌');
       if (stage === 'envío a WhatsApp') {
-        return ctx.reply(`『 ❌ 』 *ERROR AL ENVIAR*\n\n> Descargué el archivo, pero WhatsApp no pudo recibirlo. Revisá la conexión y probá otra vez.`);
+        return ctx.reply(`❌ *ERROR AL ENVIAR*\n\n> Descargué el archivo, pero WhatsApp no pudo recibirlo. Revisá la conexión y probá otra vez.`);
       }
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude preparar el archivo para enviarlo. Probá de nuevo en un rato.`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude preparar el archivo para enviarlo. Probá de nuevo en un rato.`);
     } finally {
       if (rawFilePath) await rm(rawFilePath, { force: true }).catch(() => {});
       if (optFilePath) await rm(optFilePath, { force: true }).catch(() => {});

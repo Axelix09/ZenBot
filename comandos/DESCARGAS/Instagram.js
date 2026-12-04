@@ -17,15 +17,15 @@ export default new ZenCommand('igdl')
     if (!url) {
       await ctx.react('📸');
       return ctx.reply(
-        `『 📸 』 *INSTAGRAM DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${prefix}igdl <link>\n` +
+        `📸 *INSTAGRAM DOWNLOAD*\n\n` +
+        `‣ *Uso:* ${prefix}igdl <link>\n` +
         `> _Ejemplo: ${prefix}igdl https://instagram.com/..._`
       );
     }
 
     if (!url.includes('instagram.com')) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Instagram`);
+      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Instagram`);
     }
 
     const chatId = ctx.chat;
@@ -35,13 +35,13 @@ export default new ZenCommand('igdl')
       const result = await instagramDownload(url).catch(() => null);
 
       if (!result || !result.items || result.items.length === 0) {
-        return ctx.reply(`『 ⚠️ 』 *SIN CONTENIDO*\n\n> No encontré media en ese enlace o es un perfil privado`);
+        return ctx.reply(`⚠️ *SIN CONTENIDO*\n\n> No encontré media en ese enlace o es un perfil privado`);
       }
 
       const mediaItems = result.items.filter(i => i.type === 'video' || i.type === 'image');
 
       if (mediaItems.length === 0) {
-        return ctx.reply(`『 ⚠️ 』 *SIN CONTENIDO COMPATIBLE*\n\n> No encontré media compatible en ese enlace`);
+        return ctx.reply(`⚠️ *SIN CONTENIDO COMPATIBLE*\n\n> No encontré media compatible en ese enlace`);
       }
 
       const tipos = { reel: 'Reel', post: 'Publicación', story: 'Historia', video: 'Video' };
@@ -54,17 +54,17 @@ export default new ZenCommand('igdl')
         if (mediaItems.length === 1) {
           const item = mediaItems[0];
           const file = await files.download(item.url, { prefix: 'instagram', extension: item.type === 'video' ? 'mp4' : 'jpg', timeout: 120000, minBytes: 100 });
-          const captionMsg = `╔━᳀『 📸 *INSTAGRAM ${tipo.toUpperCase()}* 』═᳀\n` +
-            `⌬ *Tipo:* ${item.type === 'video' ? 'Video' : 'Imagen'}\n` +
-            `⌬ *Calidad:* ${item.quality || 'HD'}\n╚═━═━═━═━═━═━═━═᳀`;
+          const captionMsg = `📸 *INSTAGRAM ${tipo.toUpperCase()}*\n` +
+            `‣ *Tipo:* ${item.type === 'video' ? 'Video' : 'Imagen'}\n` +
+            `‣ *Calidad:* ${item.quality || 'HD'}`;
           await ctx.sock.sendMessage(chatId, {
             [item.type]: await prepareOutboundMedia(file),
             caption: captionMsg
           }, { quoted: ctx.rawMsg });
         } else {
-          const carouselCaption = `╔━᳀『 📸 *INSTAGRAM ${tipo.toUpperCase()}* 』═᳀\n` +
-            `⌬ *Archivos:* ${mediaItems.length}\n` +
-            `⌬ *Videos:* ${totalVideos}  ·  *Imágenes:* ${totalImagenes}\n╚═━═━═━═━═━═━═━═᳀`;
+          const carouselCaption = `📸 *INSTAGRAM ${tipo.toUpperCase()}*\n` +
+            `‣ *Archivos:* ${mediaItems.length}\n` +
+            `‣ *Videos:* ${totalVideos}  ·  *Imágenes:* ${totalImagenes}`;
           await sendAlbum(ctx, mediaItems.map((item, i) => async () => {
             try {
               const file = await files.download(item.url, { prefix: 'instagram', extension: item.type === 'video' ? 'mp4' : 'jpg', timeout: 120000, minBytes: 100 });
@@ -83,6 +83,6 @@ export default new ZenCommand('igdl')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> Instagram no me dejó descargarlo 😤 Probá de nuevo.`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> Instagram no me dejó descargarlo 😤 Probá de nuevo.`);
     }
   });

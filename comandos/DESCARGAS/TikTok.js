@@ -18,15 +18,15 @@ export default new ZenCommand('ttkdl')
     if (!url) {
       await ctx.react('🎵');
       return ctx.reply(
-        `『 🎵 』 *TIKTOK DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${prefix}ttkdl <link>\n` +
+        `🎵 *TIKTOK DOWNLOAD*\n\n` +
+        `‣ *Uso:* ${prefix}ttkdl <link>\n` +
         `> _Ejemplo: ${prefix}ttkdl https://tiktok.com/..._`
       );
     }
 
     if (!/tiktok\.com|vt\.tiktok\.com/i.test(url)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de TikTok`);
+      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de TikTok`);
     }
 
     const chatId = ctx.chat;
@@ -35,14 +35,14 @@ export default new ZenCommand('ttkdl')
     try {
       const data = await tiktokDownload(url).catch(() => null);
 
-      if (!data) return ctx.reply(`『 ⚠️ 』 *ERROR DE SERVIDOR*\n\n> No pude obtener respuesta del servidor`);
+      if (!data) return ctx.reply(`⚠️ *ERROR DE SERVIDOR*\n\n> No pude obtener respuesta del servidor`);
 
       const title = data.title || 'TikTok Media';
 
       const files = createRuntimeFiles();
       try {
         if (data.images.length > 0) {
-          const caption = `╔━᳀『 🎵 *TIKTOK — ${data.images.length} IMÁGENES* 』═᳀\n⌬ 📝 ${title}\n╚═━═━═━═━═━═━═━═᳀`;
+          const caption = `🎵 *TIKTOK — ${data.images.length} IMÁGENES*\n‣ 📝 ${title}`;
 
           await sendAlbum(ctx, data.images.map((imgUrl, i) => async () => {
             try {
@@ -64,9 +64,9 @@ export default new ZenCommand('ttkdl')
           }
         } else {
           const videoUrl = data.videoUrl;
-          if (!videoUrl) return ctx.reply(`『 ⚠️ 』 *SIN VIDEO*\n\n> No encontré video en ese enlace 🫤`);
+          if (!videoUrl) return ctx.reply(`⚠️ *SIN VIDEO*\n\n> No encontré video en ese enlace 🫤`);
 
-          const captionVid = `╔━᳀『 🎵 *TIKTOK* 』═᳀\n⌬ 📝 ${title}\n╚═━═━═━═━═━═━═━═᳀`;
+          const captionVid = `🎵 *TIKTOK*\n‣ 📝 ${title}`;
           const videoFile = await files.download(videoUrl, { prefix: 'tiktok-video', extension: 'mp4', timeout: 120000, minBytes: 1000 });
 
           await ctx.sock.sendMessage(chatId, {
@@ -83,6 +83,6 @@ export default new ZenCommand('ttkdl')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude bajar ese TikTok 😭 Probá de nuevo.`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude bajar ese TikTok 😭 Probá de nuevo.`);
     }
   });

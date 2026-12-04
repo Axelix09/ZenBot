@@ -64,7 +64,7 @@ export default new ZenCommand('ytmp3')
 
       if (!videoId) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *FORMATO INVÁLIDO*\n\n> Eso no me cierra\n> Usá: ${prefix}ytmp3dl norm <id>`);
+        return ctx.reply(`⚠️ *FORMATO INVÁLIDO*\n\n> Eso no me cierra\n> Usá: ${prefix}ytmp3dl norm <id>`);
       }
 
       await ctx.react('⏳');
@@ -121,7 +121,7 @@ export default new ZenCommand('ytmp3')
         await ctx.react('✅');
       } catch {
         await ctx.react('❌');
-        return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar el audio 😭 Probá de nuevo.`);
+        return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar el audio 😭 Probá de nuevo.`);
       } finally {
         await rm(rawFilePath, { force: true }).catch(() => {});
         await rm(optFilePath, { force: true }).catch(() => {});
@@ -133,8 +133,8 @@ export default new ZenCommand('ytmp3')
     if (!query) {
       await ctx.react('🎧');
       return ctx.reply(
-        `『 🎧 』 *YOUTUBE MP3*\n\n` +
-        `✦ *Uso:* ${prefix}ytmp3 <link|texto>\n` +
+        `🎧 *YOUTUBE MP3*\n\n` +
+        `‣ *Uso:* ${prefix}ytmp3 <link|texto>\n` +
         `> _Ejemplo: ${prefix}ytmp3 sia snowman_`
       );
     }
@@ -145,7 +145,7 @@ export default new ZenCommand('ytmp3')
       videoInfo = await searchAudio(query);
     } catch {
       await ctx.react('❌');
-      return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré resultados 😞 Probá con otras palabras.`);
+      return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré resultados 😞 Probá con otras palabras.`);
     }
 
     const buttons = [{
@@ -161,7 +161,7 @@ export default new ZenCommand('ytmp3')
     }];
 
     await ctx.sock.sendButtons(ctx.chat, {
-      text: `╔━᳀『 🎧 *YOUTUBE MP3* 』═᳀\n⌬ *Título:* ${videoInfo.title}\n⌬ *Canal:* ${videoInfo.channel}\n⌬ *Duración:* ${videoInfo.duration}\n⌬ Selecciona el formato para descargar:\n╚═━═━═━═━═━═━═━═᳀`,
+      text: `🎧 *YOUTUBE MP3*\n‣ *Título:* ${videoInfo.title}\n‣ *Canal:* ${videoInfo.channel}\n‣ *Duración:* ${videoInfo.duration}\n‣ Selecciona el formato para descargar:`,
       footer: ZenConfig.botName,
       image: videoInfo.thumbnail,
       buttons

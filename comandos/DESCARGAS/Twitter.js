@@ -18,15 +18,15 @@ export default new ZenCommand('twitter')
     if (!url) {
       await ctx.react('🐦');
       return ctx.reply(
-        `『 🐦 』 *TWITTER/X DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${prefix}twitter <link>\n` +
+        `🐦 *TWITTER/X DOWNLOAD*\n\n` +
+        `‣ *Uso:* ${prefix}twitter <link>\n` +
         `> _Ejemplo: ${prefix}twitter https://x.com/..._`
       );
     }
 
     if (!url.includes('twitter.com') && !url.includes('x.com')) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de X (Twitter) 🤨`);
+      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de X (Twitter) 🤨`);
     }
 
     const chatId = ctx.chat;
@@ -36,7 +36,7 @@ export default new ZenCommand('twitter')
       const res = await twitterDownload(url).catch(() => null);
 
       if (!res) {
-        return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada para bajar 🤔 Revisá que el tuit tenga multimedia.`);
+        return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré nada para bajar 🤔 Revisá que el tuit tenga multimedia.`);
       }
 
       const media = [];
@@ -47,19 +47,19 @@ export default new ZenCommand('twitter')
       }
       if (res.images?.length) media.push(...res.images.map(u => ({ type: 'image', url: u })));
 
-      if (!media.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada para bajar 🤔 Revisá que el tuit tenga multimedia.`);
+      if (!media.length) return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré nada para bajar 🤔 Revisá que el tuit tenga multimedia.`);
 
-      const idLine = res.videoId ? `⌬ *ID:* ${res.videoId}\n` : '';
+      const idLine = res.videoId ? `‣ *ID:* ${res.videoId}\n` : '';
       const calidad = res.sd && res.hd === res.sd ? 'SD' : 'HD';
 
       const files = createRuntimeFiles();
       try {
         if (media.length === 1) {
           const item = media[0];
-          const captionMsg = `╔━᳀『 🐦 *TWEET DESCARGADO* 』═᳀\n` +
-            `⌬ *Tipo:* ${item.type === 'video' ? 'Video' : 'Imagen'}\n` +
-            (item.type === 'video' ? `⌬ *Calidad:* ${calidad}\n` : '') +
-            idLine + '╚═━═━═━═━═━═━═━═᳀';
+          const captionMsg = `🐦 *TWEET DESCARGADO*\n` +
+            `‣ *Tipo:* ${item.type === 'video' ? 'Video' : 'Imagen'}\n` +
+            (item.type === 'video' ? `‣ *Calidad:* ${calidad}\n` : '') +
+            idLine;
           const file = await files.download(item.url, { prefix: 'twitter', extension: item.type === 'video' ? 'mp4' : 'jpg', timeout: 120000, minBytes: 100 });
           await ctx.sock.sendMessage(chatId, {
             [item.type]: await prepareOutboundMedia(file),
@@ -67,9 +67,9 @@ export default new ZenCommand('twitter')
             caption: captionMsg
           }, { quoted: ctx.rawMsg });
         } else {
-          const carouselCaption = `╔━᳀『 🐦 *TWEET CARRUSEL* 』═᳀\n` +
-            `⌬ *Archivos:* ${media.length}\n` +
-            idLine + '╚═━═━═━═━═━═━═━═᳀';
+          const carouselCaption = `🐦 *TWEET CARRUSEL*\n` +
+            `‣ *Archivos:* ${media.length}\n` +
+            idLine;
           await sendAlbum(ctx, media.map((item, i) => async () => {
             try {
               const file = await files.download(item.url, { prefix: 'twitter', extension: item.type === 'video' ? 'mp4' : 'jpg', timeout: 120000, minBytes: 100 });
@@ -88,7 +88,7 @@ export default new ZenCommand('twitter')
 
       if (res.audio && res.videoId && media.some(m => m.type === 'video')) {
         await ctx.sock.sendButtons(chatId, {
-          text: `╔━᳀『 🎵 *AUDIO DISPONIBLE* 』═᳀\n⌬ ¿Quieres el audio de este tweet?\n╚═━═━═━═━═━═━═━═᳀`,
+          text: `🎵 *AUDIO DISPONIBLE*\n‣ ¿Quieres el audio de este tweet?`,
           footer: ZenConfig.botName,
           buttons: [
             {
@@ -103,7 +103,7 @@ export default new ZenCommand('twitter')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar ese tuit 😵 Probá de nuevo.`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar ese tuit 😵 Probá de nuevo.`);
     }
   });
 
@@ -116,7 +116,7 @@ export const twitterAudioHandler = new ZenCommand('twitteraudio')
 
     if (!tweetId || !/^\d{10,}$/.test(tweetId)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *FORMATO INVÁLIDO*\n\n> Creo que te faltó algo\n> Usá: ${ZenConfig.prefix}twitteraudio <id>`);
+      return ctx.reply(`⚠️ *FORMATO INVÁLIDO*\n\n> Creo que te faltó algo\n> Usá: ${ZenConfig.prefix}twitteraudio <id>`);
     }
 
     await ctx.react('⏳');
@@ -126,7 +126,7 @@ export const twitterAudioHandler = new ZenCommand('twitteraudio')
 
       if (!res || !res.audio) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> Ese tuit no tiene audio`);
+        return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> Ese tuit no tiene audio`);
       }
 
       const files = createRuntimeFiles();
@@ -144,6 +144,6 @@ export const twitterAudioHandler = new ZenCommand('twitteraudio')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude enviarte el audio 😢 Probá de nuevo.`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude enviarte el audio 😢 Probá de nuevo.`);
     }
   });

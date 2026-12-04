@@ -19,13 +19,12 @@ function isSpotifyTrackUrl(value) {
 
 function formatCaption(track) {
   const lines = [
-    `╔━᳀『 🎵 *${track.name || 'Spotify track'}* 』═᳀`,
-    `⌬ *Artista:* ${track.artist || 'Desconocido'}`
+    `🎵 *${track.name || 'Spotify track'}*`,
+    `‣ *Artista:* ${track.artist || 'Desconocido'}`
   ];
-  if (track.album) lines.push(`⌬ *Álbum:* ${track.album}`);
-  if (track.duration) lines.push(`⌬ *Duración:* ${track.duration}`);
-  if (track.year) lines.push(`⌬ *Lanzamiento:* ${track.year}`);
-  lines.push('╚═━═━═━═━═━═━═━═᳀');
+  if (track.album) lines.push(`‣ *Álbum:* ${track.album}`);
+  if (track.duration) lines.push(`‣ *Duración:* ${track.duration}`);
+  if (track.year) lines.push(`‣ *Lanzamiento:* ${track.year}`);
   return lines.join('\n');
 }
 
@@ -66,15 +65,15 @@ export default new ZenCommand('spotify')
     if (!query) {
       await ctx.react('🎵');
       return ctx.reply(
-        `『 🎵 』 *SPOTIFY DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${prefix}${ctx.commandName} <link de track>\n` +
+        `🎵 *SPOTIFY DOWNLOAD*\n\n` +
+        `‣ *Uso:* ${prefix}${ctx.commandName} <link de track>\n` +
         `> _Ejemplo: ${prefix}spotify https://open.spotify.com/track/..._`
       );
     }
 
     if (!isSpotifyTrackUrl(query)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *LINK INVÁLIDO*\n\n> Enviá únicamente un enlace de track de Spotify.`);
+      return ctx.reply(`⚠️ *LINK INVÁLIDO*\n\n> Enviá únicamente un enlace de track de Spotify.`);
     }
 
     let sent = false;
@@ -113,6 +112,6 @@ export default new ZenCommand('spotify')
     } catch (error) {
       console.error('[spotify] Error:', error?.stack || error);
       await ctx.react(sent ? '⚠️' : '❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${error?.message || 'No pude descargar el track. Probá de nuevo.'}`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> ${error?.message || 'No pude descargar el track. Probá de nuevo.'}`);
     }
   });

@@ -18,15 +18,15 @@ export default new ZenCommand('threads')
     if (!url) {
       await ctx.react('🧵');
       return ctx.reply(
-        `『 🧵 』 *THREADS DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${prefix}threads <link>\n` +
+        `🧵 *THREADS DOWNLOAD*\n\n` +
+        `‣ *Uso:* ${prefix}threads <link>\n` +
         `> _Ejemplo: ${prefix}threads https://www.threads.net/..._`
       );
     }
 
     if (!url.includes('threads.net') && !url.includes('threads.com')) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Threads`);
+      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Threads`);
     }
 
     const chatId = ctx.chat;
@@ -44,20 +44,19 @@ export default new ZenCommand('threads')
       }
 
       if (!media.length) {
-        return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No pude ver ese post 🙈 Fijate que sea público.`);
+        return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No pude ver ese post 🙈 Fijate que sea público.`);
       }
 
-      const idLine = result?.videoId && result.videoId !== 'unknown' ? `⌬ *ID:* ${result.videoId}\n` : '';
+      const idLine = result?.videoId && result.videoId !== 'unknown' ? `‣ *ID:* ${result.videoId}\n` : '';
 
       const files = createRuntimeFiles();
       try {
         if (media.length === 1) {
           const item = media[0];
           const file = await files.download(item.url, { prefix: 'threads', extension: item.type === 'video' ? 'mp4' : 'jpg', timeout: 120000, minBytes: 100 });
-          const caption = `╔━᳀『 🧵 *THREADS ${item.type === 'video' ? 'VIDEO' : 'IMAGEN'}* 』═᳀\n` +
-            `⌬ *Tipo:* ${item.type === 'video' ? 'Video' : 'Imagen'}\n` +
-            idLine +
-            `╚═━═━═━═━═━═━═━═᳀`;
+          const caption = `🧵 *THREADS ${item.type === 'video' ? 'VIDEO' : 'IMAGEN'}*\n` +
+            `‣ *Tipo:* ${item.type === 'video' ? 'Video' : 'Imagen'}\n` +
+            idLine;
           await ctx.sock.sendMessage(chatId, {
             [item.type]: await prepareOutboundMedia(file),
             mimetype: item.type === 'video' ? 'video/mp4' : undefined,
@@ -70,7 +69,7 @@ export default new ZenCommand('threads')
               return {
                 [item.type]: await prepareOutboundMedia(file),
                 mimetype: item.type === 'video' ? 'video/mp4' : undefined,
-                caption: i === 0 ? `╔━᳀『 🧵 *THREADS CARRUSEL* 』═᳀\n⌬ *Archivos:* ${media.length}\n${idLine}╚═━═━═━═━═━═━═━═᳀` : ''
+                caption: i === 0 ? `🧵 *THREADS CARRUSEL*\n‣ *Archivos:* ${media.length}\n${idLine}` : ''
               };
             } catch {}
           }));
@@ -83,6 +82,6 @@ export default new ZenCommand('threads')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar ese hilo 😣 Probá de nuevo.`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar ese hilo 😣 Probá de nuevo.`);
     }
   });

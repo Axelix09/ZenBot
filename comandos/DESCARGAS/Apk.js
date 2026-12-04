@@ -43,8 +43,8 @@ export default new ZenCommand('apk2')
     if (!query) {
       await ctx.react('📱');
       return ctx.reply(
-        `『 📱 』 *APKPURE DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <nombre>\n` +
+        `📱 *APKPURE DOWNLOAD*\n\n` +
+        `‣ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <nombre>\n` +
         `> _Ejemplo: ${ZenConfig.prefix}${ctx.commandName} whatsapp_`
       );
     }
@@ -55,7 +55,7 @@ export default new ZenCommand('apk2')
 
     try {
       const results = await apkSearch(query, 1).catch(() => []);
-      if (!results?.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré ninguna APK con ese nombre`);
+      if (!results?.length) return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré ninguna APK con ese nombre`);
 
       const app = results[0];
       const [info, iconRes] = await Promise.allSettled([
@@ -69,12 +69,12 @@ export default new ZenCommand('apk2')
         try {
           await ctx.sock.sendMessage(chatId, {
             image: iconRes.value,
-            caption: `╔━᳀『 📱 *${infoData.name || app.name}* 』═᳀\n` +
-              `⌬ *Desarrollador:* ${infoData.developer || app.developer || '-'}\n` +
-              (infoData.version ? `⌬ *Versión:* ${infoData.version}\n` : '') +
-              `⌬ *Fecha:* ${app.date || '-'}\n` +
-              `⌬ *ID:* ${app.pkg}\n` +
-              `⌬ *Tamaño:* ${infoData.size || '-'}\n╚═━═━═━═━═━═━═━═᳀`
+            caption: `📱 *${infoData.name || app.name}*\n` +
+              `‣ *Desarrollador:* ${infoData.developer || app.developer || '-'}\n` +
+              (infoData.version ? `‣ *Versión:* ${infoData.version}\n` : '') +
+              `‣ *Fecha:* ${app.date || '-'}\n` +
+              `‣ *ID:* ${app.pkg}\n` +
+              `‣ *Tamaño:* ${infoData.size || '-'}`
           }, { quoted: ctx.rawMsg });
         } catch {}
       }
@@ -106,7 +106,7 @@ export default new ZenCommand('apk2')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude bajar la APK 😣 Probá de nuevo en un rato.`);
+      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude bajar la APK 😣 Probá de nuevo en un rato.`);
     } finally {
       await rm(tmpPath, { force: true }).catch(() => {});
     }
