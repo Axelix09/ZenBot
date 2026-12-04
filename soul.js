@@ -308,7 +308,7 @@ class ZenSoul {
       }
       if (!userDb.registered) {
         await ctx.react('⚠️');
-        return sendAlert(ctx, Dialogues.notRegistered(commandName));
+        return sendAlert(ctx, Dialogues.notRegistered(commandName, ctx.rawMsg?.pushName || ''));
       }
       if (!userDb.age || userDb.age < 18) {
         await ctx.react('🔞');
@@ -383,7 +383,7 @@ class ZenSoul {
 
       if (command.needsRegistration && !userDb.registered) {
         await ctx.react('⚠️');
-        return sendAlert(ctx, Dialogues.notRegistered(commandName));
+        return sendAlert(ctx, Dialogues.notRegistered(commandName, ctx.rawMsg?.pushName || ''));
       }
 
       let streakMsg = null;

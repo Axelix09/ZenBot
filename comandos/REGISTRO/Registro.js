@@ -138,25 +138,22 @@ export function parseRegistrationInput(args = []) {
   return { name, age, gender };
 }
 
-const registrationGuide = (prefix, reason = '') => [
-  `『 🤖 』 *ASISTENTE DE REGISTRO DE ZENBOT*`,
-  ``,
-  reason ? `⚠️ ${reason}\n` : '',
-  `Para crear tu cuenta envía tus datos en uno de estos formatos:`,
-  ``,
-  `1. *${prefix}registro Nombre, Edad, Género*`,
-  `2. *${prefix}registro Nombre.Edad.Género*`,
-  `3. *${prefix}registro Nombre Edad Género*`,
-  ``,
-  `*Ejemplos:*`,
-  `• ${prefix}registro Axel, 21, H`,
-  `• ${prefix}registro Axel.21.H`,
-  `• ${prefix}registro Axel 21 H`,
-  ``,
-  `*Género:* H = Hombre · M = Mujer · O = Otro`,
-  `También puedes escribir Hombre, Mujer u Otro.`,
-  `*La edad debe estar entre 8 y 99 años.*`
-].filter(Boolean).join('\n');
+const registrationGuide = (prefix, reason = '', nombre = '') => {
+  const lineas = [
+    `『 🤖 』 *ASISTENTE DE REGISTRO DE ZENBOT*`,
+    ``,
+    `👋 qué bueno verte por acá${nombre ? `, ${nombre}` : ''}. creamos tu cuenta en un paso:`,
+    ``,
+    `✍️ *${prefix}registro nombre, edad, género*`,
+    `🧪 ejemplo: *${prefix}registro axel, 21, h*`,
+    ``,
+    `🚻 género: *h* · *m* · *o* (también vale hombre, mujer u otro)`,
+    `🎂 la edad va entre 8 y 99 años`,
+    `🎁 al terminar te llevás tu bono de bienvenida`
+  ];
+  if (reason) lineas.push(``, `⚠️ ${reason}`);
+  return lineas.join('\n');
+};
 
 export default new ZenCommand('registro')
   .addAlias('register', 'reg')
@@ -177,7 +174,7 @@ export default new ZenCommand('registro')
           `> Usá *${ZenConfig.prefix}perfil* para ver tus estadísticas.`
         );
       }
-      return ctx.reply(registrationGuide(ZenConfig.prefix));
+      return ctx.reply(registrationGuide(ZenConfig.prefix, '', ctx.rawMsg?.pushName || ''));
     }
 
     const sub = subcmd.toLowerCase();
@@ -185,7 +182,7 @@ export default new ZenCommand('registro')
     if (sub === 'borrar') {
       if (!user.registered) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *SIN REGISTRO*\n\n> No tenés ninguna cuenta activa en este momento 🫤`);
+        return ctx.reply(`『 ⚠️ 』 *SIN REGISTRO*\n\n> 👀 todavía no tenés ninguna cuenta activa... ¿a rrancamos?\n> ✍️ mandá *${ZenConfig.prefix}registro nombre, edad, género*`);
       }
       await ctx.react('⚠️');
       return ctx.reply(
@@ -202,7 +199,7 @@ export default new ZenCommand('registro')
     if (sub === 'confirmar') {
       if (!user.registered) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *SIN REGISTRO*\n\n> No tenés ninguna cuenta activa para borrar 🫤`);
+        return ctx.reply(`『 ⚠️ 』 *SIN REGISTRO*\n\n> 🧐 no hay ninguna cuenta activa para borrar\n> ✍️ si querés empezar de cero, primero creá una: *${ZenConfig.prefix}registro nombre, edad, género*`);
       }
 
       user.registered = false;
@@ -220,7 +217,7 @@ export default new ZenCommand('registro')
 
       await user.save();
       await ctx.react('✨');
-      return ctx.reply(`『 ✨ 』 *CUENTA ELIMINADA*\n\n> Tu perfil fue reseteado desde cero`);
+      return ctx.reply(`『 ✨ 』 *CUENTA ELIMINADA*\n\n> 🧹 listo, tu perfil quedó en cero\n> cuando quieras volver, acá ando`);
     }
 
     if (user.registered) {
@@ -235,7 +232,7 @@ export default new ZenCommand('registro')
     const parsed = parseRegistrationInput(ctx.args);
     if (!parsed) {
       await ctx.react('⚠️');
-      return ctx.reply(registrationGuide(ZenConfig.prefix, 'No pude interpretar tus datos.'));
+      return ctx.reply(registrationGuide(ZenConfig.prefix, 'no pude interpretar tus datos, mirá el ejemplo 👇', ctx.rawMsg?.pushName || ''));
     }
 
     const name = sanitizeInput(parsed.name);
@@ -243,30 +240,30 @@ export default new ZenCommand('registro')
 
     if (!name || name.length < 2 || name.length > 30) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *NOMBRE INVÁLIDO*\n\n> Debe contener entre 2 y 30 letras`);
+      return ctx.reply(`『 ⚠️ 』 *NOMBRE INVÁLIDO*\n\n> 🤔 ese nombre no me cierra...\n> tiene que tener entre 2 y 30 letras`);
     }
 
     if (containsInsult(name)) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *CONTENIDO NO PERMITIDO*\n\n> El nombre contiene términos no permitidos 🫢`);
+      return ctx.reply(`『 ⚠️ 』 *CONTENIDO NO PERMITIDO*\n\n> 🙅 uy no, ese nombre tiene términos que no puedo registrar 😶\n> probá con otro`);
     }
 
     const nameExists = await UserModel.findOne({ name: { $regex: new RegExp(`^${name}$`, 'i') }, registered: true, id: { $ne: user.id } });
 
     if (nameExists) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *NOMBRE EN USO*\n\n> Ya existe un usuario registrado con ese nombre`);
+      return ctx.reply(`『 ⚠️ 』 *NOMBRE EN USO*\n\n> 👀 ese nombre ya lo agarró otro usuario\n> ✍️ probá con otro o agregale un número al final`);
     }
 
     if (!Number.isInteger(age) || age < 8 || age > 99) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *EDAD INVÁLIDA*\n\n> Ingresá una edad válida entre 8 y 99`);
+      return ctx.reply(`『 ⚠️ 』 *EDAD INVÁLIDA*\n\n> 🎂 esa edad no me la creo ni yo 😅\n> ingresá una edad entre 8 y 99`);
     }
 
     const genderKey = parsed.gender;
     if (!GENEROS[genderKey]) {
       await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *GÉNERO INVÁLIDO*\n\n> Revisá cómo lo escribiste\n\n> Revisá cómo lo escribiste\n> Usá: *H* (Hombre), *M* (Mujer) u *O* (Otro).`);
+      return ctx.reply(`『 ⚠️ 』 *GÉNERO INVÁLIDO*\n\n> 🚻 no entendí ese género\n> usá *h* (hombre), *m* (mujer) u *o* (otro)`);
     }
 
     const isPrimera = !user.hadRegistered;
