@@ -115,7 +115,7 @@ const getMenuAdReply = async (imagen) => {
     sourceUrl: ZenConfig.channelUrl,
     mediaType: 1,
     renderLargerThumbnail: true,
-    showAdAttribution: false,
+    showAdAttribution: true,
     mentionedJid: []
   };
 };
