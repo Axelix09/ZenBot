@@ -412,7 +412,6 @@ async function drawCategoryMenu(ctx, key) {
     text: menuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
     image: randomImage,
-    comoDocumento: true,
     minimalFallback: true,
     quoted: menuQuoted,
     buttons: [
@@ -488,7 +487,6 @@ async function sendMenuWithPicker(ctx) {
     text: fullMenuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
     image: randomImage,
-    comoDocumento: true,
     quoted: menuQuoted,
     buttons,
     messageParamsJson,
@@ -534,7 +532,6 @@ export default new ZenCommand('menu')
         text: completeText,
         footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
         image: randomImage,
-        comoDocumento: true,
         quoted: menuQuoted,
         buttons: [
           {
