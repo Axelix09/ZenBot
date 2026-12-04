@@ -5,6 +5,7 @@ import { findQuotedContext } from '../../lib/media/quotedMedia.js';
 const CAPAS_EFIMERAS = ['viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension'];
 const ENVOLTORIOS = [
   'ephemeralMessage',
+  'futureProofMessage',
   'deviceSentMessage',
   'documentWithCaptionMessage',
   'editedMessage',
@@ -27,7 +28,8 @@ const CLAVES = [
 const contenidoDirecto = (message) => {
   if (!message || typeof message !== 'object') return null;
   const clave = CLAVES.find((k) => message[k] != null);
-  return clave ? { type: clave, payload: message[clave] } : null;
+  if (!clave) return null;
+  return { type: clave, payload: message[clave] };
 };
 
 const contenidoInterior = (message, profundidad = 0) => {
