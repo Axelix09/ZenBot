@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=soft&height=210&color=0:8A2BE2,45:F107A3,100:FF8FC7&text=ZenBot&fontSize=85&fontColor=ffffff&animation=fadeIn&desc=BOT%20DE%20WHATSAPP%20%E2%9C%A7%20224%20COMANDOS%20%C2%B7%2014%20CATEGOR%C3%8DAS&descSize=18&descAlignY=72" alt="ZenBot" width="100%">
+  <img src="https://capsule-render.vercel.app/api?type=soft&height=210&color=0:8A2BE2,45:F107A3,100:FF8FC7&text=ZenBot&fontSize=85&fontColor=ffffff&animation=fadeIn&desc=BOT%20DE%20WHATSAPP%20%E2%9C%A7%20285%20COMANDOS%20%C2%B7%2019%20CATEGOR%C3%8DAS&descSize=18&descAlignY=72" alt="ZenBot" width="100%">
 </p>
 
 <p align="center">
@@ -89,18 +89,18 @@ Instalá Termux desde **F-Droid** o **GitHub**; la versión de Play Store está 
 pkg update && pkg upgrade
 pkg install git nodejs ffmpeg
 git clone https://github.com/Axelix09/ZenBot.git && cd ZenBot
-PUPPETEER_SKIP_DOWNLOAD=1 npm install
+npm install
 npm start
 ```
 
-`PUPPETEER_SKIP_DOWNLOAD=1` evita que `fg-senna` baje un Chromium de ~300 MB que en Android no arranca. Con eso el comando de Facebook queda sin funcionar y el resto sigue igual.
+No hay nada que descargue Chromium: las tarjetas HTML solo usan un Chromium ya instalado en el sistema y, si no existe, esos comandos responden con su texto.
 
 ### 🔧 Qué se adapta solo
 
 - **Base de datos**: `better-sqlite3` es opcional. Si no compila, ZenBot usa `node:sqlite`, el módulo SQLite que ya trae Node 22.5 o superior, y guarda en el mismo archivo de siempre. Con Node 20 o anterior no hay ninguno de los dos y el bot se detiene al iniciar.
 - **Imágenes**: `sharp` también es opcional. Si no hay binario para Android, prueba el build WebAssembly: `npm install @img/sharp-wasm32`. Es más lento, pero genera tarjetas y stickers.
 - **Alternativa nativa**: `pkg install libvips` y después `PKG_CONFIG_PATH=$PREFIX/lib/pkgconfig npm install --build-from-source sharp`. Rinde mejor que WebAssembly.
-- **Chromium**: no se usa. Sin Chromium (o en Termux) las tarjetas HTML no se generan y el comando responde solo con su texto.
+- **Chromium**: no hay ningún paquete que lo descargue. Las tarjetas HTML usan un Chromium ya instalado en el sistema si lo encuentran; en Termux o sin Chromium el comando responde solo con su texto.
 - **FFmpeg**: sale de `pkg install ffmpeg` y lo necesitan conversiones, stickers animados y descargas.
 
 ### ⚠️ Limitaciones de Android
@@ -190,7 +190,7 @@ Todos los mensajes que salen a WhatsApp pasan por `sock.sendMessage`, así que l
 
 - **Canal de WhatsApp:** novedades y avisos de ZenBot en [el canal oficial](https://whatsapp.com/channel/0029Vb6OR9O2v1IvoXO5oT2c).
 - **Comunidad de WhatsApp:** entrá a la [comunidad](https://chat.whatsapp.com/EvpkXAuDcCvJuU8HJT1n6V) para ayuda, ideas y charla con otros usuarios.
-- **API de descargas:** [LuxInfinity](https://luxinfinity.vercel.app/) es la fuente principal de ZenBot para bajar y buscar contenido: YouTube, TikTok, Instagram, X, Facebook, Threads, Pinterest, Drive, MediaFire, Deezer, APKs, letras y el catálogo +18. Es gratuita, pública y no necesita clave, y sus endpoints están en el [panel](https://luxinfinity.vercel.app/dashboard). Cuando un servicio no responde, varios comandos caen a los scrapers locales de `lib/scraping/`.
+- **API de descargas:** [LuxInfinity](https://luxinfinity.vercel.app/) es la fuente principal de ZenBot para bajar y buscar contenido: YouTube, TikTok, Instagram, X, Facebook, Threads, Pinterest, Drive, MediaFire, Deezer, APKs, letras y el catálogo +18. Es gratuita, pública y no necesita clave, y sus endpoints están en el [panel](https://luxinfinity.vercel.app/dashboard). Cuando un servicio no responde, varios comandos caen a los scrapers locales de `lib/scraping/`; las descargas de YouTube y TikTok dependen únicamente de LuxInfinity.
 
 ## 🌐 Portal de sub-bots y panel administrativo
 
