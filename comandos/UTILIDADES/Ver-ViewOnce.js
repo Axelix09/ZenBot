@@ -40,7 +40,7 @@ export default new ZenCommand('ver')
   .setUsage('Respondé a un mensaje de una sola vez')
   .onExecute(async (ctx) => {
     const contexto = findQuotedContext(ctx.rawMsg.message);
-    log('contexto citado', { stanzaId: contexto?.stanzaId, participant: contexto?.quotedParticipant || null, quotedMessage: resumen(contexto?.quotedMessage), mensajeActual: resumen(ctx.rawMsg.message) });
+    log('contexto citado', { stanzaId: contexto?.stanzaId, participant: contexto?.participant || contexto?.quotedParticipant || null, quotedMessage: resumen(contexto?.quotedMessage), mensajeActual: resumen(ctx.rawMsg.message) });
     const efimero = buscarEfimero(contexto?.quotedMessage) || buscarEfimero(ctx.rawMsg.message);
 
     if (!efimero) {
@@ -62,9 +62,13 @@ export default new ZenCommand('ver')
 
     await ctx.react('👁️');
 
+    let type = null;
+    let payload = null;
+
     try {
       const resuelto = resolverPayload(efimero, contexto?.stanzaId);
-      const { type, payload } = resuelto;
+      type = resuelto.type;
+      payload = resuelto.payload;
       const mediaType = type.replace('Message', '').toLowerCase();
       log('descarga', { type, mediaType, desdeCaché: resuelto.desdeCaché, url: payload.url ? `${String(payload.url).slice(0, 60)}...` : null, directPath: payload.directPath || null });
 
@@ -135,7 +139,8 @@ export default new ZenCommand('ver')
         statusCode: error?.statusCode ?? error?.status ?? null,
         datos: error?.data ? resumen(error.data) : null,
         payloadUsado: resumen(payload),
-        stanzaId: contexto?.stanzaId || null
+        stanzaId: contexto?.stanzaId || null,
+        cacheVacia: !obtenerViewOnce(contexto?.stanzaId)
       });
       await ctx.react('❌');
       return ctx.reply(
