@@ -337,7 +337,7 @@ async function getCompleteCommandsText(ctx) {
   const prefix = ZenConfig.prefix;
 
   const lines = [
-    `📜 *${ZenConfig.botName.toUpperCase()} • MENÚ COMPLETO*`,
+    `·͙*̩̩͙˚̩̥̩̥*̩̩̥͙ 　 𝐙𝐄𝐍𝐁𝐎𝐓 • 𝐌𝐄𝐍Ú 𝐂𝐎𝐌𝐏𝐋𝐄𝐓𝐎 　 *̩̩̥͙˚̩̥̩̥*̩̩͙‧͙`,
     `> Lista general de comandos activos`,
     READ_MORE,
     ``
@@ -347,13 +347,14 @@ async function getCompleteCommandsText(ctx) {
   catKeys.forEach((key) => {
     const info = CATEGORIA_INFO[key] || { nombre: key.toUpperCase(), emoji: '📦' };
     const cmdCount = categories[key].length;
-    lines.push(`${info.emoji} *${info.nombre}* · ${cmdCount}`);
+    lines.push(`୨୧ ─── 『 ${info.nombre} 』 ─── ୨୧  [${cmdCount}]`);
     categories[key].forEach((cmd) => {
-      lines.push(`‣ \`${formatCommandLine(prefix, cmd)}\``);
+      lines.push(`  ⋆｡˚ \`${formatCommandLine(prefix, cmd)}\``);
     });
     lines.push(``);
   });
 
+  lines.push(`*+:｡.｡ 　 ｡.｡:+*`);
 
   return lines.join('\n');
 }
@@ -379,18 +380,18 @@ async function drawCategoryMenu(ctx, key) {
 
   const temporada = TEMPORADA_TEXTOS[getSeason()];
   const lines = [
-    `${info.emoji} *${info.nombre}*`,
-    '',
-    `‣ *Comandos:* ${cmds.length}`,
-    ''
+    `┏━━•❈ ꒰ ${info.nombre} ꒱ ❈•━━┓`,
+    ``,
+    `₍ᐢ..ᐢ₎ Comandos en sección: *${cmds.length}*`,
+    ``,
   ];
 
   cmds.forEach((cmd) => {
-    lines.push(`‣ \`${formatCommandLine(prefix, cmd)}\``);
+    lines.push(`ᝰ \`${formatCommandLine(prefix, cmd)}\``);
   });
 
-  lines.push('', `> _detalle de uno: \`${prefix}menu <comando>\`_`);
-  if (temporada) lines.push('', temporada.pie);
+  lines.push(``, `┗━━━•❅•°•❈•°•❅•━━━┛`);
+  if (temporada) lines.push(temporada.pie);
 
   const menuText = lines.join('\n');
   const randomImage = await pickMenuImage(ctx);
