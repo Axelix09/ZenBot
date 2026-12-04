@@ -1,6 +1,5 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
 import { deezerSearch, deezerDownload } from '../../lib/services/lux.js';
@@ -30,7 +29,6 @@ export default new ZenCommand('deezer')
   .setCategory('Descargas')
   .setUsage('<búsqueda|link>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const subcmd = ctx.args[0];
     const query = ctx.args.join(' ').trim();
     const command = ctx.commandName.toLowerCase();
@@ -41,14 +39,8 @@ export default new ZenCommand('deezer')
       return ctx.reply(
         `『 🎵 』 *DEEZER DOWNLOAD*\n\n` +
         `✦ *Uso:* ${prefix}deezer <canción|link>\n` +
-        `✦ *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}\n\n` +
         `> _Ejemplos:_\n  • ${prefix}deezer shape of you\n  • ${prefix}deezer https://deezer.com/track/123\n  • ${prefix}dzalbum <álbum>`
       );
-    }
-
-    if (user.kogen < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('descargar', 1));
     }
 
     const chatId = ctx.chat;
@@ -97,10 +89,7 @@ export default new ZenCommand('deezer')
           caption: `🎵 ${title} — ${artist}`
         }, { quoted: ctx.rawMsg });
 
-        user.kogen -= 1;
-        await user.save();
         await ctx.react('✅');
-        return ctx.reply(V.kogen.charged(1));
       }
 
       if (['dzalbum', 'deezeralbum'].includes(command)) {

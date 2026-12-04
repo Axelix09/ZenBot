@@ -1,6 +1,5 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import { sendAlbum } from '../../lib/messaging/album.js';
 import { createRuntimeFiles } from '../../lib/runtime/download-file.js';
@@ -17,7 +16,6 @@ export default new ZenCommand('ttsearch')
   .setCategory('Búsquedas')
   .setUsage('<término>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const query = ctx.args.join(' ').trim();
     const prefix = ZenConfig.prefix;
 
@@ -26,14 +24,8 @@ export default new ZenCommand('ttsearch')
       return ctx.reply(
         `『 🔍 』 *TIKTOK SEARCH*\n\n` +
         `✦ *Uso:* ${prefix}${ctx.commandName} <término>\n` +
-        `✦ *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}\n` +
         `> _Ejemplo: ${prefix}${ctx.commandName} sia snowman_`
       );
-    }
-
-    if ((user.kogen || 0) < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('buscar', 1));
     }
 
     const chatId = ctx.chat;
@@ -93,10 +85,7 @@ export default new ZenCommand('ttsearch')
         await files.cleanup();
       }
 
-      user.kogen = Math.max(0, (user.kogen || 0) - 1);
-      await user.save();
       await ctx.react('✅');
-      return ctx.reply(V.kogen.used());
 
     } catch (err) {
       console.error('[TTSearch] Error general:', err.message);

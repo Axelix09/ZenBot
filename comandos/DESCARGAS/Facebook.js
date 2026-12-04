@@ -1,6 +1,5 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import { downloadToRuntimeFile, removeRuntimeFile } from '../../lib/runtime/download-file.js';
 import { facebookDownload } from '../../lib/services/lux.js';
@@ -30,7 +29,6 @@ export default new ZenCommand('fbdl')
   .setCategory('Descargas')
   .setUsage('<link>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const [url] = ctx.args;
     const prefix = ZenConfig.prefix;
 
@@ -39,7 +37,6 @@ export default new ZenCommand('fbdl')
       return ctx.reply(
         `『 📘 』 *FACEBOOK DOWNLOAD*\n\n` +
         `✦ *Uso:* ${prefix}fbdl <link>\n` +
-        `✦ *Costo:* ${COST} ${ZenConfig.currencies.kogen.emoji}\n` +
         `> _Ejemplo: ${prefix}fbdl https://facebook.com/..._`
       );
     }
@@ -47,13 +44,6 @@ export default new ZenCommand('fbdl')
     if (!LINK_REGEX.test(url)) {
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegúrate de que sea un enlace de Facebook 🤨`);
-    }
-
-    if (user.kogen < COST) {
-      await ctx.react('⚠️');
-      return ctx.reply(
-        V.kogen.insufficient('descargar', COST)
-      );
     }
 
     const chatId = ctx.chat;
@@ -92,12 +82,7 @@ export default new ZenCommand('fbdl')
         }, { quoted: ctx.rawMsg });
       }
 
-      user.kogen -= COST;
-      await user.save();
       await ctx.react('✅');
-      return ctx.reply(
-        V.kogen.charged(COST)
-      );
 
     } catch (e) {
       console.error('[FACEBOOK ERROR]', e);

@@ -1,6 +1,5 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
 import { twitterDownload } from '../../lib/services/lux.js';
@@ -13,7 +12,6 @@ export default new ZenCommand('twitter')
   .setCategory('Descargas')
   .setUsage('<link>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const [url] = ctx.args;
     const prefix = ZenConfig.prefix;
 
@@ -22,7 +20,6 @@ export default new ZenCommand('twitter')
       return ctx.reply(
         `『 🐦 』 *TWITTER/X DOWNLOAD*\n\n` +
         `✦ *Uso:* ${prefix}twitter <link>\n` +
-        `✦ *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}\n` +
         `> _Ejemplo: ${prefix}twitter https://x.com/..._`
       );
     }
@@ -30,11 +27,6 @@ export default new ZenCommand('twitter')
     if (!url.includes('twitter.com') && !url.includes('x.com')) {
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de X (Twitter) 🤨`);
-    }
-
-    if (user.kogen < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('descargar', 1));
     }
 
     const chatId = ctx.chat;
@@ -92,10 +84,7 @@ export default new ZenCommand('twitter')
         await files.cleanup();
       }
 
-      user.kogen -= 1;
-      await user.save();
       await ctx.react('✅');
-      await ctx.reply(V.kogen.charged(1));
 
       if (res.audio && res.videoId && media.some(m => m.type === 'video')) {
         await ctx.sock.sendButtons(chatId, {

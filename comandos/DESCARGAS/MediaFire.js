@@ -1,6 +1,5 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
 import { createWriteStream, statSync, mkdirSync } from 'fs';
@@ -149,7 +148,6 @@ export default new ZenCommand('mediafire')
   .setCategory('Descargas')
   .setUsage('<link>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const [url] = ctx.args;
 
     if (!url) {
@@ -157,7 +155,6 @@ export default new ZenCommand('mediafire')
       return ctx.reply(
         `『 📁 』 *MEDIAFIRE DOWNLOAD*\n\n` +
         `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <link>\n` +
-        `✦ *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}\n` +
         `✦ *Límite:* ${MAX_MB} MB (1.5 GB)`
       );
     }
@@ -165,11 +162,6 @@ export default new ZenCommand('mediafire')
     if (!url.includes('mediafire.com')) {
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de MediaFire 🤨`);
-    }
-
-    if (user.kogen < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('descargar', 1));
     }
 
     const chatId = ctx.chat;
@@ -208,10 +200,7 @@ export default new ZenCommand('mediafire')
           `╚═━═━═━═━═━═━═━═᳀`
       }, { quoted: ctx.rawMsg });
 
-      user.kogen -= 1;
-      await user.save();
       await ctx.react('✅');
-      return ctx.reply(V.kogen.charged(1));
 
     } catch (e) {
       console.error('[MEDIAFIRE ERROR]', e.message);

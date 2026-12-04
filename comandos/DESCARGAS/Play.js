@@ -1,5 +1,4 @@
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
 import fs from 'node:fs';
@@ -119,7 +118,6 @@ export default new ZenCommand('play')
   .setCategory('Descargas')
   .setUsage('<texto|link>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const query = ctx.args.join(' ').trim();
     const prefix = ZenConfig.prefix;
 
@@ -128,14 +126,8 @@ export default new ZenCommand('play')
       return ctx.reply(
         `『 ▶️ 』 *YOUTUBE PLAY*\n\n` +
         `✦ *Uso:* ${prefix}${ctx.commandName} <texto|link>\n` +
-        `✦ *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}\n` +
         `> _Ejemplo: ${prefix}${ctx.commandName} sia snowman_`
       );
-    }
-
-    if ((user.kogen || 0) < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('buscar', 1));
     }
 
     await ctx.react('🔍');
@@ -167,18 +159,12 @@ export const playDlHandler = new ZenCommand('playdl')
   .setCooldown(2)
   .setCategory('Descargas')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const type = String(ctx.args[0] || '').toLowerCase();
     const videoId = ctx.args[1];
 
     if (!videoId || !['audio', 'video', 'mp3', 'mp4'].includes(type)) {
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *FORMATO INVÁLIDO*\n\n> Usá: ${ZenConfig.prefix}playdl audio <id> o ${ZenConfig.prefix}playdl video <id>`);
-    }
-
-    if ((user.kogen || 0) < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('descargar', 1));
     }
 
     const isAudio = type === 'audio' || type === 'mp3';
@@ -267,17 +253,10 @@ export const playDlHandler = new ZenCommand('playdl')
         if (!fileStream.destroyed) fileStream.destroy();
       }
 
-      stage = 'actualización del saldo';
-      user.kogen = Math.max(0, (user.kogen || 0) - 1);
-      await user.save();
       await ctx.react('✅');
-      return ctx.reply(V.kogen.used());
     } catch (error) {
       console.error(`[playdl] Falló la etapa ${stage}:`, error?.stack || error);
       await ctx.react(sent ? '⚠️' : '❌');
-      if (sent) {
-        return ctx.reply(`『 ⚠️ 』 *ARCHIVO ENVIADO*\n\n> El archivo llegó, pero no pude actualizar el saldo. Avisale al dueño para revisar el costo.`);
-      }
       if (stage === 'envío a WhatsApp') {
         return ctx.reply(`『 ❌ 』 *ERROR AL ENVIAR*\n\n> Descargué el archivo, pero WhatsApp no pudo recibirlo. Revisá la conexión y probá otra vez.`);
       }

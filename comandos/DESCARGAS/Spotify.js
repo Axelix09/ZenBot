@@ -1,6 +1,5 @@
 import axios from 'axios';
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { sanitizeFilename } from '../../lib/media/local-document.js';
@@ -61,7 +60,6 @@ export default new ZenCommand('spotify')
   .setCategory('Descargas')
   .setUsage('<link de track>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const prefix = ZenConfig.prefix;
     const query = ctx.args.join(' ').trim();
 
@@ -70,7 +68,6 @@ export default new ZenCommand('spotify')
       return ctx.reply(
         `『 🎵 』 *SPOTIFY DOWNLOAD*\n\n` +
         `✦ *Uso:* ${prefix}${ctx.commandName} <link de track>\n` +
-        `✦ *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}\n` +
         `> _Ejemplo: ${prefix}spotify https://open.spotify.com/track/..._`
       );
     }
@@ -78,11 +75,6 @@ export default new ZenCommand('spotify')
     if (!isSpotifyTrackUrl(query)) {
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *LINK INVÁLIDO*\n\n> Enviá únicamente un enlace de track de Spotify.`);
-    }
-
-    if ((user.kogen || 0) < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('descargar', 1));
     }
 
     let sent = false;
@@ -117,14 +109,10 @@ export default new ZenCommand('spotify')
       }, { quoted: ctx.rawMsg });
       sent = true;
 
-      user.kogen = Math.max(0, (user.kogen || 0) - 1);
-      await user.save();
       await ctx.react('✅');
-      return ctx.reply(V.kogen.used());
     } catch (error) {
       console.error('[spotify] Error:', error?.stack || error);
       await ctx.react(sent ? '⚠️' : '❌');
-      if (sent) return ctx.reply(`『 ⚠️ 』 *ARCHIVO ENVIADO*\n\n> No pude actualizar el saldo. Avisale al dueño para revisar el costo.`);
       return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${error?.message || 'No pude descargar el track. Probá de nuevo.'}`);
     }
   });

@@ -1,6 +1,5 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
 import { threadsDownload } from '../../lib/services/lux.js';
@@ -13,7 +12,6 @@ export default new ZenCommand('threads')
   .setCategory('Descargas')
   .setUsage('<link>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const [url] = ctx.args;
     const prefix = ZenConfig.prefix;
 
@@ -22,7 +20,6 @@ export default new ZenCommand('threads')
       return ctx.reply(
         `『 🧵 』 *THREADS DOWNLOAD*\n\n` +
         `✦ *Uso:* ${prefix}threads <link>\n` +
-        `✦ *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}\n` +
         `> _Ejemplo: ${prefix}threads https://www.threads.net/..._`
       );
     }
@@ -30,11 +27,6 @@ export default new ZenCommand('threads')
     if (!url.includes('threads.net') && !url.includes('threads.com')) {
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Threads`);
-    }
-
-    if (user.kogen < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('descargar', 1));
     }
 
     const chatId = ctx.chat;
@@ -87,10 +79,7 @@ export default new ZenCommand('threads')
         await files.cleanup();
       }
 
-      user.kogen -= 1;
-      await user.save();
       await ctx.react('✅');
-      return ctx.reply(V.kogen.charged(1));
 
     } catch (e) {
       await ctx.react('❌');

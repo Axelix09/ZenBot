@@ -1,6 +1,5 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import fetch from 'node-fetch';
 import fs from 'node:fs';
@@ -34,7 +33,6 @@ export default new ZenCommand('gitclone')
   .setCategory('Descargas')
   .setUsage('<link>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const [url] = ctx.args;
 
     if (!url) {
@@ -42,7 +40,6 @@ export default new ZenCommand('gitclone')
       return ctx.reply(
         `『 📂 』 *GITHUB CLONE*\n\n` +
         `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <link>\n` +
-        `✦ *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}\n` +
         `✦ *Límite:* ${MAX_REPO} MB\n` +
         `> _Ejemplo: ${ZenConfig.prefix}${ctx.commandName} https://github.com/usuario/repo_`
       );
@@ -51,11 +48,6 @@ export default new ZenCommand('gitclone')
     if (!GIT_REGEX.test(url)) {
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de GitHub válido`);
-    }
-
-    if (user.kogen < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('descargar', 1));
     }
 
     const chatId = ctx.chat;
@@ -105,10 +97,7 @@ export default new ZenCommand('gitclone')
         await removeRuntimeFile(zipPath);
       }
 
-      user.kogen -= 1;
-      await user.save();
       await ctx.react('✅');
-      return ctx.reply(V.kogen.charged(1));
 
     } catch (e) {
       await ctx.react('❌');

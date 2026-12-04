@@ -1,6 +1,5 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import { File } from 'megajs';
 import mime from 'mime-types';
@@ -25,7 +24,6 @@ export default new ZenCommand('mega')
   .setCategory('Descargas')
   .setUsage('<link>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const [url] = ctx.args;
 
     if (!url) {
@@ -33,7 +31,6 @@ export default new ZenCommand('mega')
       return ctx.reply(
         `『 📂 』 *MEGA DOWNLOAD*\n\n` +
         `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <link>\n` +
-        `✦ *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}\n` +
         `✦ *Límite:* ${MAX_MB} MB\n` +
         `> _Ejemplo: ${ZenConfig.prefix}${ctx.commandName} https://mega.nz/..._`
       );
@@ -42,11 +39,6 @@ export default new ZenCommand('mega')
     if (!url.includes('mega.nz')) {
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Creo que te faltó algo\n\n> Asegurate de que sea un enlace de Mega`);
-    }
-
-    if (user.kogen < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('descargar', 1));
     }
 
     const chatId = ctx.chat;
@@ -73,10 +65,7 @@ export default new ZenCommand('mega')
         caption: `╔━᳀『 📂 *${file.name}* 』═᳀\n⌬ *Tamaño:* ${formatBytes(file.size)}\n╚═━═━═━═━═━═━═━═᳀`
       }, { quoted: ctx.rawMsg });
 
-      user.kogen -= 1;
-      await user.save();
       await ctx.react('✅');
-      await ctx.reply(V.kogen.charged(1));
 
     } catch (error) {
       await ctx.react('❌');

@@ -1,6 +1,5 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
 import { createWriteStream, statSync, mkdirSync } from 'fs';
@@ -105,7 +104,6 @@ export default new ZenCommand('aptoide')
   .setCategory('Descargas')
   .setUsage('<nombre>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const query = ctx.args.join(' ').trim();
 
     if (!query) {
@@ -113,14 +111,8 @@ export default new ZenCommand('aptoide')
       return ctx.reply(
         `『 📱 』 *APTOIDE DOWNLOAD*\n\n` +
         `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <nombre>\n` +
-        `✦ *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}\n` +
         `> _Ejemplo: ${ZenConfig.prefix}${ctx.commandName} whatsapp_`
       );
-    }
-
-    if ((user.kogen || 0) < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('descargar', 1));
     }
 
     const chatId = ctx.chat;
@@ -160,10 +152,7 @@ export default new ZenCommand('aptoide')
         caption: `✅ *${info.title}*`
       }, { quoted: ctx.rawMsg });
 
-      user.kogen = Math.max(0, (user.kogen || 0) - 1);
-      await user.save();
       await ctx.react('✅');
-      return ctx.reply(V.kogen.charged(1));
 
     } catch (err) {
       console.error('[APTOIDE ERROR]:', err);

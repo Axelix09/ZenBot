@@ -1,6 +1,5 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
 import fs from 'fs';
@@ -51,16 +50,10 @@ export default new ZenCommand('ytmp4')
   .setCategory('Descargas')
   .setUsage('<link|texto>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const command = ctx.commandName.toLowerCase();
     const prefix = ZenConfig.prefix;
 
     if (command === 'ytmp4dl') {
-      if ((user.kogen || 0) < 1) {
-        await ctx.react('⚠️');
-        return ctx.reply(V.kogen.insufficient('descargar', 1));
-      }
-
       let type = ctx.args[0];
       let videoId = ctx.args[1];
 
@@ -114,10 +107,7 @@ export default new ZenCommand('ytmp4')
           }, { quoted: ctx.rawMsg });
         }
 
-        user.kogen = Math.max(0, (user.kogen || 0) - 1);
-        await user.save();
         await ctx.react('✅');
-        await ctx.reply(V.kogen.used());
       } catch {
         await ctx.react('❌');
         return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar el video 😭 Probá de nuevo.`);
@@ -133,14 +123,8 @@ export default new ZenCommand('ytmp4')
       return ctx.reply(
         `『 🎬 』 *YOUTUBE MP4*\n\n` +
         `✦ *Uso:* ${prefix}ytmp4 <link|texto>\n` +
-        `✦ *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}\n` +
         `> _Ejemplo: ${prefix}ytmp4 https://youtu.be/xxx_`
       );
-    }
-
-    if ((user.kogen || 0) < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('buscar', 1));
     }
 
     await ctx.react('🔍');

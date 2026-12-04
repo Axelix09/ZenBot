@@ -1,6 +1,5 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import { gdriveInfo, gdriveDownload } from '../../lib/services/lux.js';
 import { downloadToRuntimeFile, removeRuntimeFile } from '../../lib/runtime/download-file.js';
@@ -34,7 +33,6 @@ export default new ZenCommand('gdrive')
   .setCategory('Descargas')
   .setUsage('<link>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const [url] = ctx.args;
 
     if (!url) {
@@ -42,7 +40,6 @@ export default new ZenCommand('gdrive')
       return ctx.reply(
         `『 📁 』 *GOOGLE DRIVE DOWNLOAD*\n\n` +
         `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <link>\n` +
-        `✦ *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}\n` +
         `✦ *Límite:* ${MAX_MB} MB`
       );
     }
@@ -50,11 +47,6 @@ export default new ZenCommand('gdrive')
     if (!/drive\.google\.com/i.test(url)) {
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Google Drive`);
-    }
-
-    if (user.kogen < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('descargar', 1));
     }
 
     const chatId = ctx.chat;
@@ -129,10 +121,7 @@ export default new ZenCommand('gdrive')
         }, { quoted: ctx.rawMsg });
       }
 
-      user.kogen -= 1;
-      await user.save();
       await ctx.react('✅');
-      return ctx.reply(V.kogen.charged(1));
 
     } catch (e) {
       await ctx.react('❌');

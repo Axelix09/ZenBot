@@ -1,6 +1,5 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
-import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
 import { an1Search, an1Download } from '../../lib/services/lux.js';
@@ -32,7 +31,6 @@ export default new ZenCommand('an1')
   .setCategory('Descargas')
   .setUsage('<nombre>')
   .onExecute(async (ctx) => {
-    const user = await ctx.getUser();
     const query = ctx.args.join(' ').trim();
 
     if (!query) {
@@ -40,14 +38,8 @@ export default new ZenCommand('an1')
       return ctx.reply(
         `『 📱 』 *AN1 DOWNLOAD*\n\n` +
         `✦ *Uso:* ${ZenConfig.prefix}${ctx.commandName} <nombre>\n` +
-        `✦ *Costo:* 1 ${ZenConfig.currencies.kogen.emoji}\n` +
         `> _Ejemplo: ${ZenConfig.prefix}${ctx.commandName} whatsapp_`
       );
-    }
-
-    if (user.kogen < 1) {
-      await ctx.react('⚠️');
-      return ctx.reply(V.kogen.insufficient('descargar', 1));
     }
 
     const chatId = ctx.chat;
@@ -88,10 +80,7 @@ export default new ZenCommand('an1')
         caption: `✅ *${titleStr}* v${versionStr}`
       }, { quoted: ctx.rawMsg });
 
-      user.kogen -= 1;
-      await user.save();
       await ctx.react('✅');
-      return ctx.reply(V.kogen.charged(1));
 
     } catch (e) {
       await ctx.react('❌');
