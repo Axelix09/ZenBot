@@ -8,8 +8,23 @@ import { getMenuQuoted } from '../../lib/messaging/fakeQuoted.js';
 import { getSubBotSettings } from '../../lib/runtime/subbot-settings.js';
 import { getSeason } from '../../lib/runtime/season.js';
 import { fuenteTitulo } from '../../lib/messaging/text.js';
+import { crearPdfDecoracion } from '../../lib/media/menu-pdf.js';
 
 const READ_MORE = String.fromCharCode(8206).repeat(4000);
+
+const enviarPdfDecoracion = async (ctx) => {
+  try {
+    await ctx.sock.sendMessage(ctx.chat, {
+      document: crearPdfDecoracion(ZenConfig.botName, [
+        'Menu Oficial de Comandos',
+        `Prefijo: ${ZenConfig.prefix}`,
+        'Desarrollado por Axelix09'
+      ]),
+      mimetype: 'application/pdf',
+      fileName: `🍃 ${fuenteTitulo('ZenBot')} ─ ${fuenteTitulo('Menu')}.pdf`
+    });
+  } catch {}
+};
 
 const DEAD_TTL_MS = 10 * 60 * 1000;
 const CACHE_TTL_MS = 5 * 60 * 1000;
@@ -427,6 +442,7 @@ async function drawCategoryMenu(ctx, key) {
       }
     ]
   });
+  await enviarPdfDecoracion(ctx);
 }
 
 async function sendMenuWithPicker(ctx) {
@@ -492,6 +508,7 @@ async function sendMenuWithPicker(ctx) {
     messageParamsJson,
     leerMas: true
   });
+  await enviarPdfDecoracion(ctx);
 }
 
 export default new ZenCommand('menu')
@@ -528,7 +545,7 @@ export default new ZenCommand('menu')
       const completeText = await getCompleteCommandsText(ctx);
       const randomImage = await pickMenuImage(ctx);
 
-      return ctx.sock.sendButtons(ctx.chat, {
+      const enviado = await ctx.sock.sendButtons(ctx.chat, {
         text: completeText,
         footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
         image: randomImage,
@@ -546,6 +563,8 @@ export default new ZenCommand('menu')
           }
         ]
       });
+      await enviarPdfDecoracion(ctx);
+      return enviado;
     }
 
     const normalized = normalizeCategory(key);
