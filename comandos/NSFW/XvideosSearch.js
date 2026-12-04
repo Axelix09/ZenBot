@@ -4,6 +4,8 @@ import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import { nsfwSearch } from '../../lib/services/lux.js';
 
+const SEP = '─'.repeat(28);
+
 function buildListMsg(query, results) {
   let msg = `『 🔞 』 *XVIDEOS — ${query.toUpperCase()}*\n\n`;
   results.forEach((v, i) => {
