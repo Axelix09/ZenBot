@@ -7,6 +7,7 @@ import { rm } from 'node:fs/promises';
 import { pipeline } from 'node:stream/promises';
 import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
 import { cnvConvert } from '../../lib/scraping/cnv.js';
+import { ytdlpMedia } from '../../lib/scraping/ytdlp.js';
 import { createLocalDocument, sanitizeFilename } from '../../lib/media/local-document.js';
 import { compressAudio } from '../../lib/media/audio-transcode.js';
 import { compressVideo } from '../../lib/media/video-compress.js';
@@ -99,7 +100,7 @@ async function streamToFile(url, outputPath, extraHeaders = {}) {
   return { size, contentType };
 }
 
-async function resolvePlayMedia(videoId, requestedType) {
+async function resolvePlayMedia(videoId, requestedType, outputPath) {
   const link = `https://youtu.be/${videoId}`;
   const format = requestedType === 'audio' ? 'mp3' : 'mp4';
 
@@ -113,7 +114,14 @@ async function resolvePlayMedia(videoId, requestedType) {
       source: 'lux'
     };
   } catch (error) {
-    console.warn(`[playdl] LuxInfinity falló; uso CNV como respaldo: ${error?.message || error}`);
+    console.warn(`[playdl] LuxInfinity falló; pruebo con yt-dlp local: ${error?.message || error}`);
+    try {
+      const ytd = await ytdlpMedia(link, { type: requestedType, outputPath });
+      if (ytd?.filePath) return { ...ytd, source: 'ytdlp' };
+      if (ytd?.url) return { ...ytd, extension: ytd.extension || format, source: 'ytdlp' };
+    } catch (ytdError) {
+      console.warn(`[playdl] yt-dlp no disponible o falló; uso CNV: ${ytdError?.message || ytdError}`);
+    }
     const cnv = await cnvConvert({ link, format });
     if (!cnv?.url) throw new Error('CNV no devolvió una URL');
     return {
@@ -209,12 +217,15 @@ export const playDlHandler = new ZenCommand('playdl')
 
     try {
       await ctx.react('⏳');
-      const dl = await resolvePlayMedia(videoId, requestedType);
-      if (!dl?.url) throw new Error('El servicio no entregó el enlace multimedia');
+      const ytdlPath = isAudio ? null : path.join(tmpDir, `play_raw_${token}.mp4`);
+      const dl = await resolvePlayMedia(videoId, requestedType, ytdlPath);
+      if (!dl?.url && !dl?.filePath) throw new Error('El servicio no entregó el enlace multimedia');
 
-      const rawExtension = isAudio ? normalizeExtension(dl.extension, 'm4a') : normalizeVideoExtension(dl.extension);
-      rawFilePath = path.join(tmpDir, `play_raw_${token}.${rawExtension}`);
-      const downloaded = await streamToFile(dl.url, rawFilePath, dl.downloadHeaders);
+      const rawExtension = dl.filePath ? 'mp4' : (isAudio ? normalizeExtension(dl.extension, 'm4a') : normalizeVideoExtension(dl.extension));
+      rawFilePath = dl.filePath || path.join(tmpDir, `play_raw_${token}.${rawExtension}`);
+      const downloaded = dl.filePath
+        ? { size: (await fs.promises.stat(rawFilePath)).size, contentType: '' }
+        : await streamToFile(dl.url, rawFilePath, dl.downloadHeaders);
 
       let finalPath = rawFilePath;
       let extension = rawExtension;

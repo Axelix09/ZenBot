@@ -8,6 +8,7 @@ import { rm } from 'fs/promises';
 import { pipeline } from 'stream/promises';
 import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
 import { cnvConvert } from '../../lib/scraping/cnv.js';
+import { ytdlpMedia } from '../../lib/scraping/ytdlp.js';
 import { sanitizeFilename } from '../../lib/media/local-document.js';
 
 const DL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -36,8 +37,19 @@ async function downloadYoutube(videoId, type, outputPath) {
     console.log('[ytmp4] LuxInfinity respondió con el enlace multimedia.');
     return { title: media.title, source: 'lux' };
   } catch (error) {
-    console.warn(`[ytmp4] LuxInfinity falló; uso CNV como respaldo: ${error?.message || error}`);
-    const media = await cnvConvert({ link, format: type === 'audio' ? 'mp3' : 'mp4' });
+    console.warn(`[ytmp4] LuxInfinity falló; pruebo con yt-dlp local: ${error?.message || error}`);
+    try {
+      const ytd = await ytdlpMedia(link, { type, outputPath });
+      if (ytd?.filePath) return { title: ytd.title || 'YouTube Video', source: 'ytdlp' };
+      if (ytd?.url) {
+        await streamToFile(ytd.url, outputPath, ytd.downloadHeaders);
+        return { title: ytd.title, source: 'ytdlp' };
+      }
+    } catch (ytdError) {
+      console.warn(`[ytmp4] yt-dlp no disponible o falló; uso CNV: ${ytdError?.message || ytdError}`);
+    }
+    console.warn('[ytmp4] uso CNV como último respaldo');
+    const media = await cnvConvert({ link, format: 'mp4' });
     if (!media?.url) throw new Error('CNV no devolvió una URL');
     await streamToFile(media.url, outputPath, media.downloadHeaders);
     return { title: media.title, source: 'cnv' };
