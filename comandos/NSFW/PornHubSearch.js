@@ -2,10 +2,10 @@ import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import axios from 'axios';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
-import { marco } from '../../lib/messaging/frames.js';
 import { ZenConfig } from '../../zen.config.js';
 import { nsfwSearch } from '../../lib/services/lux.js';
 
+const SEP = '─'.repeat(28);
 
 function cleanTitle(str) {
   if (!str) return 'Sin título';
@@ -22,14 +22,16 @@ function cleanTitle(str) {
 }
 
 function buildListMsg(query, results) {
-  const lineas = [];
+  let msg = `╔━᳀『 🔞 *PH — ${query.toUpperCase()}* 』═᳀\n`;
   results.forEach((v, i) => {
-    lineas.push(`‣ *${i + 1}.* ${cleanTitle(v.title)}`);
-    lineas.push(`  ⏳ ${v.duration || '-'}${v.views ? ` · 👁️ ${v.views}` : ''}`);
-    lineas.push(`  🔗 ${v.url}`);
-    if (i < results.length - 1) lineas.push('');
+    const title = cleanTitle(v.title);
+    msg += `⌬ *${i + 1}.* ${title}\n`;
+    msg += `⌬ ⏳ ${v.duration || '-'}${v.views ? ` | 👁️ ${v.views}` : ''}\n`;
+    msg += `⌬ 🔗 ${v.url}\n`;
+    if (i < results.length - 1) msg += `⌬ ${SEP}\n`;
   });
-  return marco('🔞', `PH — ${query.toUpperCase()}`, lineas);
+  msg += `╚═━═━═━═━═━═━═━═᳀`;
+  return msg;
 }
 
 export default new ZenCommand('phsearch')

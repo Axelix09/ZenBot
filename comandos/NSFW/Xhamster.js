@@ -4,7 +4,6 @@ import { spawn } from 'node:child_process';
 import axios from 'axios';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
-import { marco } from '../../lib/messaging/frames.js';
 import { ZenConfig } from '../../zen.config.js';
 import { downloadToRuntimeFile, removeRuntimeFile } from '../../lib/runtime/download-file.js';
 import { runtimePath } from '../../lib/runtime/tmpdir.js';
@@ -121,12 +120,7 @@ export default new ZenCommand('xhamster')
         mimetype: 'video/mp4',
         fileName: `${cleanName.replace(/[\/\\:*?"<>|]/g, '_').slice(0, 100)}.mp4`,
         jpegThumbnail: thumbBuffer,
-        caption: marco('🔞', 'XHAMSTER', [
-          `‣ *Título:* ${cleanName}`,
-          `‣ *Duración:* ${info.duration || 'N/A'}`,
-          `‣ *Vistas:* ${info.views ? Number(info.views).toLocaleString() : '0'}`,
-          `‣ *Calidad:* ${source.quality}`,
-        ])
+        caption: `╔━᳀『 🔞 *XHAMSTER* 』═᳀\n⌬ *Título:* ${cleanName}\n⌬ *Duración:* ${info.duration || 'N/A'}\n⌬ *Vistas:* ${info.views ? Number(info.views).toLocaleString() : '0'}\n⌬ *Calidad:* ${source.quality}\n╚═━═━═━═━═━═━═━═᳀`
       }, { quoted: ctx.rawMsg });
 
       user.kogen -= COST;
