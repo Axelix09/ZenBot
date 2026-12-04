@@ -5,16 +5,32 @@ import { buscarEfimero, obtenerViewOnce } from '../../lib/media/viewonce-cache.j
 
 const textoDe = (payload) => payload?.text ?? payload?.caption ?? '';
 
+const log = (paso, datos) => {
+  try {
+    console.log(`[ver] ${paso}:`, typeof datos === 'string' ? datos : JSON.stringify(datos));
+  } catch (error) {
+    console.log(`[ver] ${paso}: <no serializable>`, error?.message);
+  }
+};
+
+const resumen = (mensaje) => {
+  if (!mensaje) return null;
+  const texto = JSON.stringify(mensaje);
+  return texto.length > 1500 ? `${texto.slice(0, 1500)}...[+${texto.length - 1500} chars]` : texto;
+};
+
 const resolverPayload = (efimero, idCitado) => {
-  if (efimero.payload?.url || efimero.payload?.directPath) return efimero;
+  log('payload citado', { type: efimero.type, claves: Object.keys(efimero.payload || {}), url: Boolean(efimero.payload?.url), directPath: Boolean(efimero.payload?.directPath), mediaKey: Boolean(efimero.payload?.mediaKey) });
+  if (efimero.payload?.url || efimero.payload?.directPath) return { ...efimero, desdeCaché: false };
   const guardado = obtenerViewOnce(idCitado);
-  if (!guardado || guardado.type !== efimero.type) return efimero;
+  log('búsqueda en caché', { idCitado, encontrado: Boolean(guardado), typeGuardado: guardado?.type });
+  if (!guardado || guardado.type !== efimero.type) return { ...efimero, desdeCaché: false };
 
   const payload = { ...guardado.payload };
   for (const [clave, valor] of Object.entries(efimero.payload || {})) {
     if (valor !== undefined && valor !== null && valor !== '') payload[clave] = valor;
   }
-  return { ...efimero, payload };
+  return { ...efimero, payload, desdeCaché: true };
 };
 
 export default new ZenCommand('ver')
@@ -24,6 +40,7 @@ export default new ZenCommand('ver')
   .setUsage('Respondé a un mensaje de una sola vez')
   .onExecute(async (ctx) => {
     const contexto = findQuotedContext(ctx.rawMsg.message);
+    log('contexto citado', { stanzaId: contexto?.stanzaId, participant: contexto?.quotedParticipant || null, quotedMessage: resumen(contexto?.quotedMessage), mensajeActual: resumen(ctx.rawMsg.message) });
     const efimero = buscarEfimero(contexto?.quotedMessage) || buscarEfimero(ctx.rawMsg.message);
 
     if (!efimero) {
@@ -49,6 +66,7 @@ export default new ZenCommand('ver')
       const resuelto = resolverPayload(efimero, contexto?.stanzaId);
       const { type, payload } = resuelto;
       const mediaType = type.replace('Message', '').toLowerCase();
+      log('descarga', { type, mediaType, desdeCaché: resuelto.desdeCaché, url: payload.url ? `${String(payload.url).slice(0, 60)}...` : null, directPath: payload.directPath || null });
 
       if (type === 'conversation' || type === 'extendedTextMessage') {
         const texto = textoDe(payload);
@@ -109,7 +127,16 @@ export default new ZenCommand('ver')
 
       await ctx.react('✅');
     } catch (error) {
-      console.error(`[ver] Error: ${error?.message || error}`);
+      console.error('[ver] ERROR COMPLETO:', error);
+      if (error?.stack) console.error('[ver] stack:', error.stack);
+      log('error', {
+        nombre: error?.name,
+        mensaje: error?.message,
+        statusCode: error?.statusCode ?? error?.status ?? null,
+        datos: error?.data ? resumen(error.data) : null,
+        payloadUsado: resumen(payload),
+        stanzaId: contexto?.stanzaId || null
+      });
       await ctx.react('❌');
       return ctx.reply(
         `〖 ❌ 〗 *ERROR AL RECUPERAR*\n\n` +
