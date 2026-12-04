@@ -167,12 +167,12 @@ const IMAGENES_TEMPORADA = {
 
 const TEMPORADA_TEXTOS = {
   navidad: {
-    saludo: '₊˚ ☃ ✧ ❄ ✧ ☃ ₊˚',
-    pie: '˚₊ · ☃ ୨୧ ❄ ୨୧ ☃ · ₊˚'
+    saludo: '❄️ · 🎄 · ❄️',
+    pie: '⛄ ❄️ ⛄'
   },
   halloween: {
-    saludo: '₊˚ 🦇 ✧ 🎃 ✧ 🦇 ₊˚',
-    pie: '˚₊ · 🎃 ୨୧ 🦇 ୨୧ 🎃 · ₊˚'
+    saludo: '🎃 · 🕸️ · 🎃',
+    pie: '👻 🎃 👻'
   }
 };
 
