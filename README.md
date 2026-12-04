@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=soft&height=210&color=0:8A2BE2,45:F107A3,100:FF8FC7&text=ZenBot&fontSize=85&fontColor=ffffff&animation=fadeIn&desc=BOT%20DE%20WHATSAPP%20%E2%9C%A7%20285%20COMANDOS%20%C2%B7%2019%20CATEGOR%C3%8DAS&descSize=18&descAlignY=72" alt="ZenBot" width="100%">
+  <img src="https://capsule-render.vercel.app/api?type=soft&height=210&color=0:8A2BE2,45:F107A3,100:FF8FC7&text=ZenBot&fontSize=85&fontColor=ffffff&animation=fadeIn&desc=BOT%20DE%20WHATSAPP%20%E2%9C%A7%20284%20COMANDOS%20%C2%B7%2019%20CATEGOR%C3%8DAS&descSize=18&descAlignY=72" alt="ZenBot" width="100%">
 </p>
 
 <p align="center">
