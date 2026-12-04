@@ -1,5 +1,12 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=soft&height=210&color=0:8A2BE2,45:F107A3,100:FF8FC7&text=ZenBot&fontSize=85&fontColor=ffffff&animation=fadeIn&desc=BOT%20DE%20WHATSAPP%20%E2%9C%A7%20284%20COMANDOS%20%C2%B7%2019%20CATEGOR%C3%8DAS&descSize=18&descAlignY=72" alt="ZenBot" width="100%">
+  <img src="assets/readme/gojo.jpg" alt="ZenBot" width="100%">
+</p>
+
+<h1 align="center">ZenBot</h1>
+
+<p align="center">
+  <b>Bot de WhatsApp multi-dispositivo con juegos, economía, descargas y comandos de grupo.</b><br>
+  Construido sobre <a href="https://github.com/Axelix09/zyrix">Zyrix</a> · 284 comandos · 19 categorías
 </p>
 
 <p align="center">
@@ -19,34 +26,34 @@
   <img alt="Licencia GPL-3.0-only" src="https://img.shields.io/badge/licencia-GPL--3.0--only-F107A3?style=flat-square">
 </p>
 
----
+<p align="center">
+  <a href="#-instalación"><b>Instalación</b></a> ·
+  <a href="#-qué-trae"><b>Comandos</b></a> ·
+  <a href="#️-configuración"><b>Configuración</b></a> ·
+  <a href="#-instalación-en-termux-limitaciones"><b>Termux</b></a> ·
+  <a href="#️-antes-de-dejarlo-corriendo"><b>Seguridad</b></a>
+</p>
 
 ZenBot junta en un solo bot comandos para grupos, juegos, economía, multimedia y otras utilidades. El menú que aparece en cada chat depende de la configuración de esa instalación: escribí **`.menu`** para verlo.
 
-## Índice
-
-- [Qué trae](#-qué-trae)
-- [Requisitos](#-requisitos)
-- [Instalación](#-instalación)
-- [Termux](#-instalación-en-termux-limitaciones)
-- [Hosting 24/7](#️-hosting-247)
-- [Configuración](#️-configuración)
-- [Variables de entorno](#-variables-de-entorno-env)
-- [Vincular WhatsApp](#-vincular-whatsapp)
-- [Base de datos](#️-base-de-datos)
-- [Estructura del proyecto](#-estructura-del-proyecto)
-- [Canal, comunidad y API](#-canal-comunidad-y-api)
-- [Seguridad](#️-antes-de-dejarlo-corriendo)
-
 ## ✨ Qué trae
 
-| 💬 **Grupos** | 🎮 **Juegos** | 💰 **Economía** |
-|:---|:---|:---|
-| Moderación, anti-link, bienvenidas, avisos | Trivia, ttt, ship, acertijos y más | Monedas, banco, tienda, trabajos y rachas |
-| **📥 Descargas** | **🌸 Anime y búsquedas** | **🤖 IA y utilidades** |
-| YouTube, TikTok, Instagram, Drive y más | Waifus, wallpapers, stickers y webs | Chatbot, convertidores y herramientas del día a día |
-| **👥 Registro y social** | **🛰️ Sub-bots** | **🛠️ Panel de owner** |
-| Perfiles, parejas, mascotas y rankings | Sockets independientes que no dependen del principal | Administración completa desde el chat |
+| | | |
+|:--|:--|:--|
+| 💬 **Grupos**<br>Moderación, anti-link, bienvenidas y avisos | 🎮 **Juegos**<br>Trivia, ttt, ship, acertijos y más | 💰 **Economía**<br>Monedas, banco, tienda, trabajos y rachas |
+| 📥 **Descargas**<br>YouTube, TikTok, Instagram, Drive y más | 🌸 **Anime y búsquedas**<br>Waifus, wallpapers, stickers y webs | 🤖 **IA y utilidades**<br>Chatbot, convertidores y herramientas del día a día |
+| 👥 **Registro y social**<br>Perfiles, parejas, mascotas y rankings | 🛰️ **Sub-bots**<br>Sockets independientes del bot principal | 🛠️ **Panel de owner**<br>Administración completa desde el chat |
+
+## 🚀 Instalación
+
+```bash
+git clone https://github.com/Axelix09/ZenBot.git
+cd ZenBot
+npm install
+npm start
+```
+
+Para desarrollo, `npm run dev` reinicia el proceso cuando detecta cambios. Al arrancar por primera vez, seguí el código que muestra la terminal para [vincular WhatsApp](#-vincular-whatsapp).
 
 ## 📋 Requisitos
 
@@ -59,8 +66,6 @@ Necesitás una **terminal** (o cualquier entorno que te deje correr comandos) co
 
 Sirve cualquier terminal de Linux, macOS, Windows, Termux en Android o la consola de un hosting, siempre que tenga lo de arriba.
 
-### 💾 RAM y almacenamiento
-
 | Recurso | Mínimo | Recomendado |
 | --- | --- | --- |
 | RAM libre | 512 MB | 1 GB o más |
@@ -70,18 +75,10 @@ Sirve cualquier terminal de Linux, macOS, Windows, Termux en Android o la consol
 - El almacenamiento cubre `node_modules`, la carpeta `tmp/`, la base de datos y la sesión de WhatsApp.
 - Cada subbot necesita memoria extra: ZenBot no levanta uno si hay menos de **250 MB de RAM libre**.
 
-## 🚀 Instalación
-
-```bash
-git clone https://github.com/Axelix09/ZenBot.git
-cd ZenBot
-npm install
-npm start
-```
-
-Para desarrollo, `npm run dev` reinicia el proceso cuando detecta cambios.
-
 ## 📱 Instalación en Termux (limitaciones)
+
+<details open>
+<summary><b>Pasos, adaptaciones automáticas y límites de Android</b></summary>
 
 Instalá Termux desde **F-Droid** o **GitHub**; la versión de Play Store está desactualizada. Después:
 
@@ -95,7 +92,7 @@ npm start
 
 No hay nada que descargue Chromium: las tarjetas HTML solo usan un Chromium ya instalado en el sistema y, si no existe, esos comandos responden con su texto.
 
-### 🔧 Qué se adapta solo
+#### 🔧 Qué se adapta solo
 
 - **Base de datos**: `better-sqlite3` es opcional. Si no compila, ZenBot usa `node:sqlite`, el módulo SQLite que ya trae Node 22.5 o superior, y guarda en el mismo archivo de siempre. Con Node 20 o anterior no hay ninguno de los dos y el bot se detiene al iniciar.
 - **Imágenes**: `sharp` también es opcional. Si no hay binario para Android, prueba el build WebAssembly: `npm install @img/sharp-wasm32`. Es más lento, pero genera tarjetas y stickers.
@@ -103,13 +100,15 @@ No hay nada que descargue Chromium: las tarjetas HTML solo usan un Chromium ya i
 - **Chromium**: no hay ningún paquete que lo descargue. Las tarjetas HTML usan un Chromium ya instalado en el sistema si lo encuentran; en Termux o sin Chromium el comando responde solo con su texto.
 - **FFmpeg**: sale de `pkg install ffmpeg` y lo necesitan conversiones, stickers animados y descargas.
 
-### ⚠️ Limitaciones de Android
+#### ⚠️ Limitaciones de Android
 
 - **Segundo plano**: Android puede cerrar Termux para ahorrar batería y el bot se desconecta. Desactivá la optimización de batería para Termux y usá `termux-wake-lock`.
 - **Sesión abierta**: si cerrás Termux, el bot se detiene. Podés usar `tmux` para dejarlo corriendo.
 - **Recursos limitados**: con poca RAM, las conversiones con FFmpeg pueden ser lentas o fallar, y conviene usar pocos subbots (o ninguno).
 - Guardá el proyecto dentro del home de Termux, no en `/sdcard`: el almacenamiento compartido da problemas de permisos con `node_modules`.
 - Dependés de la conexión del celular: si cambia de red o se queda sin datos, el bot se cae.
+
+</details>
 
 ## ☁️ Hosting 24/7
 
@@ -177,13 +176,20 @@ comandos/           los comandos, agrupados por categoría
 assets/             imágenes del README y de las tarjetas
 ```
 
+<details>
+<summary><b>Detalles técnicos: Zyrix, botones, stickers y tipografía</b></summary>
+
 ZenBot no mantiene una copia propia del protocolo: usa [Zyrix](https://github.com/Axelix09/zyrix) instalado desde GitHub y todo el parseo de mensajes, identidades LID/PN, grupos y perfil, botones, álbumes, descargas y reconexión vienen de la biblioteca. Lo único propio es `lib/runtime/socket-setup.js`, que envuelve el socket para aplicar la tipografía, los emojis de temporada, el fallback numerado de botones y el modo de instancia que lee `.code`.
+
+Los botones nativos están apagados en todo el bot: WhatsApp rechaza los de las cuentas que no son Business y el mensaje se pierde o llega vacío. Todo menú sale como texto con la lista numerada y se responde con el número.
 
 Los stickers con sonido (`!sa` / `!saudio`) usan el campo `audioMessage` del `StickerMessage`, que Zyrix ya incluye en su protobuf. Se envían con `sendAudioSticker`, sin parches sobre `node_modules`.
 
 Los packs de stickers (`!pack` / `!paquete`) usan `StickerPackMessage` (campo 86 de `Message`), que el protobuf de Zyrix ya trae completo. ZenBot arma un ZIP con los WebP y la portada, lo cifra con las claves `WhatsApp Sticker Pack Keys`, lo sube con `uploadEncryptedMedia` y manda la tarjeta del pack con nombre y autor. Se usa respondiendo a un sticker, una imagen, un video o un álbum completo, con `pack Mi pack | Mi nombre`; los elementos de un álbum se agrupan por `messageContextInfo.messageAssociation`. El máximo es de 30 stickers, cada uno de hasta 1 MiB, y los videos necesitan `ffmpeg` para convertirse. Si la subida del pack o de su portada falla, el bot avisa cuál falló y manda los stickers sueltos en su lugar.
 
 Todos los mensajes que salen a WhatsApp pasan por `sock.sendMessage`, así que la tipografía se aplica en un solo lugar: `lib/messaging/text.js` convierte los títulos `『 … 』` y el nombre del comando en letras grandes, y el resto del texto en letras pequeñas. Respeta enlaces, menciones y comandos (`%play`, `/menu`) para que sigan funcionando. Los textos que ya vienen con esas letras no se tocan, así que se puede seguir escribiendo normal en los comandos.
+
+</details>
 
 ## 🌐 Canal, comunidad y API
 
@@ -219,4 +225,6 @@ ZenBot se distribuye bajo **GPL-3.0-only**. Consultá el archivo `LICENSE` inclu
   <a href="https://github.com/Axelix09/ZenBot"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Axelix09&repo=ZenBot&theme=tokyonight&show_owner=true" alt="ZenBot en GitHub"></a>
 </p>
 
-<p align="center">₍ᐢ..ᐢ₎ hecho con cariño por Axelix09 ୨୧</p>
+<p align="center">
+  ₍ᐢ..ᐢ₎ hecho con cariño por Axelix09 ୨୧
+</p>
