@@ -1,18 +1,20 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
+import { marco } from '../../lib/messaging/frames.js';
 import { ZenConfig } from '../../zen.config.js';
 import { nsfwSearch } from '../../lib/services/lux.js';
 
 function buildListMsg(query, results) {
-  let msg = `『 🔞 』 *XVIDEOS — ${query.toUpperCase()}*\n\n`;
+  const lineas = [];
   results.forEach((v, i) => {
-    const extra = [v.views && `👁️ ${v.views}`, v.uploader && `👤 ${v.uploader}`].filter(Boolean).join(' | ');
-    msg += `*${i + 1}.* 🎬 ${v.title || 'Sin título'}\n`;
-    msg += `> ⏳ ${v.duration || '-'}${extra ? ` | ${extra}` : ''}\n`;
-    msg += `> 🔗 ${v.url}\n${SEP}\n`;
+    const extra = [v.views && `👁️ ${v.views}`, v.uploader && `👤 ${v.uploader}`].filter(Boolean).join(' · ');
+    lineas.push(`‣ *${i + 1}.* 🎬 ${v.title || 'Sin título'}`);
+    lineas.push(`  ⏳ ${v.duration || '-'}${extra ? ` · ${extra}` : ''}`);
+    lineas.push(`  🔗 ${v.url}`);
+    if (i < results.length - 1) lineas.push('');
   });
-  return msg;
+  return marco('🔞', `XVIDEOS — ${query.toUpperCase()}`, lineas);
 }
 
 export default new ZenCommand('xvideossearch')

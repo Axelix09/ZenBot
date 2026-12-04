@@ -1,5 +1,6 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
+import { marco } from '../../lib/messaging/frames.js';
 import { ZenConfig } from '../../zen.config.js';
 import { downloadBuffer } from '../../lib/media/buffer.js';
 import { randomMedia } from '../../lib/scraping/nsfw.js';
@@ -8,7 +9,6 @@ import { lux } from '../../lib/services/lux.js';
 const COST = 2;
 const VIDEO = /\.(mp4|webm|mov|m4v)(\?|$)/i;
 const LIMIT = 40 * 1024 * 1024;
-const SEP = '─'.repeat(28);
 
 const aleatorio = async (ctx) => {
   await ctx.react('🔞');
@@ -29,10 +29,12 @@ const buscar = async (ctx, query) => {
   const list = (Array.isArray(results) ? results : []).slice(0, 5);
   if (!list.length) throw new Error(`No encontré resultados para "${query}".`);
 
-  let caption = `『 🔞 』 *HENTAI — ${query.toUpperCase()}*\n\n`;
-  list.forEach((item, index) => {
-    caption += `*${index + 1}.* 📖 ${item.title}\n> 🔗 ${item.url}\n${SEP}\n`;
-  });
+  const caption = marco('🔞', `HENTAI — ${query.toUpperCase()}`,
+    list.flatMap((item, index) => [
+      `‣ *${index + 1}.* 📖 ${item.title}`,
+      `  🔗 ${item.url}`,
+      ...(index < list.length - 1 ? [''] : [])
+    ]));
 
   await ctx.sock.sendMessage(ctx.chat, { text: caption }, { quoted: ctx.rawMsg });
 };
