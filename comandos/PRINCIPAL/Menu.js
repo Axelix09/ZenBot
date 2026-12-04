@@ -5,34 +5,22 @@ import { ZenConfig } from '../../zen.config.js';
 import { STREAK_ACTIVATION_DAYS } from '../../lib/database/userCore.js';
 import { getEngineName } from '../../lib/database/db.js';
 import { getMenuQuoted } from '../../lib/messaging/fakeQuoted.js';
-import { botNumberFor, buildButtonFallback, registerPendingOptions } from '../../lib/runtime/button-fallback.js';
 import { getSubBotSettings } from '../../lib/runtime/subbot-settings.js';
 import { getSeason } from '../../lib/runtime/season.js';
 import { fuenteTitulo } from '../../lib/messaging/text.js';
-import { crearPdfDecoracion } from '../../lib/media/menu-pdf.js';
 
 const READ_MORE = String.fromCharCode(8206).repeat(4000);
 
-const enviarMenuConPdf = async (ctx, { text, buttons = [], leerMas = false, minimalFallback = false, quoted, image }) => {
+const enviarMenu = async (ctx, { text, buttons = [], leerMas = false, minimalFallback = false, quoted, image }) => {
   try {
-    const fallback = buildButtonFallback({ text, buttons, leerMas, minimalFallback });
-    if (!fallback) return null;
-    registerPendingOptions(botNumberFor(ctx.sock), ctx.chat, fallback.options);
-    return await ctx.sock.sendAlbum(ctx.chat, [
-      {
-        image: image ?? (await pickMenuImage(ctx)),
-        caption: fallback.text
-      },
-      {
-        document: crearPdfDecoracion(ZenConfig.botName, [
-          'Menu Oficial de Comandos',
-          `Prefijo: ${ZenConfig.prefix}`,
-          'Desarrollado por Axelix09'
-        ]),
-        mimetype: 'application/pdf',
-        fileName: `🍃 ${fuenteTitulo('ZenBot')} ─ ${fuenteTitulo('Menu')}.pdf`
-      }
-    ], { quoted });
+    return await ctx.sock.sendButtons(ctx.chat, {
+      text,
+      image: image ?? (await pickMenuImage(ctx)),
+      buttons,
+      leerMas,
+      minimalFallback,
+      quoted
+    });
   } catch {
     return ctx.reply(text);
   }
@@ -435,11 +423,23 @@ async function drawCategoryMenu(ctx, key) {
   const menuText = lines.join('\n');
   const randomImage = await pickMenuImage(ctx);
 
-  await enviarMenuConPdf(ctx, {
+  await enviarMenu(ctx, {
     text: menuText,
     minimalFallback: true,
     quoted: menuQuoted,
-    image: randomImage
+    image: randomImage,
+    buttons: [
+      {
+        type: 'quick_reply',
+        text: 'Regresar al menú',
+        id: `${prefix}menu`
+      },
+      {
+        type: 'cta_url',
+        text: 'Canal oficial',
+        url: ZenConfig.channelUrl
+      }
+    ]
   });
 }
 
@@ -490,14 +490,7 @@ async function sendMenuWithPicker(ctx) {
 
   const randomImage = await pickMenuImage(ctx);
 
-  const messageParamsJson = JSON.stringify({
-    bottom_sheet: {
-      in_thread_buttons_limit: 0,
-      list_title: 'Categorías',
-      button_title: 'Abrir menú'
-    }
-  });
-  await enviarMenuConPdf(ctx, {
+  await enviarMenu(ctx, {
     text: fullMenuText,
     quoted: menuQuoted,
     buttons,
@@ -540,7 +533,7 @@ export default new ZenCommand('menu')
       const completeText = await getCompleteCommandsText(ctx);
       const randomImage = await pickMenuImage(ctx);
 
-      const enviado = await enviarMenuConPdf(ctx, {
+      const enviado = await enviarMenu(ctx, {
         text: completeText,
         quoted: menuQuoted,
         image: randomImage,
