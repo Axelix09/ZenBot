@@ -56,7 +56,7 @@ async function sendNsfwReaction(ctx, { list, caption, needsTarget = true }) {
   if (!target && needsTarget) {
     await ctx.react('⚠️');
     return ctx.reply(
-      `『 ⚠️ 』 *USUARIO REQUERIDO*\n\n> Revisá cómo lo escribiste\n\n` +
+      `『 ⚠️ 』 *USUARIO REQUERIDO*\n\n` +
       `> Mencioná o respondé a alguien primero\n` +
       `> *Ejemplo:* ${ZenConfig.prefix}${ctx.commandName.toLowerCase()} @usuario`
     );

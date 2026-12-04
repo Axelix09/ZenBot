@@ -196,8 +196,8 @@ export default new ZenCommand('goodbye')
     }
 
     return ctx.reply(
-      `『 ⚠️ 』 *SUBCOMANDO INVÁLIDO*\n\n> Revisá cómo lo escribiste 🧐\n\n` +
-      `> Revisá cómo lo escribiste 🧐\n> Opciones: on, off, set, image, test`
+      `『 ⚠️ 』 *SUBCOMANDO INVÁLIDO*\n\n> Revisá cómo lo escribiste\n\n` +
+      `> Opciones: on, off, set, image, test`
     );
   });
 

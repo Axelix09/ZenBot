@@ -335,7 +335,7 @@ export default new ZenCommand('banco')
           await ctx.react('⚠️');
           return ctx.reply(
             `『 ⚠️ 』 *MONTO REQUERIDO*\n\n` +
-            `> Revisá cómo lo escribiste\n> Usá: *${ZenConfig.prefix}prestamo pagar [monto/all]*\n` +
+            `> Usá: *${ZenConfig.prefix}prestamo pagar [monto/all]*\n` +
             `> Para pagar con transferencia: *${ZenConfig.prefix}prestamo pagar [monto] @usuario*\n` +
             `> _Ejemplo: ${ZenConfig.prefix}prestamo pagar all @amigo_`
           );

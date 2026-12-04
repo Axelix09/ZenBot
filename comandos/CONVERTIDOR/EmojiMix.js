@@ -134,8 +134,8 @@ export default new ZenCommand('emojimix')
       if (!e1 || !e2) {
         await ctx.react('⚠️');
         return ctx.reply(
-          `『 ⚠️ 』 *DOS EMOJIS REQUERIDOS*\n\n> Revisá cómo lo escribiste\n\n` +
-          `> Separa los emojis con *+*`
+          `『 ⚠️ 』 *DOS EMOJIS REQUERIDOS*\n\n` +
+          `> Usá: *${prefix}${command} 😹+😂*`
         );
       }
 

@@ -104,7 +104,7 @@ export default new ZenCommand('picos')
     if (sub === 'comprar') {
       if (!target) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *ID REQUERIDA*\n\n> Revisá cómo lo escribiste\n\n> Revisá cómo lo escribiste\n> Ejemplo: *${ZenConfig.prefix}${ctx.commandName} comprar pico_hierro*`);
+        return ctx.reply(`『 ⚠️ 』 *ID REQUERIDA*\n\n> Ejemplo: *${ZenConfig.prefix}${ctx.commandName} comprar pico_hierro*`);
       }
 
       const id = target.toLowerCase();
@@ -112,7 +112,7 @@ export default new ZenCommand('picos')
 
       if (!pick) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *ID INVÁLIDA*\n\n> Revisá cómo lo escribiste\n\n> Revisá cómo lo escribiste\n> No existe: *${target}*`);
+        return ctx.reply(`『 ⚠️ 』 *ID INVÁLIDA*\n\n> No existe: *${target}*`);
       }
 
       if (user.currentPickaxe === id) {
@@ -184,5 +184,5 @@ export default new ZenCommand('picos')
     }
 
     await ctx.react('⚠️');
-    return ctx.reply(`『 ⚠️ 』 *ACCIÓN INVÁLIDA*\n\n> Revisá cómo lo escribiste\n\n> Revisá cómo lo escribiste\n> Usá: *${ZenConfig.prefix}${ctx.commandName} comprar [id]*, *${ZenConfig.prefix}${ctx.commandName} mejorar* o *${ZenConfig.prefix}${ctx.commandName} reparar*.`);
+    return ctx.reply(`『 ⚠️ 』 *ACCIÓN INVÁLIDA*\n\n> Usá: *${ZenConfig.prefix}${ctx.commandName} comprar [id]*, *${ZenConfig.prefix}${ctx.commandName} mejorar* o *${ZenConfig.prefix}${ctx.commandName} reparar*.`);
   });

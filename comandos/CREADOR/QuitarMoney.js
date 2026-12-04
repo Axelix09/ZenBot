@@ -79,8 +79,8 @@ export default new ZenCommand('removeuser')
     } else {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *TIPO INVÁLIDO*\n\n> Revisá cómo lo escribiste\n\n` +
-        `> Revisá cómo lo escribiste\n> Opciones válidas: *zen*, *kogen*, *lux*`
+        `『 ⚠️ 』 *TIPO INVÁLIDO*\n\n` +
+        `> Opciones válidas: *zen*, *kogen*, *lux*`
       );
     }
 

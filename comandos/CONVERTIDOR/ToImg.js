@@ -19,7 +19,7 @@ export default new ZenCommand('toimg')
     if (!quoted) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *MEDIA REQUERIDA*\n\n> Revisá cómo lo escribiste\n\n` +
+        `『 ⚠️ 』 *MEDIA REQUERIDA*\n\n` +
         `> Respondé a un sticker o video para convertirlo`
       );
     }

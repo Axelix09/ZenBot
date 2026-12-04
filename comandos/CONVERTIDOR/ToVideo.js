@@ -82,8 +82,8 @@ export default new ZenCommand('tovideo')
         if (!VELOCIDADES.includes(speed)) {
           await ctx.react('⚠️');
           return ctx.reply(
-            `『 ⚠️ 』 *VELOCIDAD INVÁLIDA*\n\n> Revisá cómo lo escribiste\n\n` +
-            `> Revisá cómo lo escribiste\n> Opciones: *0.25 · 0.5 · 1.5 · 2 · 3*\n` +
+            `『 ⚠️ 』 *VELOCIDAD INVÁLIDA*\n\n` +
+            `> Opciones: *0.25 · 0.5 · 1.5 · 2 · 3*\n` +
             `> _Ejemplo: ${prefix}speedvid 2_`
           );
         }
