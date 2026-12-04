@@ -1,76 +1,21 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { findQuotedContext } from '../../lib/media/quotedMedia.js';
-
-const CAPAS_EFIMERAS = ['viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension'];
-const ENVOLTORIOS = [
-  'ephemeralMessage',
-  'futureProofMessage',
-  'deviceSentMessage',
-  'documentWithCaptionMessage',
-  'editedMessage',
-  'groupStatusMessage',
-  'groupStatusMessageV2',
-  'associatedChildMessage'
-];
-const CLAVES = [
-  'conversation',
-  'extendedTextMessage',
-  'imageMessage',
-  'videoMessage',
-  'ptvMessage',
-  'audioMessage',
-  'documentMessage',
-  'stickerMessage',
-  'lottieStickerMessage'
-];
-
-const contenidoDirecto = (message) => {
-  if (!message || typeof message !== 'object') return null;
-  const clave = CLAVES.find((k) => message[k] != null);
-  if (!clave) return null;
-  return { type: clave, payload: message[clave] };
-};
-
-const contenidoInterior = (message, profundidad = 0) => {
-  if (!message || typeof message !== 'object' || profundidad > 8) return null;
-
-  const directo = contenidoDirecto(message);
-  if (directo) return directo;
-
-  for (const capa of ENVOLTORIOS) {
-    const interno = message[capa]?.message;
-    if (!interno) continue;
-    const encontrado = contenidoInterior(interno, profundidad + 1);
-    if (encontrado) return encontrado;
-  }
-
-  return null;
-};
-
-export const buscarEfimero = (message, profundidad = 0) => {
-  if (!message || typeof message !== 'object' || profundidad > 8) return null;
-
-  for (const capa of CAPAS_EFIMERAS) {
-    if (!message[capa]?.message) continue;
-    const contenido = contenidoInterior(message[capa].message);
-    if (contenido) return contenido;
-  }
-
-  const directo = contenidoDirecto(message);
-  if (directo && (directo.payload?.viewOnce || directo.payload?.viewOnceV2)) return directo;
-
-  for (const capa of ENVOLTORIOS) {
-    const interno = message[capa]?.message;
-    if (!interno) continue;
-    const encontrado = buscarEfimero(interno, profundidad + 1);
-    if (encontrado) return encontrado;
-  }
-
-  return null;
-};
+import { buscarEfimero, obtenerViewOnce } from '../../lib/media/viewonce-cache.js';
 
 const textoDe = (payload) => payload?.text ?? payload?.caption ?? '';
+
+const resolverPayload = (efimero, idCitado) => {
+  if (efimero.payload?.url || efimero.payload?.directPath) return efimero;
+  const guardado = obtenerViewOnce(idCitado);
+  if (!guardado || guardado.type !== efimero.type) return efimero;
+
+  const payload = { ...guardado.payload };
+  for (const [clave, valor] of Object.entries(efimero.payload || {})) {
+    if (valor !== undefined && valor !== null && valor !== '') payload[clave] = valor;
+  }
+  return { ...efimero, payload };
+};
 
 export default new ZenCommand('ver')
   .addAlias('verfoto', 'verview', 'verft', 'vervideo', 'vervid', 'veraudio', 'voaudio')
@@ -101,7 +46,8 @@ export default new ZenCommand('ver')
     await ctx.react('👁️');
 
     try {
-      const { type, payload } = efimero;
+      const resuelto = resolverPayload(efimero, contexto?.stanzaId);
+      const { type, payload } = resuelto;
       const mediaType = type.replace('Message', '').toLowerCase();
 
       if (type === 'conversation' || type === 'extendedTextMessage') {
