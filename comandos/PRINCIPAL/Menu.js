@@ -118,7 +118,7 @@ const getMenuAdReply = async (ctx, imagen) => {
   let thumbnail = null;
   if (Buffer.isBuffer(imagen)) {
     try {
-      thumbnail = await sharp(imagen).resize(240, 240, { fit: 'cover' }).jpeg({ quality: 80 }).toBuffer();
+      thumbnail = await sharp(imagen).resize(480, 480, { fit: 'cover' }).jpeg({ quality: 80 }).toBuffer();
     } catch {
       thumbnail = imagen;
     }
@@ -444,7 +444,6 @@ async function drawCategoryMenu(ctx, key) {
   await ctx.sock.sendButtons(ctx.chat, {
     text: menuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
-    image: randomImage,
     externalAdReply: await getMenuAdReply(ctx, randomImage),
     minimalFallback: true,
     quoted: menuQuoted,
@@ -520,7 +519,6 @@ async function sendMenuWithPicker(ctx) {
   await ctx.sock.sendButtons(ctx.chat, {
     text: fullMenuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
-    image: randomImage,
     externalAdReply: await getMenuAdReply(ctx, randomImage),
     quoted: menuQuoted,
     buttons,
@@ -566,7 +564,6 @@ export default new ZenCommand('menu')
       return ctx.sock.sendButtons(ctx.chat, {
         text: completeText,
         footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
-        image: randomImage,
         externalAdReply: await getMenuAdReply(ctx, randomImage),
         quoted: menuQuoted,
         buttons: [
