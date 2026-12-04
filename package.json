@@ -41,13 +41,13 @@
     "dev": "node --watch --expose-gc zen.js",
     "service": "node tools/start-service.mjs",
     "test": "node --test",
-    "postinstall": "node tools/parche-sticker-audio.mjs"
+    "postinstall": "node tools/parche-sticker-audio.mjs && node tools/parche-pairing.mjs"
   },
   "dependencies": {
     "@axel-dev09/zen-dl": "^0.0.16",
     "acrcloud": "^1.4.0",
     "axios": "^1.6.8",
-    "baileys": "^7.0.0-rc14",
+    "baileys": "7.0.0-rc14",
     "cheerio": "^1.2.0",
     "dotenv": "^18.0.5",
     "file-type": "^22.1.1",
