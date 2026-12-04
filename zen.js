@@ -3,14 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { cleanOrphanTmp } from './lib/runtime/tmpdir.js';
 import pino from 'pino';
-import { start, clientProfiles, promptPhone } from './lib/zyrix.js';
+import { createLauncher, clientProfiles, promptPhone } from '@axel-dev09/zyrix';
 import { box, colors } from './lib/runtime/console-ui.js';
 import { printBanner } from './lib/runtime/banner.js';
 import { setupSocket } from './lib/runtime/socket-setup.js';
 import { autoStartSubBots } from './lib/services/subbots.js';
 import { startInternalApi } from './lib/server/internal-api.js';
 import { connectDB } from './lib/database/db.js';
-import { INSTANCE_MODE } from './lib/runtime/instance-mode.js';
+import { setMainLauncher } from './lib/runtime/main-socket.js';
 import { startTunnel } from './lib/runtime/tunnel.js';
 import { Soul } from './soul.js';
 import { ZenConfig } from './zen.config.js';
@@ -139,19 +139,22 @@ async function main() {
 
   await autoStartSubBots().catch((error) => console.error('[subbots] Error al iniciar:', error));
 
-  const launchMain = (phoneNumber = resolvePhone) => start({
-    session: SESSION_DIR,
-    instanceMode: INSTANCE_MODE.STANDALONE,
-    phoneNumber,
-    signals: true,
-    setup: setupSocket,
-    on: launcherEvents,
-    logger: pino({ level: 'silent' }),
-    browser: clientProfiles.ubuntu('Chrome'),
-    syncFullHistory: false,
-    markOnlineOnConnect: false,
-    queryTimeoutMs: 20000
-  });
+  const launchMain = (phoneNumber = resolvePhone) => {
+    const launcher = createLauncher({
+      session: SESSION_DIR,
+      phoneNumber,
+      signals: true,
+      setup: setupSocket,
+      on: launcherEvents,
+      logger: pino({ level: 'silent' }),
+      browser: clientProfiles.ubuntu('Chrome'),
+      syncFullHistory: false,
+      markOnlineOnConnect: false,
+      queryTimeoutMs: 20000
+    });
+    setMainLauncher(launcher);
+    return launcher.start();
+  };
 
   if (isSubBotsOnly()) {
     box('MODO SOLO SUB-BOTS', [

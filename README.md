@@ -165,7 +165,6 @@ Si MongoDB no conecta, el adaptador puede continuar con SQLite. Revisá qué mot
 zen.js              arranque del bot
 soul.js             carga y despacho de comandos
 zen.config.js       configuración de la instalación
-lib/zyrix.js        integración con Zyrix: socket, botones y launcher
 lib/core/           renderer, contexto, permisos y resolución de objetivos
 lib/services/       LuxInfinity, IA, sesiones y subbots
 lib/scraping/       scrapers locales, respaldos y endpoints +18
@@ -178,7 +177,7 @@ comandos/           los comandos, agrupados por categoría
 assets/             imágenes del README y de las tarjetas
 ```
 
-`lib/zyrix.js` es lo único que ZenBot agrega sobre [Zyrix](https://github.com/Axelix09/zyrix): tipografía, emojis de temporada y el fallback numerado de botones. El resto del protocolo (parseo de mensajes, identidades LID/PN, grupos y perfil, botones, álbumes, descargas y reconexión) lo aporta la propia biblioteca Zyrix.
+ZenBot no mantiene una copia propia del protocolo: usa [Zyrix](https://github.com/Axelix09/zyrix) instalado desde GitHub y todo el parseo de mensajes, identidades LID/PN, grupos y perfil, botones, álbumes, descargas y reconexión vienen de la biblioteca. Lo único propio es `lib/runtime/socket-setup.js`, que envuelve el socket para aplicar la tipografía, los emojis de temporada, el fallback numerado de botones y el modo de instancia que lee `.code`.
 
 Los stickers con sonido (`!sa` / `!saudio`) usan el campo `audioMessage` del `StickerMessage`, que Zyrix ya incluye en su protobuf. Se envían con `sendAudioSticker`, sin parches sobre `node_modules`.
 
