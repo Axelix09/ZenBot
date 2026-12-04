@@ -116,7 +116,7 @@ const getMenuAdReply = async (imagen) => {
     mediaType: 1,
     renderLargerThumbnail: true,
     showAdAttribution: true,
-    mentionedJid: []
+    containsAutoReply: true
   };
 };
 
