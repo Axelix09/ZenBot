@@ -110,7 +110,7 @@ export default new ZenCommand('ytmp4')
         await ctx.react('✅');
       } catch {
         await ctx.react('❌');
-        return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar el video 😭 Probá de nuevo.`);
+        return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar el video 😭 Probá de nuevo.`);
       } finally {
         await rm(localFilePath, { force: true }).catch(() => {});
       }
@@ -133,7 +133,7 @@ export default new ZenCommand('ytmp4')
       videoInfo = await searchVideo(query);
     } catch {
       await ctx.react('❌');
-      return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré resultados 😕 Probá con otro título.`);
+      return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré resultados 😕 Probá con otro título.`);
     }
 
     const buttons = [{

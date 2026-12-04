@@ -182,7 +182,7 @@ export default new ZenCommand('registro')
     if (sub === 'borrar') {
       if (!user.registered) {
         await ctx.react('⚠️');
-        return ctx.reply(`『 ⚠️ 』 *SIN REGISTRO*\n\n> 👀 todavía no tenés ninguna cuenta activa... ¿a rrancamos?\n> ✍️ mandá *${ZenConfig.prefix}registro nombre, edad, género*`);
+        return ctx.reply(`『 ⚠️ 』 *SIN REGISTRO*\n\n> 👀 todavía no tenés ninguna cuenta activa... ¿arrancamos?\n> ✍️ mandá *${ZenConfig.prefix}registro nombre, edad, género*`);
       }
       await ctx.react('⚠️');
       return ctx.reply(

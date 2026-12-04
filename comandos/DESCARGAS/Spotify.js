@@ -112,6 +112,6 @@ export default new ZenCommand('spotify')
     } catch (error) {
       console.error('[spotify] Error:', error?.stack || error);
       await ctx.react(sent ? '⚠️' : '❌');
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> ${error?.message || 'No pude descargar el track. Probá de nuevo.'}`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${error?.message || 'No pude descargar el track. Probá de nuevo.'}`);
     }
   });

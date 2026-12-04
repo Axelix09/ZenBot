@@ -53,7 +53,7 @@ export default new ZenCommand('an1')
       const info = pageUrl ? await an1Download(pageUrl).catch(() => null) : null;
 
       if (!info?.download) {
-        return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré nada para: *${query}* 😕 Probá con otro nombre.`);
+        return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada para: *${query}* 😕 Probá con otro nombre.`);
       }
 
       const titleStr = info.title || query;
@@ -84,7 +84,7 @@ export default new ZenCommand('an1')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar esa app de An1 😵 Probá de nuevo.`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar esa app de An1 😵 Probá de nuevo.`);
     } finally {
       await rm(tmpPath, { force: true }).catch(() => {});
     }

@@ -28,7 +28,7 @@ export default new ZenCommand('pinvid')
 
     if (!url.includes('pinterest.com') && !url.includes('pin.it')) {
       await ctx.react('⚠️');
-      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Pinterest 🤨`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Pinterest 🤨`);
     }
 
     const chatId = ctx.chat;
@@ -59,7 +59,7 @@ export default new ZenCommand('pinvid')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar de Pinterest 😞 Probá de nuevo.`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar de Pinterest 😞 Probá de nuevo.`);
     } finally {
       if (fs.existsSync(localFilePath)) {
         await rm(localFilePath, { force: true }).catch(() => {});

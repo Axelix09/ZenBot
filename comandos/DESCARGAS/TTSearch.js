@@ -90,6 +90,6 @@ export default new ZenCommand('ttsearch')
     } catch (err) {
       console.error('[TTSearch] Error general:', err.message);
       await ctx.react('❌');
-      return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré videos en TikTok para *${query}*`);
+      return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré videos en TikTok para *${query}*`);
     }
   });

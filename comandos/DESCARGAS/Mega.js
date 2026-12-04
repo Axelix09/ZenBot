@@ -38,7 +38,7 @@ export default new ZenCommand('mega')
 
     if (!url.includes('mega.nz')) {
       await ctx.react('⚠️');
-      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Creo que te faltó algo\n\n> Asegurate de que sea un enlace de Mega`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Creo que te faltó algo\n\n> Asegurate de que sea un enlace de Mega`);
     }
 
     const chatId = ctx.chat;
@@ -69,7 +69,7 @@ export default new ZenCommand('mega')
 
     } catch (error) {
       await ctx.react('❌');
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> ${error.message}`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${error.message}`);
     } finally {
       if (tmpPath) {
         await rm(tmpPath, { force: true }).catch(() => {});

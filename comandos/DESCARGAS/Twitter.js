@@ -26,7 +26,7 @@ export default new ZenCommand('twitter')
 
     if (!url.includes('twitter.com') && !url.includes('x.com')) {
       await ctx.react('⚠️');
-      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de X (Twitter) 🤨`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de X (Twitter) 🤨`);
     }
 
     const chatId = ctx.chat;
@@ -36,7 +36,7 @@ export default new ZenCommand('twitter')
       const res = await twitterDownload(url).catch(() => null);
 
       if (!res) {
-        return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré nada para bajar 🤔 Revisá que el tuit tenga multimedia.`);
+        return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada para bajar 🤔 Revisá que el tuit tenga multimedia.`);
       }
 
       const media = [];
@@ -47,7 +47,7 @@ export default new ZenCommand('twitter')
       }
       if (res.images?.length) media.push(...res.images.map(u => ({ type: 'image', url: u })));
 
-      if (!media.length) return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré nada para bajar 🤔 Revisá que el tuit tenga multimedia.`);
+      if (!media.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada para bajar 🤔 Revisá que el tuit tenga multimedia.`);
 
       const idLine = res.videoId ? `‣ *ID:* ${res.videoId}\n` : '';
       const calidad = res.sd && res.hd === res.sd ? 'SD' : 'HD';
@@ -103,7 +103,7 @@ export default new ZenCommand('twitter')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar ese tuit 😵 Probá de nuevo.`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar ese tuit 😵 Probá de nuevo.`);
     }
   });
 
@@ -126,7 +126,7 @@ export const twitterAudioHandler = new ZenCommand('twitteraudio')
 
       if (!res || !res.audio) {
         await ctx.react('⚠️');
-        return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> Ese tuit no tiene audio`);
+        return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> Ese tuit no tiene audio`);
       }
 
       const files = createRuntimeFiles();
@@ -144,6 +144,6 @@ export const twitterAudioHandler = new ZenCommand('twitteraudio')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude enviarte el audio 😢 Probá de nuevo.`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude enviarte el audio 😢 Probá de nuevo.`);
     }
   });

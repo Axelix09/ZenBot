@@ -13,8 +13,8 @@ export default new ZenCommand('promover')
     if (!targetJid) {
       await ctx.react('⚠️');
       return ctx.reply(
-        `『 ⚠️ 』 *USUARIO REQUERIDO*\n\n> Eso no me cierra\n\n` +
-        `> Mencioná al usuario que deseas promover`
+        `『 ⚠️ 』 *USUARIO REQUERIDO*\n\n> 🤨 mándame un objetivo:\n` +
+        `> mencioná al usuario que querés ascender`
       );
     }
 
@@ -22,7 +22,7 @@ export default new ZenCommand('promover')
     await ctx.react('⬆️');
     return ctx.reply(
       `『 ⬆️ 』 *ADMINISTRADOR PROMOVIDO*\n\n` +
-      `> @${targetJid.split('@')[0]} ahora es administrador`,
+      `> 👑 @${targetJid.split('@')[0]} ahora tiene poder de admin\n> que lo use con sabiduría`,
       { mentions: [targetJid] }
     );
   });

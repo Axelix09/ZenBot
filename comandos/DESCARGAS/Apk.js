@@ -55,7 +55,7 @@ export default new ZenCommand('apk2')
 
     try {
       const results = await apkSearch(query, 1).catch(() => []);
-      if (!results?.length) return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré ninguna APK con ese nombre`);
+      if (!results?.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré ninguna APK con ese nombre`);
 
       const app = results[0];
       const [info, iconRes] = await Promise.allSettled([
@@ -106,7 +106,7 @@ export default new ZenCommand('apk2')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude bajar la APK 😣 Probá de nuevo en un rato.`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude bajar la APK 😣 Probá de nuevo en un rato.`);
     } finally {
       await rm(tmpPath, { force: true }).catch(() => {});
     }

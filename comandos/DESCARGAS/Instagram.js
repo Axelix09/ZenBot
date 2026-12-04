@@ -25,7 +25,7 @@ export default new ZenCommand('igdl')
 
     if (!url.includes('instagram.com')) {
       await ctx.react('⚠️');
-      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Instagram`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Instagram`);
     }
 
     const chatId = ctx.chat;
@@ -83,6 +83,6 @@ export default new ZenCommand('igdl')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> Instagram no me dejó descargarlo 😤 Probá de nuevo.`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> Instagram no me dejó descargarlo 😤 Probá de nuevo.`);
     }
   });

@@ -37,17 +37,17 @@ export default new ZenCommand('silenciar')
     const ownerJids = ZenConfig.ownerNumbers.map(n => n.replace(/[^0-9]/g, '') + '@s.whatsapp.net');
     if (ownerJids.includes(targetJid)) {
       await ctx.react('👑');
-      return ctx.reply(`『 ⚠️ 』 *PROPIETARIO PROTEGIDO*\n\n> No puedo silenciar al propietario`);
+      return ctx.reply(`『 ⚠️ 』 *PROPIETARIO PROTEGIDO*\n\n> 👑 el propietario está por encima de mis reglas`);
     }
 
     let meta;
-    try { meta = await ctx.sock.groupMetadata(ctx.chat); } catch { return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> No pude cargar el registro del grupo`); }
+    try { meta = await ctx.sock.groupMetadata(ctx.chat); } catch { return ctx.reply(`『 ⚠️ 』 *ERROR DE RED*\n\n> 📡 se me cortó la señal con WhatsApp...\n> probá de nuevo en un momento`); }
     const participants = meta.participants || [];
     const pTarget = participants.find(p => p.id === targetJid);
 
     if (pTarget?.admin) {
       await ctx.react('🛡️');
-      return ctx.reply(`『 ⚠️ 』 *ADMINISTRADOR PROTEGIDO*\n\n> No puedo silenciar a administradores`);
+      return ctx.reply(`『 ⚠️ 』 *ADMINISTRADOR PROTEGIDO*\n\n> 🛡️ a los admins no los toco, son intocables`);
     }
 
     const group = await ctx.getGroup();
@@ -61,7 +61,7 @@ export default new ZenCommand('silenciar')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *NO ESTÁ SILENCIADO*\n\n` +
-          `> @${targetJid.split('@')[0]} no está silenciado`,
+          `> @${targetJid.split('@')[0]} está hablando libre, nunca lo silencié`,
           { mentions: [targetJid] }
         );
       }
@@ -75,7 +75,7 @@ export default new ZenCommand('silenciar')
       await ctx.react('🔊');
       return ctx.reply(
         `『 🔊 』 *USUARIO DES-SILENCIADO*\n\n` +
-        `> @${targetJid.split('@')[0]} puede enviar mensajes nuevamente`,
+        `> 🔊 le devolví la voz a @${targetJid.split('@')[0]}, bienvenido de vuelta`,
         { mentions: [targetJid] }
       );
     } else {
@@ -83,7 +83,7 @@ export default new ZenCommand('silenciar')
         await ctx.react('⚠️');
         return ctx.reply(
           `『 ⚠️ 』 *YA ESTÁ SILENCIADO*\n\n` +
-          `> @${targetJid.split('@')[0]} ya está silenciado`,
+          `> 🔇 @${targetJid.split('@')[0]} ya estaba en modo silencio`,
           { mentions: [targetJid] }
         );
       }
@@ -97,7 +97,7 @@ export default new ZenCommand('silenciar')
       await ctx.react('🤐');
       return ctx.reply(
         `『 🤐 』 *USUARIO SILENCIADO*\n\n` +
-        `> Todo lo que @${targetJid.split('@')[0]} envíe será eliminado`,
+        `> 🔇 modo silencio activado para @${targetJid.split('@')[0]}\n> todo lo que mande va derecho a la basura`,
         { mentions: [targetJid] }
       );
     }

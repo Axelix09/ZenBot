@@ -94,7 +94,7 @@ export default new ZenCommand('deezer')
       if (['dzalbum', 'deezeralbum'].includes(command)) {
         await ctx.react('🔎');
         const res = await dzApi(`search/album?q=${encodeURIComponent(query)}&limit=6`);
-        if (!res.data || !res.data.length) return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré álbumes`);
+        if (!res.data || !res.data.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré álbumes`);
 
         const lines = res.data.map((a, i) =>
           `‣ *${i + 1}.* ${a.title} — _${a.artist.name}_\n  🎵 ${a.nb_tracks} tracks\n  🆔 \`${a.id}\``
@@ -110,7 +110,7 @@ export default new ZenCommand('deezer')
       if (['dzartist', 'deezerartist'].includes(command)) {
         await ctx.react('🔎');
         const res = await dzApi(`search/artist?q=${encodeURIComponent(query)}&limit=6`);
-        if (!res.data || !res.data.length) return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré artistas 😕 Revisá el nombre.`);
+        if (!res.data || !res.data.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré artistas 😕 Revisá el nombre.`);
 
         const lines = res.data.map((a, i) =>
           `‣ *${i + 1}.* ${a.name}\n  👥 ${(a.nb_fan || 0).toLocaleString()} fans\n  🆔 \`${a.id}\``
@@ -153,7 +153,7 @@ export default new ZenCommand('deezer')
       await ctx.react('🔎');
       const results = await deezerSearch(query, 10);
 
-      if (!results.length) return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré canciones para *${query}* 😢 Probá con otro nombre.`);
+      if (!results.length) return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré canciones para *${query}* 😢 Probá con otro nombre.`);
 
       const rows = results.map((r) => ({
         header: '',
@@ -180,6 +180,6 @@ export default new ZenCommand('deezer')
     } catch (e) {
       await ctx.react('❌');
       console.error('[DEEZER ERROR]', e);
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> ${e.message || 'Deezer se puso difícil 😤 Probá de nuevo.'}`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${e.message || 'Deezer se puso difícil 😤 Probá de nuevo.'}`);
     }
   });

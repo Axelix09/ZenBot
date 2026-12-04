@@ -124,7 +124,7 @@ export default new ZenCommand('aptoide')
 
       if (!info) {
         await ctx.react('⚠️');
-        return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré nada en Aptoide para: *${query}* 🥲`);
+        return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada en Aptoide para: *${query}* 🥲`);
       }
 
       if (info.thumb) {
@@ -157,7 +157,7 @@ export default new ZenCommand('aptoide')
     } catch (err) {
       console.error('[APTOIDE ERROR]:', err);
       await ctx.react('❌');
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> ${err.message || 'No pude descargar de Aptoide 😖'}`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${err.message || 'No pude descargar de Aptoide 😖'}`);
     } finally {
       await rm(tmpPath, { force: true }).catch(() => {});
     }

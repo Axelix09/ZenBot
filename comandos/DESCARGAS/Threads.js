@@ -26,7 +26,7 @@ export default new ZenCommand('threads')
 
     if (!url.includes('threads.net') && !url.includes('threads.com')) {
       await ctx.react('⚠️');
-      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Threads`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Threads`);
     }
 
     const chatId = ctx.chat;
@@ -44,7 +44,7 @@ export default new ZenCommand('threads')
       }
 
       if (!media.length) {
-        return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No pude ver ese post 🙈 Fijate que sea público.`);
+        return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No pude ver ese post 🙈 Fijate que sea público.`);
       }
 
       const idLine = result?.videoId && result.videoId !== 'unknown' ? `‣ *ID:* ${result.videoId}\n` : '';
@@ -82,6 +82,6 @@ export default new ZenCommand('threads')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar ese hilo 😣 Probá de nuevo.`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar ese hilo 😣 Probá de nuevo.`);
     }
   });

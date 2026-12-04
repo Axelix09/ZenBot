@@ -47,7 +47,7 @@ export default new ZenCommand('gitclone')
 
     if (!GIT_REGEX.test(url)) {
       await ctx.react('⚠️');
-      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de GitHub válido`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de GitHub válido`);
     }
 
     const chatId = ctx.chat;
@@ -100,6 +100,6 @@ export default new ZenCommand('gitclone')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar el repo 😵 Revisá que el link sea correcto.`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar el repo 😵 Revisá que el link sea correcto.`);
     }
   });

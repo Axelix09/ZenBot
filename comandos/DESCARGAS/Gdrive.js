@@ -46,7 +46,7 @@ export default new ZenCommand('gdrive')
 
     if (!/drive\.google\.com/i.test(url)) {
       await ctx.react('⚠️');
-      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Google Drive`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de Google Drive`);
     }
 
     const chatId = ctx.chat;
@@ -70,10 +70,10 @@ export default new ZenCommand('gdrive')
       if (!file) {
         await ctx.react('⚠️');
         if (!info) {
-          return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> No pude leer el ID del archivo de Google Drive`);
+          return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> No pude leer el ID del archivo de Google Drive`);
         }
         const privado = /público|permisos/i.test(localError?.message || '');
-        return ctx.reply(`⚠️ *ERROR DE SERVIDOR*\n\n> ${privado ? 'El archivo no es público o requiere permisos.' : 'No se pudo obtener el archivo de Google Drive.'} 😢`);
+        return ctx.reply(`『 ⚠️ 』 *ERROR DE SERVIDOR*\n\n> ${privado ? 'El archivo no es público o requiere permisos.' : 'No se pudo obtener el archivo de Google Drive.'} 😢`);
       }
 
       if (file.tooLarge) {
@@ -125,7 +125,7 @@ export default new ZenCommand('gdrive')
 
     } catch (e) {
       await ctx.react('❌');
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar de Drive 😖 Revisá que el archivo sea público.`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar de Drive 😖 Revisá que el archivo sea público.`);
     } finally {
       if (file?.path) await removeRuntimeFile(file.path);
     }

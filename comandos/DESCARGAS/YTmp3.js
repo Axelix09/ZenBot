@@ -119,7 +119,7 @@ export default new ZenCommand('ytmp3')
         await ctx.react('✅');
       } catch {
         await ctx.react('❌');
-        return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude descargar el audio 😭 Probá de nuevo.`);
+        return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar el audio 😭 Probá de nuevo.`);
       } finally {
         await rm(rawFilePath, { force: true }).catch(() => {});
         await rm(optFilePath, { force: true }).catch(() => {});
@@ -143,7 +143,7 @@ export default new ZenCommand('ytmp3')
       videoInfo = await searchAudio(query);
     } catch {
       await ctx.react('❌');
-      return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré resultados 😞 Probá con otras palabras.`);
+      return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré resultados 😞 Probá con otras palabras.`);
     }
 
     const buttons = [{

@@ -161,7 +161,7 @@ export default new ZenCommand('mediafire')
 
     if (!url.includes('mediafire.com')) {
       await ctx.react('⚠️');
-      return ctx.reply(`⚠️ *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de MediaFire 🤨`);
+      return ctx.reply(`『 ⚠️ 』 *ENLACE INVÁLIDO*\n\n> Asegurate de que sea un enlace de MediaFire 🤨`);
     }
 
     const chatId = ctx.chat;
@@ -212,7 +212,7 @@ export default new ZenCommand('mediafire')
       if (e.message?.includes('Cloudflare')) {
         return ctx.reply(`❌ *BLOQUEO DE SERVIDOR*\n\n> La IP del VPS está bloqueada. Probá más tarde`);
       }
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> ${e.message || 'No pude descargar de MediaFire 😖'}`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${e.message || 'No pude descargar de MediaFire 😖'}`);
     } finally {
       if (destPath) await rm(destPath, { force: true }).catch(() => {});
     }

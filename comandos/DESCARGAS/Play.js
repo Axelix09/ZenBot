@@ -137,7 +137,7 @@ export default new ZenCommand('play')
     } catch (error) {
       console.error('[play] Falló la búsqueda de YouTube:', error?.message || error);
       await ctx.react('❌');
-      return ctx.reply(`⚠️ *SIN RESULTADOS*\n\n> No encontré nada en YouTube 😢 Probá con otro título.`);
+      return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada en YouTube 😢 Probá con otro título.`);
     }
 
     const videoId = videoInfo.id;
@@ -258,9 +258,9 @@ export const playDlHandler = new ZenCommand('playdl')
       console.error(`[playdl] Falló la etapa ${stage}:`, error?.stack || error);
       await ctx.react(sent ? '⚠️' : '❌');
       if (stage === 'envío a WhatsApp') {
-        return ctx.reply(`❌ *ERROR AL ENVIAR*\n\n> Descargué el archivo, pero WhatsApp no pudo recibirlo. Revisá la conexión y probá otra vez.`);
+        return ctx.reply(`『 ❌ 』 *ERROR AL ENVIAR*\n\n> Descargué el archivo, pero WhatsApp no pudo recibirlo. Revisá la conexión y probá otra vez.`);
       }
-      return ctx.reply(`❌ *ERROR DE DESCARGA*\n\n> No pude preparar el archivo para enviarlo. Probá de nuevo en un rato.`);
+      return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude preparar el archivo para enviarlo. Probá de nuevo en un rato.`);
     } finally {
       if (rawFilePath) await rm(rawFilePath, { force: true }).catch(() => {});
       if (optFilePath) await rm(optFilePath, { force: true }).catch(() => {});
