@@ -477,7 +477,8 @@ async function sendMenuWithPicker(ctx) {
     image: randomImage,
     quoted: menuQuoted,
     buttons,
-    messageParamsJson
+    messageParamsJson,
+    leerMas: true
   });
 }
 
