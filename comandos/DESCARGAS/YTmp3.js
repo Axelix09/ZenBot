@@ -88,8 +88,6 @@ export default new ZenCommand('ytmp3')
           const compressed = await compressAudio(rawFilePath, optFilePath);
           if (compressed && fs.existsSync(optFilePath) && fs.statSync(optFilePath).size > 1000) {
             finalPath = optFilePath;
-          } else if (dl.source === 'senna') {
-            throw new Error('Conversión fallida');
           }
         }
 
