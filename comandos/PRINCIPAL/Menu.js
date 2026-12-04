@@ -101,6 +101,28 @@ async function pickWorkingImage(urls = []) {
   return undefined;
 }
 
+const pickMenuThumbnailUrl = (ctx) => {
+  const number = ctx?.sock?.subbotNumber;
+  if (number) {
+    const { menuImage } = getSubBotSettings(number);
+    if (menuImage) return menuImage;
+  }
+  const urls = IMAGENES_TEMPORADA[getSeason()] || IMAGENES;
+  const vivas = urls.filter((url) => typeof url === 'string' && url && !isDead(url));
+  const pool = vivas.length ? vivas : urls;
+  return pool[Math.floor(Math.random() * pool.length)];
+};
+
+const getMenuAdReply = (ctx) => ({
+  title: ZenConfig.botName,
+  body: '✨ Menú de comandos',
+  thumbnailUrl: pickMenuThumbnailUrl(ctx),
+  sourceUrl: ZenConfig.channelUrl,
+  mediaType: 1,
+  showAdAttribution: false,
+  renderLargerThumbnail: false
+});
+
 const pickMenuImage = async (ctx) => {
   const number = ctx?.sock?.subbotNumber;
   if (number) {
@@ -151,7 +173,14 @@ const IMAGENES_TEMPORADA = {
     'https://wallpapers.com/images/hd/anime-christmas-k-on-santa-girls-x0efbk18po19crch.jpg',
     'https://wallpapers.com/images/hd/anime-girl-christmas-characters-with-santa-8hnels65ssxgb3c0.jpg',
     'https://wallpapers.com/images/featured/anime-christmas-background-63ac096zi2eyv8z5.jpg',
-    'https://images7.alphacoders.com/105/thumb-1920-1050919.png'
+    'https://images7.alphacoders.com/105/thumb-1920-1050919.png',
+    'https://wallpapers.com/images/featured/anime-christmas-vxvhzug95jypzch0.jpg',
+    'https://wallpapers.com/images/high/christmas-anime-pfp-of-white-haired-girl-9mezoxi6320f2fbn.jpg',
+    'https://wallpapers.com/images/hd/anime-christmas-pictures-i4d2dtny8fkr9smc.jpg',
+    'https://wallpapers.com/images/hd/anime-christmas-pictures-p6gz9x2x39qv8fpo.jpg',
+    'https://wallpapers.com/images/hd/anime-christmas-pictures-3lvn7t3qb0qhqbkl.jpg',
+    'https://wallpapers.com/images/featured/anime-christmas-pictures-7bn3a57ikt06ubbo.jpg',
+    'https://wallpapers.com/images/featured/christmas-anime-boys-226sktc1wll82p7w.jpg'
   ],
   halloween: [
     'https://wallpapers.com/images/hd/halloween-witch-girl-anime-art-g3t3e73naptues80.jpg',
@@ -161,7 +190,12 @@ const IMAGENES_TEMPORADA = {
     'https://wallpapers.com/images/hd/anime-witch-girl-halloween-pfp-ndx48jxozmkkysqr.jpg',
     'https://wallpapers.com/images/hd/halloween-anime-girl-htzx2ejix1w6afoj.jpg',
     'https://wallpapers.com/images/hd/halloween-anime-girl-ze7ec3sjdre6gpuv.jpg',
-    'https://wallpapers.com/images/hd/halloween-witch-anime-characterwith-pumpkin-nweedo53h6414lkb.jpg'
+    'https://wallpapers.com/images/hd/halloween-witch-anime-characterwith-pumpkin-nweedo53h6414lkb.jpg',
+    'https://wallpapers.com/images/hd/anime-halloween-60gi2hagfh3k4mbr.jpg',
+    'https://wallpapers.com/images/hd/anime-halloween-dtl649dtmwvl5srq.jpg',
+    'https://wallpapers.com/images/hd/anime-halloween-gel1eushi6hyelhd.jpg',
+    'https://wallpapers.com/images/hd/anime-halloween-zv4go21y37c5zw0f.jpg',
+    'https://wallpapers.com/images/hd/anime-halloween-if8vas07uipt1em8.jpg'
   ]
 };
 
@@ -400,6 +434,7 @@ async function drawCategoryMenu(ctx, key) {
     text: menuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
     image: randomImage,
+    externalAdReply: getMenuAdReply(ctx),
     minimalFallback: true,
     quoted: menuQuoted,
     buttons: [
@@ -475,6 +510,7 @@ async function sendMenuWithPicker(ctx) {
     text: fullMenuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
     image: randomImage,
+    externalAdReply: getMenuAdReply(ctx),
     quoted: menuQuoted,
     buttons,
     messageParamsJson,
@@ -520,6 +556,7 @@ export default new ZenCommand('menu')
         text: completeText,
         footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
         image: randomImage,
+        externalAdReply: getMenuAdReply(ctx),
         quoted: menuQuoted,
         buttons: [
           {
