@@ -1,7 +1,7 @@
 {
   "name": "zenbot",
   "version": "11.1.0",
-  "description": "Bot de WhatsApp multi-dispositivo con juegos, economia, descargas y comandos de grupo, construido sobre Baileys",
+  "description": "Bot de WhatsApp multi-dispositivo con juegos, economia, descargas y comandos de grupo, construido sobre Zyrix",
   "type": "module",
   "main": "zen.js",
   "author": {
@@ -25,7 +25,7 @@
     "md",
     "axelix09",
     "Axeldev09",
-    "baileys",
+    "zyrix",
     "termux",
     "bot-games",
     "economy-bot",
@@ -36,18 +36,17 @@
     "node": ">=22.5.0"
   },
   "scripts": {
-    "start": "node tools/parche-sticker-audio.mjs && node --expose-gc zen.js",
+    "start": "node --expose-gc zen.js",
     "build:font": "node tools/build-font-atlas.mjs",
     "dev": "node --watch --expose-gc zen.js",
     "service": "node tools/start-service.mjs",
-    "test": "node --test",
-    "postinstall": "node tools/parche-sticker-audio.mjs && node tools/parche-pairing.mjs"
+    "test": "node --test"
   },
   "dependencies": {
     "@axel-dev09/zen-dl": "^0.0.16",
+    "@axel-dev09/zyrix": "github:Axelix09/zyrix",
     "acrcloud": "^1.4.0",
     "axios": "^1.6.8",
-    "baileys": "7.0.0-rc14",
     "cheerio": "^1.2.0",
     "dotenv": "^18.0.5",
     "file-type": "^22.1.1",

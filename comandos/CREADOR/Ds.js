@@ -35,7 +35,7 @@ export default new ZenCommand('cleansession')
 
       const files = fs.readdirSync(rootPath);
       for (const file of files) {
-        if (file !== 'creds.json') {
+        if (file !== 'state.json' && file !== 'creds.json') {
           try {
             const filePath = path.join(rootPath, file);
             const stat = fs.statSync(filePath);

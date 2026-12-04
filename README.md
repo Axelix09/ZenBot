@@ -14,7 +14,7 @@
 
 <p align="center">
   <img alt="Node 22.5 o superior" src="https://img.shields.io/badge/node-%E2%89%A522.5-2b1d4f?style=flat-square">
-  <img alt="Baileys 7" src="https://img.shields.io/badge/baileys-7.0.0--rc14-2b1d4f?style=flat-square">
+  <img alt="Zyrix" src="https://img.shields.io/badge/zyrix-github-2b1d4f?style=flat-square">
   <img alt="SQLite y MongoDB" src="https://img.shields.io/badge/datos-sqlite%20%7C%20mongodb-2b1d4f?style=flat-square">
   <img alt="Licencia GPL-3.0-only" src="https://img.shields.io/badge/licencia-GPL--3.0--only-F107A3?style=flat-square">
 </p>
@@ -165,7 +165,7 @@ Si MongoDB no conecta, el adaptador puede continuar con SQLite. Revisá qué mot
 zen.js              arranque del bot
 soul.js             carga y despacho de comandos
 zen.config.js       configuración de la instalación
-lib/baileys.js      capa sobre Baileys: socket, botones, grupos, launcher
+lib/zyrix.js        integración con Zyrix: socket, botones y launcher
 lib/core/           renderer, contexto, permisos y resolución de objetivos
 lib/services/       LuxInfinity, IA, sesiones y subbots
 lib/scraping/       scrapers locales, respaldos y endpoints +18
@@ -178,11 +178,11 @@ comandos/           los comandos, agrupados por categoría
 assets/             imágenes del README y de las tarjetas
 ```
 
-`lib/baileys.js` concentra todo lo que el bot necesita del protocolo: parseo de mensajes, identidades LID/PN, grupos y perfil, botones nativos, álbumes, descargas y la reconexión. Si algo cambia en Baileys, se toca únicamente ese archivo.
+`lib/zyrix.js` es lo único que ZenBot agrega sobre [Zyrix](https://github.com/Axelix09/zyrix): tipografía, emojis de temporada y el fallback numerado de botones. El resto del protocolo (parseo de mensajes, identidades LID/PN, grupos y perfil, botones, álbumes, descargas y reconexión) lo aporta la propia biblioteca Zyrix.
 
-Los stickers con sonido (`!sa` / `!saudio`) usan el campo `audioMessage` del `StickerMessage`, que Baileys todavía no trae en su protobuf. `npm install` ejecuta `tools/parche-sticker-audio.mjs` y agrega el campo (26) al código generado; si instalás con `--ignore-scripts`, corré ese script a mano una vez. Si una versión nueva de Baileys cambia el código generado, el script avisa por consola y termina igual: la instalación no se rompe y los stickers con sonido quedan desactivados hasta revisarlo.
+Los stickers con sonido (`!sa` / `!saudio`) usan el campo `audioMessage` del `StickerMessage`, que Zyrix ya incluye en su protobuf. Se envían con `sendAudioSticker`, sin parches sobre `node_modules`.
 
-Los packs de stickers (`!pack` / `!paquete`) usan `StickerPackMessage` (campo 86 de `Message`), que Baileys `7.0.0-rc14` ya trae completo: no hace falta extender `tools/parche-sticker-audio.mjs`. ZenBot arma un ZIP con los WebP y la portada, lo cifra con las claves `WhatsApp Sticker Pack Keys`, lo sube a `/mms/sticker-pack` y manda la tarjeta del pack con nombre y autor. Se usa respondiendo a un sticker, una imagen, un video o un álbum completo, con `pack Mi pack | Mi nombre`; los elementos de un álbum se agrupan por `messageContextInfo.messageAssociation`. El máximo es de 30 stickers, cada uno de hasta 1 MiB, y los videos necesitan `ffmpeg` para convertirse. Si la subida del pack o de su portada falla, el bot avisa cuál falló y manda los stickers sueltos en su lugar.
+Los packs de stickers (`!pack` / `!paquete`) usan `StickerPackMessage` (campo 86 de `Message`), que el protobuf de Zyrix ya trae completo. ZenBot arma un ZIP con los WebP y la portada, lo cifra con las claves `WhatsApp Sticker Pack Keys`, lo sube con `uploadEncryptedMedia` y manda la tarjeta del pack con nombre y autor. Se usa respondiendo a un sticker, una imagen, un video o un álbum completo, con `pack Mi pack | Mi nombre`; los elementos de un álbum se agrupan por `messageContextInfo.messageAssociation`. El máximo es de 30 stickers, cada uno de hasta 1 MiB, y los videos necesitan `ffmpeg` para convertirse. Si la subida del pack o de su portada falla, el bot avisa cuál falló y manda los stickers sueltos en su lugar.
 
 Todos los mensajes que salen a WhatsApp pasan por `sock.sendMessage`, así que la tipografía se aplica en un solo lugar: `lib/messaging/text.js` convierte los títulos `『 … 』` y el nombre del comando en letras grandes, y el resto del texto en letras pequeñas. Respeta enlaces, menciones y comandos (`%play`, `/menu`) para que sigan funcionando. Los textos que ya vienen con esas letras no se tocan, así que se puede seguir escribiendo normal en los comandos.
 
@@ -194,7 +194,7 @@ Todos los mensajes que salen a WhatsApp pasan por `sock.sendMessage`, así que l
 
 ## 🌐 Portal de sub-bots y panel administrativo
 
-El comando `.code` distingue el socket principal de los sub-bots mediante un modo explícito de instancia, no por la presencia de credenciales o variables de entorno. En una instalación independiente, `.code` genera con Baileys un código real de vinculación y lo envía al chat; el flujo local respeta los límites y sesiones de sub-bots de esa instalación. En un socket `managed-subbot`, `.code` dirige al portal oficial [luxinfinity.vercel.app/zenbot](https://luxinfinity.vercel.app/zenbot), que conserva la administración centralizada.
+El comando `.code` distingue el socket principal de los sub-bots mediante un modo explícito de instancia, no por la presencia de credenciales o variables de entorno. En una instalación independiente, `.code` genera con Zyrix un código real de vinculación y lo envía al chat; el flujo local respeta los límites y sesiones de sub-bots de esa instalación. En un socket `managed-subbot`, `.code` dirige al portal oficial [luxinfinity.vercel.app/zenbot](https://luxinfinity.vercel.app/zenbot), que conserva la administración centralizada.
 
 El servicio interno de ZenBot atiende al portal y al panel privado `/admin` (resumen, sub-bots, sesiones, límites, recursos de Akirax, configuración y registros). Se levanta junto al bot cuando existen `ZENBOT_SERVICE_TOKEN` o `ZENBOT_ADMIN_PASSWORD`; para correrlo solo, usá `npm run service`. La API Client de Akirax se consulta únicamente desde el backend.
 

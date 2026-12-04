@@ -39,20 +39,7 @@ export default new ZenCommand('fotog')
         .jpeg({ quality: 90, mozjpeg: true })
         .toBuffer();
 
-      await ctx.sock.query({
-        tag: 'iq',
-        attrs: {
-          to: 's.whatsapp.net',
-          type: 'set',
-          xmlns: 'w:profile:picture',
-          target: ctx.chat
-        },
-        content: [{
-          tag: 'picture',
-          attrs: { type: 'image' },
-          content: finalBuffer
-        }]
-      });
+      await ctx.sock.updateProfilePicture(ctx.chat, finalBuffer);
 
       await ctx.react('✅');
       return ctx.reply(

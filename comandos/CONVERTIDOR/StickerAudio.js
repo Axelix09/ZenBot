@@ -22,8 +22,8 @@ export default new ZenCommand('sa')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *SOPORTE FALTANTE*\n\n` +
-        `> Tu Baileys no tiene el campo de audio en los stickers\n` +
-        `> Ejecutá *node tools/parche-sticker-audio.mjs* y reiniciá el bot.`
+        `> Zyrix no expone el campo de audio en los stickers\n` +
+        `> Actualizá *@axel-dev09/zyrix* y reiniciá el bot.`
       );
     }
 

@@ -1,10 +1,9 @@
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
-import readline from 'node:readline';
 import { cleanOrphanTmp } from './lib/runtime/tmpdir.js';
 import pino from 'pino';
-import { start, clientProfiles, promptPhone, parsePhoneNumber } from './lib/baileys.js';
+import { start, clientProfiles, promptPhone } from './lib/zyrix.js';
 import { box, colors } from './lib/runtime/console-ui.js';
 import { printBanner } from './lib/runtime/banner.js';
 import { setupSocket } from './lib/runtime/socket-setup.js';
@@ -13,7 +12,6 @@ import { startInternalApi } from './lib/server/internal-api.js';
 import { connectDB } from './lib/database/db.js';
 import { INSTANCE_MODE } from './lib/runtime/instance-mode.js';
 import { startTunnel } from './lib/runtime/tunnel.js';
-import { clearCatalogImageCache } from './lib/messaging/catalog.js';
 import { Soul } from './soul.js';
 import { ZenConfig } from './zen.config.js';
 
@@ -26,6 +24,10 @@ const MAINTENANCE_INTERVAL_MS = 300000;
 const configuredPhone = () => String(ZenConfig.botPhoneNumber || '').replace(/\D/g, '');
 
 const readRegistered = (dir) => {
+  try {
+    const state = JSON.parse(fs.readFileSync(path.join(dir, 'state.json'), 'utf8'));
+    if (state?.creds) return Boolean(state.creds.registered);
+  } catch {}
   try {
     return Boolean(JSON.parse(fs.readFileSync(path.join(dir, 'creds.json'), 'utf8'))?.registered);
   } catch {
@@ -47,31 +49,8 @@ const hasSubBotSessions = () => {
 
 const isSubBotsOnly = () => !configuredPhone() && !hasMainSession() && hasSubBotSessions();
 
-const waitForMainNumber = () => new Promise((resolve) => {
-  if (!process.stdin.isTTY) return resolve(null);
-
-  let settled = false;
-  const finish = (value) => {
-    if (settled) return;
-    settled = true;
-    rl.close();
-    resolve(value);
-  };
-
-  const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout,
-    prompt: `  ${magenta}✦${cyan} NÚMERO ${reset}─── `
-  });
-  rl.prompt();
-  rl.on('line', (line) => {
-    const phone = parsePhoneNumber(line.trim());
-    if (phone) return finish(phone);
-    console.log(`  Ese número no vale 🤪 Escribilo con código de país (ej: ${magenta}5491122334455${reset})`);
-    rl.prompt();
-  });
-  rl.on('close', () => finish(null));
-  rl.on('SIGINT', () => finish(null));
+const waitForMainNumber = () => promptPhone(`  ${magenta}✦${cyan} NÚMERO ${reset}─── `, {
+  invalid: `  Ese número no vale 🤪 Escribilo con código de país (ej: ${magenta}5491122334455${reset})`
 });
 
 process.on('unhandledRejection', (reason) => {
@@ -85,7 +64,6 @@ process.on('uncaughtException', (error) => {
 const startMaintenance = () => {
   const timer = setInterval(() => {
     try {
-      clearCatalogImageCache();
       if (global.gc) global.gc();
     } catch (error) {
       console.error('[maintenance] Error en limpieza:', error);
@@ -135,10 +113,10 @@ const launcherEvents = {
   },
 
   issue: ({ type, count, name, code, error }) => {
-    if (type === 'sender-key-miss') return console.warn(`[baileys] ${count} mensajes de grupo sin sender key en 10s`);
+    if (type === 'sender-key-miss') return console.warn(`[zyrix] ${count} mensajes de grupo sin sender key en 10s`);
     const detail = name || code || error?.message || '';
     if (/sender key id distinto|mensaje duplicado o viejo|Key used already or never filled/i.test(detail)) return;
-    console.warn(`[baileys:${type}] ${detail}`);
+    console.warn(`[zyrix:${type}] ${detail}`);
   },
 
   fatal: ({ reason, error }) => {
