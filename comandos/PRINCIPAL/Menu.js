@@ -112,11 +112,7 @@ const getMenuAdReply = async (imagen) => {
     title: ZenConfig.botName,
     body: '✨ Menú de comandos',
     thumbnail,
-    sourceUrl: ZenConfig.channelUrl,
-    mediaType: 1,
-    renderLargerThumbnail: true,
-    showAdAttribution: true,
-    containsAutoReply: true
+    sourceUrl: ZenConfig.channelUrl
   };
 };
 
