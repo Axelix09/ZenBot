@@ -1,7 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { findQuotedContext } from '../../lib/media/quotedMedia.js';
-import { buscarEfimero, obtenerViewOnce } from '../../lib/media/viewonce-cache.js';
+import { buscarEfimero, obtenerViewOnce, obtenerViewOnceEnChat } from '../../lib/media/viewonce-cache.js';
 
 const textoDe = (payload) => payload?.text ?? payload?.caption ?? '';
 
@@ -19,11 +19,16 @@ const resumen = (mensaje) => {
   return texto.length > 1500 ? `${texto.slice(0, 1500)}...[+${texto.length - 1500} chars]` : texto;
 };
 
-const resolverPayload = (efimero, idCitado) => {
+const resolverPayload = (efimero, idCitado, chat) => {
   log('payload citado', { type: efimero.type, claves: Object.keys(efimero.payload || {}), url: Boolean(efimero.payload?.url), directPath: Boolean(efimero.payload?.directPath), mediaKey: Boolean(efimero.payload?.mediaKey) });
   if (efimero.payload?.url || efimero.payload?.directPath) return { ...efimero, desdeCaché: false };
   const guardado = obtenerViewOnce(idCitado);
-  log('búsqueda en caché', { idCitado, encontrado: Boolean(guardado), typeGuardado: guardado?.type });
+  log('búsqueda en caché', { idCitado, encontrado: Boolean(guardado), typeGuardado: guardado?.type, via });
+  let via = 'id';
+  if (!guardado || guardado.type !== efimero.type) {
+    guardado = obtenerViewOnceEnChat(chat, efimero.type);
+    via = 'chat';
+  }
   if (!guardado || guardado.type !== efimero.type) return { ...efimero, desdeCaché: false };
 
   const payload = { ...guardado.payload };
@@ -66,7 +71,7 @@ export default new ZenCommand('ver')
     let payload = null;
 
     try {
-      const resuelto = resolverPayload(efimero, contexto?.stanzaId);
+      const resuelto = resolverPayload(efimero, contexto?.stanzaId, ctx.chat);
       type = resuelto.type;
       payload = resuelto.payload;
       const mediaType = type.replace('Message', '').toLowerCase();
@@ -145,7 +150,9 @@ export default new ZenCommand('ver')
       await ctx.react('❌');
       return ctx.reply(
         `〖 ❌ 〗 *ERROR AL RECUPERAR*\n\n` +
-        `> No pude recuperar el archivo de una sola vista`
+        `> No pude recuperar el archivo de una sola vista\n` +
+        `> El bot no tiene guardada la copia de este mensaje\n` +
+        `> Solo funciona si el bot estaba activo cuando lo enviaron`
       );
     }
   });
