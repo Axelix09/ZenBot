@@ -8,7 +8,6 @@ import { getMenuQuoted } from '../../lib/messaging/fakeQuoted.js';
 import { getSubBotSettings } from '../../lib/runtime/subbot-settings.js';
 import { getSeason } from '../../lib/runtime/season.js';
 import { fuenteTitulo } from '../../lib/messaging/text.js';
-import { sharp } from '../../lib/media/imaging.js';
 
 const READ_MORE = String.fromCharCode(8206).repeat(4000);
 
@@ -101,20 +100,6 @@ async function pickWorkingImage(urls = []) {
   }
   return undefined;
 }
-
-const getMenuAdReply = async (imagen) => {
-  if (!Buffer.isBuffer(imagen)) return undefined;
-  let thumbnail = imagen;
-  try {
-    thumbnail = await sharp(imagen).resize(480, 480, { fit: 'cover' }).jpeg({ quality: 80 }).toBuffer();
-  } catch {}
-  return {
-    title: ZenConfig.botName,
-    body: '✨ Menú de comandos',
-    thumbnail,
-    sourceUrl: ZenConfig.channelUrl
-  };
-};
 
 const pickMenuImage = async (ctx) => {
   const number = ctx?.sock?.subbotNumber;
@@ -426,7 +411,7 @@ async function drawCategoryMenu(ctx, key) {
   await ctx.sock.sendButtons(ctx.chat, {
     text: menuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
-    externalAdReply: await getMenuAdReply(randomImage),
+    image: randomImage,
     minimalFallback: true,
     quoted: menuQuoted,
     buttons: [
@@ -501,7 +486,7 @@ async function sendMenuWithPicker(ctx) {
   await ctx.sock.sendButtons(ctx.chat, {
     text: fullMenuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
-    externalAdReply: await getMenuAdReply(randomImage),
+    image: randomImage,
     quoted: menuQuoted,
     buttons,
     messageParamsJson,
@@ -546,7 +531,7 @@ export default new ZenCommand('menu')
       return ctx.sock.sendButtons(ctx.chat, {
         text: completeText,
         footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
-        externalAdReply: await getMenuAdReply(randomImage),
+        image: randomImage,
         quoted: menuQuoted,
         buttons: [
           {
