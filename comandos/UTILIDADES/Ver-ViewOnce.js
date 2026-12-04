@@ -64,7 +64,15 @@ export default new ZenCommand('ver')
           `> Ese contenido efímero no lo sé revelar todavía`
         );
       } else {
-        const buffer = Buffer.from(await ctx.sock.downloadMedia(payload, mediaType));
+        const claveCitado = contexto?.stanzaId
+          ? {
+              remoteJid: ctx.chat,
+              id: contexto.stanzaId,
+              fromMe: false,
+              ...(ctx.quotedParticipant ? { participant: ctx.quotedParticipant } : {})
+            }
+          : { ...ctx.rawMsg?.key };
+        const buffer = Buffer.from(await ctx.sock.downloadMedia(payload, mediaType, { key: claveCitado }));
 
         if (type === 'imageMessage') {
           await ctx.sock.sendMessage(ctx.chat, {
