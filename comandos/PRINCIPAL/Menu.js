@@ -8,6 +8,7 @@ import { getMenuQuoted } from '../../lib/messaging/fakeQuoted.js';
 import { getSubBotSettings } from '../../lib/runtime/subbot-settings.js';
 import { getSeason } from '../../lib/runtime/season.js';
 import { fuenteTitulo } from '../../lib/messaging/text.js';
+import { sharp } from '../../lib/media/imaging.js';
 
 const READ_MORE = String.fromCharCode(8206).repeat(4000);
 
@@ -113,15 +114,25 @@ const pickMenuThumbnailUrl = (ctx) => {
   return pool[Math.floor(Math.random() * pool.length)];
 };
 
-const getMenuAdReply = (ctx) => ({
-  title: ZenConfig.botName,
-  body: '✨ Menú de comandos',
-  thumbnailUrl: pickMenuThumbnailUrl(ctx),
-  sourceUrl: ZenConfig.channelUrl,
-  mediaType: 1,
-  showAdAttribution: false,
-  renderLargerThumbnail: false
-});
+const getMenuAdReply = async (ctx, imagen) => {
+  let thumbnail = null;
+  if (Buffer.isBuffer(imagen)) {
+    try {
+      thumbnail = await sharp(imagen).resize(240, 240, { fit: 'cover' }).jpeg({ quality: 80 }).toBuffer();
+    } catch {
+      thumbnail = imagen;
+    }
+  }
+  return {
+    title: ZenConfig.botName,
+    body: '✨ Menú de comandos',
+    ...(thumbnail ? { thumbnail } : { thumbnailUrl: pickMenuThumbnailUrl(ctx) }),
+    sourceUrl: ZenConfig.channelUrl,
+    mediaType: 1,
+    showAdAttribution: false,
+    renderLargerThumbnail: true
+  };
+};
 
 const pickMenuImage = async (ctx) => {
   const number = ctx?.sock?.subbotNumber;
@@ -434,7 +445,7 @@ async function drawCategoryMenu(ctx, key) {
     text: menuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
     image: randomImage,
-    externalAdReply: getMenuAdReply(ctx),
+    externalAdReply: await getMenuAdReply(ctx, randomImage),
     minimalFallback: true,
     quoted: menuQuoted,
     buttons: [
@@ -510,7 +521,7 @@ async function sendMenuWithPicker(ctx) {
     text: fullMenuText,
     footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
     image: randomImage,
-    externalAdReply: getMenuAdReply(ctx),
+    externalAdReply: await getMenuAdReply(ctx, randomImage),
     quoted: menuQuoted,
     buttons,
     messageParamsJson,
@@ -556,7 +567,7 @@ export default new ZenCommand('menu')
         text: completeText,
         footer: ctx.sock?.subbotNumber ? (getSubBotSettings(ctx.sock.subbotNumber).botName || ZenConfig.botName) : ZenConfig.botName,
         image: randomImage,
-        externalAdReply: getMenuAdReply(ctx),
+        externalAdReply: await getMenuAdReply(ctx, randomImage),
         quoted: menuQuoted,
         buttons: [
           {
