@@ -352,8 +352,10 @@ class ZenSoul {
     if (sock?.subbotNumber) recordSubBotCommand(sock.subbotNumber, command.name);
 
     ctx._selfUser = null;
-    this.executeCommand(command, ctx, commandName, msg).catch((error) => {
+    this.executeCommand(command, ctx, commandName, msg).catch(async (error) => {
       console.error('[executeCommand] Error:', error);
+      await ctx.react('⚠️').catch(() => {});
+      await sendAlert(ctx, Dialogues.error('Algo se rompió ejecutando el comando 😵 Probá de nuevo en un rato.')).catch(() => {});
     });
   }
 

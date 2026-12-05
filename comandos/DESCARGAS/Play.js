@@ -85,6 +85,7 @@ async function streamToFile(url, outputPath, extraHeaders = {}) {
   const response = await axios.get(parsedUrl.href, {
     responseType: 'stream',
     timeout: 120000,
+    signal: AbortSignal.timeout(300000),
     maxRedirects: 8,
     headers: { 'User-Agent': DL_UA, ...extraHeaders }
   });

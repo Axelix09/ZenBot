@@ -20,6 +20,7 @@ async function streamToFile(url, outputPath, extraHeaders = {}) {
     method: 'GET',
     responseType: 'stream',
     timeout: 120000,
+    signal: AbortSignal.timeout(300000),
     headers: { 'User-Agent': DL_UA }
   });
   await pipeline(response.data, fs.createWriteStream(outputPath));
