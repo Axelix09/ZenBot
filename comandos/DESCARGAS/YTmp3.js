@@ -7,7 +7,6 @@ import { rm } from 'fs/promises';
 import { downloadToFile } from '../../lib/runtime/download-file.js';
 import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
 import { cnvConvert } from '../../lib/scraping/cnv.js';
-import { ytdlpMedia } from '../../lib/scraping/ytdlp.js';
 import { sanitizeFilename } from '../../lib/media/local-document.js';
 import { compressAudio } from '../../lib/media/audio-transcode.js';
 
@@ -23,27 +22,17 @@ const searchAudio = youtubeSearch;
 async function downloadYoutube(videoId, type, outputPath) {
   const link = `https://youtu.be/${videoId}`;
   try {
-    const media = await youtubeMedia(link, { type });
-    if (!media?.url) throw new Error('LuxInfinity no entregó el enlace multimedia');
-    await streamToFile(media.url, outputPath);
-    console.log('[ytmp3] LuxInfinity respondió con el enlace multimedia.');
-    return { title: media.title, source: 'lux' };
-  } catch (error) {
-    console.warn(`[ytmp3] LuxInfinity falló; pruebo con yt-dlp local: ${error?.message || error}`);
-    try {
-      const ytd = await ytdlpMedia(link, { type: 'audio' });
-      if (ytd?.url) {
-        await streamToFile(ytd.url, outputPath, ytd.downloadHeaders);
-        return { title: ytd.title, source: 'ytdlp' };
-      }
-    } catch (ytdError) {
-      console.warn(`[ytmp3] yt-dlp no disponible o falló; uso CNV: ${ytdError?.message || ytdError}`);
-    }
-    console.warn('[ytmp3] uso CNV como último respaldo');
     const media = await cnvConvert({ link, format: 'mp3' });
     if (!media?.url) throw new Error('CNV no devolvió una URL');
     await streamToFile(media.url, outputPath, media.downloadHeaders);
+    console.log('[ytmp3] CNV respondió con el enlace multimedia.');
     return { title: media.title, source: 'cnv' };
+  } catch (error) {
+    console.warn(`[ytmp3] CNV falló; pruebo con LuxInfinity: ${error?.message || error}`);
+    const media = await youtubeMedia(link, { type });
+    if (!media?.url) throw new Error('LuxInfinity no entregó el enlace multimedia');
+    await streamToFile(media.url, outputPath);
+    return { title: media.title, source: 'lux' };
   }
 }
 
