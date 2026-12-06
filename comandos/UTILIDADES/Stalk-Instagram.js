@@ -1,7 +1,7 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import { igStalk } from '../../lib/scraping/instagram.js';
+import { igStalk } from '../../lib/services/lux.js';
 
 export default new ZenCommand('igstalk')
   .addAlias('instagramstalk')
