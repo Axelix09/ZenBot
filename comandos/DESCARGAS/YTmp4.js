@@ -1,11 +1,10 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import axios from 'axios';
 import fs from 'fs';
 import path from 'path';
 import { rm } from 'fs/promises';
-import { pipeline } from 'stream/promises';
+import { downloadToFile } from '../../lib/runtime/download-file.js';
 import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
 import { cnvConvert } from '../../lib/scraping/cnv.js';
 import { ytdlpMedia } from '../../lib/scraping/ytdlp.js';
@@ -14,15 +13,7 @@ import { sanitizeFilename } from '../../lib/media/local-document.js';
 const DL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 async function streamToFile(url, outputPath, extraHeaders = {}) {
-  const response = await axios({
-    url,
-    method: 'GET',
-    responseType: 'stream',
-    timeout: 120000,
-    signal: AbortSignal.timeout(300000),
-    headers: { 'User-Agent': DL_UA }
-  });
-  await pipeline(response.data, fs.createWriteStream(outputPath));
+  await downloadToFile(url, outputPath, { headers: extraHeaders, timeoutMs: 300000, userAgent: DL_UA });
 }
 
 const searchMedia = youtubeSearch;

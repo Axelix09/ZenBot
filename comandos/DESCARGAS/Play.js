@@ -1,10 +1,9 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import axios from 'axios';
 import fs from 'node:fs';
 import path from 'node:path';
 import { rm } from 'node:fs/promises';
-import { pipeline } from 'node:stream/promises';
+import { downloadToFile } from '../../lib/runtime/download-file.js';
 import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
 import { cnvConvert } from '../../lib/scraping/cnv.js';
 import { ytdlpMedia } from '../../lib/scraping/ytdlp.js';
@@ -82,21 +81,16 @@ async function streamToFile(url, outputPath, extraHeaders = {}) {
     throw new Error('El enlace de descarga no usa HTTP/HTTPS');
   }
 
-  const response = await axios.get(parsedUrl.href, {
-    responseType: 'stream',
-    timeout: 120000,
-    signal: AbortSignal.timeout(300000),
-    maxRedirects: 8,
-    headers: { 'User-Agent': DL_UA, ...extraHeaders }
+  const { size, contentType } = await downloadToFile(parsedUrl.href, outputPath, {
+    headers: extraHeaders,
+    timeoutMs: 300000,
+    userAgent: DL_UA
   });
-  const contentType = String(response.headers?.['content-type'] || '').toLowerCase();
   if (contentType.includes('text/html')) {
-    response.data.destroy();
+    await rm(outputPath, { force: true }).catch(() => {});
     throw new Error('El servidor devolvió una página HTML en vez del archivo multimedia');
   }
 
-  await pipeline(response.data, fs.createWriteStream(outputPath));
-  const { size } = await fs.promises.stat(outputPath);
   if (size < MIN_MEDIA_BYTES) throw new Error(`La descarga quedó incompleta (${size} bytes)`);
   return { size, contentType };
 }
