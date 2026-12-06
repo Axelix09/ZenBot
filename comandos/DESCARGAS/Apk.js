@@ -2,9 +2,9 @@ import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
-import { createWriteStream, statSync, mkdirSync } from 'fs';
+import { mkdirSync } from 'fs';
 import { rm } from 'fs/promises';
-import { pipeline } from 'stream/promises';
+import { downloadToFile } from '../../lib/runtime/download-file.js';
 import { join } from 'path';
 import { randomUUID } from 'crypto';
 import { apkSearch, apkInfo } from '../../lib/services/lux.js';
@@ -15,14 +15,7 @@ const HEADERS = { 'User-Agent': UA, 'Referer': 'https://apkpure.net' };
 
 async function downloadApkStream(url, destPath) {
   mkdirSync(join(destPath, '..'), { recursive: true });
-  const res = await axios.get(url, {
-    headers: HEADERS,
-    responseType: 'stream',
-    timeout: 120000,
-    maxRedirects: 10
-  });
-  await pipeline(res.data, createWriteStream(destPath));
-  const { size } = statSync(destPath);
+  const { size } = await downloadToFile(url, destPath, { headers: HEADERS, timeoutMs: 120000, userAgent: UA });
   if (size < 10000) throw new Error(`Archivo inválido (${size} bytes)`);
   return size;
 }

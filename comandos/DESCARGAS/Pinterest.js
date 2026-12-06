@@ -1,11 +1,10 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import axios from 'axios';
 import fs from 'fs';
 import path from 'path';
 import { rm } from 'fs/promises';
-import { pipeline } from 'stream/promises';
+import { downloadToFile } from '../../lib/runtime/download-file.js';
 import { pinvid } from '../../lib/scraping/pinterest.js';
 
 const ERROR_PIN_INDIVIDUAL = 'Pinterest ya no muestra pins individuales sin sesi\u00f3n iniciada. Prob\u00e1 con una b\u00fasqueda, ej: pinvid gatos';
@@ -52,11 +51,8 @@ export default new ZenCommand('pinvid')
         return ctx.reply(`\u300e \u274c \u300f *SIN VIDEOS*\n\n> No encontr\u00e9 videos de *${query}* en Pinterest \ud83e\udd72 Prob\u00e1 con otras palabras.`);
       }
 
-      const mediaRes = await axios.get(videoUrl, { responseType: 'stream', timeout: 120000 });
-      await pipeline(mediaRes.data, fs.createWriteStream(localFilePath));
-      if (!fs.existsSync(localFilePath) || fs.statSync(localFilePath).size < 1000) {
-        throw new Error('Video descargado vac\u00edo o corrupto.');
-      }
+      const { size } = await downloadToFile(videoUrl, localFilePath, { timeoutMs: 120000 });
+      if (size < 1000) throw new Error('Video descargado vac\u00edo o corrupto.');
 
       await ctx.sock.sendMessage(ctx.chat, {
         video: await prepareOutboundMedia(localFilePath),

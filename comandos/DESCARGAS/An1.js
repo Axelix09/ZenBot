@@ -1,11 +1,10 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import axios from 'axios';
 import { an1Search, an1Download } from '../../lib/services/lux.js';
-import { createWriteStream, statSync, mkdirSync } from 'fs';
+import { mkdirSync } from 'fs';
 import { rm } from 'fs/promises';
-import { pipeline } from 'stream/promises';
+import { downloadToFile } from '../../lib/runtime/download-file.js';
 import { join } from 'path';
 import { randomUUID } from 'crypto';
 
@@ -14,14 +13,11 @@ const UA = 'Mozilla/5.0 (Linux; Android 11; Redmi Note 8) AppleWebKit/537.36';
 
 async function downloadApk(url, destPath) {
   mkdirSync(join(destPath, '..'), { recursive: true });
-  const res = await axios.get(url, {
-    responseType: 'stream',
-    headers: { 'User-Agent': UA, 'Referer': 'https://an1.com' },
-    timeout: 300000,
-    maxRedirects: 10
+  const { size } = await downloadToFile(url, destPath, {
+    headers: { 'Referer': 'https://an1.com' },
+    timeoutMs: 300000,
+    userAgent: UA
   });
-  await pipeline(res.data, createWriteStream(destPath));
-  const { size } = statSync(destPath);
   if (size < 1000) throw new Error(`Archivo inválido (${size} bytes)`);
   return size;
 }

@@ -1,10 +1,9 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import axios from 'axios';
-import { createWriteStream, statSync, mkdirSync } from 'fs';
+import { mkdirSync } from 'fs';
 import { rm } from 'fs/promises';
-import { pipeline } from 'stream/promises';
+import { downloadToFile } from '../../lib/runtime/download-file.js';
 import { join } from 'path';
 import { randomUUID } from 'crypto';
 import { mediafireInfo } from '../../lib/services/lux.js';
@@ -102,26 +101,15 @@ const MF_MIMES = {
 mkdirSync(TMP_DIR, { recursive: true });
 
 async function downloadFile(url, destPath) {
-  const res = await axios.get(url, {
+  const { size } = await downloadToFile(url, destPath, {
     headers: {
-      'User-Agent': UA,
       'Referer': 'https://www.mediafire.com/',
-      'Accept': '*/*',
-      'Sec-Fetch-Dest': 'document',
-      'Sec-Fetch-Mode': 'navigate'
+      'Accept': '*/*'
     },
-    responseType: 'stream',
-    timeout: 300000,
-    maxRedirects: 10
+    timeoutMs: 300000,
+    userAgent: UA,
+    maxBytes: MAX_MB * 1024 * 1024
   });
-
-  const cl = parseInt(res.headers['content-length'] || '0', 10);
-  if (cl > 0 && cl / (1024 * 1024) > MAX_MB) {
-    throw new Error(`LIMITE:${Math.round(cl / (1024 * 1024))}`);
-  }
-
-  await pipeline(res.data, createWriteStream(destPath));
-  const { size } = statSync(destPath);
   if (size < 100) throw new Error(`Archivo inválido (${size} bytes)`);
   return size;
 }
@@ -205,8 +193,8 @@ export default new ZenCommand('mediafire')
       console.error('[MEDIAFIRE ERROR]', e.message);
       await ctx.react('❌');
 
-      if (e.message?.startsWith('LIMITE:')) {
-        const mb = e.message.split(':')[1];
+      if (e.code === 'TOO_LARGE') {
+        const mb = Math.round((e.bytes || 0) / (1024 * 1024));
         return ctx.reply(`⚠️ *ARCHIVO MUY GRANDE*\n\n> El archivo pesa *${mb} MB* y supera el límite de *${MAX_MB} MB*`);
       }
       if (e.message?.includes('Cloudflare')) {

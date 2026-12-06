@@ -2,9 +2,9 @@ import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
-import { createWriteStream, statSync, mkdirSync } from 'fs';
+import { mkdirSync } from 'fs';
 import { rm } from 'fs/promises';
-import { pipeline } from 'stream/promises';
+import { downloadToFile } from '../../lib/runtime/download-file.js';
 import { join } from 'path';
 import { randomUUID } from 'crypto';
 
@@ -86,14 +86,7 @@ async function getAptoideInfo(input) {
 }
 
 async function downloadApk(url, destPath) {
-  const res = await axios.get(url, {
-    responseType: 'stream',
-    headers: { 'User-Agent': UA },
-    timeout: 300000,
-    maxRedirects: 15
-  });
-  await pipeline(res.data, createWriteStream(destPath));
-  const { size } = statSync(destPath);
+  const { size } = await downloadToFile(url, destPath, { timeoutMs: 300000, userAgent: UA });
   if (size < 1000) throw new Error('Archivo descargado inválido o corrupto');
   return size;
 }
