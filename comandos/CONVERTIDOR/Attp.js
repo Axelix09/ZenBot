@@ -81,15 +81,7 @@ export default new ZenCommand('attp')
       await ctx.react('✅');
 
       await ctx.sock.sendMessage(ctx.chat, {
-        sticker: stickerBuf,
-        contextInfo: {
-          isForwarded: true,
-          forwardingScore: 1,
-          forwardedNewsletterMessageInfo: {
-            newsletterJid: ZenConfig.newsletterJid,
-            serverMessageId: 1
-          }
-        }
+        sticker: stickerBuf
       }, { quoted: ctx.rawMsg });
 
     } catch {
