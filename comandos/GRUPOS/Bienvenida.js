@@ -1,5 +1,6 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
+import { luxMedia } from '../../lib/services/lux.js';
 
 const DEFAULT_IMAGE = 'https://i.ibb.co/5QDyqvj/file-000000004c14720e98c391afa72db307.png';
 const processedEvents = new Set();
@@ -85,6 +86,16 @@ async function getBuffer(url) {
 async function getProfilePic(sock, jid) {
   try {
     return await sock.profile.pictureUrl(jid, 'image');
+  } catch {
+    return null;
+  }
+}
+
+async function generateWelcomeCard(userName, groupName, avatarUrl) {
+  try {
+    const params = { username: userName, group: groupName };
+    if (avatarUrl) params.avatar = avatarUrl;
+    return await luxMedia('/api/canvas/welcome/render', params, { timeout: 20000 });
   } catch {
     return null;
   }
@@ -254,9 +265,21 @@ export const welcomeListener = {
 
         const finalMsg = `${deco} ${randomTitle}\n\n${welcomeMsg}\n\n${randomFooter}`;
 
-        let videoBuffer = await generateWelcomeVideo(userName, userId);
+        let cardBuffer = null;
+        if (!groupDb.welcomeImage) {
+          const avatarUrl = await getProfilePic(sock, jid).catch(() => null);
+          cardBuffer = await generateWelcomeCard(userName, groupName, avatarUrl);
+        }
 
-        if (videoBuffer) {
+        let videoBuffer = cardBuffer ? null : await generateWelcomeVideo(userName, userId);
+
+        if (cardBuffer) {
+          await sock.sendMessage(ctx.chat, {
+            image: cardBuffer,
+            caption: finalMsg,
+            mentions: [jid]
+          });
+        } else if (videoBuffer) {
           await sock.sendMessage(ctx.chat, {
             video: videoBuffer,
             caption: finalMsg,
