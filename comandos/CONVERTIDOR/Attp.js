@@ -6,6 +6,11 @@ import { tmpdir } from 'os';
 import { randomUUID } from 'crypto';
 import { spawn } from 'child_process';
 import { attp } from '@axel-dev09/zen-dl';
+import { luxMedia } from '../../lib/services/lux.js';
+
+async function generateWithLux(text) {
+  return luxMedia('/api/canvas/attp', { text }, { timeout: 30000 });
+}
 
 async function generateWithAPI(text) {
   const res = await fetch(`https://zone.api.br/canvas/attp?text=${encodeURIComponent(text)}`);
@@ -73,9 +78,13 @@ export default new ZenCommand('attp')
       let stickerBuf = null;
 
       try {
-        stickerBuf = await generateWithAPI(text);
+        stickerBuf = await generateWithLux(text);
       } catch {
-        stickerBuf = await generateWithFFmpeg(text);
+        try {
+          stickerBuf = await generateWithAPI(text);
+        } catch {
+          stickerBuf = await generateWithFFmpeg(text);
+        }
       }
 
       await ctx.react('✅');

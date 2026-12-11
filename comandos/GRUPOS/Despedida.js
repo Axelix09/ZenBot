@@ -1,5 +1,6 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
+import { luxMedia } from '../../lib/services/lux.js';
 
 const DEFAULT_IMAGE = 'https://i.ibb.co/5QDyqvj/file-000000004c14720e98c391afa72db307.png';
 const processedEvents = new Set();
@@ -85,6 +86,16 @@ async function getBuffer(url) {
 async function getProfilePic(sock, jid) {
   try {
     return await sock.profile.pictureUrl(jid, 'image');
+  } catch {
+    return null;
+  }
+}
+
+async function generateGoodbyeCard(userName, groupName, avatarUrl) {
+  try {
+    const params = { username: userName, group: groupName };
+    if (avatarUrl) params.avatar = avatarUrl;
+    return await luxMedia('/api/canvas/goodbye/render', params, { timeout: 20000 });
   } catch {
     return null;
   }
@@ -256,15 +267,20 @@ export const goodbyeListener = {
         let imageBuffer = null;
 
         if (!imageUrl) {
+          const avatarUrl = await getProfilePic(sock, jid).catch(() => null);
+          imageBuffer = await generateGoodbyeCard(userName, groupName, avatarUrl);
+        }
+
+        if (!imageBuffer && !imageUrl) {
           try {
             const userImage = await getProfilePic(sock, jid);
             if (userImage) imageUrl = userImage;
           } catch {}
         }
 
-        if (!imageUrl) imageUrl = DEFAULT_IMAGE;
+        if (!imageBuffer && !imageUrl) imageUrl = DEFAULT_IMAGE;
 
-        imageBuffer = await getBuffer(imageUrl);
+        if (!imageBuffer) imageBuffer = await getBuffer(imageUrl);
 
         if (imageBuffer) {
           await sock.sendMessage(ctx.chat, {
