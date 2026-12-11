@@ -99,24 +99,24 @@ async function resolvePlayMedia(videoId, requestedType) {
   const format = requestedType === 'audio' ? 'mp3' : 'mp4';
 
   try {
-    const cnv = await cnvConvert({ link, format });
-    if (!cnv?.url) throw new Error('CNV no devolvió una URL');
-    console.log('[playdl] CNV respondió con el enlace multimedia.');
+    const media = await youtubeMedia(link, { type: requestedType });
+    if (!media?.url) throw new Error('LuxInfinity no entregó el enlace multimedia');
+    console.log('[playdl] LuxInfinity respondió con el enlace multimedia.');
     return {
-      ...cnv,
-      extension: cnv.extension || format,
-      source: 'cnv'
+      ...media,
+      extension: media.extension || format,
+      source: 'lux'
     };
   } catch (error) {
-    console.warn(`[playdl] CNV falló; pruebo con LuxInfinity: ${error?.message || error}`);
+    console.warn(`[playdl] LuxInfinity falló; pruebo con CNV: ${error?.message || error}`);
   }
 
-  const media = await youtubeMedia(link, { type: requestedType });
-  if (!media?.url) throw new Error('LuxInfinity no entregó el enlace multimedia');
+  const cnv = await cnvConvert({ link, format });
+  if (!cnv?.url) throw new Error('CNV no devolvió una URL');
   return {
-    ...media,
-    extension: media.extension || format,
-    source: 'lux'
+    ...cnv,
+    extension: cnv.extension || format,
+    source: 'cnv'
   };
 }
 
@@ -219,11 +219,11 @@ export const playDlHandler = new ZenCommand('playdl')
       if (isAudio) {
         const extensionReal = await snifearExtensionDeAudio(rawFilePath).catch(() => null);
         if (extensionReal) extension = extensionReal;
-        optFilePath = path.join(tmpDir, `play_${token}.mp3`);
-        if (await compressAudio(rawFilePath, optFilePath)) {
+        optFilePath = extension === 'mp3' ? null : path.join(tmpDir, `play_${token}.mp3`);
+        if (extension !== 'mp3' && (await compressAudio(rawFilePath, optFilePath))) {
           finalPath = optFilePath;
           extension = 'mp3';
-        } else {
+        } else if (extension !== 'mp3') {
           console.warn('[playdl] Envío el audio original de tmp porque no se pudo convertir a MP3.');
         }
       } else if ((downloaded.size || 0) > VIDEO_MAX_BYTES) {

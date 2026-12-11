@@ -16,23 +16,33 @@ async function streamToFile(url, outputPath, extraHeaders = {}) {
   await downloadToFile(url, outputPath, { headers: extraHeaders, timeoutMs: 300000, userAgent: DL_UA });
 }
 
+async function esMp3Real(filePath) {
+  const fd = await fs.promises.open(filePath, 'r');
+  try {
+    const { buffer } = await fd.read(Buffer.alloc(4), 0, 4, 0);
+    return buffer.subarray(0, 3).toString('latin1') === 'ID3' || (buffer[0] === 0xff && (buffer[1] & 0xe0) === 0xe0);
+  } finally {
+    await fd.close();
+  }
+}
+
 const searchMedia = youtubeSearch;
 const searchAudio = youtubeSearch;
 
 async function downloadYoutube(videoId, type, outputPath) {
   const link = `https://youtu.be/${videoId}`;
   try {
-    const media = await cnvConvert({ link, format: 'mp3' });
-    if (!media?.url) throw new Error('CNV no devolvió una URL');
-    await streamToFile(media.url, outputPath, media.downloadHeaders);
-    console.log('[ytmp3] CNV respondió con el enlace multimedia.');
-    return { title: media.title, source: 'cnv' };
-  } catch (error) {
-    console.warn(`[ytmp3] CNV falló; pruebo con LuxInfinity: ${error?.message || error}`);
     const media = await youtubeMedia(link, { type });
     if (!media?.url) throw new Error('LuxInfinity no entregó el enlace multimedia');
     await streamToFile(media.url, outputPath);
+    console.log('[ytmp3] LuxInfinity respondió con el enlace multimedia.');
     return { title: media.title, source: 'lux' };
+  } catch (error) {
+    console.warn(`[ytmp3] LuxInfinity falló; pruebo con CNV: ${error?.message || error}`);
+    const media = await cnvConvert({ link, format: 'mp3' });
+    if (!media?.url) throw new Error('CNV no devolvió una URL');
+    await streamToFile(media.url, outputPath, media.downloadHeaders);
+    return { title: media.title, source: 'cnv' };
   }
 }
 
@@ -76,7 +86,9 @@ export default new ZenCommand('ytmp3')
         }
 
         let finalPath = rawFilePath;
-        if (dl.source !== 'hikari') {
+        if (await esMp3Real(rawFilePath).catch(() => false)) {
+          console.log('[ytmp3] El origen ya es MP3 real: lo mando sin reconvertir.');
+        } else if (dl.source !== 'hikari') {
           const compressed = await compressAudio(rawFilePath, optFilePath);
           if (compressed && fs.existsSync(optFilePath) && fs.statSync(optFilePath).size > 1000) {
             finalPath = optFilePath;
