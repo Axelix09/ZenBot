@@ -1,7 +1,7 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import { jidNormalizedUser } from '@axel-dev09/zyrix';
+import { jidNormalizedUser } from 'zyrix';
 
 export default new ZenCommand('getpp')
   .addAlias('pfp', 'pp', 'foto')

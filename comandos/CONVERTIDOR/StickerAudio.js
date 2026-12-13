@@ -23,7 +23,7 @@ export default new ZenCommand('sa')
       return ctx.reply(
         `『 ⚠️ 』 *SOPORTE FALTANTE*\n\n` +
         `> Zyrix no expone el campo de audio en los stickers\n` +
-        `> Actualizá *@axel-dev09/zyrix* y reiniciá el bot.`
+        `> Actualizá *zyrix* y reiniciá el bot.`
       );
     }
 

@@ -43,7 +43,7 @@
   },
   "dependencies": {
     "@axel-dev09/zen-dl": "^0.0.16",
-    "@axel-dev09/zyrix": "github:Axelix09/zyrix",
+    "zyrix": "github:Axelix09/zyrix",
     "acrcloud": "^1.4.0",
     "axios": "^1.6.8",
     "cheerio": "^1.2.0",
