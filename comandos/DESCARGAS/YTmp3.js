@@ -150,10 +150,18 @@ export default new ZenCommand('ytmp3')
       }]
     }];
 
+    let imagen = videoInfo.thumbnail;
+    if (videoInfo.thumbnail) {
+      try {
+        const res = await fetch(videoInfo.thumbnail);
+        if (res.ok) imagen = Buffer.from(await res.arrayBuffer());
+      } catch {}
+    }
+
     await ctx.sock.sendButtons(ctx.chat, {
       text: `🎧 *YOUTUBE MP3*\n‣ *Título:* ${videoInfo.title}\n‣ *Canal:* ${videoInfo.channel}\n‣ *Duración:* ${videoInfo.duration}\n‣ Selecciona el formato para descargar:`,
       footer: ZenConfig.botName,
-      image: videoInfo.thumbnail,
+      image: imagen,
       buttons
     });
   });
