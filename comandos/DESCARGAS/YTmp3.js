@@ -22,17 +22,17 @@ const searchAudio = youtubeSearch;
 async function downloadYoutube(videoId, type, outputPath) {
   const link = `https://youtu.be/${videoId}`;
   try {
-    const media = await cnvConvert({ link, format: 'mp3' });
-    if (!media?.url) throw new Error('CNV no devolvió una URL');
-    await streamToFile(media.url, outputPath, media.downloadHeaders);
-    console.log('[ytmp3] CNV respondió con el enlace multimedia.');
-    return { title: media.title, source: 'cnv' };
-  } catch (error) {
-    console.warn(`[ytmp3] CNV falló; pruebo con LuxInfinity: ${error?.message || error}`);
     const media = await youtubeMedia(link, { type });
-    if (!media?.url) throw new Error('LuxInfinity no entregó el enlace multimedia');
+    if (!media?.url) throw new Error('SSYouTube no devolvió una URL');
     await streamToFile(media.url, outputPath);
-    return { title: media.title, source: 'lux' };
+    console.log('[ytmp3] SSYouTube respondió con el enlace multimedia.');
+    return { title: media.title, source: 'ssyoutube' };
+  } catch (error) {
+    console.warn(`[ytmp3] SSYouTube falló; pruebo con CNV: ${error?.message || error}`);
+    const media = await cnvConvert({ link, format: 'mp3' });
+    if (!media?.url) throw new Error('CNV no entregó el enlace multimedia');
+    await streamToFile(media.url, outputPath, media.downloadHeaders);
+    return { title: media.title, source: 'cnv' };
   }
 }
 
