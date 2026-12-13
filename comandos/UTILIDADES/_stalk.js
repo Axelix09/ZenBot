@@ -1,7 +1,7 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import { lux } from '../../lib/services/lux.js';
+import { stalkProfile } from '../../lib/services/scrapers.js';
 
 export const campo = (etiqueta, valor) =>
   valor === undefined || valor === null || valor === '' ? null : `\u2726 *${etiqueta}:* ${valor}`;
@@ -31,7 +31,7 @@ export const crearStalk = ({ comando, aliases = [], emoji, titulo, endpoint, par
       await ctx.react('\u23f3');
 
       try {
-        const d = await lux(`/api/tools/stalk/${endpoint}`, { [param]: valor });
+        const d = await stalkProfile(endpoint, valor);
         const caption = `\u300e ${emoji} \u300f *${titulo}*\n\n` + filas(d).filter(Boolean).join('\n');
 
         await ctx.react('\u2705');
