@@ -1,15 +1,26 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import { addExifWithUser } from '../../lib/media/sticker.js';
+import { stickerFromBuffer } from '../../lib/media/sticker.js';
+import { generateBrat, generateBratVideo } from '../../lib/scraping/brat.js';
+
+const TEMAS = ['green', 'white', 'black', 'pink', 'blue', 'red', 'yellow', 'purple', 'orange', 'gray'];
+const ALIAS_TEMA = { rojo: 'red', rosa: 'pink', azul: 'blue', negro: 'black', blanco: 'white', verde: 'green', amarillo: 'yellow', morado: 'purple', naranja: 'orange', gris: 'gray' };
+
+function resolverTema(entrada) {
+  const [primera, ...resto] = entrada.split(/\s+/);
+  const tema = TEMAS.find((t) => t === primera.toLowerCase() || ALIAS_TEMA[primera.toLowerCase()]);
+  const texto = tema ? resto.join(' ').trim() : entrada;
+  return { tema: tema || (ALIAS_TEMA[primera.toLowerCase()] || null), texto };
+}
 
 export default new ZenCommand('brat')
-  .addAlias('bratvid', 'brattext', 'bratsticker')
+  .addAlias('bratvid', 'brattext', 'bratsticker', 'bratvideo')
   .setCooldown(3)
   .setCategory('Convertidores')
   .setUsage('<texto>')
   .onExecute(async (ctx) => {
-    const [text] = ctx.args;
-    const isVideo = ctx.commandName === 'bratvid';
+    const text = ctx.args.join(' ').trim();
+    const isVideo = ctx.commandName === 'bratvid' || ctx.commandName === 'bratvideo';
     const prefix = ZenConfig.prefix;
     const user = await ctx.getUser();
     const userName = user.name || user.nickname || 'Usuario';
@@ -25,40 +36,37 @@ export default new ZenCommand('brat')
       );
     }
 
+    const { tema, texto: finalText } = resolverTema(text);
+    if (!finalText) {
+      await ctx.react('⚠️');
+      return ctx.reply(`『 ⚠️ 』 *TEXTO REQUERIDO*\n\n> Falta el texto.`);
+    }
+    if (finalText.length > 100) {
+      await ctx.react('⚠️');
+      return ctx.reply(`『 ⚠️ 』 *TEXTO MUY LARGO*\n\n> Máximo 100 caracteres.`);
+    }
+
     await ctx.react('⏳');
 
     try {
-      const url = `https://zone.api.br/api/brat?text=${encodeURIComponent(text)}${isVideo ? '&animado=True' : ''}`;
-      const res = await fetch(url);
-      const json = await res.json();
+      const buf = isVideo
+        ? await generateBratVideo(finalText, tema || 'green')
+        : await generateBrat(finalText, tema || 'green');
 
-      if (!json.status || !json.imagem) {
-        throw new Error('API falló');
-      }
-
-      const imgRes = await fetch(json.imagem);
-      const buf = Buffer.from(await imgRes.arrayBuffer());
-
-      let stickerBuf = await addExifWithUser(buf, userName);
+      let stickerBuf = await stickerFromBuffer(buf, { isVideo, userName, forceAnimated: isVideo });
 
       await ctx.react('✅');
 
-      if (isVideo) {
-        await ctx.sock.sendMessage(ctx.chat, {
-          sticker: stickerBuf
-        }, { quoted: ctx.rawMsg });
-      } else {
-        await ctx.sock.sendMessage(ctx.chat, {
-          sticker: stickerBuf
-        }, { quoted: ctx.rawMsg });
-      }
+      await ctx.sock.sendMessage(ctx.chat, {
+        sticker: stickerBuf
+      }, { quoted: ctx.rawMsg });
 
-    } catch {
+    } catch (e) {
       await ctx.react('❌');
       return ctx.reply(
         `『 ❌ 』 *ERROR AL GENERAR*\n\n` +
         `> No pude generar tu sticker BRAT\n` +
-        `> Probá con otro texto o en un rato`
+        `> ${String(e?.message || '').slice(0, 120)}`
       );
     }
   });
