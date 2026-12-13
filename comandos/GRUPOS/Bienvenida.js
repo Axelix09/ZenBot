@@ -91,31 +91,6 @@ async function getProfilePic(sock, jid) {
   }
 }
 
-async function generateWelcomeVideo(userName, userId) {
-  try {
-    const num = userId.slice(-6);
-    const formData = new FormData();
-    formData.append('nome', userName);
-    formData.append('num', num);
-    formData.append('titulo', 'B I E N V E N I D O');
-
-    const res = await fetch('https://zone.api.br/canvas/bemvindo2', {
-      method: 'POST',
-      body: formData,
-      signal: AbortSignal.timeout(8000)
-    });
-
-    const json = await res.json();
-    if (!json.status || !json.video) return null;
-
-    const videoRes = await fetch(json.video, { signal: AbortSignal.timeout(8000) });
-    if (!videoRes.ok) return null;
-    return Buffer.from(await videoRes.arrayBuffer());
-  } catch {
-    return null;
-  }
-}
-
 export default new ZenCommand('welcome')
   .addAlias('bienvenida', 'setwelcome', 'wel')
   .setCooldown(3)
@@ -255,17 +230,7 @@ export const welcomeListener = {
 
         const finalMsg = `${deco} ${randomTitle}\n\n${welcomeMsg}\n\n${randomFooter}`;
 
-        let videoBuffer = await generateWelcomeVideo(userName, userId);
-
-        if (videoBuffer) {
-          await sock.sendMessage(ctx.chat, {
-            video: videoBuffer,
-            caption: finalMsg,
-            gifPlayback: true,
-            mentions: [jid]
-          });
-        } else {
-          let imageBuffer = null;
+        let imageBuffer = null;
 
         // Tarjeta de bienvenida local (canvas)
         try {
@@ -285,18 +250,17 @@ export const welcomeListener = {
           imageBuffer = await getBuffer(imageUrl);
         }
 
-          if (imageBuffer) {
-            await sock.sendMessage(ctx.chat, {
-              image: imageBuffer,
-              caption: finalMsg,
-              mentions: [jid]
-            });
-          } else {
-            await sock.sendMessage(ctx.chat, {
-              text: finalMsg,
-              mentions: [jid]
-            });
-          }
+        if (imageBuffer) {
+          await sock.sendMessage(ctx.chat, {
+            image: imageBuffer,
+            caption: finalMsg,
+            mentions: [jid]
+          });
+        } else {
+          await sock.sendMessage(ctx.chat, {
+            text: finalMsg,
+            mentions: [jid]
+          });
         }
       }
     } catch (error) {
