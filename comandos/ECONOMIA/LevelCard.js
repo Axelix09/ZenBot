@@ -1,7 +1,6 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-
-const LUX = (process.env.LUX_API_URL || 'https://luxinfinity.vercel.app').replace(/\/$/, '');
+import { generateRankCard } from '../../lib/scraping/cards.js';
 
 export default new ZenCommand('levelcard')
   .addAlias('rankcard', 'tarjetanivel', 'niveltarjeta')
@@ -30,18 +29,14 @@ export default new ZenCommand('levelcard')
       const xp = Number(user.xp) || 0;
       const maxXp = level * 150;
 
-      const params = new URLSearchParams({
+      const buf = await generateRankCard({
         username: userName,
         group: String(groupName || 'ZenBot'),
-        level: String(level),
-        xp: String(xp),
-        maxXp: String(maxXp)
+        level,
+        xp,
+        maxXp,
+        avatar
       });
-      if (avatar) params.set('avatar', avatar);
-
-      const res = await fetch(`${LUX}/api/canvas/rank?${params}`, { signal: AbortSignal.timeout(10000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const buf = Buffer.from(await res.arrayBuffer());
 
       await ctx.react('✅');
       await ctx.sock.sendMessage(ctx.chat, {
