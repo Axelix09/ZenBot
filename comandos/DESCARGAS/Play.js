@@ -61,7 +61,7 @@ async function snifearExtensionDeAudio(filePath) {
     const { buffer } = await fd.read(Buffer.alloc(12), 0, 12, 0);
     if (buffer.subarray(0, 4).toString('hex') === '1a45dfa3') return 'webm';
     if (buffer.subarray(4, 8).toString('latin1') === 'ftyp') return 'm4a';
-    if (buffer.subarray(0, 3).toString('latin1') === 'OggS') return 'ogg';
+    if (buffer.subarray(0, 4).toString('latin1') === 'OggS') return 'ogg';
     if (buffer.subarray(0, 3).toString('latin1') === 'ID3' || (buffer[0] === 0xff && (buffer[1] & 0xe0) === 0xe0)) return 'mp3';
     return null;
   } finally {
