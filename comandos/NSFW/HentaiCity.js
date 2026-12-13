@@ -3,7 +3,7 @@ import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import { downloadBuffer } from '../../lib/media/buffer.js';
 import { randomMedia } from '../../lib/scraping/nsfw.js';
-import { lux } from '../../lib/services/lux.js';
+import { nhentaiSearch } from '../../lib/services/scrapers.js';
 
 const COST = 2;
 const VIDEO = /\.(mp4|webm|mov|m4v)(\?|$)/i;
@@ -25,8 +25,8 @@ const aleatorio = async (ctx) => {
 };
 
 const buscar = async (ctx, query) => {
-  const results = await lux('/api/nsfw/nhentai/search', { query });
-  const list = (Array.isArray(results) ? results : []).slice(0, 5);
+  const results = await nhentaiSearch(query);
+  const list = (Array.isArray(results) ? results : []).map((item) => ({ ...item, url: `https://nhentai.net/g/${item.id}` })).slice(0, 5);
   if (!list.length) throw new Error(`No encontré resultados para "${query}".`);
 
   let caption = `『 🔞 』 *HENTAI — ${query.toUpperCase()}*\n\n`;
