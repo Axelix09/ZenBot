@@ -99,24 +99,24 @@ async function resolvePlayMedia(videoId, requestedType) {
   const format = requestedType === 'audio' ? 'mp3' : 'mp4';
 
   try {
-    const cnv = await cnvConvert({ link, format });
-    if (!cnv?.url) throw new Error('CNV no devolvió una URL');
-    console.log('[playdl] CNV respondió con el enlace multimedia.');
+    const media = await youtubeMedia(link, { type: requestedType });
+    if (!media?.url) throw new Error('SSYouTube no devolvió una URL');
+    console.log('[playdl] SSYouTube respondió con el enlace multimedia.');
     return {
-      ...cnv,
-      extension: cnv.extension || format,
-      source: 'cnv'
+      ...media,
+      extension: media.extension || format,
+      source: 'ssyoutube'
     };
   } catch (error) {
-    console.warn(`[playdl] CNV falló; pruebo con LuxInfinity: ${error?.message || error}`);
+    console.warn(`[playdl] SSYouTube falló; pruebo con CNV: ${error?.message || error}`);
   }
 
-  const media = await youtubeMedia(link, { type: requestedType });
-  if (!media?.url) throw new Error('LuxInfinity no entregó el enlace multimedia');
+  const cnv = await cnvConvert({ link, format });
+  if (!cnv?.url) throw new Error('CNV no entregó el enlace multimedia');
   return {
-    ...media,
-    extension: media.extension || format,
-    source: 'lux'
+    ...cnv,
+    extension: cnv.extension || format,
+    source: 'cnv'
   };
 }
 
