@@ -138,10 +138,18 @@ export default new ZenCommand('ytsearch')
 
       await ctx.react('✅');
 
+      let imagen = first.thumb || 'https://i.ibb.co/sphnd13T/images-4.jpg';
+      if (first.thumb) {
+        try {
+          const res = await fetch(first.thumb);
+          if (res.ok) imagen = Buffer.from(await res.arrayBuffer());
+        } catch {}
+      }
+
       return ctx.sock.sendButtons(ctx.chat, {
         text: lines.join('\n'),
         footer: `${ZenConfig.botName} • Descargas`,
-        image: first.thumb || 'https://i.ibb.co/sphnd13T/images-4.jpg',
+        image: imagen,
         buttons,
         messageParamsJson,
         quoted: ctx.rawMsg
