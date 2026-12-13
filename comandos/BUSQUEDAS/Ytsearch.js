@@ -1,6 +1,6 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import ytSearch from 'yt-search';
+import { ytsearch as luxYtsearch } from '../../lib/scraping/extras.js';
 
 function extractVideoId(input) {
   const match = input.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([a-zA-Z0-9_-]{11})/i);
@@ -30,19 +30,35 @@ export default new ZenCommand('ytsearch')
 
     try {
       const videoId = extractVideoId(query);
-      const response = videoId ? await ytSearch({ videoId }) : await ytSearch(query);
-      const rawResults = videoId ? [response] : (response?.videos || []).slice(0, 10);
+      let rawResults = [];
+      if (videoId) {
+        rawResults = [{
+          id: videoId,
+          title: 'Video de YouTube',
+          author: { name: 'YouTube' },
+          duration: { text: '-', seconds: 0 },
+          views: '0',
+          thumb: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+          thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+        }];
+      } else {
+        rawResults = await luxYtsearch(query, 10);
+      }
       const results = rawResults
-        .filter((video) => video?.videoId || video?.url)
+        .filter((video) => video?.id || video?.videoId || video?.url)
         .map((video) => {
-          const id = video.videoId || extractVideoId(video.url || '');
+          const id = video.id || video.videoId || extractVideoId(video.url || '');
+          const authorName = typeof video.author === 'string' ? video.author : (video.author?.name || 'YouTube');
+          const durationText = typeof video.duration === 'string' ? video.duration : (video.duration?.text || video.duration?.timestamp || '-');
+          const viewsRaw = video.views;
+          const views = typeof viewsRaw === 'number' ? viewsRaw.toLocaleString('es-AR') : String(viewsRaw || '-');
           return {
             id,
             title: video.title || 'Sin título',
-            author: { name: typeof video.author === 'string' ? video.author : (video.author?.name || 'YouTube') },
-            duration: { text: video.duration?.timestamp || video.timestamp || '-' },
-            views: Number(video.views || 0).toLocaleString('es-AR'),
-            thumb: video.thumbnail || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null)
+            author: { name: authorName },
+            duration: { text: durationText },
+            views,
+            thumb: video.thumb || video.thumbnail || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null)
           };
         })
         .filter((video) => video.id);
