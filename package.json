@@ -57,7 +57,7 @@
     "mongoose": "^9.10.4",
     "node-cache": "^5.1.2",
     "node-fetch": "^3.3.2",
-    "node-webpmux": "^3.0.2",
+    "node-webpmux": "^3.1.0",
     "pdfkit": "^0.20.2",
     "pino": "^10.4.0",
     "qrcode-terminal": "^0.12.0",
