@@ -235,6 +235,13 @@ export const goodbyeListener = {
         const userId = getUserId(raw) || jid.split('@')[0];
         let userName = userId;
 
+        if (raw && typeof raw === 'object') {
+          userName = raw.name || raw.notify || raw.username || raw.shortName || userName;
+        }
+        try {
+          const part = metadata?.participants?.find((p) => cleanJid(p?.id) === jid);
+          if (part?.name || part?.notify) userName = part.name || part.notify || userName;
+        } catch {}
         try {
           const contact = await sock.contactQuery(jid);
           if (contact?.name) userName = contact.name;
