@@ -79,4 +79,3 @@ export default new ZenCommand('tocarse')
   .setNSFW()
   .requireRegistration()
   .onExecute((ctx) => sendNsfwReaction(ctx, { list: 'solo', caption: CAPTION, needsTarget: false }));
-  

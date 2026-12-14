@@ -20,16 +20,16 @@ const checkBank = (u) => {
 
 const applyLateInterest = (user) => {
   if (!user.loans?.active || user.loans.totalDebt <= 0) return false;
-  
+
   const now = Date.now();
   const lastApplied = user.loans.lastInterestApplied || user.loans.takenAt || now;
   const daysSince = (now - lastApplied) / 86400000;
-  
+
   if (daysSince < 1) return false;
-  
+
   const daysLate = Math.floor(daysSince);
   if (daysLate <= 0) return false;
-  
+
   let debtIncreased = false;
   for (let i = 0; i < daysLate; i++) {
     if (user.loans.dueDate && now > user.loans.dueDate) {
@@ -39,7 +39,7 @@ const applyLateInterest = (user) => {
       debtIncreased = true;
     }
   }
-  
+
   user.loans.lastInterestApplied = now;
   return debtIncreased;
 };
@@ -48,9 +48,9 @@ const calculateTrustScore = (user) => {
   const history = user.loans?.paymentHistory || [];
   const lateCount = user.loans?.latePayments || 0;
   const totalPayments = history.length;
-  
+
   if (totalPayments === 0 && lateCount === 0) return 50;
-  
+
   const onTimeRate = (totalPayments - lateCount) / Math.max(1, totalPayments);
   const score = 50 + (onTimeRate * 50) - (lateCount * 5);
   return Math.max(0, Math.min(100, Math.round(score)));
@@ -66,11 +66,11 @@ const calculateCreditLimit = (user) => {
 const checkAndBlockUser = async (user) => {
   if (!user.loans?.active) return false;
   if (user.loans.blockedPermanently) return true;
-  
+
   const now = Date.now();
   const dueDate = user.loans.dueDate || 0;
   const daysOverdue = Math.max(0, (now - dueDate) / 86400000);
-  
+
   if (user.loans.isPromised) {
     const promiseDate = user.loans.promiseDate || 0;
     if (now > promiseDate) {
@@ -85,7 +85,7 @@ const checkAndBlockUser = async (user) => {
     }
     return false;
   }
-  
+
   if (daysOverdue > GRACE_PERIOD_DAYS) {
     user.loans.isBlocked = true;
     user.loans.blockedReason = `Deuda vencida por ${Math.floor(daysOverdue)} días`;
@@ -94,7 +94,7 @@ const checkAndBlockUser = async (user) => {
     await user.save();
     return true;
   }
-  
+
   if ((user.loans.latePayments || 0) >= 3 && daysOverdue > 0) {
     user.loans.isBlocked = true;
     user.loans.blockedPermanently = true;
@@ -104,7 +104,7 @@ const checkAndBlockUser = async (user) => {
     await user.save();
     return true;
   }
-  
+
   return false;
 };
 
@@ -212,7 +212,7 @@ export default new ZenCommand('banco')
       const isPromisedActive = user.loans?.isPromised || false;
       const promiseDays = isPromisedActive ? Math.ceil((user.loans.promiseDate - now) / 86400000) : 0;
 
-      let loanStatus = hasActiveLoan 
+      let loanStatus = hasActiveLoan
         ? `✦ *Préstamo activo:* ${debt} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Días restantes:* ${daysLeft}\n${isOverdue ? `⚠️ *ATRASADO:* ${daysOverdue} días` : '✅ *Al día*'}`
         : `✦ *Sin préstamos activos*\n✦ *Crédito disponible:* ${creditLimit} ${ZenConfig.currencies.zencoins.emoji}`;
 
@@ -321,7 +321,7 @@ export default new ZenCommand('banco')
           `✦ *Confianza:* ${trustScore}% (${lateCount > 0 ? `⚠️ ${lateCount} pagos atrasados` : '✅ Historial limpio'})\n` +
           `✦ *Crédito disponible:* ${creditLimit} ${ZenConfig.currencies.zencoins.emoji}\n` +
           `✦ *Préstamos pagados:* ${historyLength}\n` +
-          (hasActiveLoan 
+          (hasActiveLoan
             ? `✦ *Deuda actual:* ${debt} ${ZenConfig.currencies.zencoins.emoji}\n✦ *Días restantes:* ${daysLeft}\n✦ *Estado:* ${isOverdue ? `⚠️ ATRASADO (${daysOverdue} días)` : '🟢 Al día'}\n${user.loans?.interestAccumulated > 0 ? `✦ *Interés moratorio:* +${user.loans.interestAccumulated} ${ZenConfig.currencies.zencoins.emoji}` : ''}`
             : `✦ *Sin deudas activas*`)
         );

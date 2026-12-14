@@ -80,4 +80,3 @@ export default new ZenCommand('chuparpussy')
   .requireRegistration()
   .setUsage('@usuario')
   .onExecute((ctx) => sendNsfwReaction(ctx, { list: 'pussylick', caption: CAPTION }));
-  

@@ -61,4 +61,3 @@ export default new ZenCommand('pussy')
   .setNSFW()
   .requireRegistration()
   .onExecute((ctx) => sendNsfwRandom(ctx, 'pussy', 'PUSSY'));
-  

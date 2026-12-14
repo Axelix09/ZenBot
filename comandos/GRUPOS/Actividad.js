@@ -66,7 +66,7 @@ export default new ZenCommand('actividad')
 
     const data = await getActivityData(ctx);
     if (!data) return ctx.reply(`『 ⚠️ 』 *ERROR DE CARGA*\n\n> No pude cargar los datos del grupo`);
-    
+
     const { participants, activityMap, botJid } = data;
 
     if (sub === 'reset') {
@@ -132,8 +132,8 @@ export default new ZenCommand('actividad')
         })
         .map(p => {
           const userData = activityMap[p.id];
-          return { 
-            jid: p.id, 
+          return {
+            jid: p.id,
             count: userData ? userData.count : 0,
             name: userData?.name || p.pushName || 'Sin Nombre'
           };

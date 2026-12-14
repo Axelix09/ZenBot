@@ -37,4 +37,3 @@ export default new ZenCommand('delbot')
       (wasRunning ? '' : `\n> _Como estaba pausada, quitá el dispositivo desde WhatsApp > Dispositivos vinculados 😉_`)
     );
   });
-  

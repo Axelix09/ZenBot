@@ -61,4 +61,3 @@ export default new ZenCommand('gangbang')
   .setNSFW()
   .requireRegistration()
   .onExecute((ctx) => sendNsfwRandom(ctx, 'gangbang', 'GANGBANG'));
-  

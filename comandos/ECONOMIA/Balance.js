@@ -28,7 +28,7 @@ export default new ZenCommand('balance')
     const mentioned = ctx.mentions?.[0];
     const rawTarget = mentioned || ctx.quotedParticipant || ctx.sender;
     const targetJid = await resolveTargetJid(ctx, rawTarget);
-    
+
     let user = (!mentioned && !ctx.quotedParticipant)
       ? await ctx.getUser()
       : await findRegisteredUser(ctx, targetJid);
@@ -92,7 +92,7 @@ export default new ZenCommand('balance')
       const daysLeft = user.loans.dueDate ? Math.max(0, Math.ceil((user.loans.dueDate - Date.now()) / 86400000)) : 0;
       const isOverdue = user.loans.dueDate && Date.now() > user.loans.dueDate;
       const daysOverdue = isOverdue ? Math.floor((Date.now() - user.loans.dueDate) / 86400000) : 0;
-      
+
       if (user.loans.blockedPermanently) {
         blockStatus = '🚫 *CUENTA BLOQUEADA PERMANENTEMENTE*';
       } else if (user.loans.isBlocked) {
@@ -103,7 +103,7 @@ export default new ZenCommand('balance')
           blockStatus = `🔒 *CUENTA BLOQUEADA* (${daysOverdue} días vencidos)`;
         }
       }
-      
+
       loanStatus = `✦ *Préstamo:* ${user.loans.totalDebt} ${ZenConfig.currencies.zencoins.emoji}`;
       if (user.loans.interestAccumulated > 0) {
         loanStatus += ` (+${user.loans.interestAccumulated} intereses)`;

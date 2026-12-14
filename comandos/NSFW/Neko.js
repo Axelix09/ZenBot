@@ -61,4 +61,3 @@ export default new ZenCommand('nekonsfw')
   .setNSFW()
   .requireRegistration()
   .onExecute((ctx) => sendNsfwRandom(ctx, 'nekonsfw', 'NEKO'));
-  

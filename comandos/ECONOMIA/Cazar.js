@@ -208,7 +208,7 @@ export default new ZenCommand('cazar')
       const wikiDesc = wiki.desc;
 
       const rLabels = { basico: 'Básico', comun: 'Común', poco_comun: 'Poco Común', raro: 'Raro', mistico: 'Místico ✦', legendario: 'Legendario 👑' };
-      const outText = 
+      const outText =
         `『 🎯 』 *PRESA CAPTURADA*\n\n> ¡Eso estuvo bueno!\n\n` +
         `✦ *Presa:* ${animal.name} (${animal.scientificName})\n✦ *Rareza:* ${rLabels[animal.rarity]}\n✦ *Hábitat:* ${animal.habitat}\n✦ *Dieta:* ${animal.diet}\n\n` +
         `✦ *Recompensas:*\n  +${xpGained} XP de Caza\n  +${luxGained} ${ZenConfig.currencies.lux.emoji}\n  +${coinsGained} ${ZenConfig.currencies.zencoins.emoji}` +

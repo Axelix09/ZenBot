@@ -61,4 +61,3 @@ export default new ZenCommand('cuckold')
   .setNSFW()
   .requireRegistration()
   .onExecute((ctx) => sendNsfwRandom(ctx, 'cuckold', 'CUCKOLD'));
-  

@@ -172,7 +172,7 @@ function renderBoard(board, playerSymbol, aiSymbol) {
     if (cell === 'O') return '⭕';
     return numbers[index];
   });
-  
+
   return '┌───┬───┬───┐\n' +
     '│ ' + display[0] + ' │ ' + display[1] + ' │ ' + display[2] + ' │\n' +
     '├───┼───┼───┤\n' +
@@ -187,17 +187,17 @@ function buildGameMessage(game, dialogue, isPlayerTurn) {
     '✦ *IA:* ' + game.levelData.emoji + ' ' + game.levelData.name + '\n' +
     '✦ *Tú:* ' + game.player1Name + ' (' + game.playerSymbol + ')\n' +
     '✦ *IA:* ' + game.levelData.name + ' (' + game.aiSymbol + ')\n\n';
-  
+
   if (dialogue) {
     msg += '📖 *' + dialogue + '*\n\n';
   }
-  
+
   msg += renderBoard(game.board, game.playerSymbol, game.aiSymbol) + '\n\n';
-  
+
   if (isPlayerTurn) {
     msg += '🎯 *Responde con el número de la casilla (1-9):*';
   }
-  
+
   return msg;
 }
 
@@ -252,19 +252,19 @@ async function handleAI(ctx, user, levelRaw) {
 
   const levelKey = levelRaw?.toLowerCase() || 'medio';
   const level = AI_LEVELS[levelKey];
-  
+
   if (!level) {
     await ctx.react('⚠️');
     return ctx.reply('『 ⚠️ 』 *NIVEL INVÁLIDO*\n\n> Eso no me cierra 😵‍💫\n> Opciones: facil, medio, dificil, imposible');
   }
 
   const gameId = 'ai_' + ctx.sender + '_' + Date.now();
-  
+
   const esX = Math.random() < 0.5;
   const playerSymbol = esX ? 'X' : 'O';
   const aiSymbol = esX ? 'O' : 'X';
   const empiezaJugador = Math.random() < 0.5;
-  
+
   const game = {
     id: gameId,
     type: 'ai',
@@ -295,7 +295,7 @@ async function handleAI(ctx, user, levelRaw) {
 
   const isPlayerTurn = game.currentTurn === 'player';
   const msgText = buildGameMessage(game, game.dialogue, isPlayerTurn);
-  
+
   const sentMsg = await ctx.reply(msgText);
   if (sentMsg?.key) {
     game.lastMsgKey = sentMsg.key;
@@ -313,11 +313,11 @@ async function hacerMovimientoIA(ctx, gameId) {
   const gameNow = global.tttGames.get(gameId);
   if (!gameNow || gameNow.status !== 'playing') return;
   if (gameNow.processing) return;
-  
+
   gameNow.processing = true;
 
   const aiMove = getAIMove(gameNow.board, gameNow.aiSymbol, gameNow.playerSymbol, gameNow.levelData);
-  
+
   if (aiMove === null) {
     gameNow.status = 'finished';
     gameNow.result = 'draw';
@@ -331,15 +331,15 @@ async function hacerMovimientoIA(ctx, gameId) {
   }
 
   const cellNumber = aiMove + 1;
-  
+
   if (gameNow.isFirstAIMove && gameNow.lastMsgKey && gameNow.msgSent) {
     gameNow.isFirstAIMove = false;
     gameNow.board[aiMove] = gameNow.aiSymbol;
     gameNow.currentTurn = 'player';
-    
+
     const dialogue = pickRandom(gameNow.levelData.dialogues.move);
     const newMsg = buildGameMessage(gameNow, dialogue, true);
-    
+
     try {
       await ctx.sock.sendMessage(ctx.chat, {
         edit: gameNow.lastMsgKey,
@@ -349,7 +349,7 @@ async function hacerMovimientoIA(ctx, gameId) {
       return;
     } catch (e) {}
   }
-  
+
   await ctx.reply('🤖 ' + cellNumber);
   gameNow.board[aiMove] = gameNow.aiSymbol;
   gameNow.lastMove = aiMove;
@@ -360,7 +360,7 @@ async function hacerMovimientoIA(ctx, gameId) {
     gameNow.result = 'lose';
     gameNow.winner = 'ai';
     gameNow.processing = false;
-    
+
     const dialogue = pickRandom(gameNow.levelData.dialogues.win);
     const msgLose = '『 💀 』 *DERROTA*\n\n> Qué mala suerte 😢\n\n' +
       renderBoard(gameNow.board, gameNow.playerSymbol, gameNow.aiSymbol) + '\n\n' +
@@ -388,10 +388,10 @@ async function hacerMovimientoIA(ctx, gameId) {
 
   gameNow.currentTurn = 'player';
   gameNow.processing = false;
-  
+
   const dialogue = pickRandom(gameNow.levelData.dialogues.move);
   const msgText = buildGameMessage(gameNow, dialogue, true);
-  
+
   await ctx.reply(msgText);
 }
 
@@ -702,12 +702,12 @@ export const rejectTtt = new ZenCommand('ttt_rechazar')
 export const tttListener = {
   before: async (msg, sock, ctx) => {
     if (!msg.message) return;
-    
+
     const sender = msg.key.participant || msg.key.remoteJid;
     const botJid = sock.user.id;
     if (sender === botJid) return;
     if (sender && botJid && sender.split('@')[0] === botJid.split('@')[0]) return;
-    
+
     const body = msg.message.conversation || msg.message.extendedTextMessage?.text || '';
     if (!body) return;
 
@@ -723,7 +723,7 @@ export const tttListener = {
 
     let gameId = null;
     let game = null;
-    
+
     for (const [id, g] of global.tttGames) {
       if (g.player1 === ctx.sender && g.status === 'playing' && g.type === 'ai') {
         gameId = id;
@@ -762,7 +762,7 @@ export const tttListener = {
       game.result = 'win';
       game.winner = ctx.sender;
       game.processing = false;
-      
+
       const dialogue = pickRandom(game.levelData.dialogues.lose);
       const msgWin = '『 🎉 』 *¡VICTORIA!*\n\n> ¡Listo! 🤩\n\n' +
         renderBoard(game.board, game.playerSymbol, game.aiSymbol) + '\n\n' +
@@ -780,7 +780,7 @@ export const tttListener = {
       game.status = 'finished';
       game.result = 'draw';
       game.processing = false;
-      
+
       const msgDraw = '『 🤝 』 *EMPATE*\n\n' +
         renderBoard(game.board, game.playerSymbol, game.aiSymbol) + '\n\n' +
         '💬 ' + pickRandom(DRAW_MESSAGES);
@@ -797,7 +797,7 @@ export const tttListener = {
       const gameNow = global.tttGames.get(gameId);
       if (!gameNow || gameNow.status !== 'playing') return;
       if (gameNow.processing) return;
-      
+
       gameNow.processing = true;
 
       const aiMove = getAIMove(gameNow.board, gameNow.aiSymbol, gameNow.playerSymbol, gameNow.levelData);
@@ -814,15 +814,15 @@ export const tttListener = {
       }
 
       const cellNumber = aiMove + 1;
-      
+
       if (gameNow.isFirstAIMove && gameNow.lastMsgKey && gameNow.msgSent) {
         gameNow.isFirstAIMove = false;
         gameNow.board[aiMove] = gameNow.aiSymbol;
         gameNow.currentTurn = 'player';
-        
+
         const dialogue = pickRandom(gameNow.levelData.dialogues.move);
         const newMsg = buildGameMessage(gameNow, dialogue, true);
-        
+
         try {
           await sock.sendMessage(ctx.chat, {
             edit: gameNow.lastMsgKey,
@@ -832,7 +832,7 @@ export const tttListener = {
           return;
         } catch (e) {}
       }
-      
+
       await sock.sendMessage(ctx.chat, { text: '🤖 ' + cellNumber });
       gameNow.board[aiMove] = gameNow.aiSymbol;
       gameNow.lastMove = aiMove;
@@ -843,7 +843,7 @@ export const tttListener = {
         gameNow.result = 'lose';
         gameNow.winner = 'ai';
         gameNow.processing = false;
-        
+
         const dialogue = pickRandom(gameNow.levelData.dialogues.win);
         const msgLose = '『 💀 』 *DERROTA*\n\n> Qué mala suerte 😢\n\n' +
           renderBoard(gameNow.board, gameNow.playerSymbol, gameNow.aiSymbol) + '\n\n' +
@@ -871,10 +871,10 @@ export const tttListener = {
 
       gameNow.currentTurn = 'player';
       gameNow.processing = false;
-      
+
       const dialogue = pickRandom(gameNow.levelData.dialogues.move);
       const msgText = buildGameMessage(gameNow, dialogue, true);
-      
+
       await sock.sendMessage(ctx.chat, { text: msgText });
     }, 800);
   }

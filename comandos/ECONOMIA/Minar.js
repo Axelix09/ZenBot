@@ -10,7 +10,7 @@ import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
 const getRarityByMinerLevel = (level, maxAllowedRarity) => {
   const rarities = ['basico', 'comun', 'poco_comun', 'raro', 'mistico', 'legendario'];
   const maxIndex = rarities.indexOf(maxAllowedRarity);
-  
+
   const rand = Math.random() * 100;
   let rarity = 'basico';
 

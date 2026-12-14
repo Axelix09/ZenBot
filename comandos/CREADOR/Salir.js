@@ -24,7 +24,7 @@ export default new ZenCommand('leavegp')
       });
 
       await ctx.sock.groups.leave(targetJid);
-      
+
       await ctx.reply(
         `『 👋 』 *SALIENDO DEL GRUPO*\n\n` +
         `✦ *Grupo:* ${targetJid}\n` +

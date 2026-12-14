@@ -100,7 +100,7 @@ export default new ZenCommand('slots')
       text: buildFrame('🌀', '🌀', '🌀', '> 🔄 _Girando los rodillos..._'),
       mentions: [ctx.sender]
     };
-    
+
     const sentMsg = await ctx.sock.sendMessage(ctx.chat, msgContext, { quoted: ctx.rawMsg });
     const msgKey = sentMsg.key;
 
@@ -109,10 +109,10 @@ export default new ZenCommand('slots')
       let t1 = getRandomSymbol().s;
       let t2 = getRandomSymbol().s;
       let t3 = getRandomSymbol().s;
-      await ctx.sock.sendMessage(ctx.chat, { 
-        edit: msgKey, 
+      await ctx.sock.sendMessage(ctx.chat, {
+        edit: msgKey,
         text: buildFrame(t1, t2, t3, '> 🎰 _Los rodillos están girando..._'),
-        mentions: [ctx.sender] 
+        mentions: [ctx.sender]
       });
     }
 
@@ -153,9 +153,9 @@ export default new ZenCommand('slots')
       await user.save();
     }
 
-    await ctx.sock.sendMessage(ctx.chat, { 
-      edit: msgKey, 
+    await ctx.sock.sendMessage(ctx.chat, {
+      edit: msgKey,
       text: buildFrame(res1.s, res2.s, res3.s, mensajeFinal),
-      mentions: [ctx.sender] 
+      mentions: [ctx.sender]
     });
   });

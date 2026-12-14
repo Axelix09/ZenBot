@@ -1,9 +1,9 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import { 
-  setGroupNotifications, 
-  areNotificationsEnabled, 
-  toggleGroupNotifications 
+import {
+  setGroupNotifications,
+  areNotificationsEnabled,
+  toggleGroupNotifications
 } from '../../lib/messaging/group-notifications.js';
 
 export default new ZenCommand('adminnotif')

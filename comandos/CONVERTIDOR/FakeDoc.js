@@ -16,7 +16,7 @@ export default new ZenCommand('fakedoc')
 
     if (args) {
       const parts = args.split(/\s+/);
-      
+
       let tamanioIndex = -1;
       for (let i = parts.length - 1; i >= 0; i--) {
         const p = parts[i];

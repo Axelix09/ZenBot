@@ -32,27 +32,27 @@ export default new ZenCommand('xnxxsearch')
       await ctx.react('⛔');
       return ctx.reply(V.nsfw.off());
     }
-    
+
     const queryText = ctx.args.join(' ').trim();
     const prefix = ZenConfig.prefix;
     await ctx.react('🔞');
-    
+
     if (!queryText) {
       return ctx.reply(`『 🔞 』 *XNXX SEARCH*\n\n✦ *Uso:* ${prefix}xnxxsearch <búsqueda>\n\n> _Ejemplo: ${prefix}xnxxsearch amateur_`);
     }
-    
+
     await ctx.reply(`『 ⏳ 』 *Buscando en XNXX...*\n\n> Revisando todo`);
-    
+
     try {
       const results = await nsfwSearch('xnxx', queryText);
       if (!results.length) {
         await ctx.react('❌');
         return ctx.reply(`『 ❌ 』 *SIN RESULTADOS*\n\n> No encontré nada para _${queryText}_ 😶 Probá con otra búsqueda.`);
       }
-      
+
       const caption = buildListMsg(queryText, results);
       const firstThumb = results[0].thumb || '';
-      
+
       await ctx.react('✅');
       if (firstThumb) {
         return ctx.sock.sendMessage(ctx.chat, { image: await prepareOutboundMedia(firstThumb), caption }, { quoted: ctx.rawMsg });

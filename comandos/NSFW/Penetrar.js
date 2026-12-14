@@ -95,4 +95,3 @@ export default new ZenCommand('penetrar')
   .requireRegistration()
   .setUsage('@usuario')
   .onExecute((ctx) => sendNsfwReaction(ctx, { list: 'penetrar', caption: pickRandom(FRASES) }));
-  

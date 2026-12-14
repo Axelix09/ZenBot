@@ -61,4 +61,3 @@ export default new ZenCommand('culo')
   .setNSFW()
   .requireRegistration()
   .onExecute((ctx) => sendNsfwRandom(ctx, 'ass', 'CULO'));
-  

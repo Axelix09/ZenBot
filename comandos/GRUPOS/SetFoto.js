@@ -10,8 +10,8 @@ export default new ZenCommand('fotog')
   .requireBotAdmin()
   .setUsage('(responder a una imagen)')
   .onExecute(async (ctx) => {
-    const msg = ctx.rawMsg.message?.extendedTextMessage?.contextInfo?.quotedMessage?.imageMessage 
-      || ctx.rawMsg.message?.imageMessage 
+    const msg = ctx.rawMsg.message?.extendedTextMessage?.contextInfo?.quotedMessage?.imageMessage
+      || ctx.rawMsg.message?.imageMessage
       || null;
 
     if (!msg) {

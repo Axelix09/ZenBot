@@ -31,4 +31,3 @@ export default new ZenCommand('stopbot')
     await pauseSubBot(numero);
     return ctx.reply(`『 ⏸️ 』 *PAUSADO*\n\n> El sub-bot (+${numero}) fue apagado\n> _Tus datos siguen guardados. Usá ${prefix}serbot para reactivarlo._`);
   });
-  

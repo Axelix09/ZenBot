@@ -232,7 +232,6 @@ export const welcomeListener = {
 
         let imageBuffer = null;
 
-        // Tarjeta de bienvenida local (canvas)
         try {
           const avatar = await getProfilePic(sock, jid);
           imageBuffer = await generateWelcomeCard({ username: userName, group: groupName, avatar });

@@ -33,12 +33,12 @@ export default new ZenCommand('xvideossearch')
         V.nsfw.off()
       );
     }
-    
+
     const queryText = ctx.args.join(' ').trim();
     const prefix = ZenConfig.prefix;
-    
+
     await ctx.react('🔞');
-    
+
     if (!queryText) {
       return ctx.reply(
         `『 🔞 』 *XVIDEOS SEARCH*\n\n` +
@@ -46,22 +46,22 @@ export default new ZenCommand('xvideossearch')
         `> _Ejemplo: ${prefix}xvideossearch amateur_`
       );
     }
-    
+
     await ctx.reply(`『 ⏳ 』 *Buscando en XVideos...*\n\n> Dame un toque que busco`);
-    
+
     try {
       const results = await nsfwSearch('xvideos', queryText);
-      
+
       if (!results.length) {
         await ctx.react('❌');
         return ctx.reply(`『 ❌ 』 *SIN RESULTADOS*\n\n> No encontré nada para _${queryText}_ 😶 Probá con otra búsqueda.`);
       }
-      
+
       const caption = buildListMsg(queryText, results);
       const firstThumb = results[0].thumb || '';
-      
+
       await ctx.react('✅');
-      
+
       if (firstThumb) {
         return ctx.sock.sendMessage(ctx.chat, {
           image: await prepareOutboundMedia(firstThumb),
@@ -70,7 +70,7 @@ export default new ZenCommand('xvideossearch')
       } else {
         return ctx.sock.sendMessage(ctx.chat, { text: caption }, { quoted: ctx.rawMsg });
       }
-      
+
     } catch (e) {
       console.error('[xvideossearch]', e);
       await ctx.react('❌');

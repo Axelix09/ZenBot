@@ -48,7 +48,7 @@ export default new ZenCommand('picos')
       const maxD = active.maxDurability || 100;
       const currentD = user.pickaxeDurability ?? maxD;
 
-      const catalogText = 
+      const catalogText =
         `『 ⚒️ 』 *HERRERÍA DE PICOS*\n\n` +
         `✦ *Pico actual:* ${active.name} (Nvl ${user.pickaxeLevel || 1}/10)\n✦ *Durabilidad:* ${currentD}/${maxD} ⚙️\n✦ *Fondos:* ${user.zencoins || 0} ${ZenConfig.currencies.zencoins.emoji}  |  ${user.lux || 0} ${ZenConfig.currencies.lux.emoji}\n\n${pickList}\n\n` +
         `✦ *${ZenConfig.prefix}${ctx.commandName} comprar [id]* ➜ Adquirir pico\n✦ *${ZenConfig.prefix}${ctx.commandName} mejorar* ➜ Subir nivel (+${ZenConfig.currencies.lux.name})\n✦ *${ZenConfig.prefix}${ctx.commandName} reparar* ➜ Restaurar durabilidad`;
@@ -144,7 +144,7 @@ export default new ZenCommand('picos')
       const labels = { basico: 'Básico', comun: 'Común', poco_comun: 'Poco Común', raro: 'Raro', mistico: 'Místico ✦', legendario: 'Legendario 👑' };
       const maxRarLabel = labels[pick.maxRarity] || 'Básico';
 
-      const successText = 
+      const successText =
         `『 ⚒️ 』 *PICO ADQUIRIDO*\n\n> ¡Bien ahí!\n\n` +
         `✦ *Nombre:* ${pick.name} [Nvl 1]\n✦ *Eficiencia:* ${pick.baseEfficiency} EFC\n✦ *Suerte:* ${pick.baseLuck} LCK\n✦ *Durabilidad:* ${pick.maxDurability} ⚙️\n✦ *Capacidad:* ${maxRarLabel}${benefitText}`;
 

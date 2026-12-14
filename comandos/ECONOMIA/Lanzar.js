@@ -1,13 +1,13 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { 
-  readFishes, 
-  findSuitableFish, 
-  drawTensionBar, 
-  getFishingWeather, 
-  BAITS, 
-  GEAR_LINES 
+import {
+  readFishes,
+  findSuitableFish,
+  drawTensionBar,
+  getFishingWeather,
+  BAITS,
+  GEAR_LINES
 } from '../../lib/game/fishing.js';
 import { getGameSession, saveGameSession } from '../../lib/services/sessionManager.js';
 
@@ -40,7 +40,7 @@ export default new ZenCommand('lanzar')
 
     if (!baitInput || !depthInput) {
       await ctx.react('⚠️');
-      const helpMsg = 
+      const helpMsg =
         `『 🎣 』 *GUÍA DE LANZAMIENTO*\n\n` +
         `✦ *Sintaxis:* ${ZenConfig.prefix}lanzar [cebo] [profundidad]\n\n` +
         `✦ *Cebos:* lombriz, senuelo, carne, esencia\n✦ *Profundidades:* superficie, media, profundo\n\n` +

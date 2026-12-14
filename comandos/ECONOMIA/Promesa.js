@@ -50,7 +50,7 @@ export default new ZenCommand('promesa')
       await ctx.react('📝');
       const dueDate = user.loans.dueDate || 0;
       const daysOverdue = dueDate ? Math.max(0, Math.floor((Date.now() - dueDate) / 86400000)) : 0;
-      
+
       return ctx.reply(
         `『 📝 』 *SISTEMA DE PROMESA DE PAGO*\n\n` +
         `✦ *Deuda actual:* ${user.loans.totalDebt} ${ZenConfig.currencies.zencoins.emoji}\n` +

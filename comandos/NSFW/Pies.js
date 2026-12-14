@@ -61,4 +61,3 @@ export default new ZenCommand('pies')
   .setNSFW()
   .requireRegistration()
   .onExecute((ctx) => sendNsfwRandom(ctx, 'foot', 'PIES'));
-  

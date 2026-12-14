@@ -80,4 +80,3 @@ export default new ZenCommand('mamar')
   .requireRegistration()
   .setUsage('@usuario')
   .onExecute((ctx) => sendNsfwReaction(ctx, { list: 'blowjob', caption: CAPTION }));
-  

@@ -1,12 +1,12 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
-import { 
-  readFishes, 
-  drawTensionBar, 
-  GEAR_RODS, 
-  GEAR_REELS, 
-  GEAR_LINES 
+import {
+  readFishes,
+  drawTensionBar,
+  GEAR_RODS,
+  GEAR_REELS,
+  GEAR_LINES
 } from '../../lib/game/fishing.js';
 import { ZenConfig } from '../../zen.config.js';
 import { getGameSession, saveGameSession, deleteGameSession } from '../../lib/services/sessionManager.js';
@@ -41,7 +41,7 @@ export default new ZenCommand('pescar')
 
     if (!battle) {
       await ctx.react('⚠️');
-      const instructions = 
+      const instructions =
         `『 ⚠️ 』 *SIN PESCA ACTIVA*\n\n` +
         `> Hmm, eso no aparece\n> Para jugar una partida de pesca:\n\n` +
         `✦ *1.* Compra carnada: *${ZenConfig.prefix}pescartienda comprar cebo lombriz 5*\n✦ *2.* Lanza el anzuelo: *${ZenConfig.prefix}lanzar lombriz superficie*\n✦ *3.* Cansa al pez con acciones:\n  • *${ZenConfig.prefix}pescar tirar* (Reduce HP)\n  • *${ZenConfig.prefix}pescar aflojar* (Reduce tensión)\n  • *${ZenConfig.prefix}pescar mantener* (Cansa establemente)`;
@@ -249,7 +249,7 @@ export default new ZenCommand('pescar')
 
       const rLabels = { basico: 'Básico', comun: 'Común', poco_comun: 'Poco Común', raro: 'Raro', mistico: 'Místico ✦', legendario: 'Legendario 👑' };
       const recordText = isNewRecord ? `\n👑 *¡NUEVO RÉCORD PERSONAL!* Es tu captura más pesada.` : '';
-      const victoryText = 
+      const victoryText =
         `『 🏆 』 *CAPTURA EXITOSA*\n\n> ¡Qué crack!\n\n` +
         `✦ *Pescador:* ${user.name}\n✦ *Pez:* ${battle.fish.name} (${battle.fish.scientificName})\n✦ *Peso:* ${rolledWeight} Kg\n✦ *Rareza:* ${rLabels[battle.fish.rarity]}\n✦ *Hábitat:* ${battle.fish.habitat}\n\n` +
         `✦ *Recompensas:*\n  +${coinsGained} ${ZenConfig.currencies.zencoins.emoji}\n  +${xpGained} XP de Pesca` +

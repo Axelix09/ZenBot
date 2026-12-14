@@ -42,15 +42,15 @@ function getUserSpamData(jid) {
 function isSpamming(jid) {
   const data = getUserSpamData(jid);
   const now = Date.now();
-  
+
   data.messages = data.messages.filter(t => t > getTimeWindow());
   data.messages.push(now);
-  
+
   if (data.messages.length > SPAM_CONFIG.maxMessages) {
     data.warnings++;
     return true;
   }
-  
+
   return false;
 }
 
@@ -99,7 +99,7 @@ export default new ZenCommand('antispam')
     if (!subcmd) {
       const estado = group.antispam ? '✅ Activado' : '❌ Desactivado';
       const config = group.antispam_config || SPAM_CONFIG;
-      
+
       return ctx.reply(
         `『 🛡️ 』 *SISTEMA ANTI-SPAM*\n\n` +
         `✦ *Estado:* ${estado}\n` +
@@ -166,7 +166,7 @@ export default new ZenCommand('antispam')
           `> Ejemplo: *${ZenConfig.prefix}${ctx.commandName} unmute @usuario*`
         );
       }
-      
+
       mutedUsers.delete(targetJid);
       resetWarnings(targetJid);
       await ctx.react('🔊');
@@ -263,7 +263,7 @@ export const antiSpamListener = {
 
     if (isSpamming(ctx.sender)) {
       const warnCount = getWarnCount(ctx.sender);
-      
+
       try {
         await sock.sendMessage(ctx.chat, { delete: ctx.rawMsg.key });
       } catch {}
@@ -273,7 +273,7 @@ export const antiSpamListener = {
         const muteMins = Math.floor(muteDuration / 60000);
         const muteSeconds = Math.floor((muteDuration % 60000) / 1000);
         const timeText = muteMins > 0 ? `${muteMins} min` : `${muteSeconds}s`;
-        
+
         try {
           await sock.sendMessage(ctx.chat, {
             text: `『 🚫 』 *USUARIO SILENCIADO POR SPAM*\n\n` +

@@ -80,4 +80,3 @@ export default new ZenCommand('mojada')
   .requireRegistration()
   .setUsage('@usuario')
   .onExecute((ctx) => sendNsfwReaction(ctx, { list: 'yuri', caption: CAPTION }));
-  

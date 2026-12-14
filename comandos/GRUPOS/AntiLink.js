@@ -323,8 +323,8 @@ export const antiLinkListener = {
     if (!realMessage) return;
 
     const mtype = Object.keys(realMessage)[0] || '';
-    const text = realMessage.conversation || 
-                 realMessage.extendedTextMessage?.text || 
+    const text = realMessage.conversation ||
+                 realMessage.extendedTextMessage?.text ||
                  realMessage[mtype]?.caption || '';
 
     if (!text) return;

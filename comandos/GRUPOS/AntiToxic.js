@@ -12,10 +12,10 @@ const esToxic = (text) => {
     .replace(/[\u0300-\u036f]/g, '');
 
   const leetMap = {
-    '4': 'a', '@': 'a', '1': 'i', '!': 'i', '3': 'e', '0': 'o', 
+    '4': 'a', '@': 'a', '1': 'i', '!': 'i', '3': 'e', '0': 'o',
     '7': 't', '$': 's', '5': 's', 'v': 'u', '8': 'b', '9': 'g'
   };
-  
+
   let decoded = '';
   for (const char of t) {
     decoded += leetMap[char] || char;

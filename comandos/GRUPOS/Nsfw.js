@@ -15,7 +15,7 @@ export default new ZenCommand('nsfw')
     if (!type) {
       const group = await ctx.getGroup();
       const status = group.nsfw === true ? '✅ ACTIVADO' : '❌ DESACTIVADO';
-      
+
       await ctx.react('ℹ️');
       return ctx.reply(
         `『 🔞 』 *ESTADO NSFW*\n\n` +

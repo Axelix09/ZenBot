@@ -19,7 +19,6 @@ import { runWithBotBranding } from './lib/runtime/zen-branding.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-
 const extraerNum = (jid = '') => (typeof jid === 'string' ? jid : '').split('@')[0].split(':')[0].replace(/\D/g, '');
 
 const normalizeCategory = (catName) => {

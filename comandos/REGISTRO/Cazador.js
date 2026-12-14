@@ -5,7 +5,7 @@ import { ZenConfig } from '../../zen.config.js';
 import { getTitleById } from '../../lib/game/titles.js';
 
 export default new ZenCommand('cazador')
-  .addAlias('licencia', 'hunter')  
+  .addAlias('licencia', 'hunter')
   .setCooldown(3)
   .setCategory('registro')
   .requireRegistration()

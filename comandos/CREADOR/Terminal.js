@@ -32,7 +32,7 @@ export default new ZenCommand('terminal')
       });
 
       let output = stdout || stderr || '✅ Comando ejecutado sin salida.';
-      
+
       if (output.length > 4000) {
         output = output.slice(0, 4000) + '\n\n... (truncado)';
       }

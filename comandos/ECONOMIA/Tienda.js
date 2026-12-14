@@ -116,8 +116,8 @@ export default new ZenCommand('tienda')
       }
 
       const index = parseInt(target, 10) - 1;
-      const item = (!isNaN(index) && ITEMS[index]) 
-        ? ITEMS[index] 
+      const item = (!isNaN(index) && ITEMS[index])
+        ? ITEMS[index]
         : ITEMS.find(it => it.id === target.toLowerCase() || it.cat === target.toLowerCase());
 
       if (!item) {

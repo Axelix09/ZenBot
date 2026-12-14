@@ -57,9 +57,9 @@ export const antiMencionListener = {
     const mtype = keys[0] || '';
     const messageContent = realMessage[mtype];
 
-    const isStatusMention = keys.includes('groupStatusMentionMessage') || 
-      mtype === 'statusMentionMessage' || 
-      (messageContent?.contextInfo?.groupMentions?.length > 0 && 
+    const isStatusMention = keys.includes('groupStatusMentionMessage') ||
+      mtype === 'statusMentionMessage' ||
+      (messageContent?.contextInfo?.groupMentions?.length > 0 &&
        messageContent.contextInfo.groupMentions.some(g => {
          const gJid = typeof g === 'string' ? g : (g.groupJid || g.jid || '');
          return gJid === ctx.chat;

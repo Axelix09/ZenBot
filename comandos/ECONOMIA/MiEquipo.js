@@ -123,15 +123,15 @@ export default new ZenCommand('miequipo')
     const minWeaponUses = Math.floor(weaponCurrentD / 12);
     const maxWeaponUses = Math.floor(weaponCurrentD / 8);
     const avgWeaponUses = Math.floor(weaponCurrentD / 10);
-    const weaponUsesText = weaponCurrentD <= 0 
-      ? '0 (¡Roto!) ❌' 
+    const weaponUsesText = weaponCurrentD <= 0
+      ? '0 (¡Roto!) ❌'
       : `~${avgWeaponUses} (${minWeaponUses}-${maxWeaponUses} cazas)`;
 
     const minPickaxeUses = Math.floor(pickaxeCurrentD / 12);
     const maxPickaxeUses = Math.floor(pickaxeCurrentD / 8);
     const avgPickaxeUses = Math.floor(pickaxeCurrentD / 10);
-    const pickaxeUsesText = pickaxeCurrentD <= 0 
-      ? '0 (¡Roto!) ❌' 
+    const pickaxeUsesText = pickaxeCurrentD <= 0
+      ? '0 (¡Roto!) ❌'
       : `~${avgPickaxeUses} (${minPickaxeUses}-${maxPickaxeUses} minadas)`;
 
     const inv = targetUser.inventory || {};
