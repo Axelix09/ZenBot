@@ -9,7 +9,6 @@ import { downloadToRuntimeFile, removeRuntimeFile } from '../../lib/runtime/down
 import { runtimePath } from '../../lib/runtime/tmpdir.js';
 import { siteVideo } from '../../lib/services/lux.js';
 
-const COST = 3;
 const UA = 'Mozilla/5.0 (Linux; Android 11; Redmi Note 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
 const REFERER = 'https://www.pornhub.com/';
 const LINK_REGEX = /^https?:\/\/(?:[\w-]+\.)?pornhub\d*\.(?:com|org)\//i;
@@ -128,7 +127,6 @@ export default new ZenCommand('ph')
       return ctx.reply(V.nsfw.off());
     }
 
-    const user = await ctx.getUser();
     const link = ctx.args.join(' ').trim();
     const prefix = ZenConfig.prefix;
     await ctx.react('🔞');
@@ -136,19 +134,9 @@ export default new ZenCommand('ph')
     if (!LINK_REGEX.test(link)) {
       return ctx.reply(
         `『 🔞 』 *PORNHUB DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${prefix}ph <link>\n` +
-        `✦ *Costo:* ${COST} ${ZenConfig.currencies.kogen.emoji}\n\n` +
+        `✦ *Uso:* ${prefix}ph <link>\n\n` +
         `> _Ejemplo: ${prefix}ph https://pornhub.com/view_video.php?viewkey=xxx_\n\n` +
         `💡 *Buscar videos:* ${prefix}phsearch <término>`
-      );
-    }
-
-    if (user.kogen < COST) {
-      await ctx.react('⚠️');
-      return ctx.reply(
-        `『 ⚠️ 』 *${ZenConfig.currencies.kogen.name.toUpperCase()} INSUFICIENTE*\n\n` +
-        `> Necesitás *${COST} ${ZenConfig.currencies.kogen.name}* para descargar 🫣\n` +
-        `> Usá *${prefix}kbuy <cantidad>* o *${prefix}kbuy all*.`
       );
     }
 
@@ -177,12 +165,8 @@ export default new ZenCommand('ph')
           `╚═━═━═━═━═━═━═━═᳀`
       }, { quoted: ctx.rawMsg });
 
-      user.kogen -= COST;
-      await user.save();
       await ctx.react('✅');
-      return ctx.reply(
-        V.kogen.charged(COST)
-      );
+      return;
 
     } catch (e) {
       console.error('[ph]', e);

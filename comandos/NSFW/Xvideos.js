@@ -9,7 +9,6 @@ import { downloadToRuntimeFile, removeRuntimeFile } from '../../lib/runtime/down
 import { runtimePath } from '../../lib/runtime/tmpdir.js';
 import { siteVideo } from '../../lib/services/lux.js';
 
-const COST = 3;
 const UA = 'Mozilla/5.0 (Linux; Android 11; Redmi Note 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
 const REFERER = 'https://www.xvideos.com/';
 const LINK_REGEX = /^https?:\/\/(?:[\w-]+\.)?xvideos\d*\.(?:com|es)\//i;
@@ -143,7 +142,6 @@ export default new ZenCommand('xvideos')
       );
     }
 
-    const user = await ctx.getUser();
     const link = ctx.args.join(' ').trim();
     const prefix = ZenConfig.prefix;
 
@@ -152,19 +150,9 @@ export default new ZenCommand('xvideos')
     if (!LINK_REGEX.test(link)) {
       return ctx.reply(
         `『 🔞 』 *XVIDEOS DOWNLOAD*\n\n` +
-        `✦ *Uso:* ${prefix}xvideos <link>\n` +
-        `✦ *Costo:* ${COST} ${ZenConfig.currencies.kogen.emoji}\n\n` +
-        `> _Ejemplo: ${prefix}xvideos https://xvideos.com/video-xxx_\n\n` +
+        `✦ *Uso:* ${prefix}xvideos <link>\n\n` +
+        `> _Ejemplo:* ${prefix}xvideos https://xvideos.com/video-xxx_\n\n` +
         `💡 *Buscar videos:* ${prefix}xvideossearch <término>`
-      );
-    }
-
-    if (user.kogen < COST) {
-      await ctx.react('⚠️');
-      return ctx.reply(
-        `『 ⚠️ 』 *${ZenConfig.currencies.kogen.name.toUpperCase()} INSUFICIENTE*\n\n` +
-        `> Necesitás *${COST} ${ZenConfig.currencies.kogen.name}* para descargar\n` +
-        `> Usá *${prefix}kbuy <cantidad>* o *${prefix}kbuy all*.`
       );
     }
 
@@ -193,12 +181,8 @@ export default new ZenCommand('xvideos')
           `╚═━═━═━═━═━═━═━═᳀`
       }, { quoted: ctx.rawMsg });
 
-      user.kogen -= COST;
-      await user.save();
       await ctx.react('✅');
-      return ctx.reply(
-        V.kogen.charged(COST)
-      );
+      return;
 
     } catch (e) {
       console.error('[xvideos]', e);
