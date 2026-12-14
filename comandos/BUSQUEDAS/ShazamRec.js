@@ -2,6 +2,27 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { shazamRecognize, shazamRecognizeVideo } from '../../lib/services/lux.js';
 
+const unwrap = (message) => {
+  let current = message;
+  for (let i = 0; i < 5 && current; i++) {
+    const wrapper = ['ephemeralMessage', 'viewOnceMessage', 'viewOnceMessageV2', 'viewOnceMessageV2Extension', 'documentWithCaptionMessage']
+      .find((key) => current[key]?.message);
+    if (!wrapper) break;
+    current = current[wrapper].message;
+  }
+  return current || {};
+};
+
+const findQuoted = (message) => {
+  const unwrapped = unwrap(message);
+  for (const value of Object.values(unwrapped)) {
+    if (value && typeof value === 'object' && value.contextInfo?.quotedMessage) {
+      return value.contextInfo.quotedMessage;
+    }
+  }
+  return null;
+};
+
 function formatoTrack(t) {
   const lineas = [
     `🎵 *${t.title}*`,
@@ -17,28 +38,27 @@ export default new ZenCommand('shazamrec')
   .addAlias('shazamid', 'identificarshazam', 'shazamidentify')
   .setCooldown(10)
   .setCategory('Busquedas')
-  .setUsage('(responder a audio/video)')
+  .setUsage('(responder a audio/video o enviarlo con el comando)')
   .onExecute(async (ctx) => {
-    const quoted = ctx.rawMsg.message?.extendedTextMessage?.contextInfo?.quotedMessage;
-    if (!quoted) {
+    const own = unwrap(ctx.rawMsg.message);
+    const quoted = findQuoted(ctx.rawMsg.message);
+    const rawSource = (own.audioMessage || own.videoMessage) ? own : (quoted ? unwrap(quoted) : null);
+
+    if (!rawSource) {
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *MEDIA REQUERIDA*\n\n` +
-        `> Respondé a un audio o video para identificarlo con Shazam`
+        `> Enviá un audio o video con el comando, o respondé a uno para identificarlo con Shazam`
       );
     }
 
-    const mtype = Object.keys(quoted)[0] || '';
-    const mediaMsg = quoted[mtype];
-    const mime = mediaMsg?.mimetype || '';
-    const esVideo = /video/i.test(mime);
-    const esAudio = /audio/i.test(mime);
-
-    if (!esVideo && !esAudio) {
+    const hasAudio = !!rawSource.audioMessage;
+    const hasVideo = !!rawSource.videoMessage;
+    if (!hasAudio && !hasVideo) {
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *AUDIO O VIDEO REQUERIDO*\n\n` +
-        `> Respondé a un audio o video para identificarlo`
+        `> Enviá o respondé a un audio o video para identificarlo`
       );
     }
 
@@ -46,8 +66,34 @@ export default new ZenCommand('shazamrec')
     await ctx.reply(`『 ⏳ 』 *Identificando...*\n\n> Analizando con Shazam 🎶`);
 
     try {
-      const buffer = Buffer.from(await ctx.sock.downloadMedia(mediaMsg, esVideo ? 'video' : 'audio'));
-      const res = esVideo ? await shazamRecognizeVideo(buffer) : await shazamRecognize(buffer);
+      const mediaMsg = hasAudio ? rawSource.audioMessage : rawSource.videoMessage;
+      const mime = mediaMsg?.mimetype || '';
+      const esAudioTag = hasAudio && !/video/i.test(mime);
+      // El scraper a veces marca audio como video: si hay audioMessage, priorizamos
+      // reconocimiento directo; si no (o si falla), extraemos audio del video.
+      const downloadType = hasVideo && !hasAudio ? 'video' : (hasAudio ? 'audio' : 'video');
+
+      let buffer;
+      try {
+        buffer = Buffer.from(await ctx.sock.downloadMedia(mediaMsg, downloadType));
+      } catch (e) {
+        buffer = Buffer.from(await ctx.sock.downloadMedia(mediaMsg, hasVideo ? 'video' : 'audio'));
+      }
+      if (!buffer?.length) throw new Error('No pude descargar el archivo.');
+
+      const intentos = esAudioTag
+        ? [() => shazamRecognize(buffer), () => shazamRecognizeVideo(buffer)]
+        : [() => shazamRecognizeVideo(buffer), () => shazamRecognize(buffer)];
+
+      let res = null;
+      for (const intento of intentos) {
+        try {
+          res = await intento();
+          if (res) break;
+        } catch (e) {
+          if (intento === intentos[intentos.length - 1]) throw e;
+        }
+      }
       if (!res) {
         await ctx.react('❌');
         return ctx.reply(`『 ❌ 』 *SIN RESULTADO*\n\n> No pude identificar la canción 😢`);
