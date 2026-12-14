@@ -151,7 +151,7 @@ export default new ZenCommand('xvideos')
       return ctx.reply(
         `『 🔞 』 *XVIDEOS DOWNLOAD*\n\n` +
         `✦ *Uso:* ${prefix}xvideos <link>\n\n` +
-        `> _Ejemplo:* ${prefix}xvideos https://xvideos.com/video-xxx_\n\n` +
+        `> _Ejemplo: ${prefix}xvideos https://xvideos.com/video-xxx_\n\n` +
         `💡 *Buscar videos:* ${prefix}xvideossearch <término>`
       );
     }
