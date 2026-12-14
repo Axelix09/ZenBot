@@ -50,8 +50,8 @@ export default new ZenCommand('brat')
 
     try {
       const buf = isVideo
-        ? await generateBratVideo(finalText, tema || 'green')
-        : await generateBrat(finalText, tema || 'green');
+        ? await generateBratVideo(finalText, tema || 'white')
+        : await generateBrat(finalText, tema || 'white');
 
       let stickerBuf = await stickerFromBuffer(buf, { isVideo, userName, forceAnimated: isVideo });
 
