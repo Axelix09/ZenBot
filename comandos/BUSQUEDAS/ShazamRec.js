@@ -2,6 +2,12 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { shazamRecognize, shazamRecognizeVideo } from '../../lib/services/lux.js';
 
+function esErrorFormato(e) {
+  if (e?.formato === true) return true;
+  const msg = String(e?.message || e || '').toLowerCase();
+  return /ffmpeg|no suitable format reader|unsupported feature|format reader|buffer de (audio|video) v[aá]lido|demasiado corto|no pudo extraer|no está instalado|decode|container|codec/i.test(msg);
+}
+
 const unwrap = (message) => {
   let current = message;
   for (let i = 0; i < 5 && current; i++) {
@@ -91,7 +97,9 @@ export default new ZenCommand('shazamrec')
           res = await intento();
           if (res) break;
         } catch (e) {
-          if (intento === intentos[intentos.length - 1]) throw e;
+          const esUltimo = intento === intentos[intentos.length - 1];
+          // Solo reintentamos si el fallo es por formato (el otro método podría manejarlo).
+          if (esUltimo || !esErrorFormato(e)) throw e;
         }
       }
       if (!res) {
