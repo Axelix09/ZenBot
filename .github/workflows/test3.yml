@@ -1,0 +1,9 @@
+name: test3
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo hello > hello.txt
+      - run: git config user.name x && git config user.email x@x.com && git add hello.txt && git commit -m t && git push
