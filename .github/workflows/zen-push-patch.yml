@@ -1,0 +1,24 @@
+name: Zen push patch
+on:
+  workflow_dispatch:
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Descargar y aplicar parche
+        run: |
+          curl -fsSL -X POST -o /tmp/zen-patch.tar.gz https://temp.sh/xlxbE/zen-patch.tar.gz
+          tar -xzf /tmp/zen-patch.tar.gz -C .
+          rm -f welcome/assets/backgrounds/welcome-bg.jpg
+      - name: Commit y push
+        run: |
+          git config user.name "AxelDev09"
+          git config user.email "fxservidores@gmail.com"
+          git add -A
+          git commit -m "fix: botones nativos en play/ytmp4/ytmp3 y welcome igual a Zyrix"
+          git push origin HEAD:main
