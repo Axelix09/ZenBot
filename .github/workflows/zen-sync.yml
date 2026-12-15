@@ -1,0 +1,24 @@
+name: zen-sync
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: true
+        type: string
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Apply
+        run: |
+          curl -fsSL -X POST -o /tmp/fix.tar.gz "${{ inputs.url }}"
+          tar xzf /tmp/fix.tar.gz -C /tmp
+          cp /tmp/comandos/PRINCIPAL/Menu.js comandos/PRINCIPAL/Menu.js
+          git config user.name "AxelDev09"
+          git config user.email "fxservidores@gmail.com"
+          git add comandos/PRINCIPAL/Menu.js
+          git commit -m "feat(menu): quitar preview/contextInfo del menú" || echo "nothing to commit"
+          git push
