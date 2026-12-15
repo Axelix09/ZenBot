@@ -104,7 +104,7 @@ export default new ZenCommand('goodbye')
 
     if (!modo) {
       const estado = group.goodbye ? '✅ Activado' : '❌ Desactivado';
-      const msg = group.goodbyeMsg || '👋 %user ha salido del grupo. ¡Hasta luego!';
+      const msg = group.goodbyeMsg || '🚪 %user dejó el grupo.';
       const img = group.goodbyeImage || '📸 Foto de perfil del usuario';
 
       return ctx.reply(
@@ -127,7 +127,7 @@ export default new ZenCommand('goodbye')
     if (sub === 'on' || sub === 'activar') {
       group.goodbye = true;
       if (!group.goodbyeMsg) {
-        group.goodbyeMsg = '👋 %user ha salido del grupo. ¡Hasta luego!';
+        group.goodbyeMsg = '🚪 %user dejó el grupo.';
       }
       await group.save();
       await ctx.react('✅');
@@ -176,7 +176,7 @@ export default new ZenCommand('goodbye')
     }
 
     if (sub === 'test') {
-      const msg = group.goodbyeMsg || '👋 %user ha salido del grupo. ¡Hasta luego!';
+      const msg = group.goodbyeMsg || '🚪 %user dejó el grupo.';
       const metadata = await ctx.sock.groupMetadata(ctx.chat).catch(() => null);
       const groupName = metadata?.subject || 'Este grupo';
       const totalMembers = metadata?.participants?.length || 0;
@@ -185,12 +185,7 @@ export default new ZenCommand('goodbye')
         .replace(/%user/g, 'UsuarioPrueba')
         .replace(/%group/g, groupName)
         .replace(/%count/g, totalMembers);
-
-      const deco = getRandomDecoration();
-      const randomTitle = getRandomMessage();
-      const randomFooter = getRandomFooter();
-
-      const finalMsg = `${deco} ${randomTitle}\n\n${testMsg}\n\n${randomFooter}`;
+        const finalMsg = testMsg;
 
       await ctx.react('🧪');
       return ctx.reply(finalMsg);
@@ -253,17 +248,12 @@ export const goodbyeListener = {
           else if (contact?.shortName) userName = contact.shortName;
         } catch {}
 
-        let goodbyeMsg = groupDb.goodbyeMsg || '👋 %user ha salido del grupo. ¡Hasta luego!';
+        let goodbyeMsg = groupDb.goodbyeMsg || '🚪 %user dejó el grupo.';
         goodbyeMsg = goodbyeMsg
           .replace(/%user/g, userName)
           .replace(/%group/g, groupName)
           .replace(/%count/g, totalMembers);
-
-        const deco = getRandomDecoration();
-        const randomTitle = getRandomMessage();
-        const randomFooter = getRandomFooter();
-
-        const finalMsg = `${deco} ${randomTitle}\n\n${goodbyeMsg}\n\n${randomFooter}`;
+        const finalMsg = goodbyeMsg;
 
         let imageBuffer = null;
 

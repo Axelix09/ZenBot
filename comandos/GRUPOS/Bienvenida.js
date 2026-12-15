@@ -104,7 +104,7 @@ export default new ZenCommand('welcome')
 
     if (!modo) {
       const estado = group.welcome ? '✅ Activado' : '❌ Desactivado';
-      const msg = group.welcomeMsg || '✨ ¡Bienvenido/a %user al grupo %group! 🎉\n\n👥 Somos %count miembros';
+      const msg = group.welcomeMsg || '👋 ¡Bienvenido/a %user a *%group*! Leé las reglas del grupo.';
 
       return ctx.reply(
         `『 📋 』 *CONFIGURACIÓN DE BIENVENIDA*\n\n` +
@@ -124,7 +124,7 @@ export default new ZenCommand('welcome')
     if (sub === 'on' || sub === 'activar') {
       group.welcome = true;
       if (!group.welcomeMsg) {
-        group.welcomeMsg = '✨ ¡Bienvenido/a %user al grupo %group! 🎉\n\n👥 Somos %count miembros';
+        group.welcomeMsg = '👋 ¡Bienvenido/a %user a *%group*! Leé las reglas del grupo.';
       }
       await group.save();
       await ctx.react('✅');
@@ -153,7 +153,7 @@ export default new ZenCommand('welcome')
     }
 
     if (sub === 'test') {
-      const msg = group.welcomeMsg || '✨ ¡Bienvenido/a %user al grupo %group! 🎉\n\n👥 Somos %count miembros';
+      const msg = group.welcomeMsg || '👋 ¡Bienvenido/a %user a *%group*! Leé las reglas del grupo.';
       const metadata = await ctx.sock.groupMetadata(ctx.chat).catch(() => null);
       const groupName = metadata?.subject || 'Este grupo';
       const totalMembers = metadata?.participants?.length || 0;
@@ -162,12 +162,7 @@ export default new ZenCommand('welcome')
         .replace(/%user/g, 'UsuarioPrueba')
         .replace(/%group/g, groupName)
         .replace(/%count/g, totalMembers);
-
-      const deco = getRandomDecoration();
-      const randomTitle = getRandomMessage();
-      const randomFooter = getRandomFooter();
-
-      const finalMsg = `${deco} ${randomTitle}\n\n${testMsg}\n\n${randomFooter}`;
+        const finalMsg = testMsg;
 
       await ctx.react('🧪');
       return ctx.reply(finalMsg);
@@ -231,17 +226,12 @@ export const welcomeListener = {
           else if (contact?.shortName) userName = contact.shortName;
         } catch {}
 
-        let welcomeMsg = groupDb.welcomeMsg || '✨ ¡Bienvenido/a %user al grupo %group! 🎉\n\n👥 Somos %count miembros';
+        let welcomeMsg = groupDb.welcomeMsg || '👋 ¡Bienvenido/a %user a *%group*! Leé las reglas del grupo.';
         welcomeMsg = welcomeMsg
           .replace(/%user/g, userName)
           .replace(/%group/g, groupName)
           .replace(/%count/g, totalMembers);
-
-        const deco = getRandomDecoration();
-        const randomTitle = getRandomMessage();
-        const randomFooter = getRandomFooter();
-
-        const finalMsg = `${deco} ${randomTitle}\n\n${welcomeMsg}\n\n${randomFooter}`;
+        const finalMsg = welcomeMsg;
 
         let imageBuffer = null;
 
