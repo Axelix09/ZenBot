@@ -42,36 +42,6 @@ function getUserId(raw) {
   return null;
 }
 
-function getRandomDecoration() {
-  const decos = ['✨', '🌟', '⭐', '💫', '🌈', '🎉', '🎊', '🌸', '🌺', '🌻'];
-  return decos[Math.floor(Math.random() * decos.length)];
-}
-
-function getRandomMessage() {
-  const msgs = [
-    '¡Bienvenido/a! 🎉',
-    '¡Nos alegra tenerte aquí! 🌟',
-    '¡Qué bueno verte por aquí! ✨',
-    '¡Bienvenido/a a la familia! 💫',
-    '¡Un nuevo miembro se une! 🎊',
-    '¡Esperamos que disfrutes tu estadía! 🌸',
-    '¡La comunidad crece! 🚀'
-  ];
-  return msgs[Math.floor(Math.random() * msgs.length)];
-}
-
-function getRandomFooter() {
-  const footers = [
-    'Disfruta y comparte con nosotros',
-    'Somos una gran familia',
-    'Tu presencia nos alegra',
-    'Juntos somos más fuertes',
-    'Bienvenido a casa',
-    'Gracias por unirte a nosotros'
-  ];
-  return footers[Math.floor(Math.random() * footers.length)];
-}
-
 async function getBuffer(url) {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
