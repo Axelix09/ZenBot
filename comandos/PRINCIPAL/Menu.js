@@ -11,19 +11,70 @@ import { fuenteTitulo } from '../../lib/messaging/text.js';
 
 const READ_MORE = String.fromCharCode(8206).repeat(4000);
 
-const enviarMenu = async (ctx, { text, buttons = [], leerMas = false, minimalFallback = false, quoted, image, messageParamsJson }) => {
+const botNameFor = (sock) => {
+  const number = sock?.subbotNumber;
+  if (number) {
+    try {
+      const settings = getSubBotSettings(number);
+      if (settings?.botName) return settings.botName;
+    } catch {}
+  }
+  return ZenConfig.botName;
+};
+
+const enviarPreview = async (ctx, { text, image, body, quoted }) => {
+  if (typeof ctx.sock?.sendPreviewMessage !== 'function') return false;
+  await ctx.sock.sendPreviewMessage(ctx.chat, text, {
+    type: 1,
+    ratio: 'landscape',
+    url: ZenConfig.channelUrl,
+    thumbnail: image,
+    title: botNameFor(ctx.sock),
+    body: body || 'Menú',
+    quoted
+  });
+  return true;
+};
+
+const enviarMenu = async (ctx, { text, buttons = [], leerMas = false, minimalFallback = false, quoted, image, messageParamsJson, previewBody }) => {
+  const menuImage = image ?? (await pickMenuImage(ctx));
+  let previewEnviado = false;
+  try {
+    previewEnviado = await enviarPreview(ctx, { text, image: menuImage, body: previewBody, quoted });
+  } catch (error) {
+    console.warn('[menu] No se pudo enviar la vista previa; va el menú con botones:', error?.message || error);
+  }
+
+  if (!previewEnviado) {
+    try {
+      return await ctx.sock.sendButtons(ctx.chat, {
+        text,
+        image: menuImage,
+        buttons,
+        leerMas,
+        minimalFallback,
+        quoted,
+        ...(messageParamsJson ? { messageParamsJson } : {})
+      });
+    } catch {
+      return ctx.reply(text);
+    }
+  }
+
+  if (!buttons.length) return null;
+
+  // El preview es un extendedTextMessage: los botones van en un mensaje corto aparte.
   try {
     return await ctx.sock.sendButtons(ctx.chat, {
-      text,
-      image: image ?? (await pickMenuImage(ctx)),
+      text: 'Elegí una opción del menú',
       buttons,
       leerMas,
       minimalFallback,
-      quoted,
       ...(messageParamsJson ? { messageParamsJson } : {})
     });
-  } catch {
-    return ctx.reply(text);
+  } catch (error) {
+    console.warn('[menu] No se pudieron mandar los botones del menú:', error?.message || error);
+    return null;
   }
 };
 
@@ -429,6 +480,7 @@ async function drawCategoryMenu(ctx, key) {
     minimalFallback: true,
     quoted: menuQuoted,
     image: randomImage,
+    previewBody: info.nombre,
     buttons: [
       {
         type: 'quick_reply',
@@ -504,6 +556,7 @@ async function sendMenuWithPicker(ctx) {
     quoted: menuQuoted,
     buttons,
     messageParamsJson,
+    previewBody: 'Menú principal',
     leerMas: true,
     image: randomImage
   });
@@ -547,6 +600,7 @@ export default new ZenCommand('menu')
         text: completeText,
         quoted: menuQuoted,
         image: randomImage,
+        previewBody: 'Lista general de comandos',
         buttons: [
           {
             type: 'quick_reply',
