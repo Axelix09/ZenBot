@@ -113,10 +113,10 @@ const launcherEvents = {
   },
 
   issue: ({ type, count, name, code, error }) => {
-    if (type === 'sender-key-miss') return console.warn(`[zyrix] ${count} mensajes de grupo sin sender key en 10s`);
+    if (type === 'sender-key-miss') return console.warn(`[baileys] ${count} mensajes de grupo sin sender key en 10s`);
     const detail = name || code || error?.message || '';
     if (/sender key id distinto|mensaje duplicado o viejo|Key used already or never filled/i.test(detail)) return;
-    console.warn(`[zyrix:${type}] ${detail}`);
+    console.warn(`[baileys:${type}] ${detail}`);
   },
 
   fatal: ({ reason, error }) => {
