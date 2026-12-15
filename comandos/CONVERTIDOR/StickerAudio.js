@@ -22,8 +22,8 @@ export default new ZenCommand('sa')
       await ctx.react('⚠️');
       return ctx.reply(
         `『 ⚠️ 』 *SOPORTE FALTANTE*\n\n` +
-        `> Zyrix no expone el campo de audio en los stickers\n` +
-        `> Actualizá *zyrix* y reiniciá el bot.`
+        `> Baileys no expone el campo de audio en los stickers\n` +
+        `> Actualizá *baileys* y reiniciá el bot.`
       );
     }
 
