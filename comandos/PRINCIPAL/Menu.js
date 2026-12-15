@@ -11,7 +11,7 @@ import { fuenteTitulo } from '../../lib/messaging/text.js';
 
 const READ_MORE = String.fromCharCode(8206).repeat(4000);
 
-const enviarMenu = async (ctx, { text, buttons = [], leerMas = false, minimalFallback = false, quoted, image }) => {
+const enviarMenu = async (ctx, { text, buttons = [], leerMas = false, minimalFallback = false, quoted, image, messageParamsJson }) => {
   try {
     return await ctx.sock.sendButtons(ctx.chat, {
       text,
@@ -19,7 +19,8 @@ const enviarMenu = async (ctx, { text, buttons = [], leerMas = false, minimalFal
       buttons,
       leerMas,
       minimalFallback,
-      quoted
+      quoted,
+      ...(messageParamsJson ? { messageParamsJson } : {})
     });
   } catch {
     return ctx.reply(text);
@@ -488,12 +489,21 @@ async function sendMenuWithPicker(ctx) {
     }
   ];
 
+  const messageParamsJson = JSON.stringify({
+    bottom_sheet: {
+      in_thread_buttons_limit: 0,
+      list_title: 'Categorías',
+      button_title: 'Abrir menú'
+    }
+  });
+
   const randomImage = await pickMenuImage(ctx);
 
   await enviarMenu(ctx, {
     text: fullMenuText,
     quoted: menuQuoted,
     buttons,
+    messageParamsJson,
     leerMas: true,
     image: randomImage
   });
