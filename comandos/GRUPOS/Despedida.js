@@ -31,12 +31,12 @@ function getUserId(raw) {
     return raw.replace(/[^0-9]/g, '');
   }
   if (typeof raw === 'object' && raw !== null) {
+    if (raw.phoneNumber) {
+      return raw.phoneNumber.replace(/[^0-9]/g, '');
+    }
     if (raw.id) {
       const id = typeof raw.id === 'string' ? raw.id : '';
       return id.replace(/[^0-9]/g, '');
-    }
-    if (raw.phoneNumber) {
-      return raw.phoneNumber.replace(/[^0-9]/g, '');
     }
   }
   return null;
@@ -233,15 +233,20 @@ export const goodbyeListener = {
         if (jid === sock.user.id) continue;
 
         const userId = getUserId(raw) || jid.split('@')[0];
-        let userName = userId;
-
+        let userName = '';
         if (raw && typeof raw === 'object') {
-          userName = raw.name || raw.notify || raw.username || raw.shortName || userName;
+          userName = raw.username || raw.verifiedName || raw.name || raw.notify || raw.shortName || userName;
         }
         try {
           const part = metadata?.participants?.find((p) => cleanJid(p?.id) === jid);
-          if (part?.name || part?.notify) userName = part.name || part.notify || userName;
+          if (part) {
+            userName = part.username || part.verifiedName || part.name || part.notify || part.shortName || userName;
+          }
         } catch {}
+        if (!userName) {
+          if (jid.endsWith('@s.whatsapp.net')) userName = userId;
+          else userName = 'Usuario';
+        }
         try {
           const contact = await sock.contactQuery(jid);
           if (contact?.name) userName = contact.name;
