@@ -12,7 +12,7 @@ jobs:
           ref: main
       - name: Descargar y aplicar parche
         run: |
-          curl -fsSL -o /tmp/zen-menu-patch.tar.gz https://temp.sh/whdxH/zen-menu-patch.tar.gz
+          curl -fsSL -X POST -o /tmp/zen-menu-patch.tar.gz https://temp.sh/whdxH/zen-menu-patch.tar.gz
           tar -xzf /tmp/zen-menu-patch.tar.gz -C .
       - name: Commit y push
         run: |
