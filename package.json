@@ -25,7 +25,6 @@
     "md",
     "axelix09",
     "Axeldev09",
-    "zyrix",
     "termux",
     "bot-games",
     "economy-bot",
@@ -47,6 +46,7 @@
     "@sparticuz/chromium": "^131.0.1",
     "acrcloud": "^1.4.0",
     "axios": "^1.6.8",
+    "baileys": "^7.2.2",
     "cheerio": "^1.2.0",
     "dotenv": "^18.0.5",
     "file-type": "^22.1.1",
@@ -63,8 +63,7 @@
     "qrcode-terminal": "^0.12.0",
     "shazamio-api": "^1.0.0",
     "uuid": "^14.0.2",
-    "yt-search": "^2.13.1",
-    "zyrix": "github:Axelix09/zyrix"
+    "yt-search": "^2.13.1"
   },
   "optionalDependencies": {
     "@resvg/resvg-js": "^2.6.2",
