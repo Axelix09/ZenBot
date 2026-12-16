@@ -114,7 +114,7 @@ async function enviarResultadoReconocido(ctx, res) {
 
   const audioEnviado = await enviarAudioDeResultado(ctx, res);
   if (!audioEnviado) {
-    await ctx.reply(`『 ⚠️ 』 *SIN AUDIO*\\n\\n> Identifiqué la canción, pero no pude descargar el audio 😢`);
+    await ctx.reply(`『 ⚠️ 』 *SIN AUDIO*\n\n> Identifiqué la canción, pero no pude descargar el audio 😢`);
   }
 }
 
