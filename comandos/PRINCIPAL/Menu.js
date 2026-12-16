@@ -423,7 +423,7 @@ async function getCompleteCommandsText(ctx) {
     lines.push(``);
   });
 
-  lines.push(adorno ? adorno.pie : `*ᵇᵒᵗ ᵉᵐ ᵖʳᵒᶜᵉˢᵒ ᵈᵉ ᵈᵉˢᴀʀʀᵒˡˡᴏ*`);
+  if (adorno) lines.push(adorno.pie);
 
   return lines.join('\n');
 }
@@ -461,7 +461,7 @@ async function drawCategoryMenu(ctx, key) {
     }),
     adorno?.fin || `└───────────── ☆`,
     ``,
-    adorno ? adorno.pie : `*ᵇᵒᵗ ᵉᵐ ᵖʳᵒᶜᵉsᵒ ᵈᵉ ᵈᵉsᴀʀʀᴏʟʟᴏ*`
+    ...(adorno ? [adorno.pie] : [])
   ];
 
   const menuText = lines.join('\n');
