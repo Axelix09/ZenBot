@@ -2,7 +2,7 @@ import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
+import { renderHtmlCard } from '../../lib/media/htmlCard.js';
 import { SHOP_ITEM_IMAGES } from '../../lib/game/assetUrls.js';
 
 const ITEMS = [
@@ -87,7 +87,7 @@ export default new ZenCommand('tienda')
           subtitle: `Fondos disponibles: ${user.zencoins} ${ZenConfig.currencies.zencoins.emoji} · compra con ${ZenConfig.prefix}tienda comprar [id]`,
           accent: '#22d3ee',
           accent2: '#8b5cf6',
-          art: cardAsset('rpg-hunter.png'),
+          art: SHOP_ITEM_IMAGES.sword,
           stats: [
             { label: 'Fondos', value: `${user.zencoins} ZC`, note: 'saldo actual' },
             { label: 'Artículos', value: String(ITEMS.length), note: 'disponibles' },
