@@ -7,7 +7,8 @@ import { ZenConfig } from '../../zen.config.js';
 import { getTitleById } from '../../lib/game/titles.js';
 import { sharp } from '../../lib/media/imaging.js';
 import axios from 'axios';
-import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
+import { renderHtmlCard } from '../../lib/media/htmlCard.js';
+import { getProfileImage } from '../../lib/media/profile-pic.js';
 
 const GENEROS = { H: 'Hombre', M: 'Mujer', O: 'Otro' };
 const DEFAULT_AVATAR = 'https://i.ibb.co/5QDyqvj/file-000000004c14720e98c391afa72db307.png';
@@ -113,7 +114,7 @@ async function generateProfileImage(user, avatarUrl, partnerName, titleName) {
       <text x="65" y="425" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#64748b">ESTADO DE PAREJA</text>
       <text x="65" y="450" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#f43f5e">${partnerBadge}</text>
 
-      <rect x="475" y="395" width="405" height="75" rx="15" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+      <rect x="475" y="395" width="405" height="75" rx="15" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
       <text x="500" y="425" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#64748b">RACHA DIARIA</text>
       <text x="500" y="450" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#fb923c">${streak} DIAS ACTIVOS</text>
     </svg>
@@ -205,13 +206,14 @@ export default new ZenCommand('verperfil')
     ].join('\n');
 
     try {
+      const avatar = await getProfileImage(ctx.sock, targetJid).catch(() => null);
       const cardBuffer = await renderHtmlCard({
         eyebrow: `${ZenConfig.botName.toUpperCase()} · PERFIL`,
         title: targetUser.name,
         subtitle: `${targetUser.userId || 'legacy'} · ${targetUser.role || 'Iniciado V'} · ${targetUser.level || 1} nivel`,
         accent: '#8b5cf6',
         accent2: '#06b6d4',
-        art: cardAsset('rpg-hunter.png'),
+        art: avatar || '',
         stats: [
           { label: 'Nivel', value: String(targetUser.level || 1), note: `${targetUser.xp || 0} XP` },
           { label: 'Zencoins', value: `${formatNumber(targetUser.zencoins)}`, note: 'saldo' },
