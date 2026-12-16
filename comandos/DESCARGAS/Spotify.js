@@ -4,6 +4,7 @@ import { ZenConfig } from '../../zen.config.js';
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { sanitizeFilename } from '../../lib/media/local-document.js';
 import { spotidownTrack } from '../../lib/scraping/spotidown.js';
+import { dkSpotifyDlDownload } from '../../lib/services/lux.js';
 
 const DOWNLOAD_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const MIN_AUDIO_BYTES = 1000;
@@ -43,7 +44,7 @@ async function downloadMp3(url) {
     responseType: 'arraybuffer',
     timeout: 120000,
     maxRedirects: 8,
-    headers: { 'User-Agent': DOWNLOAD_UA }
+    headers: { 'User-Agent': DOWNLOAD_UA, Referer: 'https://www.spotify-downloader.net/' }
   });
   const audio = Buffer.from(response.data);
   const contentType = String(response.headers?.['content-type'] || '').toLowerCase();
@@ -79,8 +80,29 @@ export default new ZenCommand('spotify')
     let sent = false;
     try {
       await ctx.react('⏳');
-      const track = await spotidownTrack(query);
-      if (!track?.mp3) throw new Error('Spotidown no entregó un enlace MP3.');
+      let track = null;
+      try {
+        const items = await dkSpotifyDlDownload(query, 1);
+        const item = items[0];
+        if (item?.url) {
+          track = {
+            name: item.title,
+            artist: item.artist,
+            album: item.album,
+            duration: item.duration,
+            cover: item.thumb,
+            mp3: item.url,
+            source: 'dk'
+          };
+        }
+      } catch (dkError) {
+        console.warn(`[spotify] DK falló; uso Spotidown: ${dkError?.message || dkError}`);
+      }
+      if (!track) {
+        track = await spotidownTrack(query);
+        if (track) track.source = 'spotidown';
+      }
+      if (!track?.mp3) throw new Error('El scraper no entregó un enlace MP3.');
 
       const caption = formatCaption(track);
       if (track.cover) {

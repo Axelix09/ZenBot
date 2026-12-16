@@ -23,12 +23,19 @@ async function downloadYoutube(videoId, type, outputPath) {
   const link = `https://youtu.be/${videoId}`;
   try {
     const media = await youtubeMedia(link, { type });
-    if (!media?.url) throw new Error('SSYouTube no devolvió una URL');
+    if (media?.filePath) {
+      await fs.promises.copyFile(media.filePath, outputPath);
+      if (media.tempDir) await rm(media.tempDir, { recursive: true, force: true }).catch(() => {});
+      else await rm(media.filePath, { force: true }).catch(() => {});
+      console.log(`[ytmp3] ${media.source || 'DK'} respondió con el archivo multimedia.`);
+      return { title: media.title, source: media.source || 'dk-ytdl' };
+    }
+    if (!media?.url) throw new Error('El scraper no devolvió una URL');
     await streamToFile(media.url, outputPath);
-    console.log('[ytmp3] SSYouTube respondió con el enlace multimedia.');
-    return { title: media.title, source: 'ssyoutube' };
+    console.log(`[ytmp3] ${media.source || 'SSYouTube'} respondió con el enlace multimedia.`);
+    return { title: media.title, source: media.source || 'ssyoutube' };
   } catch (error) {
-    console.warn(`[ytmp3] SSYouTube falló; pruebo con CNV: ${error?.message || error}`);
+    console.warn(`[ytmp3] Scraper principal falló; pruebo con CNV: ${error?.message || error}`);
     const media = await cnvConvert({ link, format: 'mp3' });
     if (!media?.url) throw new Error('CNV no entregó el enlace multimedia');
     await streamToFile(media.url, outputPath, media.downloadHeaders);
@@ -76,7 +83,7 @@ export default new ZenCommand('ytmp3')
         }
 
         let finalPath = rawFilePath;
-        if (dl.source !== 'hikari') {
+        if (dl.source !== 'hikari' && dl.source !== 'dk-ytdl') {
           const compressed = await compressAudio(rawFilePath, optFilePath);
           if (compressed && fs.existsSync(optFilePath) && fs.statSync(optFilePath).size > 1000) {
             finalPath = optFilePath;

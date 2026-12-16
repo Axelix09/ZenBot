@@ -42,6 +42,13 @@
   },
   "dependencies": {
     "@axel-dev09/zen-dl": "^0.0.16",
+    "@distube/ytdl-core": "5.2.3",
+    "@postfetch/core": "^0.15.0",
+    "@totallynotdavid/downloader": "^1.0.0",
+    "@xazepysk/scrapers": "^0.0.1",
+    "akinator-client": "^1.4.0",
+    "node-id3": "0.2.9",
+    "puppeteer-core": "^24.0.0",
     "@napi-rs/canvas": "^0.1.57",
     "@sparticuz/chromium": "^131.0.1",
     "acrcloud": "^1.4.0",
