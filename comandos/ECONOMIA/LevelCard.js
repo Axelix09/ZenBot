@@ -1,6 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { generateRankCard } from '../../lib/scraping/cards.js';
+import { getProfilePictureUrl } from '../../lib/media/profile-pic.js';
 
 export default new ZenCommand('levelcard')
   .addAlias('rankcard', 'tarjetanivel', 'niveltarjeta')
@@ -17,13 +18,7 @@ export default new ZenCommand('levelcard')
     await ctx.react('⏳');
 
     try {
-      const avatar = await (async () => {
-        try {
-          return await ctx.sock.profile.pictureUrl(ctx.sender, 'image');
-        } catch {
-          return null;
-        }
-      })();
+      const avatar = await getProfilePictureUrl(ctx.sock, ctx.sender, { type: 'image' }).catch(() => null);
 
       const level = Number(user.level) || 1;
       const xp = Number(user.xp) || 0;

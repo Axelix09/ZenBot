@@ -1,9 +1,12 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
+import { stat } from 'node:fs/promises';
 import { downloadToRuntimeFile, removeRuntimeFile } from '../../lib/runtime/download-file.js';
 import { facebookDownload } from '../../lib/services/lux.js';
+import { createLocalDocument, sanitizeFilename } from '../../lib/media/local-document.js';
 
+const DOCUMENT_LIMIT_BYTES = 50 * 1024 * 1024;
 const UA = 'Mozilla/5.0 (Linux; Android 11; Redmi Note 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
 const LINK_REGEX = /(?:https?:\/\/)?(?:www\.|m\.|web\.)?(?:facebook\.com|fb\.watch)\/.+/i;
 
@@ -73,11 +76,22 @@ export default new ZenCommand('fbdl')
           ptt: false
         }, { quoted: ctx.rawMsg });
       } else {
-        await ctx.sock.sendMessage(chatId, {
-          video: await prepareOutboundMedia(filePath),
-          mimetype: 'video/mp4',
-          caption
-        }, { quoted: ctx.rawMsg });
+        const { size } = await stat(filePath);
+        if (size > DOCUMENT_LIMIT_BYTES) {
+          const fileName = `${sanitizeFilename(data.title || 'facebook')}.mp4`;
+          const content = createLocalDocument(filePath, { fileName, mimetype: 'video/mp4', caption });
+          try {
+            await ctx.sock.sendMessage(chatId, content, { quoted: ctx.rawMsg });
+          } finally {
+            content.document.stream.destroy?.();
+          }
+        } else {
+          await ctx.sock.sendMessage(chatId, {
+            video: await prepareOutboundMedia(filePath),
+            mimetype: 'video/mp4',
+            caption
+          }, { quoted: ctx.rawMsg });
+        }
       }
 
       await ctx.react('✅');
