@@ -28,7 +28,7 @@ const AUDIO_MIME_TYPES = {
 const VIDEO_EXTENSIONS = new Set(['3gp', 'mkv', 'mov', 'mp4', 'webm']);
 const VIDEO_MAX_BYTES = 25 * 1024 * 1024;
 const VIDEO_TARGET_BYTES = 24 * 1024 * 1024;
-const VIDEO_DOCUMENT_LIMIT_BYTES = 60 * 1024 * 1024;
+const VIDEO_DOCUMENT_LIMIT_BYTES = 50 * 1024 * 1024;
 const VIDEO_MAX_DURATION_SECONDS = 15 * 60;
 
 const parseDuration = (value) => {
