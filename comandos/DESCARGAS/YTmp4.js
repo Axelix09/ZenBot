@@ -67,7 +67,7 @@ export default new ZenCommand('ytmp4')
       }
 
       await ctx.react('⏳');
-      const isDoc = type === 'doc';
+      let isDoc = type === 'doc';
       const tmpDir = path.resolve('./tmp');
 
       if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
@@ -80,6 +80,7 @@ export default new ZenCommand('ytmp4')
         if (!fs.existsSync(localFilePath) || fs.statSync(localFilePath).size < 1000) {
           throw new Error('Archivo corrupto');
         }
+        if (fs.statSync(localFilePath).size > 50 * 1024 * 1024) isDoc = true;
 
         let dlTitle = dl.title || 'YouTube Video';
         if (!dl.title) {
