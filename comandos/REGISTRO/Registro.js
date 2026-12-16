@@ -2,7 +2,8 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { UserModel } from '../../lib/database/adapter.js';
 import { ZenConfig } from '../../zen.config.js';
 import { sharp } from '../../lib/media/imaging.js';
-import { renderHtmlCard, cardAsset } from '../../lib/media/htmlCard.js';
+import { renderHtmlCard } from '../../lib/media/htmlCard.js';
+import { getProfileImage } from '../../lib/media/profile-pic.js';
 
 const GENEROS = { H: 'Hombre', M: 'Mujer', O: 'Otro' };
 const GENDER_LABEL = { H: '♂ Hombre', M: '♀ Mujer', O: '⚧ Otro' };
@@ -307,13 +308,14 @@ export default new ZenCommand('registro')
     ].join('\n');
 
     try {
+      const avatar = await getProfileImage(ctx.sock, ctx.sender).catch(() => null);
       const cardBuffer = await renderHtmlCard({
         eyebrow: `${ZenConfig.botName.toUpperCase()} · REGISTRO`,
         title: `Bienvenido, ${name}`,
         subtitle: `Tu cuenta está activa · ID público ${user.userId}`,
         accent: '#8b5cf6',
         accent2: '#22d3ee',
-        art: cardAsset('rpg-hunter.png'),
+        art: avatar || '',
         stats: [
           { label: 'Edad', value: `${age} años`, note: 'dato registrado' },
           { label: 'Género', value: GENDER_LABEL[genderKey], note: 'perfil' },
