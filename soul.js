@@ -7,7 +7,6 @@ import { Dialogues, sendAlert } from './lib/messaging/dialogues.js';
 import { getButtonReply } from './lib/messaging/interactions.js';
 import { getMessageCommandText } from './lib/messaging/command-input.js';
 import { botNumberFor, pendingChoiceFor } from './lib/runtime/button-fallback.js';
-import { STREAK_ACTIVATION_DAYS } from './lib/database/userCore.js';
 import { PermissionLevel } from './lib/core/permissions.js';
 import { checkTitles, getTitleById } from './lib/game/titles.js';
 import { notifListener } from './lib/messaging/notif-listener.js';
@@ -387,7 +386,6 @@ class ZenSoul {
         return sendAlert(ctx, Dialogues.notRegistered(commandName, ctx.rawMsg?.pushName || ''));
       }
 
-      let streakMsg = null;
       if (userDb.registered) {
         const ahora = Date.now();
         const hoy = new Date().setHours(0, 0, 0, 0);
@@ -400,18 +398,9 @@ class ZenSoul {
           if (userDb.streak > userDb.maxStreak) userDb.maxStreak = userDb.streak;
           userDb.lastActivity = ahora;
 
+          // La racha se activa y suma en silencio; se consulta con .racha
           const bonus = Math.floor(userDb.streak * 10);
           userDb.zencoins += bonus;
-
-          if (userDb.streak === 1) {
-            streakMsg = `✨ ¡Arrancaste una racha nueva! 😄\n✧ Día 1/${STREAK_ACTIVATION_DAYS} para activarla\n✧ +${bonus} ${ZenConfig.currencies.zencoins.name} ${ZenConfig.currencies.zencoins.emoji}`;
-          } else if (userDb.streak < STREAK_ACTIVATION_DAYS) {
-            streakMsg = `✨ Día ${userDb.streak}/${STREAK_ACTIVATION_DAYS} para activar tu racha, ¡seguí así! 😎\n✧ +${bonus} ${ZenConfig.currencies.zencoins.name} ${ZenConfig.currencies.zencoins.emoji}`;
-          } else if (userDb.streak === STREAK_ACTIVATION_DAYS) {
-            streakMsg = `🔥 *¡Racha activada!* ${userDb.streak} días seguidos 🥳\n✧ +${bonus} ${ZenConfig.currencies.zencoins.name} ${ZenConfig.currencies.zencoins.emoji}`;
-          } else {
-            streakMsg = `🔥 *Racha: ${userDb.streak} días* 😎\n✧ +${bonus} ${ZenConfig.currencies.zencoins.name} ${ZenConfig.currencies.zencoins.emoji} bonus`;
-          }
         }
       }
 
@@ -462,7 +451,6 @@ class ZenSoul {
           extras.push(Dialogues.levelUp(ctx.sender, userDb.level, userDb.role));
         }
       }
-      if (streakMsg) extras.push(streakMsg);
       if (ctx._newTitles && ctx._newTitles.length > 0) {
         extras.push(
           `🎉 *¡NUEVOS TÍTULOS DESBLOQUEADOS!* 🤩\n` +
