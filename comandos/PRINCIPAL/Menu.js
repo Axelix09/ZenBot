@@ -409,20 +409,17 @@ async function drawCategoryMenu(ctx, key) {
   const pushName = ctx.rawMsg.pushName || user.name || 'Usuario';
   const menuQuoted = getMenuQuoted(ctx.sender, pushName);
 
-  const temporada = TEMPORADA_TEXTOS[getSeason()];
   const lines = [
-    `┏━━•❈ ꒰ ${info.nombre} ꒱ ❈•━━┓`,
+    `*sᴀʟᴜᴅᴏs, ${pushName}*`,
+    `▢ き⃟*${info.nombre}*⃟ き  [${cmds.length}]`,
+    READ_MORE,
     ``,
-    `₍ᐢ..ᐢ₎ Comandos en sección: *${cmds.length}*`,
+    `┌────── ☆ ──────`,
+    ...cmds.map((cmd) => `▢ ⌁ 𖥂${formatCommandLine(prefix, cmd)}`),
+    `└───────────── ☆`,
     ``,
+    `*ᵇᵒᵗ ᵉᵐ ᵖʳᵒᶜᵉˢᵒ ᵈᵉ ᵈᵉˢᴀʀʀᴏʟʟᴏ*`
   ];
-
-  cmds.forEach((cmd) => {
-    lines.push(`ᝰ \`${formatCommandLine(prefix, cmd)}\``);
-  });
-
-  lines.push(``, `┗━━━•❅•°•❈•°•❅•━━━┛`);
-  if (temporada) lines.push(temporada.pie);
 
   const menuText = lines.join('\n');
   const randomImage = await pickMenuImage(ctx);
