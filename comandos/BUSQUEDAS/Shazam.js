@@ -1,6 +1,9 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import { shazamSearch, shazamCharts, shazamTrack, shazamRecognize, shazamRecognizeVideo } from '../../lib/services/lux.js';
+import { shazamSearch, shazamCharts, shazamTrack, shazamRecognize, shazamRecognizeVideo, dkSpotifySearch, dkSpotifyDlDownload } from '../../lib/services/lux.js';
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
+import { enviarAudioRemoto } from '../../lib/media/enviar-red.js';
+import { sanitizeFilename } from '../../lib/media/local-document.js';
 
 const unwrap = (message) => {
   let current = message;
@@ -53,6 +56,67 @@ const formatoTrack = (t) => [
   t.released && `📅 ${t.released}`,
   t.url && `🔗 ${t.url}`
 ].filter(Boolean).join('\n');
+
+async function enviarAudioDeResultado(ctx, res) {
+  const title = res.title || 'Shazam';
+  const artist = res.artist || 'Desconocido';
+
+  // 1) Intentar la canción completa con el buscador/descargador de DK.
+  try {
+    const canciones = await dkSpotifySearch(`${title} ${artist}`, 1);
+    const trackUrl = canciones[0]?.url;
+    if (trackUrl) {
+      const items = await dkSpotifyDlDownload(trackUrl, 1);
+      const item = items[0];
+      if (item?.url) {
+        const fileName = `${sanitizeFilename(item.title || title)} - ${sanitizeFilename(item.artist || artist)}.mp3`;
+        await enviarAudioRemoto(ctx, item.url, {
+          fileName,
+          caption: `🎧 *${item.title || title}* — ${item.artist || artist}`
+        });
+        return true;
+      }
+    }
+  } catch (e) {
+    console.warn(`[shazam] No pude descargar la canción completa: ${e?.message || e}`);
+  }
+
+  // 2) Fallback: preview de Shazam si la descarga completa falla.
+  if (res.preview) {
+    try {
+      await enviarAudioRemoto(ctx, res.preview, {
+        fileName: `${sanitizeFilename(title)}.m4a`,
+        caption: `🎧 *${title}* — ${artist}`
+      });
+      return true;
+    } catch (e) {
+      console.warn(`[shazam] No pude enviar el preview: ${e?.message || e}`);
+    }
+  }
+  return false;
+}
+
+async function enviarResultadoReconocido(ctx, res) {
+  const caption = formatoTrack(res);
+  const portada = res.coverHq || res.thumb;
+  if (portada) {
+    try {
+      await ctx.sock.sendMessage(ctx.chat, {
+        image: await prepareOutboundMedia(portada),
+        caption
+      }, { quoted: ctx.rawMsg });
+    } catch {
+      await ctx.reply(caption);
+    }
+  } else {
+    await ctx.reply(caption);
+  }
+
+  const audioEnviado = await enviarAudioDeResultado(ctx, res);
+  if (!audioEnviado) {
+    await ctx.reply(`『 ⚠️ 』 *SIN AUDIO*\\n\\n> Identifiqué la canción, pero no pude descargar el audio 😢`);
+  }
+}
 
 export default new ZenCommand('shazam')
   .addAlias('shazamsearch', 'buscarshazam', 'shazamrecon', 'shazamreconocer', 'reconocer')
@@ -123,7 +187,7 @@ export default new ZenCommand('shazam')
           return ctx.reply(`『 ❌ 』 *SIN RESULTADO*\n\n> No pude identificar la canción 😢`);
         }
         await ctx.react('✅');
-        return ctx.reply(`『 🎵 』 *Տʜᴀᴢᴀᴍ ɪᴅᴇɴᴛɪꜰʏ*\n\n${formatoTrack(res)}`);
+        return await enviarResultadoReconocido(ctx, res);
       } catch (e) {
         await ctx.react('❌');
         return ctx.reply(`『 ❌ 』 *ERROR*\n\n> ${e?.message || 'No pude identificar la canción ahora 😔'}`);
