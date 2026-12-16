@@ -365,7 +365,8 @@ async function getCompleteCommandsText(ctx) {
   const prefix = ZenConfig.prefix;
 
   const lines = [
-    `·͙*̩̩͙˚̩̥̩̥*̩̩̥͙ 　 𝐙𝐄𝐍𝐁𝐎𝐓 • 𝐌𝐄𝐍Ú 𝐂𝐎𝐌𝐏𝐋𝐄𝐓𝐎 　 *̩̩̥͙˚̩̥̩̥*̩̩͙‧͙`,
+    `*sᴀʟᴜᴅᴏs, ${ctx.rawMsg?.pushName || user.name || 'Usuario'}*`,
+    `▢ き⃟*𝐙𝐄𝐍𝐁𝐎𝐓 • 𝐌𝐄𝐍𝐔́ 𝐂𝐎𝐌𝐏𝐋𝐄𝐓𝐎*⃟ き`,
     `> Lista general de comandos activos`,
     READ_MORE,
     ``
@@ -375,14 +376,16 @@ async function getCompleteCommandsText(ctx) {
   catKeys.forEach((key) => {
     const info = CATEGORIA_INFO[key] || { nombre: key.toUpperCase(), emoji: '📦' };
     const cmdCount = categories[key].length;
-    lines.push(`୨୧ ─── 『 ${info.nombre} 』 ─── ୨୧  [${cmdCount}]`);
+    lines.push(`▢ き⃟*${info.nombre}*⃟ き  [${cmdCount}]`);
+    lines.push(`┌────── ☆ ──────`);
     categories[key].forEach((cmd) => {
-      lines.push(`  ⋆｡˚ \`${formatCommandLine(prefix, cmd)}\``);
+      lines.push(`▢ ⌁ 𖥂${formatCommandLine(prefix, cmd)}`);
     });
+    lines.push(`└───────────── ☆`);
     lines.push(``);
   });
 
-  lines.push(`*+:｡.｡ 　 ｡.｡:+*`);
+  lines.push(`*ᵇᵒᵗ ᵉᵐ ᵖʳᵒᶜᵉˢᵒ ᵈᵉ ᵈᵉˢᴀʀʀᵒˡˡᴏ*`);
 
   return lines.join('\n');
 }

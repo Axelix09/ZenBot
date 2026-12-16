@@ -7,6 +7,7 @@ import { downloadToFile } from '../../lib/runtime/download-file.js';
 import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
 import { cnvConvert } from '../../lib/scraping/cnv.js';
 import { createLocalDocument, sanitizeFilename } from '../../lib/media/local-document.js';
+import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { compressAudio } from '../../lib/media/audio-transcode.js';
 import { compressVideo } from '../../lib/media/video-compress.js';
 
@@ -27,6 +28,7 @@ const AUDIO_MIME_TYPES = {
 const VIDEO_EXTENSIONS = new Set(['3gp', 'mkv', 'mov', 'mp4', 'webm']);
 const VIDEO_MAX_BYTES = 25 * 1024 * 1024;
 const VIDEO_TARGET_BYTES = 24 * 1024 * 1024;
+const VIDEO_DOCUMENT_LIMIT_BYTES = 60 * 1024 * 1024;
 const VIDEO_MAX_DURATION_SECONDS = 15 * 60;
 
 const parseDuration = (value) => {
@@ -100,15 +102,15 @@ async function resolvePlayMedia(videoId, requestedType) {
 
   try {
     const media = await youtubeMedia(link, { type: requestedType });
-    if (!media?.url) throw new Error('SSYouTube no devolvió una URL');
-    console.log('[playdl] SSYouTube respondió con el enlace multimedia.');
+    if (!media?.url && !media?.filePath) throw new Error('El scraper no devolvió un enlace ni un archivo');
+    console.log(`[playdl] ${media.source || 'DK'} respondió con el multimedia.`);
     return {
       ...media,
       extension: media.extension || format,
-      source: 'ssyoutube'
+      source: media.source || 'dk-ytdl'
     };
   } catch (error) {
-    console.warn(`[playdl] SSYouTube falló; pruebo con CNV: ${error?.message || error}`);
+    console.warn(`[playdl] Scraper principal falló; pruebo con CNV: ${error?.message || error}`);
   }
 
   const cnv = await cnvConvert({ link, format });
@@ -208,6 +210,7 @@ export const playDlHandler = new ZenCommand('playdl')
     const token = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
     let rawFilePath = null;
     let optFilePath = null;
+    let tempDir = null;
     let stage = 'descarga';
     let sent = false;
 
@@ -215,8 +218,9 @@ export const playDlHandler = new ZenCommand('playdl')
       await ctx.react('⏳');
       const dl = await resolvePlayMedia(videoId, requestedType);
       if (!dl?.url && !dl?.filePath) throw new Error('El servicio no entregó el enlace multimedia');
+      tempDir = dl.tempDir || null;
 
-      const rawExtension = dl.filePath ? 'mp4' : (isAudio ? normalizeExtension(dl.extension, 'm4a') : normalizeVideoExtension(dl.extension));
+      const rawExtension = dl.filePath ? (dl.extension || (isAudio ? 'mp3' : 'mp4')) : (isAudio ? normalizeExtension(dl.extension, 'm4a') : normalizeVideoExtension(dl.extension));
       rawFilePath = dl.filePath || path.join(tmpDir, `play_raw_${token}.${rawExtension}`);
       const downloaded = dl.filePath
         ? { size: (await fs.promises.stat(rawFilePath)).size, contentType: '' }
@@ -260,19 +264,27 @@ export const playDlHandler = new ZenCommand('playdl')
         ? (AUDIO_MIME_TYPES[extension] || downloaded.contentType || 'application/octet-stream')
         : (VIDEO_MIME_TYPES[extension] || downloaded.contentType || 'video/mp4');
       const fileName = `${sanitizeFilename(title)}.${extension}`;
-      const content = createLocalDocument(finalPath, {
-        fileName,
-        mimetype: mime,
-        caption: isAudio ? `🎧 *${title}*` : `🎬 *${title}*`
-      });
-      const fileStream = content.document.stream;
+      const caption = isAudio ? `🎧 *${title}*` : `🎬 *${title}*`;
+      const finalSize = (await fs.promises.stat(finalPath)).size;
+      const sendAsDocument = isAudio || finalSize > VIDEO_DOCUMENT_LIMIT_BYTES;
 
       stage = 'envío a WhatsApp';
-      try {
-        await ctx.sock.sendMessage(ctx.chat, content, { quoted: ctx.rawMsg });
+      if (sendAsDocument) {
+        const content = createLocalDocument(finalPath, { fileName, mimetype: mime, caption });
+        const fileStream = content.document.stream;
+        try {
+          await ctx.sock.sendMessage(ctx.chat, content, { quoted: ctx.rawMsg });
+          sent = true;
+        } finally {
+          if (!fileStream.destroyed) fileStream.destroy();
+        }
+      } else {
+        await ctx.sock.sendMessage(ctx.chat, {
+          video: await prepareOutboundMedia(finalPath),
+          mimetype: mime,
+          caption
+        }, { quoted: ctx.rawMsg });
         sent = true;
-      } finally {
-        if (!fileStream.destroyed) fileStream.destroy();
       }
 
       await ctx.react('✅');
@@ -286,5 +298,6 @@ export const playDlHandler = new ZenCommand('playdl')
     } finally {
       if (rawFilePath) await rm(rawFilePath, { force: true }).catch(() => {});
       if (optFilePath) await rm(optFilePath, { force: true }).catch(() => {});
+      if (tempDir) await rm(tempDir, { recursive: true, force: true }).catch(() => {});
     }
   });
