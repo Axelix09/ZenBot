@@ -1,6 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { palabras as BANCO } from '../../lib/database/games/palabras.js';
+import { renderSopaTablero } from '../../lib/media/juegos-canvas.js';
 
 const PREMIO_COMPLETO = 154;
 const DIRECCIONES = [[1, 0], [0, 1], [1, 1], [-1, 1], [-1, 0], [0, -1], [-1, -1], [1, -1]];
@@ -115,6 +116,27 @@ function dibujar(grilla) {
   return '```\n' + grilla.map((fila) => fila.join(' ')).join('\n') + '\n```';
 }
 
+async function enviarSopa(ctx, p, caption) {
+  try {
+    const imagen = await renderSopaTablero({
+      grilla: p.grilla,
+      ocultas: p.ocultas,
+      coordenadas: p.coordenadas,
+      encontradas: p.encontradas,
+      restantes: p.restantes,
+      intentos: p.intentos,
+      nivelNombre: NIVELES[p.nivel]?.nombre || '',
+      premio: NIVELES[p.nivel]?.premio || 0,
+      premioCompleto: PREMIO_COMPLETO,
+      moneda
+    });
+    return await ctx.sock.sendMessage(ctx.chat, { image: imagen, caption }, { quoted: ctx.rawMsg });
+  } catch (e) {
+    console.error('[sopa canvas]', e?.message || e);
+    return ctx.reply(`${caption}\n\n${dibujar(p.grilla)}`);
+  }
+}
+
 function barra(encontradas, total) {
   const llenas = Math.round((encontradas / total) * 10);
   return '▰'.repeat(llenas) + '▱'.repeat(10 - llenas);
@@ -167,10 +189,11 @@ export default new ZenCommand('sopa')
       await ctx.reply(`『 ⏰ 』 *TIEMPO AGOTADO*\n\n> Se pasó el tiempo\n> Las palabras eran: *${p.ocultas.join(', ')}*`).catch(() => {});
     }, nivel.tiempo * 1000);
     timer.unref?.();
-    const partida = { jugador: ctx.sender, nivel: nivelKey, ocultas, coordenadas, restantes: [...ocultas], encontradas: [], intentos: 0, timer, pistasUsadas: 0 };
+    const partida = { jugador: ctx.sender, nivel: nivelKey, grilla, ocultas, coordenadas, restantes: [...ocultas], encontradas: [], intentos: 0, timer, pistasUsadas: 0 };
     partidas.set(chatId, partida);
     await ctx.react('🍜');
-    return ctx.reply(`『 🍜 』 *SOPA DE LETRAS — ${nivel.nombre}*\n\n${dibujar(grilla)}\n${estado(partida)}\n\n> Encontrá *${nivel.palabras}* palabras en cualquier dirección\n> Podés responder varias en un solo mensaje.\n> 💰 +${nivel.premio} ${moneda} por palabra y +${PREMIO_COMPLETO} ${moneda} al completar.\n> ⏱️ Tenés *${Math.floor(nivel.tiempo / 60)} min*.`);
+    const caption = `『 🍜 』 *SOPA DE LETRAS — ${nivel.nombre}*\n\n${estado(partida)}\n\n> Encontrá *${nivel.palabras}* palabras en cualquier dirección\n> Podés responder varias en un solo mensaje.\n> 💰 +${nivel.premio} ${moneda} por palabra y +${PREMIO_COMPLETO} ${moneda} al completar.\n> ⏱️ Tenés *${Math.floor(nivel.tiempo / 60)} min*.`;
+    return enviarSopa(ctx, partida, caption);
   });
 
 export const cmdSopaPista = new ZenCommand('sopapista')
@@ -236,10 +259,9 @@ export const sopaListener = {
     await ctx.react(completa ? '🏆' : '✅');
     const encontrados = halladas.map((w) => `✅ ${w}`).join(', ');
     const extra = correcciones.length ? `\n> Corrección automática: ${correcciones.join(', ')}` : '';
-    return ctx.reply(
-      completa
-        ? `『 🏆 』 *¡SOPA COMPLETA!*\n\n> Encontraste: ${encontrados}\n> 💰 +${premio} ${moneda}\n> Intentos: *${p.intentos}*${extra}`
-        : `『 ✅ 』 *¡ENCONTRADAS!* ${encontrados}\n\n> 💰 +${premio} ${moneda}${extra}\n\n${estado(p)}`
-    );
+    const caption = completa
+      ? `『 🏆 』 *¡SOPA COMPLETA!*\n\n> Encontraste: ${encontrados}\n> 💰 +${premio} ${moneda}\n> Intentos: *${p.intentos}*${extra}`
+      : `『 ✅ 』 *¡ENCONTRADAS!* ${encontrados}\n\n> 💰 +${premio} ${moneda}${extra}\n\n${estado(p)}`;
+    return enviarSopa(ctx, p, caption);
   }
 };
