@@ -4,7 +4,11 @@ import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
 import { sendAlbum } from '../../lib/messaging/album.js';
 import { createRuntimeFiles } from '../../lib/runtime/download-file.js';
+import { createLocalDocument, sanitizeFilename } from '../../lib/media/local-document.js';
+import { stat } from 'node:fs/promises';
 import { tiktokDownload } from '../../lib/services/lux.js';
+
+const DOCUMENT_LIMIT_BYTES = 50 * 1024 * 1024;
 
 export default new ZenCommand('ttkdl')
   .addAlias('tiktok', 'tiktokdl', 'ttk')
@@ -68,12 +72,23 @@ export default new ZenCommand('ttkdl')
 
           const captionVid = `🎵 *TIKTOK*\n‣ 📝 ${title}`;
           const videoFile = await files.download(videoUrl, { prefix: 'tiktok-video', extension: 'mp4', timeout: 120000, minBytes: 1000 });
+          const { size } = await stat(videoFile);
 
-          await ctx.sock.sendMessage(chatId, {
-            video: await prepareOutboundMedia(videoFile),
-            mimetype: 'video/mp4',
-            caption: captionVid
-          }, { quoted: ctx.rawMsg });
+          if (size > DOCUMENT_LIMIT_BYTES) {
+            const fileName = `${sanitizeFilename(title || 'tiktok')}.mp4`;
+            const content = createLocalDocument(videoFile, { fileName, mimetype: 'video/mp4', caption: captionVid });
+            try {
+              await ctx.sock.sendMessage(chatId, content, { quoted: ctx.rawMsg });
+            } finally {
+              content.document.stream.destroy?.();
+            }
+          } else {
+            await ctx.sock.sendMessage(chatId, {
+              video: await prepareOutboundMedia(videoFile),
+              mimetype: 'video/mp4',
+              caption: captionVid
+            }, { quoted: ctx.rawMsg });
+          }
         }
       } finally {
         await files.cleanup();
