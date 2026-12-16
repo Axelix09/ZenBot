@@ -1,6 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { palabras } from '../../lib/database/games/palabras.js';
+import { renderAhorcadoTablero } from '../../lib/media/juegos-canvas.js';
 
 const partidas = new Map();
 const VIDAS_MAX = 6;
@@ -45,6 +46,27 @@ function letrasRestantes(p) {
   return p.palabra.split('').filter(l => l !== ' ' && !p.descubiertas.has(l));
 }
 
+const moneda = ZenConfig.currencies.zencoins.emoji;
+
+async function enviarAhorcado(ctx, p, caption) {
+  try {
+    const imagen = await renderAhorcadoTablero({
+      palabra: p.palabra,
+      descubiertas: p.descubiertas,
+      usadas: p.usadas,
+      vidas: p.vidas,
+      vidasMax: VIDAS_MAX,
+      categoria: p.categoria,
+      premioMax: calcularPremio(VIDAS_MAX),
+      moneda
+    });
+    return await ctx.sock.sendMessage(ctx.chat, { image: imagen, caption }, { quoted: ctx.rawMsg });
+  } catch (e) {
+    console.error('[ahorcado canvas]', e?.message || e);
+    return ctx.reply(`${caption}\n\n${dibujarEstado(p)}`);
+  }
+}
+
 export default new ZenCommand('ahorcado')
   .addAlias('ah', 'hangman', 'forca')
   .setCooldown(2)
@@ -82,12 +104,11 @@ export default new ZenCommand('ahorcado')
     let msg = `『 🪢 』 *AHORCADO*\n\n`;
     if (categoria) msg += `✦ *Categoría:* ${categoria}\n`;
     msg += `✦ *Palabra de ${palabra.length} letras*\n`;
-    msg += `✦ *Premio máximo:* ${premioMax} ${ZenConfig.currencies.zencoins.emoji}\n`;
+    msg += `✦ *Premio máximo:* ${premioMax} ${moneda}\n`;
     msg += `✦ *${prefix}pista* para revelar una letra (−1 vida)\n\n`;
-    msg += `${dibujarEstado(p)}\n\n`;
     msg += `> Enviá una letra sin prefijo\n> *${prefix}adivinar <palabra>* | *${prefix}rendirme*`;
 
-    return ctx.reply(msg);
+    return enviarAhorcado(ctx, p, msg);
   });
 
 export const cmdPista = new ZenCommand('pista')
@@ -134,15 +155,15 @@ export const cmdPista = new ZenCommand('pista')
       await user.save();
 
       await ctx.react('🏆');
-      return ctx.reply(
-        `『 🏆 』 *¡COMPLETASTE LA PALABRA!*\n\n> Palabra: *${p.palabra.toUpperCase()}*\n> Premio: +${premio} ${ZenConfig.currencies.zencoins.emoji}\n\n${dibujarEstado(p)}`
+      return enviarAhorcado(ctx, p,
+        `『 🏆 』 *¡COMPLETASTE LA PALABRA!*\n\n> Palabra: *${p.palabra.toUpperCase()}*\n> Premio: +${premio} ${moneda}`
       );
     }
 
     partidas.set(chatId, p);
     await ctx.react('💡');
-    return ctx.reply(
-      `『 💡 』 *PISTA: ${letraRevelada.toUpperCase()}* (−1 vida)\n\n${dibujarEstado(p)}\n\n> Enviá una letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme*`
+    return enviarAhorcado(ctx, p,
+      `『 💡 』 *PISTA: ${letraRevelada.toUpperCase()}* (−1 vida)\n\n> Enviá una letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme*`
     );
   });
 
@@ -183,8 +204,8 @@ export const cmdAdivinar = new ZenCommand('adivinar')
       await user.save();
 
       await ctx.react('🏆');
-      return ctx.reply(
-        `『 🏆 』 *¡ADIVINASTE DE UNA!*\n\n> Palabra: *${p.palabra.toUpperCase()}*\n> Premio: +${premio} ${ZenConfig.currencies.zencoins.emoji}\n\n${dibujarEstado(p)}`
+      return enviarAhorcado(ctx, p,
+        `『 🏆 』 *¡ADIVINASTE DE UNA!*\n\n> Palabra: *${p.palabra.toUpperCase()}*\n> Premio: +${premio} ${moneda}`
       );
     }
 
@@ -194,15 +215,15 @@ export const cmdAdivinar = new ZenCommand('adivinar')
     if (p.vidas === 0) {
       partidas.delete(chatId);
       await ctx.react('💀');
-      return ctx.reply(
-        `『 💀 』 *INCORRECTO Y SIN VIDAS*\n\n> Creo que te faltó algo\n> La palabra era: *${p.palabra.toUpperCase()}*\n\n${dibujarEstado(p)}`
+      return enviarAhorcado(ctx, p,
+        `『 💀 』 *INCORRECTO Y SIN VIDAS*\n\n> Creo que te faltó algo\n> La palabra era: *${p.palabra.toUpperCase()}*`
       );
     }
 
     partidas.set(chatId, p);
     await ctx.react('❌');
-    return ctx.reply(
-      `『 ❌ 』 *INCORRECTO. −2 vidas*\n\n${dibujarEstado(p)}\n\n> Enviá una letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme*`
+    return enviarAhorcado(ctx, p,
+      `『 ❌ 』 *INCORRECTO. −2 vidas*\n\n> Enviá una letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme*`
     );
   });
 
@@ -270,15 +291,15 @@ export const ahorcadoListener = {
         await user.save();
 
         await ctx.react('🏆');
-        return ctx.reply(
-          `『 🏆 』 *¡GANASTE!*\n\n> Palabra: *${p.palabra.toUpperCase()}*\n> Premio: +${premio} ${ZenConfig.currencies.zencoins.emoji}\n\n${dibujarEstado(p)}`
+        return enviarAhorcado(ctx, p,
+          `『 🏆 』 *¡GANASTE!*\n\n> Palabra: *${p.palabra.toUpperCase()}*\n> Premio: +${premio} ${moneda}`
         );
       }
 
       partidas.set(chatId, p);
       await ctx.react('✅');
-      return ctx.reply(
-        `『 ✅ 』 *${letra.toUpperCase()}* está en la palabra\n\n${dibujarEstado(p)}\n\n> Enviá otra letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme*`
+      return enviarAhorcado(ctx, p,
+        `『 ✅ 』 *${letra.toUpperCase()}* está en la palabra\n\n> Enviá otra letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme*`
       );
     } else {
       p.vidas--;
@@ -286,15 +307,15 @@ export const ahorcadoListener = {
       if (p.vidas === 0) {
         partidas.delete(chatId);
         await ctx.react('💀');
-        return ctx.reply(
-          `『 💀 』 *PERDISTE*\n\n> Qué mala suerte 😢\n> La palabra era: *${p.palabra.toUpperCase()}*\n\n${dibujarEstado(p)}`
+        return enviarAhorcado(ctx, p,
+          `『 💀 』 *PERDISTE*\n\n> Qué mala suerte 😢\n> La palabra era: *${p.palabra.toUpperCase()}*`
         );
       }
 
       partidas.set(chatId, p);
       await ctx.react('❌');
-      return ctx.reply(
-        `『 ❌ 』 *${letra.toUpperCase()}* no está en la palabra\n\n${dibujarEstado(p)}\n\n> Enviá otra letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme*`
+      return enviarAhorcado(ctx, p,
+        `『 ❌ 』 *${letra.toUpperCase()}* no está en la palabra\n\n> Enviá otra letra | *${ZenConfig.prefix}adivinar <palabra>* | *${ZenConfig.prefix}rendirme*`
       );
     }
   }
