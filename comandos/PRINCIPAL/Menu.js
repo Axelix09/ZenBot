@@ -202,7 +202,7 @@ const ADORNOS_TEMPORADA = {
     separador: '🎁 ━━━ ✦ 🎄 ✦ ━━━ 🎁',
     inicio: '┌──── 🎄 ✦ ────',
     fin: '└──── ✦ ❄️ ────',
-    item: (cmd) => `▢ ❄️ 𖥂${cmd}`,
+    item: (cmd) => `▢ ❄️  practica${cmd}`,
     etiqueta: (nombre, cantidad) => `▢ き⃟*🎄 ${nombre}*⃟ き  [${cantidad}]`,
     saludo: '🎅 ¡Feliz Navidad! 🎄',
     volver: '🎄 Regresar al menú',
@@ -222,7 +222,7 @@ const ADORNOS_TEMPORADA = {
     separador: '🕸️ ━━━ ✦ 🎃 ✦ ━━━ 🕸️',
     inicio: '┌──── 🎃 ✦ ────',
     fin: '└──── ✦ 🕸️ ────',
-    item: (cmd) => `▢ 🕸️ 𖥂${cmd}`,
+    item: (cmd) => `▢ 🕸️  practica${cmd}`,
     etiqueta: (nombre, cantidad) => `▢ き⃟*🎃 ${nombre}*⃟ き  [${cantidad}]`,
     saludo: '👻 ¡Feliz Halloween! 🎃',
     volver: '🎃 Regresar al menú',
@@ -567,7 +567,7 @@ export default new ZenCommand('menu')
       const groupDb = await ctx.getGroup();
       const categories = getCategoriesMap(groupDb);
       const visibles = Object.keys(categories)
-        .filter((k) => categories[key].length > 0 && !groupDb?.disabledCategories?.includes(k))
+        .filter((k) => categories[k].length > 0 && !groupDb?.disabledCategories?.includes(k))
         .sort();
       const elegida = visibles[Number(key) - 1];
       if (!elegida) {
