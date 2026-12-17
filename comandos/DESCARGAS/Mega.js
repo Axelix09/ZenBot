@@ -9,7 +9,7 @@ import { pipeline } from 'stream/promises';
 import { join } from 'path';
 import { randomUUID } from 'crypto';
 
-const MAX_MB = 300;
+const MAX_MB = 1024;
 
 function formatBytes(bytes) {
   if (!bytes) return '0 Bytes';
