@@ -357,6 +357,7 @@ class ZenSoul {
     });
   }
 
+
   async executeCommand(command, ctx, commandName, msg) {
     try {
       const time = new Date().toLocaleTimeString('es-ES', { hour12: false });
@@ -414,6 +415,7 @@ class ZenSoul {
       userDb.stats.commandsUsed = (userDb.stats.commandsUsed || 0) + 1;
 
       ctx.sock.__zenbotCurrentCategory = command.categoryName;
+      ctx.sock.__zenbotCurrentCommand = command.name;
       await command.handler(ctx);
 
       const newTitles = checkTitles(userDb);
@@ -461,11 +463,13 @@ class ZenSoul {
       }
 
       delete ctx.sock.__zenbotCurrentCategory;
+      delete ctx.sock.__zenbotCurrentCommand;
       if (extras.length) {
         await ctx.reply(extras.join('\n\n'));
       }
     } catch (err) {
       delete ctx.sock.__zenbotCurrentCategory;
+      delete ctx.sock.__zenbotCurrentCommand;
       console.error(`[error] .${command.name}:`, err);
       await sendAlert(ctx, Dialogues.error());
     }
