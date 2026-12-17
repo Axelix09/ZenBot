@@ -1,4 +1,5 @@
 import { ZenCommand } from '../../lib/core/factory.js';
+import { getMessageBody } from '../../lib/messaging/command-input.js';
 import { ZenConfig } from '../../zen.config.js';
 import fs from 'fs';
 import path from 'path';
@@ -177,10 +178,7 @@ export const banderaListener = {
 
     if (session.isGroup && ctx.sender !== session.userId) return;
 
-    const body =
-      msg.message?.conversation ||
-      msg.message?.extendedTextMessage?.text ||
-      '';
+    const body = getMessageBody(msg);
 
     if (!body || body.startsWith(ZenConfig.prefix)) return;
 

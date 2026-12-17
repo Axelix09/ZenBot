@@ -1,4 +1,5 @@
 import { ZenCommand } from '../../lib/core/factory.js';
+import { getMessageBody } from '../../lib/messaging/command-input.js';
 import { ZenConfig } from '../../zen.config.js';
 const sessions = new Map();
 function rand(n){return Math.floor(Math.random()*n)+1;}
@@ -19,7 +20,7 @@ export const adivinaListener = {
     const s = sessions.get(id);
     if (!s) return;
     if (s.group && ctx.sender !== s.user) return;
-    const body = msg.message?.conversation || msg.message?.extendedTextMessage?.text || '';
+    const body = getMessageBody(msg);
     if (!body || body.startsWith(ZenConfig.prefix)) return;
     const n = parseInt(body.trim());
     if (isNaN(n) || n < 1 || n > 100) return;

@@ -1,4 +1,5 @@
 import { ZenCommand } from '../../lib/core/factory.js';
+import { getMessageBody } from '../../lib/messaging/command-input.js';
 import { ZenConfig } from '../../zen.config.js';
 import { palabras as BANCO } from '../../lib/database/games/palabras.js';
 import { renderSopaTablero } from '../../lib/media/juegos-canvas.js';
@@ -232,7 +233,7 @@ export const sopaListener = {
     if (ctx.rawMsg.key.fromMe) return;
     const p = partidas.get(ctx.chat);
     if (!p || p.jugador !== ctx.sender) return;
-    const body = msg.message?.conversation || msg.message?.extendedTextMessage?.text || '';
+    const body = getMessageBody(msg);
     if (!body || body.startsWith(ZenConfig.prefix)) return;
     const entradas = body.split(/[\s,;|]+/).map((x) => x.trim()).filter(Boolean);
     const halladas = [];

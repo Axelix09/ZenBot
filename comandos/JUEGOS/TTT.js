@@ -1,4 +1,5 @@
 import { ZenCommand } from '../../lib/core/factory.js';
+import { getMessageBody } from '../../lib/messaging/command-input.js';
 import { resolveTargetJid, findRegisteredUser } from '../../lib/core/targetResolver.js';
 import { ZenConfig } from '../../zen.config.js';
 
@@ -495,7 +496,7 @@ async function handlePVP(ctx, user, target, betRaw) {
   const handler = async (message) => {
     if (!listenerActive || !message.message) return;
     if (message.key.remoteJid !== ctx.chat) return;
-    const body = message.message.conversation || message.message.extendedTextMessage?.text || '';
+    const body = getMessageBody(message);
     if (!body) return;
 
     if (body === `${ZenConfig.prefix}ttt_aceptar` || body === `${ZenConfig.prefix}acceptttt` ||
@@ -708,7 +709,7 @@ export const tttListener = {
     if (sender === botJid) return;
     if (sender && botJid && sender.split('@')[0] === botJid.split('@')[0]) return;
 
-    const body = msg.message.conversation || msg.message.extendedTextMessage?.text || '';
+    const body = getMessageBody(msg);
     if (!body) return;
 
     if (body.startsWith('🤖') || body.startsWith('👤') || body.startsWith('⏳') || body.startsWith('⚠️')) return;

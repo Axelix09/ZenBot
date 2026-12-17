@@ -107,6 +107,14 @@ class ZenSoul {
 
           Object.keys(module).forEach(key => {
             const exp = module[key];
+            if (typeof exp === 'function' && key === 'before') {
+              this.listeners.push(exp);
+              return;
+            }
+            if (typeof exp === 'function' && key === 'groupEvent') {
+              this.groupListeners.push(exp);
+              return;
+            }
             if (exp && typeof exp.before === 'function') {
               this.listeners.push(exp.before);
             }

@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { getMessageBody } from '../../lib/messaging/command-input.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { ZenCommand } from '../../lib/core/factory.js';
@@ -124,7 +125,7 @@ export const capitalListener = {
     const session = sessions.get(ctx.chat);
     if (!session) return;
     if (session.isGroup && ctx.sender !== session.userId) return;
-    const body = msg.message?.conversation || msg.message?.extendedTextMessage?.text || '';
+    const body = getMessageBody(msg);
     if (!body || body.startsWith(ZenConfig.prefix)) return;
     const guess = normalize(body);
     const current = session.items[session.currentIndex];
