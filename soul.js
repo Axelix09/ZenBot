@@ -413,7 +413,7 @@ class ZenSoul {
       if (!userDb.stats) userDb.stats = { dicesThrown: 0, actionsSent: 0, commandsUsed: 0 };
       userDb.stats.commandsUsed = (userDb.stats.commandsUsed || 0) + 1;
 
-      ctx.sock.__zenbotCurrentCategory = command.name === 'menu' ? 'skip' : command.categoryName;
+      ctx.sock.__zenbotCurrentCategory = command.categoryName;
       await command.handler(ctx);
 
       const newTitles = checkTitles(userDb);
