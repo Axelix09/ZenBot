@@ -1,4 +1,5 @@
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
+import { getMessageBody } from '../../lib/messaging/command-input.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { CATEGORIAS, getPorCategoria } from '../../lib/database/games/trivia-preguntas.js';
@@ -168,7 +169,7 @@ export const triviaListener = {
 
     if (!partidas.has(chatId)) return;
 
-    const body = msg.message?.conversation || msg.message?.extendedTextMessage?.text || '';
+    const body = getMessageBody(msg);
     if (!body) return;
 
     const respuesta = body.trim().toUpperCase();

@@ -1,4 +1,5 @@
 import { ZenCommand } from '../../lib/core/factory.js';
+import { getMessageBody } from '../../lib/messaging/command-input.js';
 import { ZenConfig } from '../../zen.config.js';
 
 const partidas = new Map();
@@ -150,7 +151,7 @@ export const bisexualListener = {
     if (sesion.calculando) return;
     if (sesion.chatId !== ctx.chat) return;
 
-    const body = msg.message?.conversation || msg.message?.extendedTextMessage?.text || '';
+    const body = getMessageBody(msg);
     if (!body) return;
 
     const txt = body.trim().toLowerCase();

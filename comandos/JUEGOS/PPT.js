@@ -1,4 +1,5 @@
 import { ZenCommand } from '../../lib/core/factory.js';
+import { getMessageBody } from '../../lib/messaging/command-input.js';
 import { ZenConfig } from '../../zen.config.js';
 
 const MOVES = { piedra: 'piedra', papel: 'papel', tijera: 'tijera', rock: 'piedra', paper: 'papel', scissors: 'tijera' };
@@ -225,7 +226,7 @@ export const pptListener = {
 
     const chatId = ctx.chat;
     const sender = ctx.sender;
-    const body = msg.message?.conversation || msg.message?.extendedTextMessage?.text || '';
+    const body = getMessageBody(msg);
     if (!body) return;
 
     const texto = body.trim().toLowerCase();

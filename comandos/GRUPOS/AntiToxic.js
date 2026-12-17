@@ -1,5 +1,6 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
+import { getMessageBody } from '../../lib/messaging/command-input.js';
 
 const TOXIC_WORDS = ["puta","mierda","cabron","idiota","pendejo","imbecil","estupido","tarado","gilipollas","pelotudo","forro","boludo","culiao","hdp","concha","pija","verga","choto","maricon","puto","zorra","perra","cagon","sorete","inutil","baboso","patan","payaso","ridiculo","tonto","bobo","menso","weon","huevon","pendeja","cabrona","mierdoso","asqueroso","malparido","coño","carajo","chingada","chingado","chingar","culero","culera","maldito","maldita","malnacido","malnacida","estupida","idiotas","estupidos","estupidas","tarados","pelotudos","forros","boludos","culiaos","maricas","maricones","putas","putos","zorras","perras","cagones","soretes","babosos","patanes","payasos","ridiculos","bobos","mensos","pene","nepe","gore","mierdosos","asquerosos","malparidos","culeros","culeras","malditos","malditas","malnacidos","malnacidas","pajero","pajeros","pajera","callate","cornudo","cornuda","cornudos","cornudas","chupapija","chupapijas","chupaverga","chupaculo","chupaculos","chupapollas","chupapolla","chupapollos","cojudo","cojuda","cojudos","cojudas","imbecil","mrd","imbeciles","imbecilidades","estupidez","estupideces","idiotez","idioteces","taradez","taradeces","gil","giles","gilazo","gilazos","ano","anal","mongolico","mongolica","mongolicos","mongolicas","mongolo","mongola","mongolos","mongolas","animal","animales","basura","basurita","burro","burros","burra","burras","feo","matate","putita","putito","cerdo","cerdos","cerda","cerdas","chancho","chanchos","chancha","chanchas","perro","perros","rata","ratas","raton","ratones","ratona","ratonas","hdpt","suicidate","estorbo","salame","bitch","vibora","viboras","gay","lesbiana"];
 const MAX_WARNS = 5;
@@ -71,8 +72,7 @@ export const antiToxicListener = {
     const groupDb = await ctx.getGroup();
     if (!groupDb?.antitoxic) return;
 
-    const mtype = ctx.rawMsg.message ? Object.keys(ctx.rawMsg.message)[0] : '';
-    const text = ctx.rawMsg.message?.conversation || ctx.rawMsg.message?.extendedTextMessage?.text || ctx.rawMsg.message?.[mtype]?.caption || '';
+    const text = getMessageBody(ctx.rawMsg);
     if (!text || !esToxic(text)) return;
 
     const ownerJids = ZenConfig.ownerNumbers.map(n => n.replace(/[^0-9]/g, '') + '@s.whatsapp.net');

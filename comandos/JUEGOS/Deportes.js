@@ -1,4 +1,5 @@
 import { ZenCommand } from '../../lib/core/factory.js';
+import { getMessageBody } from '../../lib/messaging/command-input.js';
 import { ZenConfig } from '../../zen.config.js';
 import { enviarSticker } from '../../lib/game/stickers.js';
 
@@ -125,7 +126,7 @@ export const deportesListener = {
   before: async (msg, sock, ctx) => {
     if (ctx.rawMsg.key.fromMe) return;
 
-    const body = (msg.message?.conversation || msg.message?.extendedTextMessage?.text || '').trim();
+    const body = getMessageBody(msg).trim();
     const cfg = porEmoji.get(body);
     if (!cfg) return;
 

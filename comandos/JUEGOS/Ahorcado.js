@@ -1,4 +1,5 @@
 import { ZenCommand } from '../../lib/core/factory.js';
+import { getMessageBody } from '../../lib/messaging/command-input.js';
 import { ZenConfig } from '../../zen.config.js';
 import { palabras } from '../../lib/database/games/palabras.js';
 import { renderAhorcadoTablero } from '../../lib/media/juegos-canvas.js';
@@ -266,7 +267,7 @@ export const ahorcadoListener = {
     const p = partidas.get(chatId);
     if (p.jugador !== sender) return;
 
-    const body = msg.message?.conversation || msg.message?.extendedTextMessage?.text || '';
+    const body = getMessageBody(msg);
     if (!body) return;
     if (body.startsWith(ZenConfig.prefix)) return;
 
