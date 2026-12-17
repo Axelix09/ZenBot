@@ -114,7 +114,7 @@ async function generateProfileImage(user, avatarUrl, partnerName, titleName) {
       <text x="65" y="425" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#64748b">ESTADO DE PAREJA</text>
       <text x="65" y="450" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#f43f5e">${partnerBadge}</text>
 
-      <rect x="475" y="395" width="405" height="75" rx="15" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+      <rect x="475" y="395" width="405" height="75" rx="15" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
       <text x="500" y="425" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#64748b">RACHA DIARIA</text>
       <text x="500" y="450" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#fb923c">${streak} DIAS ACTIVOS</text>
     </svg>
