@@ -29,9 +29,14 @@ const prefijosActivos = () => [...new Set([
   ...(Array.isArray(ZenConfig.prefixes) ? ZenConfig.prefixes : [])
 ].filter((p) => typeof p === 'string' && p))];
 
+const textoPregunta = (aki) => {
+  const q = String(aki.question || 'Pensá en un personaje...').trim();
+  return q.startsWith('¿') ? q : `¿${q}`;
+};
+
 const pregunta = (aki) => (
   `🎩 *ᴀᴋɪɴᴀᴛᴏʀ*\n\n` +
-  `❓ ¿${aki.question || 'Pensá en un personaje...'}\n\n` +
+  `❓ ${textoPregunta(aki)}\n\n` +
   `📊 ᴘʀᴏɢʀᴇsᴏ: ${Number(aki.progression || 0).toFixed(1)}%\n\n` +
   `ʀᴇsᴘᴏɴᴅᴇ ᴄᴏɴ:\n` +
   `• *ʏ* — sɪ\n` +
@@ -63,7 +68,7 @@ const respuestaGanadora = async (ctx, aki, win) => {
     `🎭 *${win.name || 'Desconocido'}*\n` +
     (win.description ? `📝 ${win.description}\n` : '') +
     `📊 ᴘʀᴏɢʀᴇsᴏ: ${Number(aki.progression || 0).toFixed(1)}%\n\n` +
-    `ᴠᴏʟᴠé ᴀ ᴊᴜɢᴀʀ ᴄᴏɴ *${pref()}akinator start*`;
+    `ᴠᴏʟᴠᴇ́ ᴀ ᴊᴜɢᴀʀ ᴄᴏɴ *${pref()}akinator start*`;
   if (win.pictureUrl) {
     try {
       await ctx.sock.sendMessage(ctx.chat, {
