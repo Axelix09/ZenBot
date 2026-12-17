@@ -182,9 +182,6 @@ const IMAGENES_TEMPORADA = {
     'https://wallpapers.com/images/hd/halloween-anime-girl-4mvkf2o2uzkjt7tb.jpg',
     'https://wallpapers.com/images/hd/halloween-anime-girl-j22cdzt0v2rp9gr0.jpg',
     'https://wallpapers.com/images/hd/anime-witch-girl-halloween-pfp-ndx48jxozmkkysqr.jpg',
-    'https://wallpapers.com/images/hd/halloween-anime-girl-htzx2ejix1w6afoj.jpg',
-    'https://wallpapers.com/images/hd/halloween-anime-girl-ze7ec3sjdre6gpuv.jpg',
-    'https://wallpapers.com/images/hd/halloween-witch-anime-characterwith-pumpkin-nweedo53h6414lkb.jpg',
     'https://wallpapers.com/images/hd/anime-halloween-60gi2hagfh3k4mbr.jpg',
     'https://wallpapers.com/images/hd/anime-halloween-dtl649dtmwvl5srq.jpg',
     'https://wallpapers.com/images/hd/anime-halloween-gel1eushi6hyelhd.jpg',
@@ -202,7 +199,7 @@ const ADORNOS_TEMPORADA = {
     separador: '🎁 ━━━ ✦ 🎄 ✦ ━━━ 🎁',
     inicio: '┌──── 🎄 ✦ ────',
     fin: '└──── ✦ ❄️ ────',
-    item: (cmd) => `▢ ❄️  practica${cmd}`,
+    item: (cmd) => `▢ ❄️ ${cmd}`,
     etiqueta: (nombre, cantidad) => `▢ き⃟*🎄 ${nombre}*⃟ き  [${cantidad}]`,
     saludo: '🎅 ¡Feliz Navidad! 🎄',
     volver: '🎄 Regresar al menú',
@@ -222,7 +219,6 @@ const ADORNOS_TEMPORADA = {
     separador: '🕸️ ━━━ ✦ 🎃 ✦ ━━━ 🕸️',
     inicio: '┌──── 🎃 ✦ ────',
     fin: '└──── ✦ 🕸️ ────',
-    item: (cmd) => `▢ 🕸️  practica${cmd}`,
     etiqueta: (nombre, cantidad) => `▢ き⃟*🎃 ${nombre}*⃟ き  [${cantidad}]`,
     saludo: '👻 ¡Feliz Halloween! 🎃',
     volver: '🎃 Regresar al menú',
@@ -231,7 +227,7 @@ const ADORNOS_TEMPORADA = {
     menuCategorias: '🎃 Menú categorías',
     abrirCompleto: '🕸️ Abrir menú completo',
     descripcion: (cantidad) => `🕸️ ${cantidad} comandos disponibles`,
-    listTitle: '🎃 Categorías',
+    listTitle: '🎃 Menú categorías',
     buttonTitle: '🎃 Abrir menú'
   }
 };
@@ -417,7 +413,7 @@ async function getCompleteCommandsText(ctx) {
     lines.push(adorno?.inicio || `┌────── ☆ ──────`);
     categories[key].forEach((cmd) => {
       const commandLine = formatCommandLine(prefix, cmd);
-      lines.push(adorno ? adorno.item(commandLine) : `▢ ⌁  practica${commandLine}`);
+      lines.push(adorno ? adorno.item(commandLine) : `▢ ⌁ ${commandLine}`);
     });
     lines.push(adorno?.fin || `└───────────── ☆`);
     lines.push(``);
@@ -457,7 +453,7 @@ async function drawCategoryMenu(ctx, key) {
     adorno?.inicio || `┌────── ☆ ──────`,
     ...cmds.map((cmd) => {
       const commandLine = formatCommandLine(prefix, cmd);
-      return adorno ? adorno.item(commandLine) : `▢ ⌁  practica${commandLine}`;
+      return adorno ? adorno.item(commandLine) : `▢ ⌁ ${commandLine}`;
     }),
     adorno?.fin || `└───────────── ☆`,
     ``,
