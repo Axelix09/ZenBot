@@ -11,13 +11,6 @@ import { fuenteTitulo } from '../../lib/messaging/text.js';
 
 const READ_MORE = String.fromCharCode(8206).repeat(4000);
 
-const botonTemporada = () => {
-  const s = getSeason();
-  if (s === 'navidad') return '🎄';
-  if (s === 'halloween') return '🎃';
-  return '✨';
-};
-
 const enviarMenu = async (ctx, { text, buttons = [], leerMas = false, minimalFallback = false, quoted, image, messageParamsJson }) => {
   try {
     return await ctx.sock.sendButtons(ctx.chat, {
@@ -200,14 +193,46 @@ const IMAGENES_TEMPORADA = {
   ]
 };
 
-const TEMPORADA_TEXTOS = {
+const ADORNOS_TEMPORADA = {
   navidad: {
-    saludo: '❄️ · 🎄 · ❄️',
-    pie: '⛄ ❄️ ⛄'
+    marca: '🎄 ━━━ ✦ NAVIDAD ✦ ━━━ 🎄',
+    pie: '❄️ ━━━ ✦ ⛄ ✦ ━━━ ❄️',
+    titulo: '🎄 ZENBOT • MENÚ NAVIDEÑO 🎄',
+    subtitulo: '> Lista general de comandos activos · 🎁 Especial de Navidad',
+    separador: '🎁 ━━━ ✦ 🎄 ✦ ━━━ 🎁',
+    inicio: '┌──── 🎄 ✦ ────',
+    fin: '└──── ✦ ❄️ ────',
+    item: (cmd) => `▢ ❄️ 𖥂${cmd}`,
+    etiqueta: (nombre, cantidad) => `▢ き⃟*🎄 ${nombre}*⃟ き  [${cantidad}]`,
+    saludo: '🎅 ¡Feliz Navidad! 🎄',
+    volver: '🎄 Regresar al menú',
+    canal: '🎁 Canal oficial',
+    seccion: '🎄 Seleccionar categoría',
+    menuCategorias: '🎄 Menú categorías',
+    abrirCompleto: '🎁 Abrir menú completo',
+    descripcion: (cantidad) => `🎁 ${cantidad} comandos disponibles`,
+    listTitle: '🎄 Categorías',
+    buttonTitle: '🎄 Abrir menú'
   },
   halloween: {
-    saludo: '🎃 · 🕸️ · 🎃',
-    pie: '👻 🎃 👻'
+    marca: '🎃 ━━━ ✦ HALLOWEEN ✦ ━━━ 🎃',
+    pie: '🕸️ ━━━ ✦ 👻 ✦ ━━━ 🕸️',
+    titulo: '🎃 ZENBOT • MENÚ DE HALLOWEEN 🎃',
+    subtitulo: '> Lista general de comandos activos · 👻 Especial de Halloween',
+    separador: '🕸️ ━━━ ✦ 🎃 ✦ ━━━ 🕸️',
+    inicio: '┌──── 🎃 ✦ ────',
+    fin: '└──── ✦ 🕸️ ────',
+    item: (cmd) => `▢ 🕸️ 𖥂${cmd}`,
+    etiqueta: (nombre, cantidad) => `▢ き⃟*🎃 ${nombre}*⃟ き  [${cantidad}]`,
+    saludo: '👻 ¡Feliz Halloween! 🎃',
+    volver: '🎃 Regresar al menú',
+    canal: '🕸️ Canal oficial',
+    seccion: '🎃 Seleccionar categoría',
+    menuCategorias: '🎃 Menú categorías',
+    abrirCompleto: '🕸️ Abrir menú completo',
+    descripcion: (cantidad) => `🕸️ ${cantidad} comandos disponibles`,
+    listTitle: '🎃 Categorías',
+    buttonTitle: '🎃 Abrir menú'
   }
 };
 
@@ -340,26 +365,29 @@ async function getFullMenuText(ctx) {
   const senderNum = ctx.sender.split('@')[0].replace(/\D/g, '');
   const greetingText = getGreetingText();
 
-  const temporada = TEMPORADA_TEXTOS[getSeason()];
+  const adorno = ADORNOS_TEMPORADA[getSeason()];
+  const linea = adorno?.separador || '❁˖⁺‧₊˚❁˚₊‧⁺˖˖⁺‧₊˚❁˚₊‧⁺˖˖⁺‧₊˚❁˚₊‧⁺˖❁';
   const nextLevelXP = (user.level || 1) * 150;
   const streak = user.streak || 0;
 
   const lines = [
+    ...(adorno ? [adorno.marca] : []),
     `˚₊‧꒰ @${senderNum} 🌱 ꒱ ‧₊˚`,
     `ᓚ₍⑅^..^₎ ${greetingText} ♡`,
-    ...(temporada ? [temporada.saludo] : []),
+    ...(adorno ? [adorno.saludo] : []),
     ``,
     `—͟͞͞ ✮❭❱ USUARIO`,
     `☾₊ ⊹ Nivel ${user.level || 1}`,
     `☾₊ ⊹ ${user.role || 'Iniciado V'}`,
     `☾₊ ⊹ ${user.xp || 0}/${nextLevelXP} XP`,
     `☾₊ ⊹ ${streak} días`,
-    `❁˖⁺‧₊˚❁˚₊‧⁺˖˖⁺‧₊˚❁˚₊‧⁺˖˖⁺‧₊˚❁˚₊‧⁺˖❁`,
+    linea,
     `—͟͞͞ ✮❭❱ SISTEMA`,
     `☾₊ ⊹ ${totalCmds} Comandos`,
     `☾₊ ⊹ ${dbEngine}`,
     `☾₊ ⊹ ${uptime}`,
-    `❁˖⁺‧₊˚❁˚₊‧⁺˖˖⁺‧₊˚❁˚₊‧⁺˖˖⁺‧₊˚❁˚₊‧⁺˖❁`
+    linea,
+    ...(adorno ? [adorno.pie] : [])
   ];
 
   return lines.join('\n');
@@ -370,10 +398,13 @@ async function getCompleteCommandsText(ctx) {
   const groupDb = await ctx.getGroup();
   const categories = getCategoriesMap(groupDb);
   const prefix = ZenConfig.prefix;
+  const adorno = ADORNOS_TEMPORADA[getSeason()];
 
   const lines = [
-    `·͙*̩̩͙˚̩̥̩̥*̩̩̥͙ 　 𝐙𝐄𝐍𝐁𝐎𝐓 • 𝐌𝐄𝐍Ú 𝐂𝐎𝐌𝐏𝐋𝐄𝐓𝐎 　 *̩̩̥͙˚̩̥̩̥*̩̩͙‧͙`,
-    `> Lista general de comandos activos`,
+    ...(adorno ? [adorno.marca] : []),
+    `*sᴀʟᴜᴅᴏs, ${ctx.rawMsg?.pushName || user.name || 'Usuario'}*`,
+    adorno ? `▢ き⃟*${adorno.titulo}*⃟ き` : `▢ き⃟*𝐙𝐄𝐍𝐁𝐎𝐓 • 𝐌𝐄𝐍𝐔́ 𝐂𝐎𝐌𝐏𝐋𝐄𝐓𝐎*⃟ き`,
+    adorno?.subtitulo || `> Lista general de comandos activos`,
     READ_MORE,
     ``
   ];
@@ -382,14 +413,17 @@ async function getCompleteCommandsText(ctx) {
   catKeys.forEach((key) => {
     const info = CATEGORIA_INFO[key] || { nombre: key.toUpperCase(), emoji: '📦' };
     const cmdCount = categories[key].length;
-    lines.push(`୨୧ ─── 『 ${info.nombre} 』 ─── ୨୧  [${cmdCount}]`);
+    lines.push(adorno ? adorno.etiqueta(info.nombre, cmdCount) : `▢ き⃟*${info.nombre}*⃟ き  [${cmdCount}]`);
+    lines.push(adorno?.inicio || `┌────── ☆ ──────`);
     categories[key].forEach((cmd) => {
-      lines.push(`  ⋆｡˚ \`${formatCommandLine(prefix, cmd)}\``);
+      const commandLine = formatCommandLine(prefix, cmd);
+      lines.push(adorno ? adorno.item(commandLine) : `▢ ⌁  practica${commandLine}`);
     });
+    lines.push(adorno?.fin || `└───────────── ☆`);
     lines.push(``);
   });
 
-  lines.push(`*+:｡.｡ 　 ｡.｡:+*`);
+  if (adorno) lines.push(adorno.pie);
 
   return lines.join('\n');
 }
@@ -399,6 +433,7 @@ async function drawCategoryMenu(ctx, key) {
   if (groupDb?.disabledCategories?.includes(key)) return;
 
   const info = CATEGORIA_INFO[key] || { nombre: key.toUpperCase(), emoji: '📦' };
+  const adorno = ADORNOS_TEMPORADA[getSeason()];
   await ctx.react(info.emoji);
 
   const categories = getCategoriesMap(groupDb);
@@ -413,19 +448,21 @@ async function drawCategoryMenu(ctx, key) {
   const pushName = ctx.rawMsg.pushName || user.name || 'Usuario';
   const menuQuoted = getMenuQuoted(ctx.sender, pushName);
 
-  const temporada = TEMPORADA_TEXTOS[getSeason()];
   const lines = [
-    `┏━━•❈ ꒰ ${info.nombre} ꒱ ❈•━━┓`,
+    ...(adorno ? [adorno.marca] : []),
+    `*sᴀʟᴜᴅᴏs, ${pushName}*`,
+    adorno ? adorno.etiqueta(info.nombre, cmds.length) : `▢ き⃟*${info.nombre}*⃟ き  [${cmds.length}]`,
+    READ_MORE,
     ``,
-    `₍ᐢ..ᐢ₎ Comandos en sección: *${cmds.length}*`,
+    adorno?.inicio || `┌────── ☆ ──────`,
+    ...cmds.map((cmd) => {
+      const commandLine = formatCommandLine(prefix, cmd);
+      return adorno ? adorno.item(commandLine) : `▢ ⌁  practica${commandLine}`;
+    }),
+    adorno?.fin || `└───────────── ☆`,
     ``,
+    ...(adorno ? [adorno.pie] : [])
   ];
-
-  cmds.forEach((cmd) => {
-    lines.push(`ᝰ \`${formatCommandLine(prefix, cmd)}\``);
-  });
-
-  lines.push(``, `┗━━━•❅•°•❈•°•❅•━━━┛`);
 
   const menuText = lines.join('\n');
   const randomImage = await pickMenuImage(ctx);
@@ -438,12 +475,12 @@ async function drawCategoryMenu(ctx, key) {
     buttons: [
       {
         type: 'quick_reply',
-        text: `${botonTemporada()} Regresar al menú`,
+        text: adorno?.volver || 'Regresar al menú',
         id: `${prefix}menu`
       },
       {
         type: 'cta_url',
-        text: `${botonTemporada()} Canal oficial`,
+        text: adorno?.canal || 'Canal oficial',
         url: ZenConfig.channelUrl
       }
     ]
@@ -458,6 +495,7 @@ async function sendMenuWithPicker(ctx) {
   const pushName = ctx.rawMsg.pushName || user.name || 'Usuario';
   const menuQuoted = getMenuQuoted(ctx.sender, pushName);
   const fullMenuText = await getFullMenuText(ctx);
+  const adorno = ADORNOS_TEMPORADA[getSeason()];
 
   const categoryRows = Object.keys(categories)
     .filter((key) => categories[key].length > 0 && !groupDb?.disabledCategories?.includes(key))
@@ -468,29 +506,29 @@ async function sendMenuWithPicker(ctx) {
       return {
         id: `${prefix}menu ${key}`,
         title: fuenteTitulo(info.nombre),
-        description: `${cmdCount} comandos disponibles`
+        description: adorno ? adorno.descripcion(cmdCount) : `${cmdCount} comandos disponibles`
       };
     });
 
   const buttons = [
     {
       type: 'single_select',
-      title: `${botonTemporada()} Menú categorías`,
+      title: adorno?.menuCategorias || 'Menú categorías',
       sections: [
         {
-          title: 'Seleccionar categoría',
+          title: adorno?.seccion || 'Seleccionar categoría',
           rows: categoryRows
         }
       ]
     },
     {
       type: 'quick_reply',
-              text: `${botonTemporada()} Abrir menú completo`,
+      text: adorno?.abrirCompleto || 'Abrir menú completo',
       id: `${prefix}menu all`
     },
     {
       type: 'cta_url',
-      text: `${botonTemporada()} Canal oficial`,
+      text: adorno?.canal || 'Canal oficial',
       url: ZenConfig.channelUrl
     }
   ];
@@ -498,8 +536,8 @@ async function sendMenuWithPicker(ctx) {
   const messageParamsJson = JSON.stringify({
     bottom_sheet: {
       in_thread_buttons_limit: 0,
-      list_title: 'Categorías',
-      button_title: 'Abrir menú'
+      list_title: adorno?.listTitle || 'Categorías',
+      button_title: adorno?.buttonTitle || 'Abrir menú'
     }
   });
 
@@ -529,7 +567,7 @@ export default new ZenCommand('menu')
       const groupDb = await ctx.getGroup();
       const categories = getCategoriesMap(groupDb);
       const visibles = Object.keys(categories)
-        .filter((k) => categories[k].length > 0 && !groupDb?.disabledCategories?.includes(k))
+        .filter((k) => categories[key].length > 0 && !groupDb?.disabledCategories?.includes(k))
         .sort();
       const elegida = visibles[Number(key) - 1];
       if (!elegida) {
@@ -548,6 +586,7 @@ export default new ZenCommand('menu')
       const menuQuoted = getMenuQuoted(ctx.sender, pushName);
       const completeText = await getCompleteCommandsText(ctx);
       const randomImage = await pickMenuImage(ctx);
+      const adorno = ADORNOS_TEMPORADA[getSeason()];
 
       const enviado = await enviarMenu(ctx, {
         text: completeText,
@@ -556,12 +595,12 @@ export default new ZenCommand('menu')
         buttons: [
           {
             type: 'quick_reply',
-            text: `${botonTemporada()} Regresar al menú`,
+            text: adorno?.volver || 'Regresar al menú',
             id: `${ZenConfig.prefix}menu`
           },
           {
             type: 'cta_url',
-            text: `${botonTemporada()} Canal oficial`,
+            text: adorno?.canal || 'Canal oficial',
             url: ZenConfig.channelUrl
           }
         ]
