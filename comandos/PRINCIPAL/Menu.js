@@ -11,6 +11,13 @@ import { fuenteTitulo } from '../../lib/messaging/text.js';
 
 const READ_MORE = String.fromCharCode(8206).repeat(4000);
 
+const botonTemporada = () => {
+  const s = getSeason();
+  if (s === 'navidad') return '🎄';
+  if (s === 'halloween') return '🎃';
+  return '✨';
+};
+
 const enviarMenu = async (ctx, { text, buttons = [], leerMas = false, minimalFallback = false, quoted, image, messageParamsJson }) => {
   try {
     return await ctx.sock.sendButtons(ctx.chat, {
@@ -90,7 +97,7 @@ async function loadImage(url) {
       maxRedirects: 5
     });
     const buffer = Buffer.from(data);
-    if (!isImageBuffer(buffer)) throw new Error('no es una imagen valida');
+    if (!isImageBuffer(buffer)) throw new Error('no es una imagen válida');
     writeCache(url, buffer);
     return { url, buffer };
   } catch (error) {
@@ -431,12 +438,12 @@ async function drawCategoryMenu(ctx, key) {
     buttons: [
       {
         type: 'quick_reply',
-        text: 'Regresar al menú',
+        text: `${botonTemporada()} Regresar al menú`,
         id: `${prefix}menu`
       },
       {
         type: 'cta_url',
-        text: 'Canal oficial',
+        text: `${botonTemporada()} Canal oficial`,
         url: ZenConfig.channelUrl
       }
     ]
@@ -468,7 +475,7 @@ async function sendMenuWithPicker(ctx) {
   const buttons = [
     {
       type: 'single_select',
-      title: 'Menú categorías',
+      title: `${botonTemporada()} Menú categorías`,
       sections: [
         {
           title: 'Seleccionar categoría',
@@ -478,12 +485,12 @@ async function sendMenuWithPicker(ctx) {
     },
     {
       type: 'quick_reply',
-      text: 'Abrir menú completo',
+              text: `${botonTemporada()} Abrir menú completo`,
       id: `${prefix}menu all`
     },
     {
       type: 'cta_url',
-      text: 'Canal oficial',
+      text: `${botonTemporada()} Canal oficial`,
       url: ZenConfig.channelUrl
     }
   ];
@@ -549,12 +556,12 @@ export default new ZenCommand('menu')
         buttons: [
           {
             type: 'quick_reply',
-            text: 'Regresar al menú',
+            text: `${botonTemporada()} Regresar al menú`,
             id: `${ZenConfig.prefix}menu`
           },
           {
             type: 'cta_url',
-            text: 'Canal oficial',
+            text: `${botonTemporada()} Canal oficial`,
             url: ZenConfig.channelUrl
           }
         ]
