@@ -182,6 +182,9 @@ const IMAGENES_TEMPORADA = {
     'https://wallpapers.com/images/hd/halloween-anime-girl-4mvkf2o2uzkjt7tb.jpg',
     'https://wallpapers.com/images/hd/halloween-anime-girl-j22cdzt0v2rp9gr0.jpg',
     'https://wallpapers.com/images/hd/anime-witch-girl-halloween-pfp-ndx48jxozmkkysqr.jpg',
+    'https://wallpapers.com/images/hd/halloween-anime-girl-htzx2ejix1w6afoj.jpg',
+    'https://wallpapers.com/images/hd/halloween-anime-girl-ze7ec3sjdre6gpuv.jpg',
+    'https://wallpapers.com/images/hd/halloween-witch-anime-characterwith-pumpkin-nweedo53h6414lkb.jpg',
     'https://wallpapers.com/images/hd/anime-halloween-60gi2hagfh3k4mbr.jpg',
     'https://wallpapers.com/images/hd/anime-halloween-dtl649dtmwvl5srq.jpg',
     'https://wallpapers.com/images/hd/anime-halloween-gel1eushi6hyelhd.jpg',
@@ -219,6 +222,7 @@ const ADORNOS_TEMPORADA = {
     separador: '🕸️ ━━━ ✦ 🎃 ✦ ━━━ 🕸️',
     inicio: '┌──── 🎃 ✦ ────',
     fin: '└──── ✦ 🕸️ ────',
+    item: (cmd) => `▢ 🕸️ ${cmd}`,
     etiqueta: (nombre, cantidad) => `▢ き⃟*🎃 ${nombre}*⃟ き  [${cantidad}]`,
     saludo: '👻 ¡Feliz Halloween! 🎃',
     volver: '🎃 Regresar al menú',
@@ -227,7 +231,7 @@ const ADORNOS_TEMPORADA = {
     menuCategorias: '🎃 Menú categorías',
     abrirCompleto: '🕸️ Abrir menú completo',
     descripcion: (cantidad) => `🕸️ ${cantidad} comandos disponibles`,
-    listTitle: '🎃 Menú categorías',
+    listTitle: '🎃 Categorías',
     buttonTitle: '🎃 Abrir menú'
   }
 };
