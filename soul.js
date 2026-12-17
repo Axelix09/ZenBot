@@ -147,7 +147,7 @@ class ZenSoul {
         message: {}
       }, [], '');
     } catch (error) {
-      console.error('[group-event] Contexto invalido:', error);
+      console.error('[group-event] Contexto inválido:', error);
       return;
     }
 
@@ -228,7 +228,7 @@ class ZenSoul {
         const timeStr = minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
         await ctx.reply(
           `『 🚫 』 *SILENCIADO POR SPAM*\n\n` +
-          `> Te silencie por mandar demasiados comandos seguidos 😤\n` +
+          `> Te silencié por mandar demasiados comandos seguidos 😤\n` +
           `> *Tiempo restante:* ${timeStr} 😴`
         );
         return;
@@ -237,8 +237,8 @@ class ZenSoul {
         await ctx.reply(
           `『 ⚠️ 』 *SPAM DETECTADO*\n\n` +
           `> Mandaste *${spamCheck.count}* comandos en menos de 1 minuto 😅\n` +
-          `> El limite es *${SPAM_LIMIT}* comandos por minuto.\n` +
-          `> Si seguis asi, te silencio automaticamente 😬`
+          `> El límite es *${SPAM_LIMIT}* comandos por minuto.\n` +
+          `> Si seguís así, te silencio automáticamente 😬`
         );
       }
     }
@@ -292,7 +292,7 @@ class ZenSoul {
     if (command.isNsfw) {
       if (!ZenConfig.nsfwEnabled) {
         await ctx.react('⚠️');
-        return sendAlert(ctx, Dialogues.error('El contenido +18 esta apagado en todo el bot 🙈'));
+        return sendAlert(ctx, Dialogues.error('El contenido +18 está apagado en todo el bot 🙈'));
       }
       if (ctx.isGroup) {
         const groupDb = await ctx.getGroup();
@@ -302,7 +302,7 @@ class ZenSoul {
         }
       } else {
         await ctx.react('⚠️');
-        return sendAlert(ctx, Dialogues.onlyPrivate());
+        return sendAlert(ctx, Dialogues.onlyGroup());
       }
       if (!userDb.registered) {
         await ctx.react('⚠️');
@@ -353,7 +353,7 @@ class ZenSoul {
     this.executeCommand(command, ctx, commandName, msg).catch(async (error) => {
       console.error('[executeCommand] Error:', error);
       await ctx.react('⚠️').catch(() => {});
-      await sendAlert(ctx, Dialogues.error('Algo se rompio ejecutando el comando 😵 Proba de nuevo en un rato.')).catch(() => {});
+      await sendAlert(ctx, Dialogues.error('Algo se rompió ejecutando el comando 😵 Probá de nuevo en un rato.')).catch(() => {});
     });
   }
 
@@ -413,7 +413,7 @@ class ZenSoul {
       if (!userDb.stats) userDb.stats = { dicesThrown: 0, actionsSent: 0, commandsUsed: 0 };
       userDb.stats.commandsUsed = (userDb.stats.commandsUsed || 0) + 1;
 
-      sock.__zenbotCurrentCategory = command.name === 'menu' ? 'skip' : command.categoryName;
+      ctx.sock.__zenbotCurrentCategory = command.name === 'menu' ? 'skip' : command.categoryName;
       await command.handler(ctx);
 
       const newTitles = checkTitles(userDb);
@@ -440,7 +440,7 @@ class ZenSoul {
           await userDb.save();
         } catch (saveError) {
           console.error(`[error] fallo al guardar usuario ${ctx.sender} tras .${command.name}:`, saveError);
-          await sendAlert(ctx, Dialogues.error('No pude guardar tu progreso 😢 Proba de nuevo.'));
+          await sendAlert(ctx, Dialogues.error('No pude guardar tu progreso 😢 Probá de nuevo.'));
           return;
         }
       }
@@ -456,16 +456,16 @@ class ZenSoul {
         extras.push(
           `🎉 *¡NUEVOS TÍTULOS DESBLOQUEADOS!* 🤩\n` +
           ctx._newTitles.map(t => `  ✧ ${t}`).join('\n') +
-          `\n💡 Usa *+titulo equipar [id]* para equiparlos 😉`
+          `\n💡 Usá *+titulo equipar [id]* para equiparlos 😉`
         );
       }
 
-      delete sock.__zenbotCurrentCategory;
+      delete ctx.sock.__zenbotCurrentCategory;
       if (extras.length) {
         await ctx.reply(extras.join('\n\n'));
       }
     } catch (err) {
-      delete sock.__zenbotCurrentCategory;
+      delete ctx.sock.__zenbotCurrentCategory;
       console.error(`[error] .${command.name}:`, err);
       await sendAlert(ctx, Dialogues.error());
     }
