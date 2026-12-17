@@ -160,6 +160,23 @@ class ZenSoul {
     }
   }
 
+  // Ejecuta solo los escuchas (juegos por texto suelto) sin procesar comandos.
+  async handleListeners(sock, msg) {
+    return runWithBotBranding(sock?.subbotNumber || null, async () => {
+      const ctx = new CommandContext(sock, msg, [], '');
+      const prefs = subBotPrefs(sock);
+      if (prefs?.mode === 'private' && !isOwnerSender(sock, ctx)) return;
+      if (sock?.subbotNumber) recordSubBotMessage(sock.subbotNumber);
+      for (const listener of this.listeners) {
+        try {
+          await listener(msg, sock, ctx);
+        } catch (e) {
+          console.error('[listener error]', e);
+        }
+      }
+    });
+  }
+
   async handleMessage(sock, msg) {
     return runWithBotBranding(sock?.subbotNumber || null, () => this._handleMessage(sock, msg));
   }
