@@ -1,9 +1,9 @@
-import axios from 'axios';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { getAkinatorClient } from '../../lib/scraping/dk/akinator.js';
 import { getMessageCommandText } from '../../lib/messaging/command-input.js';
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
+import { renderAkinatorBienvenida } from '../../lib/media/akinator-card.js';
 
 const sesiones = new Map();
 const SESION_TTL_MS = 30 * 60 * 1000;
@@ -24,6 +24,12 @@ const MAP = {
 
 const pref = () => ZenConfig.prefix;
 
+const barraProgreso = (pct) => {
+  const p = Math.max(0, Math.min(100, Number(pct) || 0));
+  const llenos = Math.round(p / 10);
+  return `[${'█'.repeat(llenos)}${'░'.repeat(10 - llenos)}]`;
+};
+
 const prefijosActivos = () => [...new Set([
   ZenConfig.prefix,
   ...(Array.isArray(ZenConfig.prefixes) ? ZenConfig.prefixes : [])
@@ -34,19 +40,33 @@ const textoPregunta = (aki) => {
   return q.startsWith('¿') ? q : `¿${q}`;
 };
 
-const pregunta = (aki) => (
-  `🎩 *ᴀᴋɪɴᴀᴛᴏʀ*\n\n` +
-  `❓ ${textoPregunta(aki)}\n\n` +
-  `📊 ᴘʀᴏɢʀᴇsᴏ: ${Number(aki.progression || 0).toFixed(1)}%\n\n` +
-  `ʀᴇsᴘᴏɴᴅᴇ ᴄᴏɴ:\n` +
-  `• *ʏ* — sɪ\n` +
-  `• *ɴ* — ɴᴏ\n` +
-  `• *ɪᴅᴋ* — ɴᴏ sᴇ\n` +
-  `• *ᴘ* — ᴘʀᴏʙᴀʙʟᴇᴍᴇɴᴛᴇ\n` +
-  `• *ᴘɴ* — ᴘʀᴏʙᴀʙʟᴇᴍᴇɴᴛᴇ ɴᴏ\n` +
-  `• *ᴄᴏɴᴛɪɴᴜᴀʀ* — ᴏᴛʀᴀ ᴀᴅɪᴠɪɴᴀɴᴢᴀ\n\n` +
-  `ᴘᴀʀᴀ ᴄᴀɴᴄᴇʟᴀʀ: ${pref()}akinator stop`
-);
+const pregunta = (aki) => {
+  const prog = Number(aki.progression || 0);
+  return (
+    `🎩 *ᴀᴋɪɴᴀᴛᴏʀ* 🧞\n` +
+    `📊 ${barraProgreso(prog)} *${prog.toFixed(1)}%*\n\n` +
+    `❓ ${textoPregunta(aki)}\n\n` +
+    `> *Y* sí · *N* no · *IDK* no sé\n` +
+    `> *P* probablemente · *PN* probablemente no\n` +
+    `> *CONTINUAR* otra adivinanza\n\n` +
+    `🚫 ᴘᴀʀᴀ ᴄᴀɴᴄᴇʟᴀʀ: ${pref()}akinator stop`
+  );
+};
+
+const bienvenida = (aki) => {
+  const prog = Number(aki.progression || 0);
+  return (
+    `🎩 *ᴀᴋɪɴᴀᴛᴏʀ* 🧞\n\n` +
+    `> ¡Pensá en un personaje real o ficticio!\n` +
+    `> Yo lo adivino con mis preguntas.\n\n` +
+    `📊 ${barraProgreso(prog)} *${prog.toFixed(1)}%*\n\n` +
+    `❓ ${textoPregunta(aki)}\n\n` +
+    `ʀᴇsᴘᴏɴᴅᴇ:\n` +
+    `> *Y* sí · *N* no · *IDK* no sé\n` +
+    `> *P* probablemente · *PN* probablemente no\n\n` +
+    `🚫 ᴘᴀʀᴀ ᴄᴀɴᴄᴇʟᴀʀ: ${pref()}akinator stop`
+  );
+};
 
 const guardarSesion = (key, datos) => {
   sesiones.set(key, { ...datos, expira: Date.now() + SESION_TTL_MS });
@@ -63,12 +83,13 @@ const obtenerSesion = (key) => {
 };
 
 const respuestaGanadora = async (ctx, aki, win) => {
+  const prog = Number(aki.progression || 0);
   const caption =
-    `🎉 *¡ᴀᴅɪᴠɪɴé!*\n\n` +
+    `🎉 *¡ᴀᴅɪᴠɪɴᴇ́!* 🧞\n\n` +
     `🎭 *${win.name || 'Desconocido'}*\n` +
     (win.description ? `📝 ${win.description}\n` : '') +
-    `📊 ᴘʀᴏɢʀᴇsᴏ: ${Number(aki.progression || 0).toFixed(1)}%\n\n` +
-    `ᴠᴏʟᴠᴇ́ ᴀ ᴊᴜɢᴀʀ ᴄᴏɴ *${pref()}akinator start*`;
+    `\n📊 ${barraProgreso(prog)} *${prog.toFixed(1)}%*\n\n` +
+    `🔁 ᴠᴏʟᴠᴇ́ ᴀ ᴊᴜɢᴀʀ ᴄᴏɴ *${pref()}akinator start*`;
   if (win.pictureUrl) {
     try {
       await ctx.sock.sendMessage(ctx.chat, {
@@ -194,7 +215,17 @@ export default new ZenCommand('akinator')
         const r = await aki.start();
         guardarSesion(key, { aki });
         await ctx.react('🎩');
-        return ctx.reply(pregunta({ ...aki, question: r?.question || aki.question, progression: r?.progression ?? aki.progression }));
+        const progreso = r?.progression ?? aki.progression;
+        const caption = bienvenida({ ...aki, question: r?.question || aki.question, progression: progreso });
+        try {
+          const imagen = await renderAkinatorBienvenida({ progression: progreso });
+          return await ctx.sock.sendMessage(ctx.chat, {
+            image: await prepareOutboundMedia(imagen),
+            caption
+          }, { quoted: ctx.rawMsg });
+        } catch {
+          return ctx.reply(caption);
+        }
       } catch (e) {
         await ctx.react('❌');
         return ctx.reply(`❌ No pude iniciar Akinator: ${e?.message || e}`);
