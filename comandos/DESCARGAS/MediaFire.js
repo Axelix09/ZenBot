@@ -1,3 +1,4 @@
+import { POWERED_BY } from '../../lib/media/local-document.js';
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -184,8 +185,7 @@ export default new ZenCommand('mediafire')
         document: await prepareOutboundMedia(destPath),
         mimetype: mime,
         fileName,
-        caption: `📁 *${fileName}*\n‣ *Tamaño:* ${sizeMB} MB\n` +
-          (uploaded ? `\n‣ *Subido:* ${uploaded}` : '')
+        caption: POWERED_BY
       }, { quoted: ctx.rawMsg });
 
       await ctx.react('✅');

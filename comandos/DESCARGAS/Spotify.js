@@ -2,7 +2,7 @@ import axios from 'axios';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
-import { sanitizeFilename } from '../../lib/media/local-document.js';
+import { sanitizeFilename, POWERED_BY } from '../../lib/media/local-document.js';
 import { spotidownTrack } from '../../lib/scraping/spotidown.js';
 import { dkSpotifyDlDownload, dkSpotifySearch } from '../../lib/services/lux.js';
 import { enviarAudioDocumentoRemoto } from '../../lib/media/enviar-red.js';
@@ -146,7 +146,7 @@ export default new ZenCommand('spotify')
           document: audio,
           mimetype: 'audio/mpeg',
           fileName: `${title} - ${artist}.mp3`,
-          caption: `🎧 *${track.name || 'Spotify Audio'}* — _${track.artist || 'Desconocido'}_`
+          caption: POWERED_BY
         }, { quoted: ctx.rawMsg });
       } else {
         await enviarAudioDocumentoRemoto(ctx, track.mp3, {

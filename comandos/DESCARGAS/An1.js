@@ -1,3 +1,4 @@
+import { POWERED_BY } from '../../lib/media/local-document.js';
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -73,7 +74,7 @@ export default new ZenCommand('an1')
         document: await prepareOutboundMedia(tmpPath),
         mimetype: 'application/vnd.android.package-archive',
         fileName,
-        caption: `✅ *${titleStr}* v${versionStr}`
+        caption: POWERED_BY
       }, { quoted: ctx.rawMsg });
 
       await ctx.react('✅');
