@@ -7,7 +7,7 @@ import { rm } from 'fs/promises';
 import { downloadToFile } from '../../lib/runtime/download-file.js';
 import { youtubeMedia, youtubeSearch } from '../../lib/services/lux.js';
 import { cnvConvert } from '../../lib/scraping/cnv.js';
-import { sanitizeFilename } from '../../lib/media/local-document.js';
+import { sanitizeFilename, POWERED_BY } from '../../lib/media/local-document.js';
 
 const DL_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
@@ -97,13 +97,13 @@ export default new ZenCommand('ytmp4')
             document: await prepareOutboundMedia(localFilePath),
             mimetype: 'video/mp4',
             fileName: safeName,
-            caption: `🎬 *${dlTitle}*`
+            caption: POWERED_BY
           }, { quoted: ctx.rawMsg });
         } else {
           await ctx.sock.sendMessage(ctx.chat, {
             video: await prepareOutboundMedia(localFilePath),
             mimetype: 'video/mp4',
-            caption: `🎬 *${dlTitle}*`
+            caption: POWERED_BY
           }, { quoted: ctx.rawMsg });
         }
 

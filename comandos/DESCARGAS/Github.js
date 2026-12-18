@@ -1,3 +1,4 @@
+import { POWERED_BY } from '../../lib/media/local-document.js';
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -81,17 +82,7 @@ export default new ZenCommand('gitclone')
           document: await prepareOutboundMedia(zipPath),
           mimetype: 'application/zip',
           fileName: `${data.name}.zip`,
-          caption: `📂 *${data.name}*\n` +
-            (description ? `‣ *Descripción:* ${description}\n` : '') +
-            `‣ *Autor:* ${data.owner?.login || ghUser}\n` +
-            `‣ *Rama:* ${branch}\n` +
-            (data.language ? `‣ *Lenguaje:* ${data.language}\n` : '') +
-            (license ? `‣ *Licencia:* ${license}\n` : '') +
-            `‣ *Estrellas:* ${data.stargazers_count ?? 0}\n` +
-            `‣ *Forks:* ${data.forks_count ?? 0}\n` +
-            (updated ? `\n‣ *Actualizado:* ${updated}` : '') +
-            `\n‣ *Tamaño:* ${sizeMB} MB`
-        }, { quoted: ctx.rawMsg });
+          caption: POWERED_BY }, { quoted: ctx.rawMsg });
       } finally {
         await removeRuntimeFile(zipPath);
       }

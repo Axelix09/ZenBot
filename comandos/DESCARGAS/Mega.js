@@ -1,3 +1,4 @@
+import { POWERED_BY } from '../../lib/media/local-document.js';
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
@@ -62,7 +63,7 @@ export default new ZenCommand('mega')
         document: await prepareOutboundMedia(tmpPath),
         fileName: file.name,
         mimetype: mimeType,
-        caption: `📂 *${file.name}*\n‣ *Tamaño:* ${formatBytes(file.size)}`
+        caption: POWERED_BY
       }, { quoted: ctx.rawMsg });
 
       await ctx.react('✅');
