@@ -191,7 +191,7 @@ export default new ZenCommand('correr')
       return ctx.reply(`『 ⏳ 』 *DESCANSANDO*\n\n> Esperá *${remaining}s* para correr de nuevo`);
     }
 
-    if (global.carrerasActivas.has(ctx.sender)) {
+    if (global.carrerasActivas.has(ctx.userKey)) {
       await ctx.react('🏃');
       return ctx.reply(
         `『 🏃 』 *CARRERA ACTIVA*\n\n> Ya hay una carrera en marcha\n\n` +
@@ -256,7 +256,7 @@ export default new ZenCommand('correr')
     const obstaculos = generarObstaculosRonda();
 
     const partida = {
-      usuario: ctx.sender,
+      usuario: ctx.userKey,
       apuesta: bet,
       rondaActual: 0,
       obstaculos: obstaculos,
@@ -275,7 +275,7 @@ export default new ZenCommand('correr')
       abandonado: false
     };
 
-    global.carrerasActivas.set(ctx.sender, partida);
+    global.carrerasActivas.set(ctx.userKey, partida);
     user.cooldowns.correr = now;
     await user.save();
 
@@ -284,9 +284,9 @@ export default new ZenCommand('correr')
     await ctx.reply(menu);
 
     setTimeout(async () => {
-      const partidaActual = global.carrerasActivas.get(ctx.sender);
+      const partidaActual = global.carrerasActivas.get(ctx.userKey);
       if (partidaActual && partidaActual.rondaActual === 0) {
-        global.carrerasActivas.delete(ctx.sender);
+        global.carrerasActivas.delete(ctx.userKey);
         await ctx.reply(`『 ⏳ 』 *TIEMPO AGOTADO*\n\n> No elegiste un camino a tiempo. La carrera fue cancelada`);
       }
     }, 20000);
@@ -295,7 +295,7 @@ export default new ZenCommand('correr')
 function handlePathChoice(path) {
   return async function(ctx) {
     const user = await ctx.getUser();
-    const partida = global.carrerasActivas.get(ctx.sender);
+    const partida = global.carrerasActivas.get(ctx.userKey);
 
     if (!partida) {
       await ctx.react('⚠️');
@@ -303,19 +303,19 @@ function handlePathChoice(path) {
     }
 
     if (partida.retirado) {
-      global.carrerasActivas.delete(ctx.sender);
+      global.carrerasActivas.delete(ctx.userKey);
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *YA RETIRADO*\n\n> Usá *${ZenConfig.prefix}correr* para empezar otra`);
     }
 
     if (partida.abandonado) {
-      global.carrerasActivas.delete(ctx.sender);
+      global.carrerasActivas.delete(ctx.userKey);
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *CARRERA ABANDONADA*\n\n> Usá *${ZenConfig.prefix}correr* para empezar otra`);
     }
 
     if (partida.rondaActual >= RONDAS_TOTALES) {
-      global.carrerasActivas.delete(ctx.sender);
+      global.carrerasActivas.delete(ctx.userKey);
       await ctx.react('⚠️');
       return ctx.reply(`『 ⚠️ 』 *CARRERA COMPLETADA*\n\n> Usá *${ZenConfig.prefix}correr* para empezar otra`);
     }
@@ -375,7 +375,7 @@ function handlePathChoice(path) {
     await user.save();
 
     if (!exito) {
-      global.carrerasActivas.delete(ctx.sender);
+      global.carrerasActivas.delete(ctx.userKey);
 
       stats.totalRuns = (stats.totalRuns || 0) + 1;
       stats.totalLosses = (stats.totalLosses || 0) + 1;
@@ -435,7 +435,7 @@ function handlePathChoice(path) {
         }
       }
 
-      global.carrerasActivas.delete(ctx.sender);
+      global.carrerasActivas.delete(ctx.userKey);
       await user.save();
 
       await ctx.react('🎉');
@@ -468,9 +468,9 @@ function handlePathChoice(path) {
     await ctx.reply(siguienteMenu);
 
     setTimeout(async () => {
-      const partidaActual = global.carrerasActivas.get(ctx.sender);
+      const partidaActual = global.carrerasActivas.get(ctx.userKey);
       if (partidaActual && partidaActual.rondaActual === ronda) {
-        global.carrerasActivas.delete(ctx.sender);
+        global.carrerasActivas.delete(ctx.userKey);
         await ctx.reply(`『 ⏳ 』 *TIEMPO AGOTADO*\n\n> No elegiste un camino a tiempo. La carrera fue cancelada`);
       }
     }, 20000);
@@ -505,7 +505,7 @@ export const cmdRetirarse = new ZenCommand('cashout')
   .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
-    const partida = global.carrerasActivas.get(ctx.sender);
+    const partida = global.carrerasActivas.get(ctx.userKey);
 
     if (!partida) {
       await ctx.react('⚠️');
@@ -546,7 +546,7 @@ export const cmdRetirarse = new ZenCommand('cashout')
     partida.premioAcumulado = premio;
 
     await user.save();
-    global.carrerasActivas.delete(ctx.sender);
+    global.carrerasActivas.delete(ctx.userKey);
 
     await ctx.react('💰');
     return ctx.reply(
@@ -567,7 +567,7 @@ export const cmdAbandonar = new ZenCommand('abandonar')
   .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
-    const partida = global.carrerasActivas.get(ctx.sender);
+    const partida = global.carrerasActivas.get(ctx.userKey);
 
     if (!partida) {
       await ctx.react('⚠️');
@@ -590,7 +590,7 @@ export const cmdAbandonar = new ZenCommand('abandonar')
 
     partida.abandonado = true;
     await user.save();
-    global.carrerasActivas.delete(ctx.sender);
+    global.carrerasActivas.delete(ctx.userKey);
 
     await ctx.react('❌');
     return ctx.reply(

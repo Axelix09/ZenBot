@@ -75,7 +75,7 @@ export default new ZenCommand('ahorcado')
   .requireRegistration()
   .onExecute(async (ctx) => {
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
     const prefix = ZenConfig.prefix;
 
     if (partidas.has(chatId)) {
@@ -118,7 +118,7 @@ export const cmdPista = new ZenCommand('pista')
   .requireRegistration()
   .onExecute(async (ctx) => {
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
 
     if (!partidas.has(chatId)) {
       await ctx.react('⚠️');
@@ -176,7 +176,7 @@ export const cmdAdivinar = new ZenCommand('adivinar')
   .setUsage('<palabra>')
   .onExecute(async (ctx) => {
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
     const palabra = ctx.args.join(' ');
 
     if (!partidas.has(chatId)) {
@@ -235,7 +235,7 @@ export const cmdRendirme = new ZenCommand('rendirme')
   .requireRegistration()
   .onExecute(async (ctx) => {
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
 
     if (!partidas.has(chatId)) {
       await ctx.react('⚠️');
@@ -261,7 +261,7 @@ export const ahorcadoListener = {
     if (!ctx.isGroup) return;
 
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
 
     if (!partidas.has(chatId)) return;
     const p = partidas.get(chatId);

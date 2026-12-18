@@ -150,7 +150,7 @@ export default new ZenCommand('bandera')
 
     const session = {
       chatId,
-      userId: ctx.sender,
+      userId: ctx.userKey,
       isGroup: ctx.isGroup,
       difficulty: diffKey,
       cfg,
@@ -176,7 +176,7 @@ export const banderaListener = {
     const session = activeSessions.get(ctx.chat);
     if (!session) return;
 
-    if (session.isGroup && ctx.sender !== session.userId) return;
+    if (session.isGroup && ctx.userKey !== session.userId) return;
 
     const body = getMessageBody(msg);
 

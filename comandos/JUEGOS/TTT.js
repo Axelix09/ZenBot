@@ -259,7 +259,7 @@ async function handleAI(ctx, user, levelRaw) {
     return ctx.reply('『 ⚠️ 』 *NIVEL INVÁLIDO*\n\n> Eso no me cierra 😵‍💫\n> Opciones: facil, medio, dificil, imposible');
   }
 
-  const gameId = 'ai_' + ctx.sender + '_' + Date.now();
+  const gameId = 'ai_' + ctx.userKey + '_' + Date.now();
 
   const esX = Math.random() < 0.5;
   const playerSymbol = esX ? 'X' : 'O';
@@ -269,7 +269,7 @@ async function handleAI(ctx, user, levelRaw) {
   const game = {
     id: gameId,
     type: 'ai',
-    player1: ctx.sender,
+    player1: ctx.userKey,
     player1Name: user.name,
     player2: 'ai',
     player2Name: level.name,
@@ -414,7 +414,7 @@ async function handlePVP(ctx, user, target, betRaw) {
     return ctx.reply('『 ⏳ 』 *DESAFÍO PENDIENTE*\n\n> ' + opponent.name + ' ya tiene un desafío pendiente.');
   }
 
-  if (global.tttGames.has(targetJid) || global.tttGames.has(ctx.sender)) {
+  if (global.tttGames.has(targetJid) || global.tttGames.has(ctx.userKey)) {
     await ctx.react('⏳');
     return ctx.reply('『 ⏳ 』 *PARTIDA ACTIVA*\n\n> Alguien ya está en una partida activa 😅');
   }
@@ -442,7 +442,7 @@ async function handlePVP(ctx, user, target, betRaw) {
   const challengeId = 'challenge_' + Date.now();
   const challenge = {
     id: challengeId,
-    challenger: ctx.sender,
+    challenger: ctx.userKey,
     challengerName: user.name,
     opponent: targetJid,
     opponentName: opponent.name,
@@ -622,7 +622,7 @@ export const acceptTtt = new ZenCommand('ttt_aceptar')
   .setHidden(true)
   .requireRegistration()
   .onExecute(async (ctx) => {
-    const pending = global.tttPendingChallenges.get(ctx.sender);
+    const pending = global.tttPendingChallenges.get(ctx.userKey);
     if (!pending) {
       await ctx.react('⚠️');
       return ctx.reply('『 ⚠️ 』 *SIN DESAFÍO*\n\n> No tenés ningún desafío pendiente 🥲');
@@ -634,13 +634,13 @@ export const acceptTtt = new ZenCommand('ttt_aceptar')
     }
 
     if (Date.now() > pending.timeout) {
-      global.tttPendingChallenges.delete(ctx.sender);
+      global.tttPendingChallenges.delete(ctx.userKey);
       await ctx.react('⏳');
       return ctx.reply('『 ⏳ 』 *DESAFÍO EXPIRADO*\n\n> El desafío expiró 😬');
     }
 
     pending.accepted = true;
-    global.tttPendingChallenges.delete(ctx.sender);
+    global.tttPendingChallenges.delete(ctx.userKey);
 
     const gameId = 'pvp_' + pending.challenger + '_' + pending.opponent + '_' + Date.now();
     const game = {
@@ -679,7 +679,7 @@ export const rejectTtt = new ZenCommand('ttt_rechazar')
   .setHidden(true)
   .requireRegistration()
   .onExecute(async (ctx) => {
-    const pending = global.tttPendingChallenges.get(ctx.sender);
+    const pending = global.tttPendingChallenges.get(ctx.userKey);
     if (!pending) {
       await ctx.react('⚠️');
       return ctx.reply('『 ⚠️ 』 *SIN DESAFÍO*\n\n> No tenés ningún desafío pendiente 🥲');
@@ -690,7 +690,7 @@ export const rejectTtt = new ZenCommand('ttt_rechazar')
       return ctx.reply('『 ⚠️ 』 *DESAFÍO YA ACEPTADO*\n\n> Este desafío ya fue aceptado 🤨');
     }
 
-    global.tttPendingChallenges.delete(ctx.sender);
+    global.tttPendingChallenges.delete(ctx.userKey);
     await ctx.react('❌');
 
     await ctx.reply('『 ❌ 』 *DESAFÍO RECHAZADO*\n\n> Qué mala suerte 😢\n\n> Rechazaste el desafío de ' + pending.challengerName + '.');
@@ -726,7 +726,7 @@ export const tttListener = {
     let game = null;
 
     for (const [id, g] of global.tttGames) {
-      if (g.player1 === ctx.sender && g.status === 'playing' && g.type === 'ai') {
+      if (g.player1 === ctx.userKey && g.status === 'playing' && g.type === 'ai') {
         gameId = id;
         game = g;
         break;
@@ -761,7 +761,7 @@ export const tttListener = {
     if (winner) {
       game.status = 'finished';
       game.result = 'win';
-      game.winner = ctx.sender;
+      game.winner = ctx.userKey;
       game.processing = false;
 
       const dialogue = pickRandom(game.levelData.dialogues.lose);

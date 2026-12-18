@@ -83,7 +83,7 @@ export default new ZenCommand('testlesbiana')
   .setCategory('Juegos')
   .requireRegistration()
   .onExecute(async (ctx) => {
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
 
     if (partidas.has(sender)) {
       await ctx.react('⚠️');
@@ -118,7 +118,7 @@ export const lesbianaListener = {
   before: async (msg, sock, ctx) => {
     if (ctx.rawMsg.key.fromMe) return;
 
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
     if (!partidas.has(sender)) return;
 
     const sesion = partidas.get(sender);
