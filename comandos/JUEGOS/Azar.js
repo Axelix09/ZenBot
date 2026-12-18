@@ -87,9 +87,9 @@ export const dadoListener = {
     if (!user?.registered) return;
 
     const ahora = Date.now();
-    const previo = ultimoDado.get(ctx.sender) || 0;
+    const previo = ultimoDado.get(ctx.userKey) || 0;
     if (ahora - previo < COOLDOWN_EMOJI * 1000) return ctx.react('😡');
-    ultimoDado.set(ctx.sender, ahora);
+    ultimoDado.set(ctx.userKey, ahora);
 
     return duelo(ctx, user, 0);
   }

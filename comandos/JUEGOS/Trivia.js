@@ -41,7 +41,7 @@ export default new ZenCommand('trivia')
     const user = await ctx.getUser();
     const [arg] = ctx.args;
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
     const prefix = ZenConfig.prefix;
 
     if (!user.registered) {
@@ -129,7 +129,7 @@ export const cmdCobrar = new ZenCommand('cobrar')
   .requireRegistration()
   .onExecute(async (ctx) => {
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
 
     if (!partidas.has(chatId)) {
       await ctx.react('⚠️');
@@ -165,7 +165,7 @@ export const triviaListener = {
     if (ctx.rawMsg.key.fromMe) return;
 
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
 
     if (!partidas.has(chatId)) return;
 

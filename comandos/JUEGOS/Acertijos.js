@@ -36,7 +36,7 @@ export default new ZenCommand('acertijo')
   .requireRegistration()
   .onExecute(async (ctx) => {
     const user = await ctx.getUser();
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
     const chatId = ctx.chat;
     const prefix = ZenConfig.prefix;
 
@@ -100,7 +100,7 @@ export const cmdPasarAcertijo = new ZenCommand('pasaracertijo')
   .requireRegistration()
   .onExecute(async (ctx) => {
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
 
     if (!partidas.has(chatId)) {
       await ctx.react('⚠️');
@@ -189,7 +189,7 @@ export const acertijoListener = {
     if (!partidas.has(chatId)) return;
 
     const p = partidas.get(chatId);
-    if (p.jugador !== ctx.sender) return;
+    if (p.jugador !== ctx.userKey) return;
 
     const body = getMessageBody(msg);
     if (!body) return;
@@ -201,7 +201,7 @@ export const acertijoListener = {
 
     clearTimeout(p.timer);
     partidas.delete(chatId);
-    cooldowns.set(ctx.sender, Date.now() + COOLDOWN_TIEMPO);
+    cooldowns.set(ctx.userKey, Date.now() + COOLDOWN_TIEMPO);
 
     const tiempoUsado = Date.now() - p.inicio;
     const user = await ctx.getUser();

@@ -190,7 +190,7 @@ export default new ZenCommand('sopa')
       await ctx.reply(`『 ⏰ 』 *TIEMPO AGOTADO*\n\n> Se pasó el tiempo\n> Las palabras eran: *${p.ocultas.join(', ')}*`).catch(() => {});
     }, nivel.tiempo * 1000);
     timer.unref?.();
-    const partida = { jugador: ctx.sender, nivel: nivelKey, grilla, ocultas, coordenadas, restantes: [...ocultas], encontradas: [], intentos: 0, timer, pistasUsadas: 0 };
+    const partida = { jugador: ctx.userKey, nivel: nivelKey, grilla, ocultas, coordenadas, restantes: [...ocultas], encontradas: [], intentos: 0, timer, pistasUsadas: 0 };
     partidas.set(chatId, partida);
     await ctx.react('🍜');
     const caption = `『 🍜 』 *SOPA DE LETRAS — ${nivel.nombre}*\n\n${estado(partida)}\n\n> Encontrá *${nivel.palabras}* palabras en cualquier dirección\n> Podés responder varias en un solo mensaje.\n> 💰 +${nivel.premio} ${moneda} por palabra y +${PREMIO_COMPLETO} ${moneda} al completar.\n> ⏱️ Tenés *${Math.floor(nivel.tiempo / 60)} min*.`;
@@ -205,7 +205,7 @@ export const cmdSopaPista = new ZenCommand('sopapista')
   .onExecute(async (ctx) => {
     const p = partidas.get(ctx.chat);
     if (!p) return ctx.reply(`『 ⚠️ 』 *SIN SOPA ACTIVA*\n\n> Empezá una con *${ZenConfig.prefix}sopa medio*`);
-    if (p.jugador !== ctx.sender) return ctx.reply('『 ⚠️ 』 *NO ES TU PARTIDA*');
+    if (p.jugador !== ctx.userKey) return ctx.reply('『 ⚠️ 』 *NO ES TU PARTIDA*');
     const palabra = p.restantes[0];
     const c = p.coordenadas[palabra];
     p.pistasUsadas++;
@@ -221,7 +221,7 @@ export const cmdSopaFin = new ZenCommand('sopafin')
   .onExecute(async (ctx) => {
     const p = partidas.get(ctx.chat);
     if (!p) return ctx.reply(`『 ⚠️ 』 *SIN SOPA ACTIVA*\n\n> Empezá una con *${ZenConfig.prefix}sopa medio*`);
-    if (p.jugador !== ctx.sender) return ctx.reply('『 ⚠️ 』 *NO ES TU PARTIDA*\n\n> Solo quien la empezó puede cerrarla');
+    if (p.jugador !== ctx.userKey) return ctx.reply('『 ⚠️ 』 *NO ES TU PARTIDA*\n\n> Solo quien la empezó puede cerrarla');
     clearTimeout(p.timer);
     partidas.delete(ctx.chat);
     await ctx.react('🏳️');
@@ -232,7 +232,7 @@ export const sopaListener = {
   before: async (msg, sock, ctx) => {
     if (ctx.rawMsg.key.fromMe) return;
     const p = partidas.get(ctx.chat);
-    if (!p || p.jugador !== ctx.sender) return;
+    if (!p || p.jugador !== ctx.userKey) return;
     const body = getMessageBody(msg);
     if (!body || body.startsWith(ZenConfig.prefix)) return;
     const entradas = body.split(/[\s,;|]+/).map((x) => x.trim()).filter(Boolean);

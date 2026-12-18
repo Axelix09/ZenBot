@@ -51,7 +51,7 @@ export default new ZenCommand('math')
   .onExecute(async (ctx) => {
     const [dificultad] = ctx.args;
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
     const prefix = ZenConfig.prefix;
 
     if (!dificultad) {
@@ -99,7 +99,7 @@ export const mathListener = {
     if (ctx.rawMsg.key.fromMe) return;
 
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
 
     if (!partidas.has(chatId)) return;
 

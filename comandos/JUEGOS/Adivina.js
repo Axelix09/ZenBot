@@ -8,18 +8,18 @@ export default new ZenCommand('adivina')
   .setCooldown(3)
   .setCategory('Juegos')
   .onExecute(async (ctx) => {
-    const id = ctx.chat + ':' + ctx.sender;
+    const id = ctx.chat + ':' + ctx.userKey;
     if (sessions.has(id)) return ctx.reply('Ya tenés una partida activa.');
-    sessions.set(id, { secret: rand(100), tries: 0, max: 7, chat: ctx.chat, user: ctx.sender, group: ctx.isGroup, ctx });
+    sessions.set(id, { secret: rand(100), tries: 0, max: 7, chat: ctx.chat, user: ctx.userKey, group: ctx.isGroup, ctx });
     await ctx.react('🔢');
     return ctx.reply('🔢 Pensé un número del 1 al 100. Tenés 7 intentos. Escribí un número.');
   });
 export const adivinaListener = {
   async before(msg, sock, ctx) {
-    const id = ctx.chat + ':' + ctx.sender;
+    const id = ctx.chat + ':' + ctx.userKey;
     const s = sessions.get(id);
     if (!s) return;
-    if (s.group && ctx.sender !== s.user) return;
+    if (s.group && ctx.userKey !== s.user) return;
     const body = getMessageBody(msg);
     if (!body || body.startsWith(ZenConfig.prefix)) return;
     const n = parseInt(body.trim());

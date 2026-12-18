@@ -93,7 +93,7 @@ export default new ZenCommand('refran')
     const items = pick(all, rondas);
     const session = {
       chatId,
-      userId: ctx.sender,
+      userId: ctx.userKey,
       isGroup: ctx.isGroup,
       items,
       currentIndex: 0,
@@ -111,7 +111,7 @@ export const refranListener = {
   async before(msg, sock, ctx) {
     const session = sessions.get(ctx.chat);
     if (!session) return;
-    if (session.isGroup && ctx.sender !== session.userId) return;
+    if (session.isGroup && ctx.userKey !== session.userId) return;
     const body = getMessageBody(msg);
     if (!body || body.startsWith(ZenConfig.prefix)) return;
     const guess = normalize(body);

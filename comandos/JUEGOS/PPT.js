@@ -24,7 +24,7 @@ export default new ZenCommand('ppt')
     const user = await ctx.getUser();
     const args = ctx.args;
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
     const prefix = ZenConfig.prefix;
 
     if (partidas.has(chatId)) {
@@ -136,7 +136,7 @@ export const cmdAceptarPPT = new ZenCommand('aceptarppt')
   .requireRegistration()
   .onExecute(async (ctx) => {
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
 
     if (!partidas.has(chatId)) {
       await ctx.react('⚠️');
@@ -191,7 +191,7 @@ export const cmdRechazarPPT = new ZenCommand('rechazarppt')
   .requireRegistration()
   .onExecute(async (ctx) => {
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
 
     if (!partidas.has(chatId)) {
       await ctx.react('⚠️');
@@ -225,7 +225,7 @@ export const pptListener = {
     if (ctx.rawMsg.key.fromMe) return;
 
     const chatId = ctx.chat;
-    const sender = ctx.sender;
+    const sender = ctx.userKey;
     const body = getMessageBody(msg);
     if (!body) return;
 

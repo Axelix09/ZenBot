@@ -187,7 +187,7 @@ export async function before(msg, sock, ctx) {
     if (prefijosActivos().some((p) => texto.startsWith(p))) return;
 
     // Solo responde quien tiene la partida activa.
-    const key = ctx.sender;
+    const key = ctx.userKey;
     if (!key) return;
     if (!obtenerSesion(key)) return;
     const t = normalizar(texto);
@@ -202,7 +202,7 @@ export default new ZenCommand('akinator')
   .setCategory('Juegos')
   .setUsage('[start|stop|y|n|idk|p|pn|continuar]')
   .onExecute(async (ctx) => {
-    const key = ctx.sender;
+    const key = ctx.userKey;
     const texto = ctx.args.join(' ').trim();
     const primero = normalizar(texto);
 

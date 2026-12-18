@@ -82,7 +82,7 @@ function sortear(resultados) {
 
 async function jugar(ctx, cfg, silencioso) {
   const ahora = Date.now();
-  const previo = ultimoTiro.get(ctx.sender) || 0;
+  const previo = ultimoTiro.get(ctx.userKey) || 0;
   const faltan = Math.ceil((previo + COOLDOWN * 1000 - ahora) / 1000);
 
   if (faltan > 0) {
@@ -91,7 +91,7 @@ async function jugar(ctx, cfg, silencioso) {
     return ctx.reply(`『 ⏳ 』 *CALMA*\n\n> Podés volver a tirar en *${faltan}s*`);
   }
 
-  ultimoTiro.set(ctx.sender, ahora);
+  ultimoTiro.set(ctx.userKey, ahora);
 
   const resultado = sortear(cfg.resultados);
 
