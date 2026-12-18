@@ -3,6 +3,8 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
 import { twitterDownload } from '../../lib/services/lux.js';
+import { twtDownload } from '../../lib/scraping/twitter.js';
+import { enviarVideoRemoto, enviarImagenRemota } from '../../lib/media/enviar-red.js';
 
 import { sendAlbum } from '../../lib/messaging/album.js';
 import { createRuntimeFiles } from '../../lib/runtime/download-file.js';
@@ -102,6 +104,27 @@ export default new ZenCommand('twitter')
       return;
 
     } catch (e) {
+      console.error('[TWITTER ERROR]', e);
+      try {
+        const data = await twtDownload(url);
+        const videos = Array.isArray(data?.videos) ? data.videos : [];
+        const videoUrl = data?.hd || data?.HD || videos[0]?.url || data?.sd || data?.SD || videos[videos.length - 1]?.url;
+        const images = Array.isArray(data?.images)
+          ? data.images.map((item) => (typeof item === 'string' ? item : item?.url)).filter(Boolean)
+          : [];
+        if (!videoUrl && !images.length) throw new Error('Ese tuit no tiene multimedia.');
+        if (videoUrl) {
+          await enviarVideoRemoto(ctx, videoUrl, { caption: `🐦 *TWITTER/X*\n‣ *Video*` });
+        } else {
+          for (let i = 0; i < images.length; i++) {
+            await enviarImagenRemota(ctx, images[i], { caption: i === 0 ? '🐦 *TWITTER/X*\n‣ *Imagen*' : '' });
+          }
+        }
+        await ctx.react('✅');
+        return;
+      } catch (fallbackError) {
+        console.error('[TWITTER FALLBACK]', fallbackError);
+      }
       await ctx.react('❌');
       return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar ese tuit 😵 Probá de nuevo.`);
     }

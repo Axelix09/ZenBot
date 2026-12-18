@@ -5,6 +5,8 @@ import axios from 'axios';
 import { sendAlbum } from '../../lib/messaging/album.js';
 import { createRuntimeFiles } from '../../lib/runtime/download-file.js';
 import { instagramDownload } from '../../lib/services/lux.js';
+import { igDownload } from '../../lib/scraping/instagram.js';
+import { enviarVideoRemoto, enviarImagenRemota } from '../../lib/media/enviar-red.js';
 export default new ZenCommand('igdl')
   .addAlias('ig', 'instagram', 'instagramdl', 'reel', 'reeldl')
   .setCooldown(7)
@@ -82,6 +84,22 @@ export default new ZenCommand('igdl')
       await ctx.react('✅');
 
     } catch (e) {
+      console.error('[INSTAGRAM ERROR]', e);
+      try {
+        const data = await igDownload(url);
+        const items = (data?.items || []).filter((i) => i?.url).slice(0, 6);
+        if (!items.length) throw new Error('No encontré media en ese enlace.');
+        for (let i = 0; i < items.length; i++) {
+          const item = items[i];
+          const caption = i === 0 ? `📸 *INSTAGRAM*\n‣ *Tipo:* ${item.type === 'video' ? 'Video' : 'Imagen'}\n‣ *Calidad:* ${item.quality || 'HD'}` : '';
+          if (item.type === 'video') await enviarVideoRemoto(ctx, item.url, { caption });
+          else await enviarImagenRemota(ctx, item.url, { caption });
+        }
+        await ctx.react('✅');
+        return;
+      } catch (fallbackError) {
+        console.error('[INSTAGRAM FALLBACK]', fallbackError);
+      }
       await ctx.react('❌');
       return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> Instagram no me dejó descargarlo 😤 Probá de nuevo.`);
     }

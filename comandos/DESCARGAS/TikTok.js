@@ -7,6 +7,8 @@ import { createRuntimeFiles } from '../../lib/runtime/download-file.js';
 import { createLocalDocument, sanitizeFilename } from '../../lib/media/local-document.js';
 import { stat } from 'node:fs/promises';
 import { tiktokDownload } from '../../lib/services/lux.js';
+import { tiktokDownload as tiktokDownloadTikwm } from '../../lib/scraping/tiktok.js';
+import { enviarVideoRemoto, enviarImagenRemota, enviarAudioRemoto } from '../../lib/media/enviar-red.js';
 
 const DOCUMENT_LIMIT_BYTES = 50 * 1024 * 1024;
 
@@ -97,6 +99,25 @@ export default new ZenCommand('ttkdl')
       await ctx.react('✅');
 
     } catch (e) {
+      console.error('[TIKTOK ERROR]', e);
+      try {
+        const data = await tiktokDownloadTikwm(url);
+        const title = data?.title || 'TikTok Media';
+        if (Array.isArray(data?.images) && data.images.length) {
+          for (let i = 0; i < data.images.length; i++) {
+            await enviarImagenRemota(ctx, data.images[i], { caption: i === 0 ? `🎵 *TIKTOK*\n‣ 📝 ${title}` : '' });
+          }
+          if (data.music) await enviarAudioRemoto(ctx, data.music, { fileName: 'tiktok.mp3' });
+        } else {
+          const videoUrl = data?.download?.hd || data?.download?.sd || data?.download?.hdApi || data?.videoUrl || data?.download;
+          if (!videoUrl) throw new Error('No se encontró URL de descarga de video.');
+          await enviarVideoRemoto(ctx, videoUrl, { caption: `🎵 *TIKTOK*\n‣ 📝 ${title}` });
+        }
+        await ctx.react('✅');
+        return;
+      } catch (fallbackError) {
+        console.error('[TIKTOK FALLBACK]', fallbackError);
+      }
       await ctx.react('❌');
       return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude bajar ese TikTok 😭 Probá de nuevo.`);
     }

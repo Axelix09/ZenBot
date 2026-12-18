@@ -3,6 +3,8 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import axios from 'axios';
 import { threadsDownload } from '../../lib/services/lux.js';
+import { threadsDownload as threadsDownloadSss } from '../../lib/scraping/threads.js';
+import { enviarVideoRemoto, enviarImagenRemota } from '../../lib/media/enviar-red.js';
 import { sendAlbum } from '../../lib/messaging/album.js';
 import { createRuntimeFiles } from '../../lib/runtime/download-file.js';
 
@@ -81,6 +83,25 @@ export default new ZenCommand('threads')
       await ctx.react('✅');
 
     } catch (e) {
+      console.error('[THREADS ERROR]', e);
+      try {
+        const data = await threadsDownloadSss(url);
+        const videoUrl = data?.hd || data?.sd || data?.video || (Array.isArray(data?.videos) ? data.videos[0]?.url : null);
+        const images = [data?.image, ...(Array.isArray(data?.images) ? data.images : [])]
+          .map((item) => (typeof item === 'string' ? item : item?.url)).filter(Boolean);
+        if (!videoUrl && !images.length) throw new Error('No encontré media en ese post.');
+        if (videoUrl) {
+          await enviarVideoRemoto(ctx, videoUrl, { caption: '🧵 *THREADS*\n‣ *Video*' });
+        } else {
+          for (let i = 0; i < images.length; i++) {
+            await enviarImagenRemota(ctx, images[i], { caption: i === 0 ? '🧵 *THREADS*\n‣ *Imagen*' : '' });
+          }
+        }
+        await ctx.react('✅');
+        return;
+      } catch (fallbackError) {
+        console.error('[THREADS FALLBACK]', fallbackError);
+      }
       await ctx.react('❌');
       return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> No pude descargar ese hilo 😣 Probá de nuevo.`);
     }
