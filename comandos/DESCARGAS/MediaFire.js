@@ -7,6 +7,7 @@ import { downloadToFile } from '../../lib/runtime/download-file.js';
 import { join } from 'path';
 import { randomUUID } from 'crypto';
 import { mediafireInfo } from '../../lib/services/lux.js';
+import { mediafireDownload } from '../../lib/scraping/mediafire.js';
 
 const MAX_MB = 1536;
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
@@ -199,6 +200,19 @@ export default new ZenCommand('mediafire')
       }
       if (e.message?.includes('Cloudflare')) {
         return ctx.reply(`❌ *BLOQUEO DE SERVIDOR*\n\n> La IP del VPS está bloqueada. Probá más tarde`);
+      }
+      try {
+        const info = await mediafireDownload(url);
+        await ctx.react('✅');
+        return ctx.reply(
+          `『 📁 』 *MediaFire*\n\n` +
+          `📄 *Nombre:* ${info.name}\n` +
+          `📦 *Tamaño:* ${info.size}\n` +
+          `📅 *Subido:* ${info.uploaded}\n` +
+          `🔗 *Enlace:* ${info.download}`
+        );
+      } catch (fallbackError) {
+        console.error('[MEDIAFIRE FALLBACK]', fallbackError?.message || fallbackError);
       }
       return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${e.message || 'No pude descargar de MediaFire 😖'}`);
     } finally {

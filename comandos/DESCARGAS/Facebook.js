@@ -4,6 +4,8 @@ import { ZenConfig } from '../../zen.config.js';
 import { stat } from 'node:fs/promises';
 import { downloadToRuntimeFile, removeRuntimeFile } from '../../lib/runtime/download-file.js';
 import { facebookDownload } from '../../lib/services/lux.js';
+import { fgetDownload } from '../../lib/scraping/facebook.js';
+import { enviarVideoRemoto, enviarAudioRemoto } from '../../lib/media/enviar-red.js';
 import { createLocalDocument, sanitizeFilename } from '../../lib/media/local-document.js';
 
 const DOCUMENT_LIMIT_BYTES = 50 * 1024 * 1024;
@@ -98,6 +100,24 @@ export default new ZenCommand('fbdl')
 
     } catch (e) {
       console.error('[FACEBOOK ERROR]', e);
+      try {
+        const data = await fgetDownload(url);
+        const downloads = Array.isArray(data.downloads) ? data.downloads : [];
+        const bestVideo = downloads.find((d) => d.type === 'video') || downloads[0];
+        const bestAudio = downloads.find((d) => d.type === 'audio');
+        if (!bestVideo && !bestAudio) throw new Error('No encontré enlaces de descarga.');
+        const target = bestVideo || bestAudio;
+        const caption = `📘 *FACEBOOK*\n‣ *Título:* ${data.title || 'Facebook Video'}\n‣ *Calidad:* ${target.quality || 'HD'}`;
+        if (target.type === 'audio') {
+          await enviarAudioRemoto(ctx, target.url, { caption, fileName: 'facebook.mp3' });
+        } else {
+          await enviarVideoRemoto(ctx, target.url, { caption });
+        }
+        await ctx.react('✅');
+        return;
+      } catch (fallbackError) {
+        console.error('[FACEBOOK FALLBACK]', fallbackError);
+      }
       await ctx.react('❌');
       return ctx.reply(`『 ❌ 』 *ERROR DE DESCARGA*\n\n> ${e.message || 'No pude bajar ese video de Facebook'}`);
     } finally {
