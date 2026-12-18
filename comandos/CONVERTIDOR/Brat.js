@@ -1,16 +1,19 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { stickerFromBuffer } from '../../lib/media/sticker.js';
-import { generateBrat, generateBratVideo } from '../../lib/scraping/brat.js';
 
-const TEMAS = ['green', 'white', 'black', 'pink', 'blue', 'red', 'yellow', 'purple', 'orange', 'gray'];
-const ALIAS_TEMA = { rojo: 'red', rosa: 'pink', azul: 'blue', negro: 'black', blanco: 'white', verde: 'green', amarillo: 'yellow', morado: 'purple', naranja: 'orange', gris: 'gray' };
+// APIs usadas por Kirito-Bot-MD: estático (bratapi-ochre) y animado (skyzxu).
+const API_ESTATICO = 'https://bratapi-ochre.vercel.app/api/v1/generate';
+const API_ANIMADO = 'https://skyzxu-brat.hf.space/brat-animated';
+const TIMEOUT = 30000;
 
-function resolverTema(entrada) {
-  const [primera, ...resto] = entrada.split(/\s+/);
-  const tema = TEMAS.find((t) => t === primera.toLowerCase() || ALIAS_TEMA[primera.toLowerCase()]);
-  const texto = tema ? resto.join(' ').trim() : entrada;
-  return { tema: tema || (ALIAS_TEMA[primera.toLowerCase()] || null), texto };
+async function generarBrat(texto, animado) {
+  const base = animado ? API_ANIMADO : API_ESTATICO;
+  const res = await fetch(`${base}?text=${encodeURIComponent(texto)}`, { signal: AbortSignal.timeout(TIMEOUT) });
+  if (!res.ok) throw new Error(`la API de brat respondió HTTP ${res.status}`);
+  const buffer = Buffer.from(await res.arrayBuffer());
+  if (!buffer.length) throw new Error('la API de brat devolvió un contenido vacío');
+  return buffer;
 }
 
 export default new ZenCommand('brat')
@@ -36,24 +39,11 @@ export default new ZenCommand('brat')
       );
     }
 
-    const { tema, texto: finalText } = resolverTema(text);
-    if (!finalText) {
-      await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *TEXTO REQUERIDO*\n\n> Falta el texto.`);
-    }
-    if (finalText.length > 100) {
-      await ctx.react('⚠️');
-      return ctx.reply(`『 ⚠️ 』 *TEXTO MUY LARGO*\n\n> Máximo 100 caracteres.`);
-    }
-
     await ctx.react('⏳');
 
     try {
-      const buf = isVideo
-        ? await generateBratVideo(finalText, tema || 'white')
-        : await generateBrat(finalText, tema || 'white');
-
-      let stickerBuf = await stickerFromBuffer(buf, { isVideo, userName, forceAnimated: isVideo });
+      const buf = await generarBrat(text, isVideo);
+      const stickerBuf = await stickerFromBuffer(buf, { isVideo, userName, forceAnimated: isVideo });
 
       await ctx.react('✅');
 
