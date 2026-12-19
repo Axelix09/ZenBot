@@ -31,7 +31,7 @@ async function downloadYoutube(videoId, type, outputPath) {
       return { title: media.title, source: media.source || 'dk-ytdl' };
     }
     if (!media?.url) throw new Error('El scraper no devolvió una URL');
-    await streamToFile(media.url, outputPath);
+    await streamToFile(media.url, outputPath, media.downloadHeaders || {});
     console.log(`[ytmp3] ${media.source || 'SSYouTube'} respondió con el enlace multimedia.`);
     return { title: media.title, source: media.source || 'ssyoutube' };
   } catch (error) {
