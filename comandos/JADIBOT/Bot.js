@@ -9,6 +9,7 @@ import {
   isRunning,
   requesterNumber,
   isMainOwner,
+  canManageSubBot,
   digits
 } from '../../lib/services/subbots.js';
 
@@ -36,19 +37,46 @@ export default new ZenCommand('bot')
       return ctx.reply(`『 ⏸️ 』 *SUB-BOTS APAGADOS*\n\n> Se pausaron *${total}* sub-bot(s)\n> El bot principal continúa activo.`);
     }
 
+    const requested = digits(ctx.args[1]);
+
     if (ctx.sock.isSubBot) {
-      const numero = ctx.sock.subbotNumber;
-      if (sender !== numero && !mainOwner) {
-        return ctx.reply(V.perm.owner(numero, 'usar este control'));
+      const self = digits(ctx.sock.subbotNumber);
+
+      if (requested && requested !== self) {
+        if (!canManageSubBot(ctx, requested)) {
+          return ctx.reply(V.perm.owner(self, 'controlar ese sub-bot'));
+        }
+
+        if (action === 'off') {
+          if (!isRunning(requested)) {
+            return ctx.reply(`『 ℹ️ 』 *BOT OFF*\n\n> El sub-bot (+${requested}) ya estaba apagado`);
+          }
+          await pauseSubBot(requested);
+          return ctx.reply(`『 ⏸️ 』 *BOT OFF*\n\n> Se pausó únicamente el sub-bot (+${requested})`);
+        }
+
+        if (!hasSession(requested)) {
+          return ctx.reply(`『 ⚠️ 』 *SIN SESIÓN*\n\n> No existe una sesión guardada para +${requested}. Usá *${prefix}serbot* para vincularlo`);
+        }
+        if (isRunning(requested)) {
+          return ctx.reply(`『 ✅ 』 *BOT ON*\n\n> El sub-bot (+${requested}) ya está activo`);
+        }
+        if (!startSubBot(requested)) {
+          return ctx.reply(`『 ⚠️ 』 *ERROR DE INICIO*\n\n> No se pudo iniciar el sub-bot (+${requested}) por límite de instancias o falta de memoria RAM en el servidor`);
+        }
+        return ctx.reply(`『 ▶️ 』 *BOT ON*\n\n> Se inició únicamente el sub-bot (+${requested})`);
+      }
+
+      if (sender !== self && !mainOwner) {
+        return ctx.reply(V.perm.owner(self, 'usar este control'));
       }
       if (action === 'on') {
-        return ctx.reply(`『 ✅ 』 *BOT ACTIVO*\n\n> Este sub-bot (+${numero}) ya está encendido`);
+        return ctx.reply(`『 ✅ 』 *BOT ACTIVO*\n\n> Este sub-bot (+${self}) ya está encendido`);
       }
-      await ctx.reply(`『 ⏸️ 』 *BOT OFF*\n\n> Tu sub-bot (+${numero}) fue pausado solo para esta sesión\n> Encendelo desde el bot principal con *${prefix}bot on*.`);
-      return pauseSubBot(numero);
+      await ctx.reply(`『 ⏸️ 』 *BOT OFF*\n\n> Tu sub-bot (+${self}) fue pausado solo para esta sesión\n> Encendelo desde el bot principal con *${prefix}bot on*.`);
+      return pauseSubBot(self);
     }
 
-    const requested = digits(ctx.args[1]);
     const numero = mainOwner && requested ? requested : sender;
     if (!/^\d{8,15}$/.test(numero)) return ctx.reply(usage(prefix));
 
