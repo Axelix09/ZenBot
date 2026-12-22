@@ -1,9 +1,8 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
-import { INSTANCE_MODE, getInstanceMode } from '../../lib/runtime/instance-mode.js';
 import {
   startSubBot, isRunning, hasSession, countRunning, getLimit,
-  requesterNumber, isMainOwner, mainNumber, digits
+  requesterNumber, isMainOwner, digits
 } from '../../lib/services/subbots.js';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -15,16 +14,6 @@ export default new ZenCommand('serbot')
   .setUsage('')
   .onExecute(async (ctx) => {
     const prefix = ZenConfig.prefix;
-
-    if (ctx.sock.isSubBot && getInstanceMode(ctx.sock) === INSTANCE_MODE.MANAGED_SUBBOT) {
-      const main = mainNumber();
-      return ctx.reply(
-        `『 ⚠️ 』 *SOLO BOT PRINCIPAL*\n\n` +
-        `> Este comando solo se puede usar en el bot principal` +
-        (main ? `\n> 👉 Escribí aquí: wa.me/${main}?text=${prefix}serbot` : '')
-      );
-    }
-
     const sender = requesterNumber(ctx);
     const requested = digits(ctx.args[0]);
     const unresolved = !sender;
@@ -43,6 +32,14 @@ export default new ZenCommand('serbot')
     }
 
     if (isRunning(numero)) {
+      if (ctx.sock.isSubBot && numero === digits(ctx.sock.subbotNumber)) {
+        return ctx.reply(
+          `『 ℹ️ 』 *YA TIENES SUB-BOT*\n\n` +
+          `> Tu número +${numero} ya funciona como sub-bot\n` +
+          `> Cada número puede tener uno solo.\n\n` +
+          `> 👥 Compartí este chat: cualquiera puede escribir *${prefix}serbot* y crear el suyo.`
+        );
+      }
       return ctx.reply(`『 ⚠️ 』 *SESIÓN ACTIVA*\n\n> Ya tenés un sub-bot funcionando\n> Usá *${prefix}stopbot* para pausarlo.`);
     }
 
