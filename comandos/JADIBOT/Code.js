@@ -69,6 +69,8 @@ export default new ZenCommand('serbot')
       ),
       onExpire: () => ctx.reply(`『 ⏳ 』 *TIEMPO AGOTADO*\n\n> No pusiste el código a tiempo. Volvé a usar *${prefix}serbot*`),
       onClosed: (reason) => ctx.reply(`『 ⚠️ 』 *SESIÓN CERRADA*\n\n> No pude mantener la sesión del sub-bot (+${numero})\n> Motivo: ${reason}`)
+    }, {
+      parent: ctx.sock.isSubBot ? digits(ctx.sock.subbotNumber) : null
     });
 
     if (!entry) {
