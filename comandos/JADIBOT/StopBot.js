@@ -1,7 +1,10 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { pauseSubBot, isRunning, requesterNumber, isMainOwner, digits } from '../../lib/services/subbots.js';
+import {
+  pauseSubBot, isRunning, requesterNumber, isMainOwner,
+  canManageSubBot, digits
+} from '../../lib/services/subbots.js';
 
 export default new ZenCommand('stopbot')
   .addAlias('pausarbot')
@@ -11,17 +14,32 @@ export default new ZenCommand('stopbot')
     const prefix = ZenConfig.prefix;
     const sender = requesterNumber(ctx);
     const owner = isMainOwner(sender);
+    const requested = digits(ctx.args[0]);
 
     if (ctx.sock.isSubBot) {
-      const numero = ctx.sock.subbotNumber;
-      if (sender !== numero && !owner) {
-        return ctx.reply(V.perm.owner(numero, 'pausar este sub-bot'));
+      const self = digits(ctx.sock.subbotNumber);
+
+      if (requested && requested !== self) {
+        if (!canManageSubBot(ctx, requested)) {
+          return ctx.reply(V.perm.owner(self, 'pausar ese sub-bot'));
+        }
+        if (!isRunning(requested)) {
+          return ctx.reply(`『 ℹ️ 』 *BOT OFF*\n\n> El sub-bot (+${requested}) ya estaba apagado`);
+        }
+        await pauseSubBot(requested);
+        return ctx.reply(
+          `『 ⏸️ 』 *PAUSADO*\n\n> Se pausó únicamente el sub-bot (+${requested})\n` +
+          `> _Tus datos siguen guardados. Usá ${prefix}bot on ${requested} para reactivarlo._`
+        );
+      }
+
+      if (sender !== self && !owner) {
+        return ctx.reply(V.perm.owner(self, 'pausar este sub-bot'));
       }
       await ctx.reply(`『 ⏸️ 』 *PAUSADO*\n\n> Sesión desconectada temporalmente\n> Para reactivarla, usá *${prefix}serbot* en el bot principal.`);
-      return pauseSubBot(numero);
+      return pauseSubBot(self);
     }
 
-    const requested = digits(ctx.args[0]);
     const numero = owner && requested ? requested : sender;
 
     if (!isRunning(numero)) {
