@@ -1,6 +1,10 @@
 import { ZenCommand } from '../../lib/core/factory.js';
+import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { listRunning, countRunning, getLimit } from '../../lib/services/subbots.js';
+import {
+  listRunning, countRunning, getLimit, listOwnedSubBots,
+  requesterNumber, isMainOwner, digits
+} from '../../lib/services/subbots.js';
 
 export default new ZenCommand('bots')
   .addAlias('listabots', 'subbots')
@@ -8,6 +12,36 @@ export default new ZenCommand('bots')
   .setCategory('jadibot')
   .onExecute(async (ctx) => {
     const prefix = ZenConfig.prefix;
+
+    if (ctx.sock.isSubBot) {
+      const self = digits(ctx.sock.subbotNumber);
+      const sender = requesterNumber(ctx);
+      if (sender !== self && !isMainOwner(sender)) {
+        return ctx.reply(V.perm.owner(self, 'ver los sub-bots de esta sesión'));
+      }
+
+      const owned = listOwnedSubBots(self);
+      if (!owned.length) {
+        return ctx.reply(
+          `『 ℹ️ 』 *SIN SUB-BOTS*\n\n` +
+          `> Nadie creó un sub-bot desde este número todavía\n` +
+          `> _Usá ${prefix}serbot para alojar uno._`
+        );
+      }
+
+      const lines = owned
+        .map((bot, index) => `> *${index + 1}.* wa.me/${bot.numero} — ${bot.running ? '🟢 activo' : '⏸️ pausado'}`)
+        .join('\n');
+      return ctx.reply(
+        `『 🤖 』 *MIS SUB-BOTS*\n\n` +
+        `> 📊 *Creados desde este número:* ${owned.length}\n\n` +
+        `${lines}\n\n` +
+        `> ${prefix}bot off <número> — pausar\n` +
+        `> ${prefix}delbot <número> — borrar`,
+        { mentions: [] }
+      );
+    }
+
     const running = listRunning();
 
     if (!running.length) {
