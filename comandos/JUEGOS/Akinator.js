@@ -168,22 +168,22 @@ const manejarTexto = async (ctx, key, texto) => {
   }
 };
 
-// Escucha respuestas sueltas ("Y", "Sí", "No"...) mientras haya una partida activa.
+
 export async function before(msg, sock, ctx) {
   try {
-    // Ignorar mensajes propios del bot.
+    
     if (msg?.key?.fromMe || ctx.rawMsg?.key?.fromMe) return;
     const parsed = sock.parseMessage(msg);
     if (parsed?.fromMe) return;
 
-    // Ignorar todo lo que no sea texto plano (audio, imagen, sticker, video, etc.).
+    
     if (parsed?.media || parsed?.viewOnce) return;
 
     const texto = getMessageCommandText(parsed);
     if (!texto) return;
     if (prefijosActivos().some((p) => texto.startsWith(p))) return;
 
-    // Solo responde quien tiene la partida activa.
+    
     const key = ctx.userKey;
     if (!key) return;
     if (!obtenerSesion(key)) return;
