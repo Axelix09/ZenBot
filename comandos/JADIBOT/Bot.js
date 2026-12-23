@@ -12,6 +12,7 @@ import {
   canManageSubBot,
   digits
 } from '../../lib/services/subbots.js';
+import { isUnownedSubBot } from '../../lib/services/subbot-claim.js';
 
 const usage = (prefix) =>
   `『 ⚙️ 』 *USO*\n\n> ${prefix}bot on — encender tu sub-bot\n> ${prefix}bot off — apagar tu sub-bot`;
@@ -44,7 +45,9 @@ export default new ZenCommand('bot')
 
       if (requested && requested !== self) {
         if (!canManageSubBot(ctx, requested)) {
-          return ctx.reply(V.perm.owner(self, 'controlar ese sub-bot'));
+          return ctx.reply(isUnownedSubBot(requested)
+            ? `『 ⚠️ 』 *SIN DUEÑO*\n\n> La instancia (+${requested}) no tiene dueño registrado\n> Reclamala con *${prefix}reclamarbot ${requested}*`
+            : V.perm.owner(self, 'controlar ese sub-bot'));
         }
 
         if (action === 'off') {

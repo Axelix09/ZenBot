@@ -2,10 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
+import { ZenConfig } from '../../zen.config.js';
 import {
   deleteSubBot, isRunning, requesterNumber, isMainOwner,
   canManageSubBot, digits
 } from '../../lib/services/subbots.js';
+import { isUnownedSubBot } from '../../lib/services/subbot-claim.js';
 
 const sessionExists = (numero) => fs.existsSync(path.resolve('ZenSessions', 'subbots', numero));
 
@@ -23,7 +25,9 @@ export default new ZenCommand('delbot')
 
       if (requested && requested !== self) {
         if (!canManageSubBot(ctx, requested)) {
-          return ctx.reply(V.perm.owner(self, 'eliminar ese sub-bot'));
+          return ctx.reply(isUnownedSubBot(requested)
+            ? `『 ⚠️ 』 *SIN DUEÑO*\n\n> La instancia (+${requested}) no tiene dueño registrado\n> Reclamala con *${ZenConfig.prefix}reclamarbot ${requested}*`
+            : V.perm.owner(self, 'eliminar ese sub-bot'));
         }
         if (!isRunning(requested) && !sessionExists(requested)) {
           return ctx.reply(`『 ❌ 』 *ERROR*\n\n> No existe ninguna sesión guardada para +${requested}`);
