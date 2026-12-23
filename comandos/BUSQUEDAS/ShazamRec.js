@@ -75,8 +75,8 @@ export default new ZenCommand('shazamrec')
       const mediaMsg = hasAudio ? rawSource.audioMessage : rawSource.videoMessage;
       const mime = mediaMsg?.mimetype || '';
       const esAudioTag = hasAudio && !/video/i.test(mime);
-      // El scraper a veces marca audio como video: si hay audioMessage, priorizamos
-      // reconocimiento directo; si no (o si falla), extraemos audio del video.
+      
+      
       const downloadType = hasVideo && !hasAudio ? 'video' : (hasAudio ? 'audio' : 'video');
 
       let buffer;
@@ -98,7 +98,7 @@ export default new ZenCommand('shazamrec')
           if (res) break;
         } catch (e) {
           const esUltimo = intento === intentos[intentos.length - 1];
-          // Solo reintentamos si el fallo es por formato (el otro método podría manejarlo).
+          
           if (esUltimo || !esErrorFormato(e)) throw e;
         }
       }
