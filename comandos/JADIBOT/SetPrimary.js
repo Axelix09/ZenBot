@@ -7,6 +7,7 @@ import {
   configuredMainNumber
 } from '../../lib/runtime/subbot-policy.js';
 import { isRunning, isMainOwner, requesterNumber } from '../../lib/services/subbots.js';
+import { isMainConnected } from '../../lib/runtime/main-socket.js';
 
 const usage = (prefix) =>
   `『 ⚙️ 』 *USO*\n\n> ${prefix}setprimary main\n> ${prefix}setprimary <número-del-sub-bot>\n> ${prefix}setprimary reset\n> También podés responder o mencionar al bot objetivo.`;
@@ -116,7 +117,14 @@ export default new ZenCommand('setprimary')
 
     // Si el primario guardado ya no está activo, cualquier admin puede cambiarlo.
     const storedPrimary = normalizeBotNumber(group.primaryBot);
-    const primaryActive = !storedPrimary || storedPrimary === main || isRunning(storedPrimary);
+    const primaryActive = !storedPrimary
+      || (storedPrimary === main ? isMainConnected() : isRunning(storedPrimary));
+
+    // La respuesta la da un solo bot: el primario activo, o el principal si no hay
+    // otro primario activo. Los demás aplican el cambio sin escribir en el grupo.
+    const canReply = (primaryActive && storedPrimary)
+      ? ownNumber === storedPrimary
+      : (!ctx.sock.isSubBot || !isMainConnected());
 
     const controller = isReset
       ? (!ctx.sock.isSubBot || mainOwnerSender || !primaryActive)
@@ -139,6 +147,7 @@ export default new ZenCommand('setprimary')
       group.primaryBot = null;
       await group.save();
       invalidateAllSubBotGroupPolicies(ctx.chat);
+      if (!canReply) return;
       return ctx.reply(
         `『 🔄 』 *PRIMARIO ELIMINADO*\n\n` +
         `> Este cambio solo afecta a este grupo\n` +
@@ -155,6 +164,7 @@ export default new ZenCommand('setprimary')
     group.primaryBot = target;
     await group.save();
     invalidateAllSubBotGroupPolicies(ctx.chat);
+    if (!canReply) return;
     const label = target === main ? 'bot principal' : `sub-bot +${target}`;
     return ctx.reply(
       `『 ⭐ 』 *PRIMARIO ASIGNADO*\n\n` +
