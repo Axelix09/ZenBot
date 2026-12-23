@@ -41,11 +41,27 @@ const subBotPrefs = (sock) => {
   return numero ? getSubBotSettings(numero) : null;
 };
 
+// En chats con LID el remitente llega con un identificador que no es teléfono.
+// Buscamos su JID de teléfono en los alias del socket.
+const phoneOf = (sock, jid) => {
+  const raw = String(jid || '');
+  if (!raw) return '';
+  const candidates = [raw];
+  try { candidates.push(...(sock?.getJidAliases?.(raw) || [])); } catch {}
+  try { candidates.push(sock?.resolveJid?.(raw)); } catch {}
+  for (const candidate of candidates) {
+    const text = String(candidate || '');
+    if (text.endsWith('@s.whatsapp.net')) return extraerNum(text);
+  }
+  return '';
+};
+
 const isOwnerSender = (sock, ctx) => {
   if (ctx?.fromMe) return true;
   const owner = String(sock?.subbotNumber || '').replace(/\D/g, '');
   if (!owner) return false;
-  const sender = String(ctx?.sender || ctx?.senderAlt || '').split('@')[0].replace(/\D/g, '');
+  const raw = ctx?.sender || ctx?.senderAlt || '';
+  const sender = phoneOf(sock, raw) || extraerNum(raw);
   return Boolean(sender) && sender === owner;
 };
 
@@ -136,7 +152,8 @@ class ZenSoul {
   async _handleGroupEvent(sock, event) {
     const prefs = subBotPrefs(sock);
     if (prefs?.mode === 'private') {
-      const author = String(event.author || event.participants?.[0]?.id || '').split('@')[0].replace(/\D/g, '');
+      const rawAuthor = event.author || event.participants?.[0]?.id || '';
+      const author = phoneOf(sock, rawAuthor) || extraerNum(rawAuthor);
       const owner = String(sock?.subbotNumber || '').replace(/\D/g, '');
       if (!author || author !== owner) return;
     }
@@ -243,7 +260,9 @@ class ZenSoul {
     const ownerJids = ZenConfig.ownerNumbers.map(
       (num) => num.replace(/[^0-9]/g, '') + '@s.whatsapp.net'
     );
-    const isOwner = ownerJids.includes(ctx.sender);
+    const senderPhone = phoneOf(sock, ctx.sender);
+    const isOwner = ownerJids.includes(ctx.sender)
+      || (Boolean(senderPhone) && ZenConfig.ownerNumbers.some((num) => extraerNum(num) === senderPhone));
 
     const spamCheck = checkSpam(ctx.sender);
     if (!isOwner) {
