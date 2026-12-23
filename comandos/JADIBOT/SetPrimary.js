@@ -22,8 +22,8 @@ const normalizeJid = (value) => {
 
 const isPhoneJid = (jid) => /@(s\.whatsapp\.net|c\.us|hosted)(:|$)/i.test(jid || '');
 
-// Un LID no es un teléfono. Para mencionar a un bot en un grupo con LID hay que
-// buscar su JID de teléfono en los alias del socket o en los participantes.
+
+
 const numberFromJid = async (ctx, jid) => {
   if (!jid) return '';
   const candidates = [jid];
@@ -78,8 +78,8 @@ const isAddressedToSocket = async (ctx) => {
   return false;
 };
 
-// El bot principal puede elegir cualquier primario. Un sub-bot solo puede
-// elegirse a sí mismo o devolver el turno al bot principal.
+
+
 const isControllerSocket = (ctx, target) => {
   if (!ctx.sock.isSubBot) return true;
   if (isMainOwner(requesterNumber(ctx))) return true;
@@ -116,13 +116,13 @@ export default new ZenCommand('setprimary')
     const group = await ctx.getGroup();
     if (!group) return ctx.reply('『 ⚠️ 』 No pude cargar la configuración de este grupo.');
 
-    // Si el primario guardado ya no está activo, cualquier admin puede cambiarlo.
+    
     const storedPrimary = normalizeBotNumber(group.primaryBot);
     const primaryActive = !storedPrimary
       || (storedPrimary === main ? isMainConnected() : isRunning(storedPrimary));
 
-    // La respuesta la da un solo bot: el primario activo, o el principal si no hay
-    // otro primario activo. Los demás aplican el cambio sin escribir en el grupo.
+    
+    
     const canReply = shouldReplyToPrimaryChange({
       isSubBot: Boolean(ctx.sock.isSubBot),
       ownNumber,
@@ -141,8 +141,8 @@ export default new ZenCommand('setprimary')
       return ctx.reply(V.perm.admin('cambiar el bot primario'));
     }
 
-    // Si el grupo ya tiene otro primario activo, un sub-bot distinto no cambia nada
-    // (evita respuestas repetidas de varios bots). El dueño principal siempre puede.
+    
+    
     if (!isReset && !mainOwnerSender && ctx.sock.isSubBot
       && storedPrimary && storedPrimary !== ownNumber) {
       return;
