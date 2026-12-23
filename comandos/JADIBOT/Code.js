@@ -31,6 +31,14 @@ export default new ZenCommand('serbot')
       return ctx.reply(`『 ⚠️ 』 *NÚMERO NO VÁLIDO*\n\n> No pude leer tu número de WhatsApp. Probá de nuevo desde un chat privado con el bot`);
     }
 
+    if (ctx.sock.isSubBot && unresolved && hasSession(numero)) {
+      return ctx.reply(
+        `『 ⚠️ 』 *NÚMERO NO DETECTADO*\n\n` +
+        `> No pude leer tu número de WhatsApp.\n` +
+        `> Escribí tu propio número con código de país, sin + ni espacios.`
+      );
+    }
+
     if (isRunning(numero)) {
       if (ctx.sock.isSubBot && numero === digits(ctx.sock.subbotNumber)) {
         return ctx.reply(
