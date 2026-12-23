@@ -41,8 +41,8 @@ const subBotPrefs = (sock) => {
   return numero ? getSubBotSettings(numero) : null;
 };
 
-// En chats con LID el remitente llega con un identificador que no es teléfono.
-// Buscamos su JID de teléfono en los alias del socket.
+
+
 const phoneOf = (sock, jid) => {
   const raw = String(jid || '');
   if (!raw) return '';
@@ -185,7 +185,7 @@ class ZenSoul {
     }
   }
 
-  // Ejecuta solo los escuchas (juegos por texto suelto) sin procesar comandos.
+  
   async handleListeners(sock, msg) {
     return runWithBotBranding(sock?.subbotNumber || null, async () => {
       const ctx = new CommandContext(sock, msg, [], '');
@@ -443,7 +443,7 @@ class ZenSoul {
           if (userDb.streak > userDb.maxStreak) userDb.maxStreak = userDb.streak;
           userDb.lastActivity = ahora;
 
-          // La racha se activa y suma en silencio; se consulta con .racha
+          
           const bonus = Math.floor(userDb.streak * 10);
           userDb.zencoins += bonus;
         }
