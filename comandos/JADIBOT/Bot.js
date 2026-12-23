@@ -82,7 +82,16 @@ export default new ZenCommand('bot')
 
     if (action === 'off') {
       if (!isRunning(numero)) {
-        return ctx.reply(`『 ℹ️ 』 *BOT OFF*\n\n> El sub-bot (+${numero}) ya estaba apagado`);
+        if (!hasSession(numero)) {
+          return ctx.reply(
+            `『 ℹ️ 』 *BOT OFF*\n\n` +
+            `> No hay ningún sub-bot con el número +${numero}\n` +
+            `> No se desactivó nada.\n\n` +
+            `> ${prefix}bot off <número> — pausar un sub-bot\n` +
+            `> ${prefix}bot off todos — pausar todos (solo el dueño principal)`
+          );
+        }
+        return ctx.reply(`『 ℹ️ 』 *BOT OFF*\n\n> El sub-bot (+${numero}) ya estaba apagado\n> _Usá ${prefix}bot on para encenderlo._`);
       }
       await pauseSubBot(numero);
       return ctx.reply(`『 ⏸️ 』 *BOT OFF*\n\n> Se pausó únicamente el sub-bot (+${numero})\n> Los demás sub-bots no fueron afectados.`);
