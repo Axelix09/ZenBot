@@ -61,7 +61,7 @@ async function enviarAudioDeResultado(ctx, res) {
   const title = res.title || 'Shazam';
   const artist = res.artist || 'Desconocido';
 
-  // 1) Intentar la canción completa con el buscador/descargador de DK.
+  
   try {
     const canciones = await dkSpotifySearch(`${title} ${artist}`, 1);
     const trackUrl = canciones[0]?.url;
@@ -81,7 +81,7 @@ async function enviarAudioDeResultado(ctx, res) {
     console.warn(`[shazam] No pude descargar la canción completa: ${e?.message || e}`);
   }
 
-  // 2) Fallback: preview de Shazam si la descarga completa falla.
+  
   if (res.preview) {
     try {
       await enviarAudioRemoto(ctx, res.preview, {
@@ -154,7 +154,7 @@ export default new ZenCommand('shazam')
       }
     }
 
-    // Reconocimiento: responde a un audio/video o envía el comando junto al medio.
+    
     const ownMedia = mediaFromMessage(ctx.rawMsg?.message);
     const quotedMedia = mediaFromMessage(getQuotedMessage(ctx.rawMsg?.message));
     const source = ownMedia || quotedMedia;
