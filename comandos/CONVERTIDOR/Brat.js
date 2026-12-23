@@ -2,7 +2,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { stickerFromBuffer } from '../../lib/media/sticker.js';
 
-// APIs usadas por Kirito-Bot-MD: estático (bratapi-ochre) y animado (skyzxu).
+
 const API_ESTATICO = 'https://bratapi-ochre.vercel.app/api/v1/generate';
 const API_ANIMADO = 'https://skyzxu-brat.hf.space/brat-animated';
 const TIMEOUT = 30000;
