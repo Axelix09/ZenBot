@@ -45,7 +45,7 @@ code { padding: 2px 7px; border-radius: 6px; background: var(--surface2); color:
 ::selection { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ------------------------------------------------ login */
+ 
 .login { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
 .login-card {
   display: grid;
@@ -63,7 +63,7 @@ code { padding: 2px 7px; border-radius: 6px; background: var(--surface2); color:
 .login-card small { display: block; margin-top: 4px; }
 .login-card label { color: var(--muted); font-size: 0.84rem; font-weight: 500; }
 
-/* ------------------------------------------------ shell: barra lateral de íconos */
+ 
 .shell { display: grid; grid-template-columns: 96px minmax(0, 1fr); min-height: 100vh; }
 .sidebar {
   position: sticky; top: 0;
@@ -137,7 +137,7 @@ code { padding: 2px 7px; border-radius: 6px; background: var(--surface2); color:
 .banner { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding: 13px 16px; border-radius: 14px; background: rgba(255, 90, 95, 0.1); color: #ffb3b5; font-size: 0.9rem; }
 .banner.ok { background: rgba(94, 224, 160, 0.1); color: #b4f1d3; }
 
-/* ------------------------------------------------ cards */
+ 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
 .stat {
   position: relative;
@@ -177,7 +177,7 @@ button.stat:hover { border-color: var(--accent); background: var(--surface2); }
 .row.wrap { flex-wrap: wrap; }
 .gap { gap: 8px; }
 
-/* ------------------------------------------------ forms */
+ 
 .form { display: grid; gap: 16px; }
 .form label { display: grid; gap: 7px; color: var(--muted); font-size: 0.84rem; font-weight: 500; }
 .form label.check { display: flex; align-items: center; gap: 13px; padding: 14px 16px; border-radius: 14px; background: var(--bg2); color: var(--text); font-size: 0.92rem; cursor: pointer; transition: background 0.15s; }
@@ -227,7 +227,7 @@ textarea { resize: vertical; }
 .toolbar input { flex: 1 1 240px; border-radius: 999px; padding-left: 18px; }
 .toolbar select { flex: 0 1 220px; border-radius: 999px; padding-left: 18px; }
 
-/* ------------------------------------------------ tablas */
+ 
 .card.table-wrap { padding: 0; overflow-x: auto; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
@@ -252,7 +252,7 @@ td .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 0.75r
 .pill.stored { background: rgba(196, 167, 255, 0.13); color: var(--lilac); }
 .pill.error, .pill.none { background: rgba(255, 90, 95, 0.13); color: #ff8e91; }
 
-/* ------------------------------------------------ sugerencias */
+ 
 .suggestion-list { display: grid; gap: 12px; }
 .suggestion { padding: 17px 19px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); }
 .suggestion.unread { border-color: rgba(255, 138, 31, 0.5); background: rgba(255, 138, 31, 0.07); }
@@ -263,7 +263,7 @@ td .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 0.75r
 .suggestion-foot { display: flex; justify-content: flex-end; margin-top: 12px; }
 .tag-unread { display: inline-flex; align-items: center; padding: 2px 11px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 700 0.72rem/1.5 var(--display); }
 
-/* ------------------------------------------------ toasts */
+ 
 .toasts { position: fixed; top: 18px; right: 18px; z-index: 60; display: grid; gap: 8px; width: min(350px, calc(100vw - 36px)); }
 .toast { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface2); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); font-size: 0.9rem; animation: toast-in 0.18s ease; }
 .toast .t-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
@@ -271,7 +271,7 @@ td .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 0.75r
 .toast.err .t-dot { background: var(--danger); }
 @keyframes toast-in { from { opacity: 0; transform: translateY(-8px); } }
 
-/* ------------------------------------------------ modal */
+ 
 .modal-overlay { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 20px; background: rgba(8, 7, 6, 0.72); backdrop-filter: blur(5px); animation: fade-in 0.15s ease; }
 @keyframes fade-in { from { opacity: 0; } }
 .modal { width: min(430px, 100%); padding: 28px; border: 1px solid var(--line-strong); border-radius: 26px; background: var(--surface); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); animation: toast-in 0.16s ease; }
@@ -279,10 +279,10 @@ td .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 0.75r
 .modal p { margin: 0 0 24px; overflow-wrap: anywhere; color: var(--muted); font-size: 0.93rem; line-height: 1.6; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
 
-/* ------------------------------------------------ consola */
+ 
 .console { max-height: 360px; margin: 12px 0 0; padding: 18px; overflow: auto; border: 1px solid var(--line); border-radius: 16px; background: #0b0a08; color: #ffcf8a; font: 400 0.77rem/1.7 var(--mono); white-space: pre-wrap; word-break: break-word; }
 
-/* ------------------------------------------------ responsive */
+ 
 @media (max-width: 900px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: sticky; top: 0; z-index: 20; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; height: auto; padding: 10px 16px; overflow: visible; border-right: 0; border-bottom: 1px solid var(--line); background: rgba(23, 21, 19, 0.97); }
