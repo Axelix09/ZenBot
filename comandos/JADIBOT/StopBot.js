@@ -5,7 +5,6 @@ import {
   pauseSubBot, isRunning, requesterNumber, isMainOwner,
   canManageSubBot, digits
 } from '../../lib/services/subbots.js';
-import { isUnownedSubBot } from '../../lib/services/subbot-claim.js';
 
 export default new ZenCommand('stopbot')
   .addAlias('pausarbot')
@@ -22,9 +21,7 @@ export default new ZenCommand('stopbot')
 
       if (requested && requested !== self) {
         if (!canManageSubBot(ctx, requested)) {
-          return ctx.reply(isUnownedSubBot(requested)
-            ? `『 ⚠️ 』 *SIN DUEÑO*\n\n> La instancia (+${requested}) no tiene dueño registrado\n> Reclamala con *${prefix}reclamarbot ${requested}*`
-            : V.perm.owner(self, 'pausar ese sub-bot'));
+          return ctx.reply(V.perm.owner(self, 'pausar ese sub-bot'));
         }
         if (!isRunning(requested)) {
           return ctx.reply(`『 ℹ️ 』 *BOT OFF*\n\n> El sub-bot (+${requested}) ya estaba apagado`);

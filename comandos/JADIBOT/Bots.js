@@ -5,7 +5,6 @@ import {
   listRunning, countRunning, getLimit, listOwnedSubBots,
   requesterNumber, isMainOwner, digits
 } from '../../lib/services/subbots.js';
-import { listUnownedSubBots } from '../../lib/services/subbot-claim.js';
 
 export default new ZenCommand('bots')
   .addAlias('listabots', 'subbots')
@@ -22,8 +21,7 @@ export default new ZenCommand('bots')
       }
 
       const owned = listOwnedSubBots(self);
-      const unowned = listUnownedSubBots(self);
-      if (!owned.length && !unowned.length) {
+      if (!owned.length) {
         return ctx.reply(
           `『 ℹ️ 』 *SIN SUB-BOTS*\n\n` +
           `> Nadie creó un sub-bot desde este número todavía\n` +
@@ -34,20 +32,10 @@ export default new ZenCommand('bots')
       const lines = owned
         .map((bot, index) => `> *${index + 1}.* wa.me/${bot.numero} — ${bot.running ? '🟢 activo' : '⏸️ pausado'}`)
         .join('\n');
-      const orphanLines = unowned
-        .map((bot, index) => `> *${index + 1}.* wa.me/${bot.numero} — ${bot.running ? '🟢 activo' : '⏸️ pausado'} *(sin dueño)*`)
-        .join('\n');
-
       return ctx.reply(
         `『 🤖 』 *MIS SUB-BOTS*\n\n` +
         `> 📊 *Creados desde este número:* ${owned.length}\n\n` +
-        (owned.length ? `${lines}\n\n` : '') +
-        (unowned.length
-          ? `『 📭 』 *SIN DUEÑO:* ${unowned.length}\n` +
-            `> _Instancias de antes de esta versión._\n` +
-            `${orphanLines}\n` +
-            `> _Reclamalas con ${prefix}reclamarbot <número>._\n\n`
-          : '') +
+        `${lines}\n\n` +
         `> ${prefix}bot off <número> — pausar\n` +
         `> ${prefix}delbot <número> — borrar`,
         { mentions: [] }
