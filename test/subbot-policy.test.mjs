@@ -10,7 +10,7 @@ const MAIN = '1000';
 const BOTS = [MAIN, '3001', '3002'];
 const RUNNING = ['3001'];
 
-// Sockets falsos: solo tienen lo que usa la política.
+
 const fakeSockets = BOTS.map((numero) => ({
   user: { id: `${numero}@s.whatsapp.net` },
   isSubBot: numero !== MAIN,
@@ -30,12 +30,12 @@ const speak = (primaryBot, extra = {}) => groupSpeaker({
   ...extra
 });
 
-// Cuántos bots responden a un comando normal.
+
 const countNormalAnswers = (primaryBot) => fakeSockets
   .filter((sock) => botAnswersGroupMessage(number(sock), speak(primaryBot)))
   .map(number);
 
-// Cuántos bots responden al comando que cambia el primario.
+
 const countControlAnswers = (primaryBot) => fakeSockets
   .filter((sock) => {
     const own = number(sock);
