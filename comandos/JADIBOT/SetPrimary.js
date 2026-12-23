@@ -2,7 +2,6 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import {
-  activeSubBotNumbers,
   invalidateAllSubBotGroupPolicies,
   normalizeBotNumber,
   configuredMainNumber
@@ -12,8 +11,46 @@ import { isRunning, isMainOwner, requesterNumber } from '../../lib/services/subb
 const usage = (prefix) =>
   `『 ⚙️ 』 *USO*\n\n> ${prefix}setprimary main\n> ${prefix}setprimary <número-del-sub-bot>\n> ${prefix}setprimary reset\n> También podés responder o mencionar al bot objetivo.`;
 
-const sameJid = (first, second) => String(first || '').toLowerCase().replace(/:\d+(?=@)/, '')
-  === String(second || '').toLowerCase().replace(/:\d+(?=@)/, '');
+const normalizeJid = (value) => {
+  const text = String(value || '').trim();
+  if (!text) return '';
+  const base = text.includes('@') ? text : `${text}@s.whatsapp.net`;
+  return base.replace(/:\d+(?=@)/, '').toLowerCase();
+};
+
+const isPhoneJid = (jid) => /@(s\.whatsapp\.net|c\.us|hosted)(:|$)/i.test(jid || '');
+
+// Un LID no es un teléfono. Para mencionar a un bot en un grupo con LID hay que
+// buscar su JID de teléfono en los alias del socket o en los participantes.
+const numberFromJid = async (ctx, jid) => {
+  if (!jid) return '';
+  const candidates = [jid];
+  try { candidates.push(...(ctx.sock.getJidAliases?.(jid) || [])); } catch {}
+  try { candidates.push(ctx.sock.resolveJid?.(jid)); } catch {}
+
+  for (const candidate of candidates) {
+    const normalized = normalizeJid(candidate);
+    if (isPhoneJid(normalized)) {
+      const numero = normalizeBotNumber(normalized);
+      if (/^\d{8,15}$/.test(numero)) return numero;
+    }
+  }
+
+  try {
+    const metadata = await ctx.sock.groupMetadata(ctx.chat);
+    const wanted = normalizeJid(jid);
+    for (const participant of metadata?.participants || []) {
+      const ids = [participant?.id, participant?.lid, participant?.jid]
+        .filter(Boolean)
+        .map(normalizeJid);
+      if (!ids.includes(wanted)) continue;
+      const phone = normalizeBotNumber(participant?.phoneNumber);
+      if (/^\d{8,15}$/.test(phone)) return phone;
+    }
+  } catch {}
+
+  return '';
+};
 
 const isAddressedToSocket = async (ctx) => {
   const addressed = [...new Set([
@@ -22,28 +59,30 @@ const isAddressedToSocket = async (ctx) => {
   ].filter(Boolean))];
   if (!addressed.length) return false;
 
-  const currentNumber = normalizeBotNumber(ctx.sock.isSubBot
-    ? ctx.sock.subbotNumber
-    : configuredMainNumber());
-  const ownIds = [ctx.sock.user?.id, ctx.sock.user?.lid, `${currentNumber}@s.whatsapp.net`]
-    .filter(Boolean);
+  const current = ctx.sock.isSubBot
+    ? normalizeBotNumber(ctx.sock.subbotNumber)
+    : configuredMainNumber();
+  const ownJids = [ctx.sock.user?.id, ctx.sock.user?.lid].filter(Boolean).map(normalizeJid);
 
   for (const candidate of addressed) {
-    if (ownIds.some((own) => sameJid(candidate, own))) return true;
-    if (normalizeBotNumber(candidate) === currentNumber) return true;
-    for (const own of ownIds) {
-      try {
-        if ((ctx.sock.getJidAliases?.(candidate) || []).some((alias) => sameJid(alias, own))) return true;
-      } catch {}
-    }
+    if (ownJids.includes(normalizeJid(candidate))) return true;
+    try {
+      const aliases = ctx.sock.getJidAliases?.(candidate) || [];
+      if (aliases.some((alias) => ownJids.includes(normalizeJid(alias)))) return true;
+    } catch {}
+    const numero = await numberFromJid(ctx, candidate);
+    if (numero && numero === current) return true;
   }
   return false;
 };
 
+// El bot principal puede elegir cualquier primario. Un sub-bot solo puede
+// elegirse a sí mismo o devolver el turno al bot principal.
 const isControllerSocket = (ctx, target) => {
-  if (target === configuredMainNumber()) return !ctx.sock.isSubBot;
-  if (!ctx.sock.isSubBot) return false;
-  return normalizeBotNumber(ctx.sock.subbotNumber) === target;
+  if (!ctx.sock.isSubBot) return true;
+  if (isMainOwner(requesterNumber(ctx))) return true;
+  const self = normalizeBotNumber(ctx.sock.subbotNumber);
+  return target === self || target === configuredMainNumber();
 };
 
 export default new ZenCommand('setprimary')
@@ -56,25 +95,45 @@ export default new ZenCommand('setprimary')
     const prefix = ZenConfig.prefix;
     const requested = String(ctx.args[0] || '').toLowerCase();
     const main = configuredMainNumber();
+    const isReset = ['reset', 'off', 'none', 'ninguno'].includes(requested);
+    const mention = (ctx.mentions || [])[0];
+    const mentionedNumber = mention ? await numberFromJid(ctx, mention) : '';
     const addressedToCurrent = await isAddressedToSocket(ctx);
+    const ownNumber = ctx.sock.isSubBot
+      ? normalizeBotNumber(ctx.sock.subbotNumber)
+      : main;
+
     const target = ['main', 'principal'].includes(requested)
       ? main
-      : normalizeBotNumber(requested) || (addressedToCurrent
-        ? normalizeBotNumber(ctx.sock.isSubBot ? ctx.sock.subbotNumber : main)
-        : '');
-    const isReset = ['reset', 'off', 'none', 'ninguno'].includes(requested);
-    const controller = isReset
-      ? (!ctx.sock.isSubBot || activeSubBotNumbers().sort()[0] === normalizeBotNumber(ctx.sock.subbotNumber))
-      : isControllerSocket(ctx, target);
+      : normalizeBotNumber(requested)
+        || mentionedNumber
+        || (addressedToCurrent ? ownNumber : '');
 
-    if (!controller) return;
-
-    if (!(await ctx.isSenderAdmin()) && !isMainOwner(requesterNumber(ctx))) {
-      return ctx.reply(V.perm.admin('cambiar el bot primario'));
-    }
+    const mainOwnerSender = isMainOwner(requesterNumber(ctx));
 
     const group = await ctx.getGroup();
     if (!group) return ctx.reply('『 ⚠️ 』 No pude cargar la configuración de este grupo.');
+
+    // Si el primario guardado ya no está activo, cualquier admin puede cambiarlo.
+    const storedPrimary = normalizeBotNumber(group.primaryBot);
+    const primaryActive = !storedPrimary || storedPrimary === main || isRunning(storedPrimary);
+
+    const controller = isReset
+      ? (!ctx.sock.isSubBot || mainOwnerSender || !primaryActive)
+      : (isControllerSocket(ctx, target) || mainOwnerSender || !primaryActive);
+
+    if (!controller) return;
+
+    if (!(await ctx.isSenderAdmin()) && !mainOwnerSender) {
+      return ctx.reply(V.perm.admin('cambiar el bot primario'));
+    }
+
+    // Si el grupo ya tiene otro primario activo, un sub-bot distinto no cambia nada
+    // (evita respuestas repetidas de varios bots). El dueño principal siempre puede.
+    if (!isReset && !mainOwnerSender && ctx.sock.isSubBot
+      && storedPrimary && storedPrimary !== ownNumber) {
+      return;
+    }
 
     if (isReset) {
       group.primaryBot = null;
@@ -83,7 +142,8 @@ export default new ZenCommand('setprimary')
       return ctx.reply(
         `『 🔄 』 *PRIMARIO ELIMINADO*\n\n` +
         `> Este cambio solo afecta a este grupo\n` +
-        `> ${main ? 'El bot principal volverá a responder si está presente.' : 'Se elegirá un sub-bot activo.'}`
+        `> Ahora responden todos los bots del grupo.\n` +
+        `> _Usá ${prefix}setprimary main para que responda solo el bot principal._`
       );
     }
 
