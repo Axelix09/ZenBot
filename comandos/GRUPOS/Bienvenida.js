@@ -175,7 +175,7 @@ export const welcomeListener = {
         if (!jid || jid === botCanonicalJid) continue;
 
         const userId = getUserId(raw) || jid.split('@')[0];
-        // Preferir el username de WhatsApp; nunca usar el número del LID como nombre.
+        
         let userName = '';
         if (raw && typeof raw === 'object') {
           userName = raw.username || raw.verifiedName || raw.name || raw.notify || raw.shortName || userName;
@@ -205,7 +205,7 @@ export const welcomeListener = {
 
         let imageBuffer = null;
 
-        // Tarjeta de bienvenida local (canvas)
+        
         try {
           const avatar = await getProfilePic(sock, jid);
           imageBuffer = await generateWelcomeCard({ username: userName, group: groupName, avatar });
