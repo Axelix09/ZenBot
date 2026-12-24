@@ -26,7 +26,7 @@ async function downloadApk(url, destPath) {
 export default new ZenCommand('an1')
   .setCooldown(10)
   .setCategory('Descargas')
-  .setUsage('<nombre>')
+  .setUsage('<nombre|url>')
   .onExecute(async (ctx) => {
     const query = ctx.args.join(' ').trim();
 
@@ -45,39 +45,73 @@ export default new ZenCommand('an1')
 
     try {
       const isPage = /an1\.com\/\S+/i.test(query);
-      const found = isPage ? null : (await an1Search(query, 1).catch(() => []))[0];
-      const pageUrl = isPage ? query : found?.url;
-      const info = pageUrl ? await an1Download(pageUrl).catch(() => null) : null;
 
-      if (!info?.download) {
+      if (isPage) {
+        const pageUrl = query;
+        const info = await an1Download(pageUrl).catch(() => null);
+
+        if (!info?.download && !info?.downloadUrl) {
+          return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada para: *${query}* 😕 Probá con otro nombre.`);
+        }
+
+        const titleStr = info.title || query;
+        const developer = '';
+        const versionStr = info.version || '-';
+        const downloadUrl = info.download || info.downloadUrl;
+
+        await ctx.sock.sendMessage(chatId, {
+          image: await prepareOutboundMedia(info.thumb || 'https://an1.com/templates/an1/images/logo.png'),
+          caption: `📱 *${titleStr}*\n` +
+            `‣ *Versión:* ${versionStr}\n` +
+            (developer ? `‣ *Desarrollador:* ${developer}\n` : '') +
+            `‣ *Tamaño:* ${info.size || '-'}\n` +
+            `‣ *Fuente:* AN1.com`
+        }, { quoted: ctx.rawMsg });
+
+        await downloadApk(downloadUrl, tmpPath);
+
+        const fileName = `${titleStr.replace(/[^\w\s.-]/g, '').trim()} v${versionStr}.apk`;
+
+        await ctx.sock.sendMessage(chatId, {
+          document: await prepareOutboundMedia(tmpPath),
+          mimetype: 'application/vnd.android.package-archive',
+          fileName,
+          caption: POWERED_BY
+        }, { quoted: ctx.rawMsg });
+
+        await ctx.react('✅');
+        return;
+      }
+
+      const results = await an1Search(query, 8).catch(() => []);
+
+      if (!results.length) {
+        await ctx.react('❌');
         return ctx.reply(`『 ⚠️ 』 *SIN RESULTADOS*\n\n> No encontré nada para: *${query}* 😕 Probá con otro nombre.`);
       }
 
-      const titleStr = info.title || query;
-      const developer = found?.developer && found.developer !== 'Unknown' ? found.developer : '';
-      const versionStr = info.version || '-';
+      const rows = results.map((item) => ({
+        title: (item.title || 'App').length > 24 ? (item.title || 'App').slice(0, 24) + '...' : (item.title || 'App'),
+        description: item.developer && item.developer !== 'Unknown' ? item.developer : 'AN1.com',
+        id: `${ZenConfig.prefix}an1 ${item.url}`
+      }));
 
-      await ctx.sock.sendMessage(chatId, {
-        image: await prepareOutboundMedia(info.thumb || 'https://an1.com/templates/an1/images/logo.png'),
-        caption: `📱 *${titleStr}*\n` +
-          `‣ *Versión:* ${versionStr}\n` +
-          (developer ? `‣ *Desarrollador:* ${developer}\n` : '') +
-          `‣ *Tamaño:* ${info.size || '-'}\n` +
-          `‣ *Fuente:* AN1.com`
-      }, { quoted: ctx.rawMsg });
-
-      await downloadApk(info.download, tmpPath);
-
-      const fileName = `${titleStr.replace(/[^\w\s.-]/g, '').trim()} v${versionStr}.apk`;
-
-      await ctx.sock.sendMessage(chatId, {
-        document: await prepareOutboundMedia(tmpPath),
-        mimetype: 'application/vnd.android.package-archive',
-        fileName,
-        caption: POWERED_BY
-      }, { quoted: ctx.rawMsg });
+      const buttons = [{
+        type: 'single_select',
+        title: '📱 Elegir app',
+        sections: [{
+          title: '✧ Resultados ✧',
+          rows
+        }]
+      }];
 
       await ctx.react('✅');
+
+      return ctx.sock.sendButtons(ctx.chat, {
+        text: `📱 *AN1 SEARCH*\n\n‣ *Búsqueda:* ${query}\n‣ *Resultados:* ${results.length}\n\n> Seleccioná una app de la lista para descargarla`,
+        footer: `${ZenConfig.botName} • Descargas`,
+        buttons
+      });
 
     } catch (e) {
       await ctx.react('❌');
