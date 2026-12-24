@@ -13,7 +13,7 @@ import { enviarVideoRemoto, enviarImagenRemota, enviarAudioRemoto } from '../../
 const DOCUMENT_LIMIT_BYTES = 50 * 1024 * 1024;
 
 export default new ZenCommand('ttkdl')
-  .addAlias('tiktok', 'tiktokdl', 'ttk')
+  .addAlias('tiktok', 'tiktokdl', 'ttk', 'tt')
   .setCooldown(7)
   .setCategory('Descargas')
   .setUsage('<link>')
