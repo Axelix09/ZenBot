@@ -232,7 +232,7 @@ const ADORNOS_TEMPORADA = {
     abrirCompleto: '🕸️ Abrir menú completo',
     descripcion: (cantidad) => `🕸️ ${cantidad} comandos disponibles`,
     listTitle: '🎃 Categorías',
-    buttonTitle: '🎃 Abrir menú'
+    buttonTitle: '🎄 Abrir menú'
   }
 };
 
@@ -370,24 +370,29 @@ async function getFullMenuText(ctx) {
   const nextLevelXP = (user.level || 1) * 150;
   const streak = user.streak || 0;
 
+  const sc = (value) => String(value || '').toLowerCase().replace(/[a-záéíóúüñ]/g, (c) => ({
+    a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ',
+    á:'á',é:'é',í:'ɪ́',ó:'ᴏ',ú:'ᴜ',ü:'ᴜ',ñ:'ɴ'
+  }[c] || c));
+
   const lines = [
-    ...(adorno ? [adorno.marca] : []),
+    `🎄 ━━━ ✦ ɴᴀᴠɪᴅᴀᴅ ✦ ━━━ 🎄`,
     `˚₊‧꒰ @${senderNum} 🌱 ꒱ ‧₊˚`,
-    `ᓚ₍⑅^..^₎ ${greetingText} ♡`,
-    ...(adorno ? [adorno.saludo] : []),
+    `ᓚ₍⑅^..^₎ ${sc(greetingText)} ♡`,
+    `❄️ ¡ғᴇʟɪᴢ ɴᴀᴠɪᴅᴀᴅ! ❄️`,
     ``,
-    `—͟͞͞ ✮❭❱ USUARIO`,
-    `☾₊ ⊹ Nivel ${user.level || 1}`,
-    `☾₊ ⊹ ${user.role || 'Iniciado V'}`,
-    `☾₊ ⊹ ${user.xp || 0}/${nextLevelXP} XP`,
-    `☾₊ ⊹ ${streak} días`,
-    linea,
-    `—͟͞͞ ✮❭❱ SISTEMA`,
-    `☾₊ ⊹ ${totalCmds} Comandos`,
-    `☾₊ ⊹ ${dbEngine}`,
-    `☾₊ ⊹ ${uptime}`,
-    linea,
-    ...(adorno ? [adorno.pie] : [])
+    `—͟͞͞ ✮❭❱ ${sc('usuario')}`,
+    `☾₊ ⊹ ${sc('nivel')} ${user.level || 1}`,
+    `☾₊ ⊹ 🌱 ${sc(user.role || 'Iniciado V')}`,
+    `☾₊ ⊹ ${user.xp || 0}/${nextLevelXP} ${sc('xp')}`,
+    `☾₊ ⊹ ${streak} ᴅɪ́ᴀs`,
+    ``,
+    `—͟͞͞ ✮❭❱ ${sc('sistema')}`,
+    `☾₊ ⊹ ${totalCmds} ${sc('comandos')}`,
+    `☾₊ ⊹ ${sc(dbEngine)}`,
+    `☾₊ ⊹ ${sc(uptime)}`,
+    ``,
+    `˚₊‧꒰ა 🎁 ᴍᴇʀʀʏ ᴄʜʀɪsᴛᴍᴀs ໒꒱‧₊˚`
   ];
 
   return lines.join('\n');
@@ -491,6 +496,7 @@ async function sendMenuWithPicker(ctx) {
   const prefix = ZenConfig.prefix;
   const groupDb = await ctx.getGroup();
   const categories = getCategoriesMap(groupDb);
+  const user = await ctx.getUser();
   const user = await ctx.getUser();
   const pushName = ctx.rawMsg.pushName || user.name || 'Usuario';
   const menuQuoted = getMenuQuoted(ctx.sender, pushName);
