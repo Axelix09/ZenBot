@@ -3,6 +3,7 @@ import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import {
   invalidateAllSubBotGroupPolicies,
+  isMainInGroup,
   normalizeBotNumber,
   configuredMainNumber
 } from '../../lib/runtime/subbot-policy.js';
@@ -123,12 +124,16 @@ export default new ZenCommand('setprimary')
 
     
     
+    const mainInGroup = await isMainInGroup(ctx.sock, ctx.chat);
+
     const canReply = shouldReplyToPrimaryChange({
       isSubBot: Boolean(ctx.sock.isSubBot),
       ownNumber,
       storedPrimary,
       primaryActive,
-      mainConnected: isMainConnected()
+      mainConnected: isMainConnected(),
+      main,
+      mainInGroup
     });
 
     const controller = isReset
