@@ -38,7 +38,7 @@ export const ZenConfig = {
   publicBotMode: true,
   get newsletterJid() { return subValue(subSettings()?.newsletterJid, '120363403631501323@newsletter'); },
   get newsletterName() { return subValue(subSettings()?.channelName, 'Canal ZenBot ✦'); },
-  get channelUrl() { return subValue(subSettings()?.channelName, 'https://whatsapp.com/channel/0029Vb6OR9O2v1IvoXO5oT2c'); },
+  get channelUrl() { return subValue(subSettings()?.channelUrl, 'https://whatsapp.com/channel/0029Vb6OR9O2v1IvoXO5oT2c'); },
 
   subbotLimit: 15,
 
