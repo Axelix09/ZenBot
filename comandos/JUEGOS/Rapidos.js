@@ -145,9 +145,9 @@ export const apodo = new ZenCommand('apodo')
   .setUsage('[@user]')
   .onExecute(async (ctx) => {
     const target = ctx.mentioned?.[0] || ctx.sender;
-    const nuevo = `el ${elegirAlAzar(ANIMALES)} ${elegirAlAzar(ADJETIVOS)}`;
+    const apodo = `el ${elegirAlAzar(ANIMALES)} ${elegirAlAzar(ADJETIVOS)}`;
     await ctx.react('🏷️');
-    return ctx.reply(`${mencion(target)} ahora es *${nuevo}*`, { mentions: [target] });
+    return ctx.reply(`${mencion(target)} ahora es *${apodo}*`, { mentions: [target] });
   });
 
 export const bola = new ZenCommand('bola')
