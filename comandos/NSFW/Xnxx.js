@@ -6,7 +6,7 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
 import { downloadToRuntimeFile, removeRuntimeFile } from '../../lib/runtime/download-file.js';
-import { runtimePath } from '../../lib/runtime/tmpdir.js';
+import { runtimePath } from '../../lib/runtime/utils.js';
 import { siteVideo } from '../../lib/services/lux.js';
 
 const UA = 'Mozilla/5.0 (Linux; Android 11; Redmi Note 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36';
