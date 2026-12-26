@@ -5,11 +5,13 @@ import {
   invalidateAllSubBotGroupPolicies,
   isMainInGroup,
   normalizeBotNumber,
-  configuredMainNumber
-} from '../../lib/runtime/subbot-policy.js';
-import { isRunning, isMainOwner, requesterNumber } from '../../lib/services/subbots.js';
-import { isMainConnected } from '../../lib/runtime/main-socket.js';
-import { shouldReplyToPrimaryChange } from '../../lib/runtime/subbot-policy-decision.js';
+  configuredMainNumber,
+  isRunning,
+  isMainOwner,
+  requesterNumber,
+  shouldReplyToPrimaryChange
+} from '../../lib/services/subbots.js';
+import { isMainConnected } from '../../lib/runtime/utils.js';
 
 const usage = (prefix) =>
   `『 ⚙️ 』 *USO*\n\n> ${prefix}setprimary main\n> ${prefix}setprimary <número-del-sub-bot>\n> ${prefix}setprimary reset\n> También podés responder o mencionar al bot objetivo.`;

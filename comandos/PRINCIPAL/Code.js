@@ -1,6 +1,6 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { handleCodeCommand } from '../../lib/services/code-command.js';
-import { INSTANCE_MODE, getInstanceMode } from '../../lib/runtime/instance-mode.js';
+import { INSTANCE_MODE, getInstanceMode } from '../../lib/runtime/utils.js';
 import {
   startSubBot,
   isRunning,

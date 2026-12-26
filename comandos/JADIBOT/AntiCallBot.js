@@ -1,8 +1,7 @@
 import { ZenCommand } from '../../lib/core/factory.js';
 import { V } from '../../lib/messaging/dialogues.js';
 import { ZenConfig } from '../../zen.config.js';
-import { requesterNumber, isMainOwner } from '../../lib/services/subbots.js';
-import { isSubBotAnticallEnabled, setSubBotAnticall } from '../../lib/runtime/subbot-settings.js';
+import { requesterNumber, isMainOwner, isSubBotAnticallEnabled, setSubBotAnticall } from '../../lib/services/subbots.js';
 
 const ON = ['on', 'activar'];
 const OFF = ['off', 'desactivar'];
