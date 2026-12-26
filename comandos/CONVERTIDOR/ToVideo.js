@@ -4,7 +4,7 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import { writeFileSync, readFileSync } from 'fs';
 import { rm } from 'fs/promises';
-import { execAsync } from '../../lib/runtime/exec-async.js';
+import { execAsync } from '../../lib/runtime/utils.js';
 
 const tmp = ext => join(tmpdir(), `conv_${Date.now()}.${ext}`);
 const clean = async (...ps) => { for (const p of ps) if (p) await rm(p, { force: true }).catch(() => {}); };

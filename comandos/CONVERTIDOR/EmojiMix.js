@@ -6,7 +6,7 @@ import path from 'path';
 import { tmpdir } from 'os';
 import { randomUUID } from 'crypto';
 import { spawn } from 'child_process';
-import { execAsync } from '../../lib/runtime/exec-async.js';
+import { execAsync } from '../../lib/runtime/utils.js';
 import fetch from 'node-fetch';
 import { addExifWithUser } from '../../lib/media/sticker.js';
 import { ZenConfig } from '../../zen.config.js';
