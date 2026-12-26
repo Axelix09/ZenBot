@@ -1,16 +1,14 @@
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
-import { cleanOrphanTmp } from './lib/runtime/tmpdir.js';
+import { cleanOrphanTmp, box, colors, setMainLauncher } from './lib/runtime/utils.js';
 import pino from 'pino';
 import { createLauncher, clientProfiles, promptPhone } from './lib/baileys.js';
-import { box, colors } from './lib/runtime/console-ui.js';
 import { printBanner } from './lib/runtime/banner.js';
 import { setupSocket } from './lib/runtime/socket-setup.js';
 import { autoStartSubBots } from './lib/services/subbots.js';
 import { startInternalApi } from './lib/server/internal-api.js';
 import { connectDB } from './lib/database/db.js';
-import { setMainLauncher } from './lib/runtime/main-socket.js';
 import { startTunnel } from './lib/runtime/tunnel.js';
 import { Soul } from './soul.js';
 import { ZenConfig } from './zen.config.js';
