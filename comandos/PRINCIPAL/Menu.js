@@ -5,7 +5,7 @@ import { ZenConfig } from '../../zen.config.js';
 import { STREAK_ACTIVATION_DAYS } from '../../lib/database/userCore.js';
 import { getEngineName } from '../../lib/database/db.js';
 import { getMenuQuoted } from '../../lib/messaging/fakeQuoted.js';
-import { getSubBotSettings } from '../../lib/runtime/subbot-settings.js';
+import { getSubBotSettings } from '../../lib/services/subbots.js';
 import { getSeason } from '../../lib/runtime/season.js';
 import { fuenteTitulo } from '../../lib/messaging/text.js';
 
