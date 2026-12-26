@@ -3,7 +3,6 @@ import { ZenCommand } from '../../lib/core/factory.js';
 import { ZenConfig } from '../../zen.config.js';
 import { prepareOutboundMedia } from '../../lib/media/outbound-media.js';
 import { sanitizeFilename, POWERED_BY } from '../../lib/media/local-document.js';
-import { spotidownTrack } from '../../lib/scraping/spotidown.js';
 import { dkSpotifyDlDownload, dkSpotifySearch } from '../../lib/services/lux.js';
 import { enviarAudioDocumentoRemoto } from '../../lib/media/enviar-red.js';
 
@@ -35,10 +34,10 @@ async function downloadMp3(url) {
   try {
     parsed = new URL(url);
   } catch {
-    throw new Error('Spotidown devolvió una URL MP3 inválida.');
+    throw new Error('El enlace MP3 devuelto no es válido.');
   }
   if (!['http:', 'https:'].includes(parsed.protocol)) {
-    throw new Error('El enlace MP3 de Spotidown no usa HTTP/HTTPS.');
+    throw new Error('El enlace MP3 no usa HTTP/HTTPS.');
   }
 
   const response = await axios.get(parsed.href, {
@@ -50,7 +49,7 @@ async function downloadMp3(url) {
   const audio = Buffer.from(response.data);
   const contentType = String(response.headers?.['content-type'] || '').toLowerCase();
   if (audio.length < MIN_AUDIO_BYTES || contentType.includes('text/html')) {
-    throw new Error('Spotidown no devolvió un archivo MP3 válido.');
+    throw new Error('No se recibió un archivo MP3 válido.');
   }
   return audio;
 }
@@ -108,11 +107,8 @@ export default new ZenCommand('spotify')
           };
         }
       } catch (dkError) {
-        console.warn(`[spotify] DK falló; uso Spotidown: ${dkError?.message || dkError}`);
-      }
-      if (!track) {
-        track = await spotidownTrack(trackUrl);
-        if (track) track.source = 'spotidown';
+        console.warn(`[spotify] DK falló: ${dkError?.message || dkError}`);
+        throw dkError;
       }
       if (trackMeta) {
         track ||= {};
