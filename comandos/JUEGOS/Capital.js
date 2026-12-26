@@ -47,7 +47,7 @@ async function nextRound(sock, session) {
       `> Aciertos: *${hits}/${total}*`,
       `> Premio: +${premio} ${ZenConfig.currencies.zencoins.emoji}`
     ];
-    return sock.sendMessage(session.chatId, { text: lines.join('\\n'), mentions: [session.userId] });
+    return sock.sendMessage(session.chatId, { text: lines.join('\n'), mentions: [session.userId] });
   }
   const current = session.items[session.currentIndex];
   const roundNum = session.currentIndex + 1;
@@ -60,7 +60,7 @@ async function nextRound(sock, session) {
     ``,
     `⏱️ Tenés *${session.cfg.segundos} segundos*.`,
     `Escribí la capital para responder.`
-  ].join('\\n');
+  ].join('\n');
   session.startedAt = Date.now();
   await sock.sendMessage(session.chatId, { text });
   session.timer = setTimeout(async () => {
