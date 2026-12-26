@@ -11,9 +11,8 @@ import { PermissionLevel } from './lib/core/permissions.js';
 import { checkTitles, getTitleById } from './lib/game/titles.js';
 import { notifListener } from './lib/messaging/notif-listener.js';
 import { checkSpam, SPAM_LIMIT } from './lib/runtime/antispam-bot.js';
-import { getSubBotSettings } from './lib/runtime/subbot-settings.js';
-import { recordSubBotMessage, recordSubBotCommand } from './lib/runtime/subbot-stats.js';
-import { runWithBotBranding } from './lib/runtime/zen-branding.js';
+import { getSubBotSettings, recordSubBotMessage, recordSubBotCommand } from './lib/services/subbots.js';
+import { runWithBotBranding } from './lib/runtime/utils.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
