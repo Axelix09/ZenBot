@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { ZenCommand } from '../../lib/core/factory.js';
+import { PermissionLevel } from '../../lib/core/permissions.js';
 import { Soul } from '../../soul.js';
 import { ZenConfig } from '../../zen.config.js';
 import { STREAK_ACTIVATION_DAYS } from '../../lib/database/userCore.js';
@@ -232,7 +233,7 @@ const ADORNOS_TEMPORADA = {
     abrirCompleto: '🕸️ Abrir menú completo',
     descripcion: (cantidad) => `🕸️ ${cantidad} comandos disponibles`,
     listTitle: '🎃 Categorías',
-    buttonTitle: '🎄 Abrir menú'
+    buttonTitle: '🎄 Abrir menú',
   }
 };
 
@@ -320,9 +321,18 @@ const normalizeCategory = (catName) => {
   return manualMap[normalized] || 'otros';
 };
 
+const LEYENDA = '> [D] solo owner · [R] pide registro';
+
+const commandTags = (cmd) => {
+  const tags = [];
+  if (cmd.permissionLevel === PermissionLevel.OWNER) tags.push('D');
+  if (cmd.needsRegistration) tags.push('R');
+  return tags.length ? ` [${tags.join(' · ')}]` : '';
+};
+
 const formatCommandLine = (prefix, cmd) => {
   const usage = cmd.usage ? ` ${cmd.usage}` : '';
-  return `${prefix}${cmd.name}${usage}`;
+  return `${prefix}${cmd.name}${usage}${commandTags(cmd)}`;
 };
 
 function getCategoriesMap(groupDb) {
@@ -410,6 +420,7 @@ async function getCompleteCommandsText(ctx) {
     `*sᴀʟᴜᴅᴏs, ${ctx.rawMsg?.pushName || user.name || 'Usuario'}*`,
     adorno ? `▢ き⃟*${adorno.titulo}*⃟ き` : `▢ き⃟*𝐙𝐄𝐍𝐁𝐎𝐓 • 𝐌𝐄𝐍𝐔́ 𝐂𝐎𝐌𝐏𝐋𝐄𝐓𝐎*⃟ き`,
     adorno?.subtitulo || `> Lista general de comandos activos`,
+    LEYENDA,
     READ_MORE,
     ``
   ];
@@ -457,6 +468,7 @@ async function drawCategoryMenu(ctx, key) {
     ...(adorno ? [adorno.marca] : []),
     `*sᴀʟᴜᴅᴏs, ${pushName}*`,
     adorno ? adorno.etiqueta(info.nombre, cmds.length) : `▢ き⃟*${info.nombre}*⃟ き  [${cmds.length}]`,
+    LEYENDA,
     READ_MORE,
     ``,
     adorno?.inicio || `┌────── ☆ ──────`,
