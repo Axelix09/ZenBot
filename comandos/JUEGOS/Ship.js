@@ -73,7 +73,7 @@ export default new ZenCommand('parejas')
     }
 
     const participantes = metadata.participants
-      .filter(p => !p.id.includes('broadcast') && p.id !== ctx.sock.user.id)
+      .filter(p => !p.id.includes('broadcast') && p.id !== ctx.sock.user?.id)
       .map(p => p.id);
 
     if (participantes.length < 2) {
