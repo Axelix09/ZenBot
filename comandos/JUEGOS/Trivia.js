@@ -108,7 +108,7 @@ export default new ZenCommand('trivia')
     partidas.set(chatId, p);
 
     const sig = premioPorRacha(p.racha + 1);
-    const rachEmoji = p.racha >= 5 ? '' : p.racha >= 3 ? '⚡' : '✨';
+    const rachEmoji = p.racha >= 5 ? '🔥' : p.racha >= 3 ? '⚡' : '✨';
 
     let msg = `『 🧠 』 *TRIVIA ${CATEGORIAS[catKey]?.emoji || ''} ${getNombreCat(catKey)} — Racha ${rachEmoji} ${p.racha}*\n\n` +
       `_${result.item.pregunta}_\n\n` +
@@ -203,7 +203,7 @@ export const triviaListener = {
     await user.save();
 
     const opCorrecta = p.preguntaActual.opciones.find(o => o.toUpperCase().startsWith(correcta)) || correcta;
-    const emojiTit = p.racha >= 5 ? '' : p.racha >= 3 ? '⚡' : '✅';
+    const emojiTit = p.racha >= 5 ? '🔥' : p.racha >= 3 ? '⚡' : '✅';
 
     const siguiente = preguntaAleatoriaCat(p.cat, p.usadas);
 
