@@ -122,8 +122,10 @@ export default new ZenCommand('capital')
 
 export const capitalListener = {
   async before(msg, sock, ctx) {
+    if (msg.key?.fromMe) return;
     const session = sessions.get(ctx.chat);
     if (!session) return;
+    if (session.lock) return;
     if (session.isGroup && ctx.userKey !== session.userId) return;
     const body = getMessageBody(msg);
     if (!body || body.startsWith(ZenConfig.prefix)) return;
@@ -135,7 +137,12 @@ export const capitalListener = {
     const elapsed = ((Date.now() - session.startedAt) / 1000).toFixed(1);
     session.results.push({ pais: current.pais, capital: current.capital, isCorrect: isMatch, time: `${elapsed}s` });
     session.currentIndex++;
-    await ctx.react(isMatch ? '✅' : '❌');
-    await nextRound(sock, session);
+    session.lock = true;
+    try {
+      await ctx.react(isMatch ? '✅' : '❌');
+      await nextRound(sock, session);
+    } finally {
+      session.lock = false;
+    }
   }
 };

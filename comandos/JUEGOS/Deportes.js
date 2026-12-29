@@ -101,8 +101,12 @@ async function jugar(ctx, cfg, silencioso) {
     await user.save();
   }
 
-  await enviarSticker(ctx, cfg.carpeta, resultado.sticker);
-  await ctx.react(resultado.premio > 0 ? '' : cfg.emoji);
+  try {
+    await enviarSticker(ctx, cfg.carpeta, resultado.sticker);
+  } catch (e) {
+    console.error('[deportes sticker]', e?.message || e);
+  }
+  await ctx.react(resultado.premio > 0 ? '✅' : cfg.emoji);
   return ctx.reply(
     `『 ${cfg.emoji} 』 *${cfg.titulo}*\n\n> ${resultado.texto}\n> 💰 ${resultado.premio > 0 ? `+${resultado.premio} ${moneda}` : 'Sin premio'}`
   );
