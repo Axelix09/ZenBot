@@ -229,11 +229,16 @@ export default new ZenCommand('minar')
         `\n\n✦ *Herramienta:* ${pickaxe.name} [Nvl. ${user.pickaxeLevel}] (${user.pickaxeDurability}/${maxD} ⚙️)`;
 
       if (wikiImg) {
-        return ctx.sock.sendMessage(ctx.chat, {
-          image: await prepareOutboundMedia(wikiImg),
-          caption: outText,
-          mentions: [ctx.sender]
-        }, { quoted: ctx.rawMsg });
+        try {
+          const image = await prepareOutboundMedia(wikiImg);
+          return await ctx.sock.sendMessage(ctx.chat, {
+            image,
+            caption: outText,
+            mentions: [ctx.sender]
+          }, { quoted: ctx.rawMsg });
+        } catch (error) {
+          if (process.env.DEBUG) console.debug('[mining wiki img] fallback:', error.message);
+        }
       }
 
       try {
