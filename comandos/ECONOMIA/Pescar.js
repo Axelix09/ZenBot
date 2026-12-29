@@ -260,11 +260,16 @@ export default new ZenCommand('pescar')
 
       await ctx.react('🏆');
       if (wikiImg) {
-        return ctx.sock.sendMessage(ctx.chat, {
-          image: await prepareOutboundMedia(wikiImg),
-          caption: victoryText,
-          mentions: [ctx.sender]
-        }, { quoted: ctx.rawMsg });
+        try {
+          const image = await prepareOutboundMedia(wikiImg);
+          return await ctx.sock.sendMessage(ctx.chat, {
+            image,
+            caption: victoryText,
+            mentions: [ctx.sender]
+          }, { quoted: ctx.rawMsg });
+        } catch (error) {
+          if (process.env.DEBUG) console.debug('[fishing wiki img] fallback:', error.message);
+        }
       }
       return ctx.reply(victoryText);
     }
