@@ -160,6 +160,11 @@ export default new ZenCommand('ytmp4')
       text: `🎬 *YOUTUBE MP4*\n‣ *Título:* ${videoInfo.title}\n‣ *Canal:* ${videoInfo.channel}\n‣ *Duración:* ${videoInfo.duration}\n‣ Selecciona el formato para descargar:`,
       footer: ZenConfig.botName,
       image: imagen,
+      preview: {
+        url: `https://youtu.be/${videoInfo.id}`,
+        title: videoInfo.title || 'YouTube MP4',
+        body: `POWERED BY | ${ZenConfig.ownerName}`
+      },
       buttons
     });
   });
