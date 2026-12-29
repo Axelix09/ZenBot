@@ -182,7 +182,6 @@ export const cmdAcRanking = new ZenCommand('acranking')
 
 export const acertijoListener = {
   before: async (msg, sock, ctx) => {
-    if (!ctx.isGroup) return;
     if (ctx.rawMsg.key.fromMe) return;
 
     const chatId = ctx.chat;

@@ -258,7 +258,6 @@ export const cmdRendirme = new ZenCommand('rendirme')
 export const ahorcadoListener = {
   before: async (msg, sock, ctx) => {
     if (ctx.rawMsg.key.fromMe) return;
-    if (!ctx.isGroup) return;
 
     const chatId = ctx.chat;
     const sender = ctx.userKey;
