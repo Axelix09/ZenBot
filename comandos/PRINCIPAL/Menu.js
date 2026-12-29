@@ -12,15 +12,23 @@ import { fuenteTitulo } from '../../lib/messaging/text.js';
 
 const READ_MORE = String.fromCharCode(8206).repeat(4000);
 
+const previewMenu = () => ({
+  url: ZenConfig.channelUrl,
+  title: `${ZenConfig.botName} ✦`,
+  body: 'POWERED BY | Axelix09'
+});
+
 const enviarMenu = async (ctx, { text, buttons = [], leerMas = false, minimalFallback = false, quoted, image, messageParamsJson }) => {
+  const menuImage = image ?? (await pickMenuImage(ctx));
   try {
     return await ctx.sock.sendButtons(ctx.chat, {
       text,
-      image: image ?? (await pickMenuImage(ctx)),
+      image: menuImage,
       buttons,
       leerMas,
       minimalFallback,
       quoted,
+      preview: previewMenu(),
       ...(messageParamsJson ? { messageParamsJson } : {})
     });
   } catch {
