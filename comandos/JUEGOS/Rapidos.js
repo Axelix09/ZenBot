@@ -118,8 +118,11 @@ export const numero = new ZenCommand('numero')
   .setCategory('Juegos')
   .setUsage('[min] [max]')
   .onExecute(async (ctx) => {
-    const min = parseInt(ctx.args[0]) || 1;
-    const max = parseInt(ctx.args[1]) || 100;
+    let min = parseInt(ctx.args[0], 10);
+    let max = parseInt(ctx.args[1], 10);
+    if (!Number.isFinite(min)) min = 1;
+    if (!Number.isFinite(max)) max = 100;
+    if (min > max) [min, max] = [max, min];
     const n = Math.floor(Math.random() * (max - min + 1)) + min;
     await ctx.react('🔢');
     return ctx.reply(`Número: *${n}* (${min}-${max})`);
@@ -144,7 +147,7 @@ export const apodo = new ZenCommand('apodo')
   .setCategory('Juegos')
   .setUsage('[@user]')
   .onExecute(async (ctx) => {
-    const target = ctx.mentioned?.[0] || ctx.sender;
+    const target = ctx.mentions?.[0] || ctx.sender;
     const apodo = `el ${elegirAlAzar(ANIMALES)} ${elegirAlAzar(ADJETIVOS)}`;
     await ctx.react('🏷️');
     return ctx.reply(`${mencion(target)} ahora es *${apodo}*`, { mentions: [target] });
@@ -159,18 +162,6 @@ export const bola = new ZenCommand('bola')
     if (!ctx.args.join(' ')) return ctx.reply('Hacé una pregunta: bola ¿voy a aprobar?');
     await ctx.react('🎱');
     return ctx.reply(elegirAlAzar(BOLA));
-  });
-
-export const dado = new ZenCommand('dado')
-  .addAlias('dice', 'roll')
-  .setCooldown(2)
-  .setCategory('Juegos')
-  .setUsage('[cantidad de caras]')
-  .onExecute(async (ctx) => {
-    const caras = Math.min(Math.max(parseInt(ctx.args[0]) || 6, 2), 100);
-    const resultado = Math.floor(Math.random() * caras) + 1;
-    await ctx.react('🎲');
-    return ctx.reply(`*DADO*\n\n> Tiraste un dado de *${caras}* caras\n> Resultado: *${resultado}*`);
   });
 
 export const horoscopo = new ZenCommand('horoscopo')
@@ -259,7 +250,7 @@ export const cumplido = new ZenCommand('cumplido')
   .setCategory('Juegos')
   .setUsage('[@user]')
   .onExecute(async (ctx) => {
-    const target = ctx.mentioned?.[0] || ctx.sender;
+    const target = ctx.mentions?.[0] || ctx.sender;
     await ctx.react('💖');
     return ctx.reply(`${mencion(target)}: ${elegirAlAzar(CUMPLIDOS)}`, { mentions: [target] });
   });
@@ -270,7 +261,7 @@ export const piropo = new ZenCommand('piropo')
   .setCategory('Juegos')
   .setUsage('[@user]')
   .onExecute(async (ctx) => {
-    const target = ctx.mentioned?.[0] || ctx.sender;
+    const target = ctx.mentions?.[0] || ctx.sender;
     await ctx.react('😘');
     return ctx.reply(`${mencion(target)}: ${elegirAlAzar(PIROPOS)}`, { mentions: [target] });
   });
