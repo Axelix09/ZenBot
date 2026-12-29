@@ -218,11 +218,16 @@ export default new ZenCommand('cazar')
         `\n\n✦ *Arma:* ${weapon.name} [Nvl. ${user.weaponLevel}] (${user.weaponDurability}/${maxD} ⚙️)`;
 
       if (wikiImg) {
-        return ctx.sock.sendMessage(ctx.chat, {
-          image: await prepareOutboundMedia(wikiImg),
-          caption: outText,
-          mentions: [ctx.sender]
-        }, { quoted: ctx.rawMsg });
+        try {
+          const image = await prepareOutboundMedia(wikiImg);
+          return await ctx.sock.sendMessage(ctx.chat, {
+            image,
+            caption: outText,
+            mentions: [ctx.sender]
+          }, { quoted: ctx.rawMsg });
+        } catch (error) {
+          if (process.env.DEBUG) console.debug('[hunting wiki img] fallback:', error.message);
+        }
       }
 
       return ctx.reply(outText);
