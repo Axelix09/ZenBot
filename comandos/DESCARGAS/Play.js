@@ -170,6 +170,11 @@ export default new ZenCommand('play')
       text: `▶️ *YOUTUBE PLAY*\n‣ *Título:* ${videoInfo.title}\n‣ *Duración:* ${videoInfo.duration}\n‣ Elegí el formato:`,
       footer: ZenConfig.botName,
       image: imagen,
+      preview: {
+        url: `https://youtu.be/${videoId}`,
+        title: videoInfo.title || 'YouTube Play',
+        body: `POWERED BY | ${ZenConfig.ownerName}`
+      },
       buttons
     });
   });
