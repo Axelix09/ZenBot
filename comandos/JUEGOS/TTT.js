@@ -119,25 +119,14 @@ function minimax(board, depth, isMaximizing, aiSymbol, playerSymbol) {
   if (winner === playerSymbol) return depth - 10;
   if (isBoardFull(board)) return 0;
 
-  const emptyCells = getEmptyCells(board);
-  const scores = [];
-
-  for (const cell of emptyCells) {
+  let best = isMaximizing ? -Infinity : Infinity;
+  for (const cell of getEmptyCells(board)) {
     board[cell] = isMaximizing ? aiSymbol : playerSymbol;
     const score = minimax(board, depth + 1, !isMaximizing, aiSymbol, playerSymbol);
     board[cell] = null;
-    scores.push({ score, cell });
+    best = isMaximizing ? Math.max(best, score) : Math.min(best, score);
   }
-
-  if (isMaximizing) {
-    const best = Math.max(...scores.map(s => s.score));
-    const bestMoves = scores.filter(s => s.score === best);
-    return pickRandom(bestMoves);
-  } else {
-    const best = Math.min(...scores.map(s => s.score));
-    const bestMoves = scores.filter(s => s.score === best);
-    return pickRandom(bestMoves);
-  }
+  return best;
 }
 
 function getAIMove(board, aiSymbol, playerSymbol, level) {
@@ -161,9 +150,20 @@ function getAIMove(board, aiSymbol, playerSymbol, level) {
     }
   }
 
-  const result = minimax([...board], 0, true, aiSymbol, playerSymbol);
-  if (!result) return pickRandom(emptyCells);
-  return result.cell;
+  let mejorPuntaje = -Infinity;
+  let mejores = [];
+  for (const cell of emptyCells) {
+    const prueba = [...board];
+    prueba[cell] = aiSymbol;
+    const puntaje = minimax(prueba, 0, false, aiSymbol, playerSymbol);
+    if (puntaje > mejorPuntaje) {
+      mejorPuntaje = puntaje;
+      mejores = [cell];
+    } else if (puntaje === mejorPuntaje) {
+      mejores.push(cell);
+    }
+  }
+  return mejores.length ? pickRandom(mejores) : pickRandom(emptyCells);
 }
 
 function renderBoard(board, playerSymbol, aiSymbol) {
@@ -555,9 +555,9 @@ async function handlePVP(ctx, user, target, betRaw) {
       const loserUser = await ctx.getUserById(loserId);
 
       if (gameFound.bet > 0) {
-        winnerUser.zencoins += gameFound.bet * 2;
-        loserUser.zencoins -= gameFound.bet;
-                await winnerUser.save();
+        winnerUser.zencoins += gameFound.bet;
+        loserUser.zencoins = Math.max(0, loserUser.zencoins - gameFound.bet);
+        await winnerUser.save();
         await loserUser.save();
       }
 
@@ -566,7 +566,7 @@ async function handlePVP(ctx, user, target, betRaw) {
         boardStrFinal + '\n\n' +
         '✦ *Ganador:* ' + winnerUser.name + '\n' +
         '✦ *Perdedor:* ' + loserUser.name + '\n' +
-        (gameFound.bet > 0 ? '✦ *Premio:* ' + (gameFound.bet * 2) + ' ' + ZenConfig.currencies.zencoins.emoji + '\n' : '') +
+        (gameFound.bet > 0 ? '✦ *Premio:* +' + gameFound.bet + ' ' + ZenConfig.currencies.zencoins.emoji + '\n' : '') +
         '\n💬 ' + pickRandom(WIN_MESSAGES);
 
       await ctx.reply(msgWin);
@@ -579,19 +579,10 @@ async function handlePVP(ctx, user, target, betRaw) {
       gameFound.status = 'finished';
       gameFound.result = 'draw';
 
-      if (gameFound.bet > 0) {
-        const p1 = await ctx.getUserById(gameFound.player1);
-        const p2 = await ctx.getUserById(gameFound.player2);
-        p1.zencoins += gameFound.bet;
-        p2.zencoins += gameFound.bet;
-        await p1.save();
-        await p2.save();
-      }
-
       const boardStrDraw = renderBoard(gameFound.board, gameFound.player1Symbol, gameFound.player2Symbol);
       const msgDraw = '『 🤝 』 *EMPATE*\n\n' +
         boardStrDraw + '\n\n' +
-        (gameFound.bet > 0 ? '✦ *Reembolso:* ' + gameFound.bet + ' ' + ZenConfig.currencies.zencoins.emoji + ' para ambos\n\n' : '') +
+        (gameFound.bet > 0 ? '✦ *Sin cambios:* nadie pierde ' + ZenConfig.currencies.zencoins.emoji + '\n\n' : '') +
         '💬 ' + pickRandom(DRAW_MESSAGES);
 
       await ctx.reply(msgDraw);
@@ -705,8 +696,8 @@ export const tttListener = {
     if (!msg.message) return;
 
     const sender = msg.key.participant || msg.key.remoteJid;
-    const botJid = sock.user.id;
-    if (sender === botJid) return;
+    const botJid = sock.user?.id || sock.user?.lid;
+    if (botJid && sender === botJid) return;
     if (sender && botJid && sender.split('@')[0] === botJid.split('@')[0]) return;
 
     const body = getMessageBody(msg);
