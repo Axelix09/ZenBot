@@ -40,8 +40,12 @@ async function duelo(ctx, user, apuesta) {
 
   if (apuesta) await user.save();
 
-  await enviarSticker(ctx, 'dado', String(tuyo), { esperar: false });
-  await enviarSticker(ctx, 'dado', String(mio));
+  try {
+    await enviarSticker(ctx, 'dado', String(tuyo), { esperar: false });
+    await enviarSticker(ctx, 'dado', String(mio));
+  } catch (e) {
+    console.error('[dado sticker]', e?.message || e);
+  }
 
   await ctx.react(emoji);
   return ctx.reply(
@@ -50,6 +54,7 @@ async function duelo(ctx, user, apuesta) {
 }
 
 export default new ZenCommand('dado')
+  .addAlias('dados', 'dice', 'roll')
   .setCooldown(5)
   .setCategory('Juegos')
   .requireRegistration()

@@ -10,7 +10,12 @@ export default new ZenCommand('adivina')
   .onExecute(async (ctx) => {
     const id = ctx.chat + ':' + ctx.userKey;
     if (sessions.has(id)) return ctx.reply('Ya tenés una partida activa.');
-    sessions.set(id, { secret: rand(100), tries: 0, max: 7, chat: ctx.chat, user: ctx.userKey, group: ctx.isGroup, ctx });
+    const state = { secret: rand(100), tries: 0, max: 7, chat: ctx.chat, user: ctx.userKey, group: ctx.isGroup, ctx, timer: null };
+    state.timer = setTimeout(() => {
+      if (sessions.get(id) === state) sessions.delete(id);
+    }, 5 * 60 * 1000);
+    state.timer.unref?.();
+    sessions.set(id, state);
     await ctx.react('🔢');
     return ctx.reply('🔢 Pensé un número del 1 al 100. Tenés 7 intentos. Escribí un número.');
   });
@@ -26,11 +31,13 @@ export const adivinaListener = {
     if (isNaN(n) || n < 1 || n > 100) return;
     s.tries++;
     if (n === s.secret) {
+      clearTimeout(s.timer);
       sessions.delete(id);
       await ctx.react('✅');
       return sock.sendMessage(ctx.chat, { text: `🎉 Acertaste en ${s.tries} intento(s). Era ${s.secret}.` });
     }
     if (s.tries >= s.max) {
+      clearTimeout(s.timer);
       sessions.delete(id);
       await ctx.react('❌');
       return sock.sendMessage(ctx.chat, { text: `💀 Se acabaron los intentos. Era ${s.secret}.` });

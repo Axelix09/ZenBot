@@ -173,8 +173,10 @@ export default new ZenCommand('bandera')
 
 export const banderaListener = {
   async before(msg, sock, ctx) {
+    if (msg.key?.fromMe) return;
     const session = activeSessions.get(ctx.chat);
     if (!session) return;
+    if (session.lock) return;
 
     if (session.isGroup && ctx.userKey !== session.userId) return;
 
@@ -196,7 +198,12 @@ export const banderaListener = {
 
     session.currentIndex++;
 
-    await ctx.react(isMatch ? '✨' : '⏭️');
-    await nextRound(sock, session);
+    session.lock = true;
+    try {
+      await ctx.react(isMatch ? '✨' : '⏭️');
+      await nextRound(sock, session);
+    } finally {
+      session.lock = false;
+    }
   }
 };
