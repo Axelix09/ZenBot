@@ -182,7 +182,14 @@ export default new ZenCommand('sopa')
       return ctx.reply(`『 ⚠️ 』 *YA HAY UNA SOPA ACTIVA*\n\n> Terminá esta partida o usá *${prefix}sopafin*`);
     }
     const nivel = NIVELES[nivelKey];
-    const { grilla, ocultas, coordenadas } = generar(nivel);
+    let grilla, ocultas, coordenadas;
+    try {
+      ({ grilla, ocultas, coordenadas } = generar(nivel));
+    } catch (e) {
+      console.error('[sopa generar]', e?.message || e);
+      await ctx.react('⚠️');
+      return ctx.reply(`『 ⚠️ 』 *NO PUDE ARMAR LA SOPA*\n\n> Probá de nuevo en unos segundos`);
+    }
     const timer = setTimeout(async () => {
       const p = partidas.get(chatId);
       if (!p) return;
